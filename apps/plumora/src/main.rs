@@ -20,6 +20,7 @@ mod setting;
 mod shots;
 mod timers;
 mod trace;
+mod why;
 
 use std::io::{self, Write};
 use std::os::unix::process::CommandExt;
@@ -66,6 +67,8 @@ plumora <command>
   busy all                 what the programs have needed since the login: processor, most memory and disk
   busy login               how long the programs of the login took until their window was there
   busy sensors             temperatures, fans and watts, as far as the computer tells them
+  why                      says what is wrong: a slow computer, no internet, no sound, or a battery that empties fast
+  why <what>               looks only for this one: slow, network, sound or battery
   crashes                  shows the programs that have ended by themselves, the newest first
   crashes <number>         shows all that is known of this one, to copy it into a report
   crashes forget <number>  takes this one out of the list. `crashes clear` forgets them all
@@ -174,6 +177,8 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["busy", "all"] => busy::sums(&mut out, json)?,
         ["busy", "login"] => busy::login(&mut out, json)?,
         ["busy", "sensors"] => busy::sensors(&mut out, json)?,
+        ["why"] => why::show(&mut out, None, json)?,
+        ["why", about] => why::show(&mut out, Some(about), json)?,
         ["program", name] => programs::start(name)?,
         ["startup"] => programs::startup_list(&mut out, json)?,
         ["startup", "run"] => programs::startup_run(),

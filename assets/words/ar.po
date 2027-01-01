@@ -4849,3 +4849,228 @@ msgstr "لم تُغلق أي نافذة بعد"
 
 msgid "reopen closed window again undo restore"
 msgstr "إعادة فتح النافذة المغلقة تراجع استعادة"
+
+msgid "The computer is slow"
+msgstr "الحاسوب بطيء"
+
+msgid "There is no internet"
+msgstr "لا يوجد إنترنت"
+
+msgid "There is no sound"
+msgstr "لا يوجد صوت"
+
+msgid "The battery empties fast"
+msgstr "البطارية تفرغ بسرعة"
+
+msgid "Mend it"
+msgstr "أصلِحه"
+
+msgid "End it"
+msgstr "إنهاؤه"
+
+msgid "Show"
+msgstr "إظهار"
+
+msgid "Everything else has to wait for it"
+msgstr "كل ما عداه عليه أن ينتظر"
+
+msgid "Many programs together need the whole processor"
+msgstr "برامج كثيرة معًا تستهلك المعالج كله"
+
+msgid "{program} needs {part} of the processor"
+msgstr "يحتاج {program} إلى {part} من المعالج"
+
+msgid "The memory is full: {program} has {size}"
+msgstr "الذاكرة ممتلئة: لدى {program} منها {size}"
+
+msgid "The computer puts some of it on the disk now, which takes long"
+msgstr "يضع الحاسوب بعضها على القرص الآن، وهذا يستغرق وقتًا طويلًا"
+
+msgid "The disk is nearly full: only {size} are free"
+msgstr "القرص شبه ممتلئ: المتاح {size} فقط"
+
+msgid "Programs cannot keep what they need, and can lose what you do"
+msgstr "لا تستطيع البرامج حفظ ما تحتاجه، وقد يضيع عملك"
+
+msgid "The computer is too hot: {degrees} °C"
+msgstr "الحاسوب ساخن جدًا: {degrees} °C"
+
+msgid "It slows down to cool. Keep its openings free, and take the dust out"
+msgstr "يبطئ نفسه ليبرد. أبقِ فتحاته خالية ونظّفه من الغبار"
+
+msgid "The computer saves energy, and works slower for it"
+msgstr "الحاسوب يوفّر الطاقة، فيعمل أبطأ"
+
+msgid "It is plugged in, so that it does not have to"
+msgstr "إنه موصول بالكهرباء، فلا حاجة إلى ذلك"
+
+msgid "Plug them in, or connect them with Bluetooth"
+msgstr "صِلها بالحاسوب، أو اربطها عبر بلوتوث"
+
+msgid "There are no speakers and no headphones"
+msgstr "لا توجد سماعات من أي نوع"
+
+msgid "PipeWire or PulseAudio has to run. Logging out and in again starts it"
+msgstr "يجب أن يعمل PipeWire أو PulseAudio. تسجيل الخروج ثم الدخول يشغّله"
+
+msgid "The service for the sound does not run"
+msgstr "خدمة الصوت لا تعمل"
+
+msgid "No speaker is chosen"
+msgstr "لم تُختر سماعة"
+
+msgid "{device} could play it"
+msgstr "يستطيع {device} تشغيله"
+
+msgid "The sound is off"
+msgstr "الصوت مكتوم"
+
+msgid "The volume is nearly zero"
+msgstr "مستوى الصوت يقارب الصفر"
+
+msgid "It would come out of {device}"
+msgstr "سيخرج من {device}"
+
+msgid "The sound of {name} is off"
+msgstr "صوت {name} مكتوم"
+
+msgid "{name} plays with nearly no volume"
+msgstr "يعمل {name} بصوت يكاد لا يُسمع"
+
+msgid "Only this program cannot be heard"
+msgstr "هذا البرنامج وحده لا يُسمع"
+
+msgid "What works all the time needs the most energy"
+msgstr "ما يعمل طوال الوقت يحتاج إلى أكثر الطاقة"
+
+msgid "The screen is very bright"
+msgstr "الشاشة ساطعة جدًا"
+
+msgid "Half of it is enough in most rooms, and saves a lot"
+msgstr "يكفي نصف السطوع في معظم الغرف، ويوفّر كثيرًا"
+
+msgid "The computer is as fast as it can be"
+msgstr "الحاسوب مضبوط على أقصى سرعة"
+
+msgid "That needs more energy, also when you do little"
+msgstr "هذا يحتاج إلى طاقة أكثر، حتى حين تفعل القليل"
+
+msgid "Ask whoever looks after the network, or start the router anew"
+msgstr "اسأل من يعتني بالشبكة، أو أعد تشغيل الموجّه"
+
+msgid "NetworkManager has to run for Wi-Fi and the settings of the network"
+msgstr "يجب أن يعمل NetworkManager من أجل Wi-Fi وإعدادات الشبكة"
+
+msgid "Nobody looks after the networks"
+msgstr "لا أحد يعتني بالشبكات"
+
+msgid "The computer is just connecting"
+msgstr "الحاسوب يتصل الآن"
+
+msgid "That can take half a minute"
+msgstr "قد يستغرق هذا نصف دقيقة"
+
+msgid "The network wants you to log in on a web page"
+msgstr "تريد الشبكة أن تسجّل الدخول في صفحة ويب"
+
+msgid "That is usual in hotels, trains and cafes"
+msgstr "هذا معتاد في الفنادق والقطارات والمقاهي"
+
+msgid "The network gives the computer no address"
+msgstr "لا تعطي الشبكة الحاسوب عنوانًا"
+
+msgid "The network has no way to others"
+msgstr "ليس للشبكة طريق إلى غيرها"
+
+msgid "The router does not answer ({address})"
+msgstr "الموجّه لا يجيب ({address})"
+
+msgid "Start it anew, or go nearer to it"
+msgstr "أعد تشغيله، أو اقترب منه"
+
+msgid "Without one no page is found by its name"
+msgstr "من دونه لا تُعرف أي صفحة باسمها"
+
+msgid "No server for names (DNS) is set"
+msgstr "لم يُضبط خادم أسماء (DNS)"
+
+msgid "No page is found by its name. Another server may help, such as that of the router"
+msgstr "لا تُعرف أي صفحة باسمها. قد يساعد خادم آخر، مثل خادم الموجّه"
+
+msgid "The server for names (DNS) does not answer: {address}"
+msgstr "خادم الأسماء (DNS) لا يجيب: {address}"
+
+msgid "Start the router anew, or ask the company that brings the internet to you"
+msgstr "أعد تشغيل الموجّه، أو اسأل الشركة التي توفّر لك الإنترنت"
+
+msgid "The network works, but it has no internet itself"
+msgstr "الشبكة تعمل، لكن لا إنترنت لديها"
+
+msgid "It keeps Wi-Fi, mobile networks and Bluetooth off"
+msgstr "يُبقي Wi-Fi وشبكات الهاتف وبلوتوث مطفأة"
+
+msgid "Airplane mode is on"
+msgstr "وضع الطيران مفعّل"
+
+msgid "No cable is plugged in, and the computer has no Wi-Fi"
+msgstr "لا كابل موصول، وليس في الحاسوب Wi-Fi"
+
+msgid "If it should have Wi-Fi, its driver may be missing"
+msgstr "إن كان يُفترض أن فيه Wi-Fi فقد يكون برنامج تشغيله ناقصًا"
+
+msgid "Look for a switch at the side, or a key with an antenna"
+msgstr "ابحث عن مفتاح على الجانب، أو زر عليه هوائي"
+
+msgid "A switch at the computer keeps Wi-Fi off"
+msgstr "مفتاح في الحاسوب يُبقي Wi-Fi مطفأً"
+
+msgid "No cable is plugged in either"
+msgstr "ولا كابل موصول أيضًا"
+
+msgid "Wi-Fi is off"
+msgstr "شبكة Wi-Fi مطفأة"
+
+msgid "Choose a network, and type its password if it wants one"
+msgstr "اختر شبكة، واكتب كلمة مرورها إن أرادتها"
+
+msgid "The password for the network was wrong"
+msgstr "كلمة مرور الشبكة خاطئة"
+
+msgid "The network is too far away"
+msgstr "الشبكة بعيدة جدًا"
+
+msgid "Go nearer to it"
+msgstr "اقترب منها"
+
+msgid "The network has not let the computer in"
+msgstr "لم تسمح الشبكة للحاسوب بالدخول"
+
+msgid "No Wi-Fi network can be heard here"
+msgstr "لا تُلتقط هنا أي شبكة Wi-Fi"
+
+msgid "The computer is not connected to any network"
+msgstr "الحاسوب غير متصل بأي شبكة"
+
+msgid "Looking for what is wrong …"
+msgstr "يجري البحث عن الخلل …"
+
+msgid "Nothing is wrong: it is fast enough, online, and can be heard."
+msgstr "لا خلل: السرعة كافية، والاتصال قائم، والصوت يعمل."
+
+msgid "End {program}?"
+msgstr "إنهاء {program}؟"
+
+msgid "What is not saved there can be lost"
+msgstr "ما لم يُحفظ فيه قد يضيع"
+
+msgid "slow lag hangs hot fan disk full help wrong"
+msgstr "بطيء بطء تعليق ساخن مروحة قرص ممتلئ مساعدة خلل"
+
+msgid "no internet offline wi-fi network help wrong"
+msgstr "لا إنترنت غير متصل شبكة واي فاي مساعدة خلل"
+
+msgid "no sound silent mute speakers headphones help wrong"
+msgstr "لا صوت صامت مكتوم سماعات مساعدة خلل"
+
+msgid "battery drains charge short help wrong"
+msgstr "بطارية تفرغ شحن قصير مساعدة خلل"

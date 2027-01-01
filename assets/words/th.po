@@ -4849,3 +4849,228 @@ msgstr "ยังไม่มีหน้าต่างที่ถูกปิ
 
 msgid "reopen closed window again undo restore"
 msgstr "เปิดใหม่ เปิดกลับมา หน้าต่างที่ปิด เผลอปิด ย้อนกลับ คืน"
+
+msgid "The computer is slow"
+msgstr "คอมพิวเตอร์ช้า"
+
+msgid "There is no internet"
+msgstr "ไม่มีอินเทอร์เน็ต"
+
+msgid "There is no sound"
+msgstr "ไม่มีเสียง"
+
+msgid "The battery empties fast"
+msgstr "แบตเตอรี่หมดเร็ว"
+
+msgid "Mend it"
+msgstr "แก้ให้"
+
+msgid "End it"
+msgstr "ปิดโปรแกรม"
+
+msgid "Show"
+msgstr "แสดง"
+
+msgid "Everything else has to wait for it"
+msgstr "อย่างอื่นต้องรอทั้งหมด"
+
+msgid "Many programs together need the whole processor"
+msgstr "หลายโปรแกรมรวมกันใช้โปรเซสเซอร์จนเต็ม"
+
+msgid "{program} needs {part} of the processor"
+msgstr "{program} ใช้โปรเซสเซอร์ {part}"
+
+msgid "The memory is full: {program} has {size}"
+msgstr "หน่วยความจำเต็ม: {program} ใช้ {size}"
+
+msgid "The computer puts some of it on the disk now, which takes long"
+msgstr "ตอนนี้เครื่องต้องย้ายบางส่วนไปไว้บนดิสก์ ซึ่งใช้เวลานาน"
+
+msgid "The disk is nearly full: only {size} are free"
+msgstr "ดิสก์ใกล้เต็ม: ว่างเพียง {size}"
+
+msgid "Programs cannot keep what they need, and can lose what you do"
+msgstr "โปรแกรมเก็บสิ่งที่ต้องใช้ไม่ได้ และงานของคุณอาจหาย"
+
+msgid "The computer is too hot: {degrees} °C"
+msgstr "เครื่องร้อนเกินไป: {degrees} °C"
+
+msgid "It slows down to cool. Keep its openings free, and take the dust out"
+msgstr "เครื่องทำงานช้าลงเพื่อคลายร้อน อย่าให้มีอะไรปิดช่องลม และเอาฝุ่นออก"
+
+msgid "The computer saves energy, and works slower for it"
+msgstr "เครื่องกำลังประหยัดพลังงาน จึงทำงานช้าลง"
+
+msgid "It is plugged in, so that it does not have to"
+msgstr "เครื่องเสียบปลั๊กอยู่ จึงไม่จำเป็นต้องประหยัด"
+
+msgid "Plug them in, or connect them with Bluetooth"
+msgstr "เสียบสาย หรือเชื่อมต่อผ่านบลูทูธ"
+
+msgid "There are no speakers and no headphones"
+msgstr "ไม่มีลำโพงหรือหูฟัง"
+
+msgid "PipeWire or PulseAudio has to run. Logging out and in again starts it"
+msgstr "ต้องมี PipeWire หรือ PulseAudio ทำงานอยู่ ออกจากระบบแล้วเข้าใหม่เพื่อเริ่ม"
+
+msgid "The service for the sound does not run"
+msgstr "บริการเสียงไม่ทำงาน"
+
+msgid "No speaker is chosen"
+msgstr "ยังไม่ได้เลือกลำโพง"
+
+msgid "{device} could play it"
+msgstr "{device} เล่นเสียงได้"
+
+msgid "The sound is off"
+msgstr "ปิดเสียงอยู่"
+
+msgid "The volume is nearly zero"
+msgstr "ระดับเสียงเกือบเป็นศูนย์"
+
+msgid "It would come out of {device}"
+msgstr "เสียงจะออกทาง {device}"
+
+msgid "The sound of {name} is off"
+msgstr "เสียงของ {name} ปิดอยู่"
+
+msgid "{name} plays with nearly no volume"
+msgstr "{name} เล่นด้วยเสียงที่เบาจนเกือบไม่ได้ยิน"
+
+msgid "Only this program cannot be heard"
+msgstr "ไม่ได้ยินเฉพาะโปรแกรมนี้"
+
+msgid "What works all the time needs the most energy"
+msgstr "โปรแกรมที่ทำงานตลอดเวลาใช้พลังงานมากที่สุด"
+
+msgid "The screen is very bright"
+msgstr "หน้าจอสว่างมาก"
+
+msgid "Half of it is enough in most rooms, and saves a lot"
+msgstr "ครึ่งหนึ่งก็พอสำหรับห้องส่วนใหญ่ และประหยัดได้มาก"
+
+msgid "The computer is as fast as it can be"
+msgstr "เครื่องตั้งไว้ให้เร็วที่สุด"
+
+msgid "That needs more energy, also when you do little"
+msgstr "ใช้พลังงานมากขึ้น แม้ตอนที่ทำอะไรไม่มาก"
+
+msgid "Ask whoever looks after the network, or start the router anew"
+msgstr "ถามผู้ดูแลเครือข่าย หรือปิดแล้วเปิดเราเตอร์ใหม่"
+
+msgid "NetworkManager has to run for Wi-Fi and the settings of the network"
+msgstr "ต้องมี NetworkManager ทำงานอยู่เพื่อใช้ Wi-Fi และตั้งค่าเครือข่าย"
+
+msgid "Nobody looks after the networks"
+msgstr "ไม่มีอะไรดูแลเครือข่ายอยู่"
+
+msgid "The computer is just connecting"
+msgstr "เครื่องกำลังเชื่อมต่อ"
+
+msgid "That can take half a minute"
+msgstr "อาจใช้เวลาครึ่งนาที"
+
+msgid "The network wants you to log in on a web page"
+msgstr "เครือข่ายนี้ต้องเข้าสู่ระบบผ่านหน้าเว็บก่อน"
+
+msgid "That is usual in hotels, trains and cafes"
+msgstr "พบได้ทั่วไปในโรงแรม รถไฟ และร้านกาแฟ"
+
+msgid "The network gives the computer no address"
+msgstr "เครือข่ายไม่ให้ที่อยู่แก่เครื่องนี้"
+
+msgid "The network has no way to others"
+msgstr "เครือข่ายไม่มีทางออกไปข้างนอก"
+
+msgid "The router does not answer ({address})"
+msgstr "เราเตอร์ไม่ตอบ ({address})"
+
+msgid "Start it anew, or go nearer to it"
+msgstr "ปิดแล้วเปิดใหม่ หรือเข้าไปใกล้ขึ้น"
+
+msgid "Without one no page is found by its name"
+msgstr "ถ้าไม่มี จะเปิดเว็บด้วยชื่อไม่ได้"
+
+msgid "No server for names (DNS) is set"
+msgstr "ไม่ได้ตั้งเซิร์ฟเวอร์ชื่อ (DNS)"
+
+msgid "No page is found by its name. Another server may help, such as that of the router"
+msgstr "เปิดเว็บด้วยชื่อไม่ได้ ลองใช้เซิร์ฟเวอร์อื่น เช่น ของเราเตอร์"
+
+msgid "The server for names (DNS) does not answer: {address}"
+msgstr "เซิร์ฟเวอร์ชื่อ (DNS) ไม่ตอบ: {address}"
+
+msgid "Start the router anew, or ask the company that brings the internet to you"
+msgstr "ปิดแล้วเปิดเราเตอร์ใหม่ หรือถามผู้ให้บริการอินเทอร์เน็ต"
+
+msgid "The network works, but it has no internet itself"
+msgstr "เครือข่ายใช้ได้ แต่ตัวเครือข่ายเองไม่มีอินเทอร์เน็ต"
+
+msgid "It keeps Wi-Fi, mobile networks and Bluetooth off"
+msgstr "โหมดนี้ปิด Wi-Fi เครือข่ายมือถือ และบลูทูธไว้"
+
+msgid "Airplane mode is on"
+msgstr "โหมดเครื่องบินเปิดอยู่"
+
+msgid "No cable is plugged in, and the computer has no Wi-Fi"
+msgstr "ไม่ได้เสียบสาย และเครื่องนี้ไม่มี Wi-Fi"
+
+msgid "If it should have Wi-Fi, its driver may be missing"
+msgstr "ถ้าเครื่องควรมี Wi-Fi อาจขาดไดรเวอร์"
+
+msgid "Look for a switch at the side, or a key with an antenna"
+msgstr "มองหาสวิตช์ด้านข้าง หรือปุ่มที่มีรูปเสาอากาศ"
+
+msgid "A switch at the computer keeps Wi-Fi off"
+msgstr "สวิตช์ที่ตัวเครื่องปิด Wi-Fi อยู่"
+
+msgid "No cable is plugged in either"
+msgstr "สายก็ไม่ได้เสียบด้วย"
+
+msgid "Wi-Fi is off"
+msgstr "Wi-Fi ปิดอยู่"
+
+msgid "Choose a network, and type its password if it wants one"
+msgstr "เลือกเครือข่าย แล้วพิมพ์รหัสผ่านถ้าต้องใช้"
+
+msgid "The password for the network was wrong"
+msgstr "รหัสผ่านของเครือข่ายไม่ถูกต้อง"
+
+msgid "The network is too far away"
+msgstr "เครือข่ายอยู่ไกลเกินไป"
+
+msgid "Go nearer to it"
+msgstr "เข้าไปใกล้ขึ้น"
+
+msgid "The network has not let the computer in"
+msgstr "เครือข่ายไม่ยอมให้เครื่องนี้เข้า"
+
+msgid "No Wi-Fi network can be heard here"
+msgstr "ไม่พบเครือข่าย Wi-Fi ที่นี่"
+
+msgid "The computer is not connected to any network"
+msgstr "เครื่องไม่ได้เชื่อมต่อกับเครือข่ายใดเลย"
+
+msgid "Looking for what is wrong …"
+msgstr "กำลังหาว่ามีอะไรผิดปกติ …"
+
+msgid "Nothing is wrong: it is fast enough, online, and can be heard."
+msgstr "ไม่มีอะไรผิดปกติ: เครื่องเร็วพอ ออนไลน์ และมีเสียง"
+
+msgid "End {program}?"
+msgstr "ปิด {program} ไหม?"
+
+msgid "What is not saved there can be lost"
+msgstr "สิ่งที่ยังไม่ได้บันทึกในนั้นอาจหาย"
+
+msgid "slow lag hangs hot fan disk full help wrong"
+msgstr "ช้า เครื่องช้า หน่วง ค้าง ร้อน พัดลม ดิสก์เต็ม ช่วย ผิดปกติ มีปัญหา"
+
+msgid "no internet offline wi-fi network help wrong"
+msgstr "ไม่มีเน็ต เน็ตไม่ได้ ต่อเน็ตไม่ได้ ออฟไลน์ ไวไฟ เครือข่าย ช่วย มีปัญหา"
+
+msgid "no sound silent mute speakers headphones help wrong"
+msgstr "ไม่มีเสียง เงียบ ไม่ได้ยิน ลำโพง หูฟัง ช่วย มีปัญหา"
+
+msgid "battery drains charge short help wrong"
+msgstr "แบตหมดเร็ว แบตเตอรี่ ชาร์จ ช่วย มีปัญหา"

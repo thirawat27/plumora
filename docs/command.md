@@ -205,6 +205,19 @@ the login" of the settings shows the same, beside the switch that leaves a progr
 `busy sensors` shows nothing where the computer tells nothing, as a virtual machine. How much the processor needs is told only
 to administrators on most systems. With a battery in use, the line "out of the battery" is what the whole computer needs.
 
+## What is wrong
+
+```sh
+plumora why             # a slow computer, no internet, no sound, or a battery that empties fast
+plumora why network     # only this one: slow, network, sound or battery
+```
+
+Each thing that is wrong has a line, and below it what helps. Of the network only the first thing is told that is broken, in
+this order: the cable or Wi-Fi, the address, the router, and the server for names. Only if the network says that it has no
+internet, this server is asked whether it answers, with a question that names nothing of yours. `plumora --json why` has an
+object in each line, with `about`, `name`, `text`, `help`, and the `program` or the `page` of the settings that it is about.
+Nothing is changed by it: the page "Problems" in the settings shows the same, with a button that mends it.
+
 ## Programs that end by themselves
 
 ```sh
