@@ -29,7 +29,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         let note = looks.or(is).map(|place| here.say(HANDS[place].note)).unwrap_or_default();
         row(ui, here, &name, &note, |ui, here| {
             // Those of somebody who has chosen their own are none of them.
-            let mut names: Vec<String> = HANDS.iter().map(|hand| here.say(hand.name)).collect();
+            let mut names: Vec<String> = HANDS.iter().map(|hand| hand.title(&here.desktop.words)).collect();
             names.push(here.say("My own"));
             let mut place = looks.or(is).unwrap_or(HANDS.len());
             names.truncate(HANDS.len() + usize::from(place == HANDS.len()));
@@ -89,7 +89,7 @@ pub fn choices(ui: &mut Ui, here: &mut Here) {
         let part = ui.ctx.animate(response.id.with("part"), f32::from(u8::from(is_this)), Motion::SMOOTH);
         let accent = ui.ctx.theme.accent.fade(part);
         ui.painter().stroke(place, 12.0, 2.0, accent);
-        let name = here.say(hand.name);
+        let name = hand.title(&here.desktop.words);
         let text = layout(ui, &name, &TextStyle::new(14.0).weight(Weight::Semibold).max_lines(1), Some(wide - 24.0));
         let ink = ui.surface.text();
         let left = if here.is_mirrored { place.max.x - 12.0 - text.size.x } else { place.min.x + 12.0 };

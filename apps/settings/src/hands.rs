@@ -5,7 +5,7 @@ use std::{env, fs, io};
 
 use plumora_look::programs::home;
 use plumora_look::settings::{BARS, BUTTONS, Bar, Edge, End, Hides, KEYS, Kind, Named, PANEL, Part, Settings};
-use plumora_look::words::to_say;
+use plumora_look::words::{Words, to_say};
 
 use crate::keys::{Lines, PLACES, SYSTEM, Usual, WINDOWS, give, is_usual, keys_of};
 
@@ -17,6 +17,15 @@ pub struct Hand {
     bars: fn() -> Vec<Bar>,
     end: End,
 }
+
+impl Hand {
+    /// The names of other systems are the same in every language, and "Windows" is none of a window there.
+    pub fn title(&self, words: &Words) -> String {
+        if self.name == ARRANGING { words.say(self.name).to_string() } else { self.name.to_string() }
+    }
+}
+
+const ARRANGING: &str = to_say("For arranging windows");
 
 pub const HANDS: [Hand; 5] = [
     Hand {
@@ -87,7 +96,7 @@ pub const HANDS: [Hand; 5] = [
         end: End::Usual,
     },
     Hand {
-        name: to_say("For arranging windows"),
+        name: ARRANGING,
         note: to_say("A thin bar with the workspaces, and keys as in i3 and Sway"),
         keys: &[
             ("launcher", "super+d"),
@@ -213,6 +222,7 @@ fn read(text: &str) -> Option<Vec<(&'static str, String)>> {
 #[cfg(test)]
 mod tests {
     use plumora_look::settings::Settings;
+    use plumora_look::words::{Language, Words};
 
     use super::{HANDS, Set, read};
     use crate::keys::{can_be, taken};
@@ -223,6 +233,14 @@ mod tests {
             all.set_typed(name, is).unwrap();
         }
         Set::now(&all)
+    }
+
+    #[test]
+    fn windows_keeps_its_name() {
+        let words = Words::of(Language::from_locale("th_TH.UTF-8"));
+        let names = HANDS.map(|hand| hand.title(&words));
+        assert_eq!(names[..4], ["Plumora", "Windows", "macOS", "GNOME"]);
+        assert_ne!(names[4], "For arranging windows");
     }
 
     #[test]
