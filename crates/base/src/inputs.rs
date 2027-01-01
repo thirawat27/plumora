@@ -12,14 +12,17 @@ const DIRECT: usize = 1;
 /// Whether there is a screen for fingers and no keyboard with letters. A keyboard that is only folded away is still there:
 /// nobody but the window manager could know it.
 pub fn is_tablet(devices: &str) -> bool {
-    let mut has_screen = false;
-    for device in devices.split("\n\n").filter(|device| !device.contains("/devices/virtual/")) {
-        if FIRST_ROW.into_iter().all(|key| has(device, "B: KEY=", key)) {
-            return false;
-        }
-        has_screen |= has(device, "B: PROP=", DIRECT) && has(device, "B: ABS=", FINGER);
-    }
-    has_screen
+    let is_keyboard = |device: &str| FIRST_ROW.into_iter().all(|key| has(device, "B: KEY=", key));
+    takes_fingers(devices) && !real(devices).any(is_keyboard)
+}
+
+/// Whether there is a screen for fingers, with a keyboard or without.
+pub fn takes_fingers(devices: &str) -> bool {
+    real(devices).any(|device| has(device, "B: PROP=", DIRECT) && has(device, "B: ABS=", FINGER))
+}
+
+fn real(devices: &str) -> impl Iterator<Item = &str> {
+    devices.split("\n\n").filter(|device| !device.contains("/devices/virtual/"))
 }
 
 /// The bits stand in words of the kernel, the last one first.
@@ -33,7 +36,7 @@ fn has(device: &str, what: &str, bit: usize) -> bool {
 #[cfg(test)]
 #[cfg(target_pointer_width = "64")]
 mod tests {
-    use super::is_tablet;
+    use super::{is_tablet, takes_fingers};
 
     const KEYBOARD: &str = "I: Bus=0011 Vendor=0001 Product=0001 Version=ab41\nN: Name=\"AT Translated Set 2 keyboard\"\n\
         S: Sysfs=/devices/platform/i8042/serio0/input/input3\nB: PROP=0\nB: EV=120013\n\
@@ -50,6 +53,7 @@ mod tests {
         assert!(is_tablet(&[BUTTONS, SCREEN].join("\n")));
         assert!(!is_tablet(&[BUTTONS, SCREEN, KEYBOARD].join("\n")));
         assert!(!is_tablet(&[TOUCHPAD, BUTTONS].join("\n")) && !is_tablet(""));
+        assert!(takes_fingers(&[SCREEN, KEYBOARD].join("\n")) && !takes_fingers(&[TOUCHPAD, KEYBOARD].join("\n")));
         let written_by_a_program = KEYBOARD.replace("platform/i8042/serio0", "virtual");
         assert!(is_tablet(&[SCREEN, &written_by_a_program].join("\n")));
     }

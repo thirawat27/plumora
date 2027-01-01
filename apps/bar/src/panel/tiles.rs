@@ -2,8 +2,9 @@
 
 use alovira::access::{AccessNode, Role};
 use alovira::{Color, Corners, Icon, Motion, Rect, Ui, icons};
+use plumora_base::inputs::{INPUTS, is_tablet, takes_fingers};
 use plumora_look::link::{Act, Bluetooth, BluetoothAct, Leave, Network, NetworkAct, NoticeStand, Radio, Trouble, Way};
-use plumora_look::settings::{AWAKE, DARK, QUIET};
+use plumora_look::settings::{AWAKE, DARK, QUIET, TABLET, Tablet};
 use plumora_look::words::to_say;
 use plumora_look::{button, ground};
 
@@ -32,6 +33,37 @@ pub struct Known<'a> {
     pub stand: Option<&'a NoticeStand>,
     /// Whether all radios are off. Nothing without any.
     pub airplane: Option<bool>,
+    pub fingers: Fingers,
+}
+
+/// What the computer has for fingers.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Fingers {
+    has_screen: bool,
+    /// What it is when nobody has chosen.
+    is_tablet: bool,
+}
+
+impl Fingers {
+    pub fn read() -> Self {
+        let devices = std::fs::read_to_string(INPUTS).unwrap_or_default();
+        Self { has_screen: takes_fingers(&devices), is_tablet: is_tablet(&devices) }
+    }
+
+    /// The button is for computers that can be both, and for whoever has chosen it.
+    fn is_shown(self, chosen: Tablet) -> bool {
+        self.has_screen || chosen == Tablet::On
+    }
+
+    /// The word of the setting that makes it so. What the computer would be by itself needs no choice, so that it goes on
+    /// to follow the keyboard.
+    fn word(self, is: bool) -> &'static str {
+        match is {
+            _ if is == self.is_tablet => "auto",
+            true => "on",
+            false => "off",
+        }
+    }
 }
 
 impl Known<'_> {
@@ -87,6 +119,17 @@ impl Known<'_> {
             does: set(AWAKE.name, !is_awake),
             page: None,
         });
+        if self.fingers.is_shown(settings.get(&TABLET)) {
+            let (is_on, name) = (here.desktop.is_tablet, TABLET.name.to_string());
+            all.push(Tile {
+                icon: icons::TABLET,
+                name: here.say("Tablet mode"),
+                note: String::new(),
+                is_on: Some(is_on),
+                does: Some(Act::Set { name, word: self.fingers.word(!is_on).into() }),
+                page: Some("access"),
+            });
+        }
         all.push(Tile {
             icon: icons::LOCK,
             name: here.say("Lock"),
@@ -210,4 +253,22 @@ fn blue(bluetooth: &Bluetooth, here: &Here) -> Option<Tile> {
         does: Some(Act::Bluetooth(BluetoothAct::Radio(!is_on))),
         page: Some("bluetooth"),
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use plumora_look::settings::Tablet;
+
+    use super::Fingers;
+
+    #[test]
+    fn what_it_would_be_by_itself_is_no_choice() {
+        let both = Fingers { has_screen: true, is_tablet: false };
+        assert_eq!((both.word(true), both.word(false)), ("on", "auto"));
+        let alone = Fingers { has_screen: true, is_tablet: true };
+        assert_eq!((alone.word(true), alone.word(false)), ("auto", "off"));
+        assert!(both.is_shown(Tablet::Auto) && !Fingers::default().is_shown(Tablet::Auto));
+        // Otherwise nobody could go back from here.
+        assert!(Fingers::default().is_shown(Tablet::On));
+    }
 }
