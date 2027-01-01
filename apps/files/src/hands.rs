@@ -2,12 +2,11 @@
 
 use std::collections::HashSet;
 use std::ffi::{OsStr, OsString};
-use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 
 use alovira::{Rect, Response, Ui, Vec2, rect, vec2};
 use plumora_deeds::{Deed, Job, Kind};
-use plumora_files::Trashed;
+use plumora_files::{Trashed, are_on_one_disk};
 use plumora_look::surface::{Brought, CarryEvent};
 use plumora_look::{Ask, Desktop, Icon, carried};
 
@@ -258,10 +257,4 @@ impl crate::pane::Pane {
         };
         self.list.iter().enumerate().filter(|(at, _)| touches(*at)).map(|(_, entry)| entry.key.clone()).collect()
     }
-}
-
-fn are_on_one_disk(path: &Path, folder: &Path) -> bool {
-    let disk = |is: std::io::Result<std::fs::Metadata>| is.ok().map(|is| is.dev());
-    let own = disk(std::fs::symlink_metadata(path));
-    own.is_some() && own == disk(std::fs::metadata(folder))
 }

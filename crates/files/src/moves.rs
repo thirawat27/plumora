@@ -4,6 +4,7 @@ use std::ffi::{OsStr, OsString};
 use std::fs;
 use std::io::{self, ErrorKind};
 use std::os::unix::ffi::OsStrExt;
+use std::os::unix::fs::MetadataExt;
 use std::path::Path;
 
 use rustix::fs::{CWD, RenameFlags, renameat_with};
@@ -102,6 +103,13 @@ pub fn make_folder(inside: &Path, name: &str) -> io::Result<OsString> {
             Err(error) => return Err(error),
         }
     }
+}
+
+/// Then it can move there at once. Between disks people expect a copy.
+pub fn are_on_one_disk(path: &Path, folder: &Path) -> bool {
+    let disk = |is: io::Result<fs::Metadata>| is.ok().map(|is| is.dev());
+    let own = disk(fs::symlink_metadata(path));
+    own.is_some() && own == disk(fs::metadata(folder))
 }
 
 #[cfg(test)]
