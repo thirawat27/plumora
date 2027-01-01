@@ -1,12 +1,25 @@
 //! `plumora-tasks`, the task manager: what runs, how much it needs, where it may run, and a way to end it.
 
+mod about;
+mod bar;
+mod columns;
+mod does;
 mod ending;
+mod foot;
 mod gauges;
+mod history;
+mod kept;
+mod keys;
+mod lay;
 mod list;
+mod menus;
 mod only;
+mod people;
 mod places;
 mod rows;
 mod sensors;
+mod state;
+mod tree;
 mod window;
 
 use std::process::ExitCode;
@@ -14,7 +27,8 @@ use std::process::ExitCode;
 use plumora_base::complain;
 use plumora_look::link::{Act, Talk, socket};
 
-use window::{NAME, Tasks};
+use state::Tasks;
+use window::NAME;
 
 fn main() -> ExitCode {
     // One window is enough, and it comes to the front.
@@ -25,7 +39,7 @@ fn main() -> ExitCode {
             return ExitCode::SUCCESS;
         }
     }
-    match plumora_look::run(&mut Tasks::default()) {
+    match plumora_look::run(&mut Tasks::load()) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
             complain!("plumora-tasks: {error}");

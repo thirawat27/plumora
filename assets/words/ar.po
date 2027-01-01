@@ -4837,3 +4837,129 @@ msgstr "حتى ينتهي البرنامج"
 
 msgid "All processors"
 msgstr "كل المعالجات"
+
+msgid "It has ended."
+msgstr "لقد انتهت."
+
+msgid "Copy the command line"
+msgstr "نسخ سطر الأمر"
+
+msgid "Number"
+msgstr "الرقم (PID)"
+
+msgid "Command line"
+msgstr "سطر الأمر"
+
+msgid "File"
+msgstr "الملف"
+
+msgid "Started by"
+msgstr "بدأها"
+
+msgid "User"
+msgstr "المستخدم"
+
+msgid "Began"
+msgstr "بدأت في"
+
+msgid "State"
+msgstr "الحالة"
+
+msgid "Priority"
+msgstr "الأولوية"
+
+msgid "Threads"
+msgstr "الخيوط"
+
+msgid "Time used"
+msgstr "الزمن المستهلك"
+
+msgid "Open files"
+msgstr "الملفات المفتوحة"
+
+msgid "Memory of its own"
+msgstr "ذاكرة خاصة بها"
+
+msgid "Shared with others"
+msgstr "مشتركة مع غيرها"
+
+msgid "Moved out of the memory"
+msgstr "منقول من الذاكرة إلى القرص"
+
+msgid "Read from the disks"
+msgstr "قُرئ من الأقراص"
+
+msgid "Written to the disks"
+msgstr "كُتب على الأقراص"
+
+msgid "As a tree"
+msgstr "كشجرة"
+
+msgid "Every {seconds} s"
+msgstr "كل {seconds} ث"
+
+msgid "Part of the memory"
+msgstr "الحصة من الذاكرة"
+
+msgid "Reads"
+msgstr "قراءة"
+
+msgid "Writes"
+msgstr "كتابة"
+
+msgid "{name} stays as it is: {why}"
+msgstr "لم يتغير {name}: {why}"
+
+msgid "Works"
+msgstr "تعمل"
+
+msgid "Waits"
+msgstr "تنتظر"
+
+msgid "Waits for a disk"
+msgstr "تنتظر القرص"
+
+msgid "Higher"
+msgstr "أعلى"
+
+msgid "Normal"
+msgstr "عادية"
+
+msgid "A bit lower"
+msgstr "أدنى قليلًا"
+
+msgid "Lower"
+msgstr "أدنى"
+
+msgid "Copy the number"
+msgstr "نسخ الرقم (PID)"
+
+msgid "Let it go on"
+msgstr "متابعة التشغيل"
+
+msgid "Let it pause"
+msgstr "إيقاف مؤقت للتشغيل"
+
+msgid "It belongs to somebody else"
+msgstr "تخص مستخدمًا آخر"
+
+msgid "Only administrators can raise it"
+msgstr "المسؤولون وحدهم يمكنهم رفعها"
+
+msgid "The numbers change"
+msgstr "تحديث الأرقام"
+
+msgid "Not now (Space)"
+msgstr "متوقف الآن (Space)"
+
+msgid "As a tree (F5)"
+msgstr "كشجرة (F5)"
+
+msgid "Columns"
+msgstr "الأعمدة"
+
+msgid "As many as there is room for"
+msgstr "بقدر ما يتسع المكان"
+
+msgid "{days} d {hours} h"
+msgstr "{days} ي {hours} س"

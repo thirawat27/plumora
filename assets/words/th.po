@@ -4837,3 +4837,129 @@ msgstr "มีผลจนกว่าจะปิดโปรแกรม"
 
 msgid "All processors"
 msgstr "ทุกหน่วยประมวลผล"
+
+msgid "It has ended."
+msgstr "จบการทำงานไปแล้ว"
+
+msgid "Copy the command line"
+msgstr "คัดลอกบรรทัดคำสั่ง"
+
+msgid "Number"
+msgstr "หมายเลข (PID)"
+
+msgid "Command line"
+msgstr "บรรทัดคำสั่ง"
+
+msgid "File"
+msgstr "ไฟล์"
+
+msgid "Started by"
+msgstr "เปิดโดย"
+
+msgid "User"
+msgstr "ผู้ใช้"
+
+msgid "Began"
+msgstr "เริ่มเมื่อ"
+
+msgid "State"
+msgstr "สถานะ"
+
+msgid "Priority"
+msgstr "ความสำคัญ"
+
+msgid "Threads"
+msgstr "เธรด"
+
+msgid "Time used"
+msgstr "เวลาที่ใช้ไป"
+
+msgid "Open files"
+msgstr "ไฟล์ที่เปิดอยู่"
+
+msgid "Memory of its own"
+msgstr "หน่วยความจำที่ใช้เอง"
+
+msgid "Shared with others"
+msgstr "ใช้ร่วมกับโปรแกรมอื่น"
+
+msgid "Moved out of the memory"
+msgstr "ย้ายออกจากหน่วยความจำ"
+
+msgid "Read from the disks"
+msgstr "อ่านจากดิสก์"
+
+msgid "Written to the disks"
+msgstr "เขียนลงดิสก์"
+
+msgid "As a tree"
+msgstr "แบบต้นไม้"
+
+msgid "Every {seconds} s"
+msgstr "ทุก {seconds} วินาที"
+
+msgid "Part of the memory"
+msgstr "สัดส่วนหน่วยความจำ"
+
+msgid "Reads"
+msgstr "อ่าน"
+
+msgid "Writes"
+msgstr "เขียน"
+
+msgid "{name} stays as it is: {why}"
+msgstr "{name} ไม่เปลี่ยนแปลง: {why}"
+
+msgid "Works"
+msgstr "กำลังทำงาน"
+
+msgid "Waits"
+msgstr "รออยู่"
+
+msgid "Waits for a disk"
+msgstr "รอดิสก์"
+
+msgid "Higher"
+msgstr "สูงขึ้น"
+
+msgid "Normal"
+msgstr "ปกติ"
+
+msgid "A bit lower"
+msgstr "ต่ำลงเล็กน้อย"
+
+msgid "Lower"
+msgstr "ต่ำ"
+
+msgid "Copy the number"
+msgstr "คัดลอกหมายเลข (PID)"
+
+msgid "Let it go on"
+msgstr "ให้ทำงานต่อ"
+
+msgid "Let it pause"
+msgstr "หยุดไว้ชั่วคราว"
+
+msgid "It belongs to somebody else"
+msgstr "เป็นของผู้ใช้คนอื่น"
+
+msgid "Only administrators can raise it"
+msgstr "เฉพาะผู้ดูแลระบบเท่านั้นที่เพิ่มได้"
+
+msgid "The numbers change"
+msgstr "อัปเดตตัวเลข"
+
+msgid "Not now (Space)"
+msgstr "พักไว้ก่อน (Space)"
+
+msgid "As a tree (F5)"
+msgstr "แบบต้นไม้ (F5)"
+
+msgid "Columns"
+msgstr "คอลัมน์"
+
+msgid "As many as there is room for"
+msgstr "มากเท่าที่มีที่ว่าง"
+
+msgid "{days} d {hours} h"
+msgstr "{days} วัน {hours} ชม."

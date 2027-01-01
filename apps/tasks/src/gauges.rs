@@ -1,6 +1,6 @@
 //! How busy the whole computer is, with the last two minutes.
 
-use std::collections::VecDeque;
+use std::time::Instant;
 
 use alovira::access::{AccessNode, Role};
 use alovira::{Color, Rect, TextStyle, Ui, Weight, rect, vec2};
@@ -9,10 +9,11 @@ use plumora_files::shown;
 use plumora_look::words::to_say;
 use plumora_look::{Desktop, ground, layout};
 
-/// Of looks.
-const LONG: usize = 60;
+use crate::history::{History, LONG};
+
 const NAMES: [&str; 4] = [to_say("Processor"), to_say("Memory"), to_say("Disk"), to_say("Network")];
-const COLORS: [u32; 4] = [0x6B_4F_D3, 0x2F_8F_E8, 0x1F_A9_71, 0xE0_7B_2E];
+/// Of the processor, the memory, the disks and the network, everywhere in this window.
+pub const COLORS: [u32; 4] = [0x6B_4F_D3, 0x2F_8F_E8, 0x1F_A9_71, 0xE0_7B_2E];
 pub const HIGH: f32 = 96.0;
 const BETWEEN: f32 = 10.0;
 const PADDING: f32 = 12.0;
@@ -20,20 +21,16 @@ const PADDING: f32 = 12.0;
 #[derive(Default)]
 pub struct Gauges {
     now: Whole,
-    before: [VecDeque<f32>; 4],
+    pub before: [History; 4],
 }
 
 impl Gauges {
-    pub fn add(&mut self, now: &Whole) {
+    pub fn add(&mut self, at: Instant, now: &Whole) {
         let part = |(used, all): (u64, u64)| if all == 0 { 0.0 } else { used as f32 / all as f32 };
         let sum = |(one, other): (u64, u64)| (one + other) as f32;
         let values = [now.processor, part(now.memory), sum(now.disk), sum(now.network)];
         for (kept, value) in self.before.iter_mut().zip(values) {
-            if kept.is_empty() {
-                kept.extend([0.0; LONG]);
-            }
-            kept.pop_front();
-            kept.push_back(value);
+            kept.add(at, value);
         }
         self.now = now.clone();
     }
@@ -71,10 +68,10 @@ impl Gauges {
             ui.painter().text(vec2(left, top), line, *ink);
             top += line.size.y;
         }
-        let kept: Vec<f32> = self.before[number].iter().copied().collect();
+        let kept: Vec<f32> = self.before[number].bars(LONG).into_iter().map(Option::unwrap_or_default).collect();
         let area =
             Rect::from_min_max(vec2(place.min.x + PADDING, top + 4.0), vec2(place.max.x - PADDING, place.max.y - 9.0));
-        if kept.is_empty() || area.height() < 8.0 {
+        if area.height() < 8.0 {
             return;
         }
         // A part of a whole is as high as it is, and the others are as high as their highest.

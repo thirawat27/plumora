@@ -82,3 +82,6 @@ fn somebody_chooses_where_a_program_runs() {
         child.wait().unwrap();
     }
 }
+
+#[path = "wide_tests.rs"]
+mod wide;

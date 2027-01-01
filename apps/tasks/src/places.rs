@@ -53,8 +53,14 @@ impl Places {
         is_less.then(|| words.fill("{name} runs on {count} of {all} processors until it ends", &values))
     }
 
-    /// Right after a click on the button that is there.
-    pub fn open(&mut self, ui: &mut Ui, around: Rect, (look, key, name): (&Look, &Key, &str), words: &Words) {
+    /// Right after a click on what is there.
+    pub fn open(
+        &mut self,
+        ui: &mut Ui,
+        (around, side): (Rect, Side),
+        (look, key, name): (&Look, &Key, &str),
+        words: &Words,
+    ) {
         self.failed = None;
         let processes = processes_of(look, key);
         if !processes.iter().all(|process| is_ours(process)) {
@@ -64,7 +70,7 @@ impl Places {
             return;
         }
         let items = items(&self.all, &together(&processes), words);
-        self.open = Some((key.clone(), Menu::new(ui, (None, Side::Above), around, items)));
+        self.open = Some((key.clone(), Menu::new(ui, (None, side), around, items)));
     }
 
     pub fn popup(&self) -> Option<Popup> {
