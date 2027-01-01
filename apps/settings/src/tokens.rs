@@ -73,7 +73,7 @@ fn ask(command: &mut Command, pin: String) -> Result<String, Why> {
     }
     let why = String::from_utf8_lossy(&done.stderr);
     // It says each time for which device it wants the PIN.
-    let why = why.lines().rev().find(|line| !line.trim().is_empty()).unwrap_or_default();
+    let why = why.split(['\n', '\r']).rev().find(|line| !line.trim().is_empty()).unwrap_or_default();
     Err(Why::Other(clean(why.rsplit("PIN for").next().unwrap_or_default().trim())))
 }
 
@@ -91,6 +91,8 @@ mod tests {
         assert_eq!(run(pinned, "1234").unwrap(), "aGk=,a2V5,es256,+presence");
         let wrong = "echo 'error: fido_dev_make_cred (49) FIDO_ERR_PIN_INVALID' >&2; exit 1";
         assert_eq!(run(wrong, "1"), Err(Why::Other("error: fido_dev_make_cred (49) FIDO_ERR_PIN_INVALID".into())));
+        let counts = r"printf 'you have 1 seconds\rNo FIDO authenticator found. Aborting.  \n' >&2; exit 1";
+        assert_eq!(run(counts, ""), Err(Why::Other("No FIDO authenticator found. Aborting.".into())));
         assert!(run("echo nonsense", "").is_err() && run("exit 0", "").is_err());
     }
 }

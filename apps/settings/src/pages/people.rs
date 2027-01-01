@@ -29,7 +29,10 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     failed(ui, here, told.why.as_ref());
     let Some(people) = &told.is else {
         let text = here.say("The accounts cannot be changed here. It needs the accounts service, accountsservice.");
-        return missing(ui, here, &text);
+        missing(ui, here, &text);
+        // These two need nothing of it.
+        fingers::draw(ui, here);
+        return tokens::draw(ui, here);
     };
     for person in people.iter().filter(|person| person.is_own) {
         one(ui, here, person);
