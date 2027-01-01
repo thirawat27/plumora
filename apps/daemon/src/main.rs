@@ -338,6 +338,7 @@ fn run() -> Result<(), String> {
         Act::Leaving(does) => leaving.act(does),
         Act::Work(does) => heard(&State::Work(does)),
         Act::Reopen => heard(&State::Reopen),
+        Act::Shelf => heard(&State::Shelf),
         Act::Panel => heard(&State::Panel),
         Act::Keypad(is) => heard(&State::Keypad(is)),
     };

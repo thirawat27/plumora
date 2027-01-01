@@ -106,6 +106,7 @@ plumora <command>
   sets switch <name>       closes what does not belong to it, and brings all that back
   sets forget <name>       forgets it. The programs stay
   reopen                   opens the window again that was closed last, where it was
+  shelf                    opens the shelf for files, pictures and texts on their way, or closes it
   panel                    opens the control panel, or closes it
   play                     goes on with the music or the film, or stops it for a while
   pause                    stops it for a while
@@ -213,6 +214,7 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["calendar", "remove", number] => accounts::remove(number)?,
         ["calendar", "sync"] => accounts::act(AccountAct::Now)?,
         ["reopen"] => daemon::act(Act::Reopen)?,
+        ["shelf"] => daemon::act(Act::Shelf)?,
         ["panel"] => daemon::act(Act::Panel)?,
         ["play"] => daemon::act(Act::Music(MusicAct::Play))?,
         ["pause"] => daemon::act(Act::Music(MusicAct::Pause))?,

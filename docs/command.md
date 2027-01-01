@@ -85,6 +85,14 @@ front of all others or on all workspaces if it was. What was open in it is the m
 how large it was, the window manager knows alone: it brings that back if `windows.remember` is on, and the program has no other
 window. Only the names of the programs are kept, in the memory of the computer, until you log out.
 
+## The shelf
+
+```sh
+plumora shelf           # opens the shelf for files, pictures and texts on their way, or closes it
+```
+
+So does Super+Shift+S. What it is for stands in [the settings](settings.md#the-shelf).
+
 ## Notifications
 
 ```sh
