@@ -393,10 +393,10 @@ msgid "Volume of each app"
 msgstr "Volume de cada app"
 
 msgid "Play on"
-msgstr "Reproduzir em"
+msgstr "Dispositivo de saída"
 
 msgid "Listen with"
-msgstr "Gravar com"
+msgstr "Dispositivo de entrada"
 
 msgid "Microphone"
 msgstr "Microfone"
@@ -817,7 +817,7 @@ msgid "Full in {time}"
 msgstr "Carga completa em {time}"
 
 msgid "Hear with"
-msgstr "Gravar com"
+msgstr "Dispositivo de entrada"
 
 msgid "Sensitivity"
 msgstr "Sensibilidade"
@@ -832,7 +832,7 @@ msgid "The sound does not answer. It needs PipeWire or PulseAudio."
 msgstr "O som não responde. É preciso ter o PipeWire ou o PulseAudio."
 
 msgid "There is nothing to play on."
-msgstr "Não há onde reproduzir."
+msgstr "Não há dispositivo de saída."
 
 msgid "There is no microphone."
 msgstr "Não há microfone."
@@ -1090,7 +1090,7 @@ msgid "How fast a held key repeats"
 msgstr "Velocidade de repetição das teclas"
 
 msgid "Wait before it repeats"
-msgstr "Espera antes de repetir"
+msgstr "Atraso da repetição"
 
 msgid "Numbers at the right side are on after the login"
 msgstr "Ativar o teclado numérico ao entrar"
@@ -1111,7 +1111,7 @@ msgid "Nothing"
 msgstr "Nada"
 
 msgid "Times in a second"
-msgstr "Vezes por segundo"
+msgstr "Repetições por segundo"
 
 msgid "Add one to choose for yourself"
 msgstr "Adicione um para você mesmo escolher"
@@ -1144,16 +1144,16 @@ msgid "How far it scrolls"
 msgstr "Velocidade da rolagem"
 
 msgid "Move the page and not the view"
-msgstr "Mover a página, e não a visão"
+msgstr "Rolagem natural"
 
 msgid "For the left hand"
-msgstr "Para a mão esquerda"
+msgstr "Para canhotos"
 
 msgid "Always as fast as the hand"
-msgstr "Sempre tão rápido quanto a mão"
+msgstr "Sem aceleração do ponteiro"
 
 msgid "Both buttons are the middle one"
-msgstr "Os dois botões juntos são o do meio"
+msgstr "Emular o botão do meio"
 
 msgid "Tap to click"
 msgstr "Tocar para clicar"
@@ -1162,7 +1162,7 @@ msgid "Tap and drag"
 msgstr "Tocar e arrastar"
 
 msgid "Rest while you type"
-msgstr "Pausar enquanto você digita"
+msgstr "Desativar enquanto você digita"
 
 msgid "Size of the pointer"
 msgstr "Tamanho do ponteiro"
@@ -1183,7 +1183,7 @@ msgid "When they are pressed at once"
 msgstr "Quando são pressionados ao mesmo tempo"
 
 msgid "Two fingers are the right button"
-msgstr "Dois dedos são o botão direito"
+msgstr "Clique direito com dois dedos"
 
 msgid "Open programs follow after a restart"
 msgstr "Apps abertos mudam depois de reiniciados"
@@ -1243,7 +1243,7 @@ msgid "Corners of the screen"
 msgstr "Cantos da tela"
 
 msgid "Where they share the screen"
-msgstr "Quando dividem a tela"
+msgstr "Em tela dividida"
 
 msgid "Without a click"
 msgstr "Sem clicar"
@@ -1270,16 +1270,16 @@ msgid "Size of the picture"
 msgstr "Resolução"
 
 msgid "Pictures in a second"
-msgstr "Imagens por segundo"
+msgstr "Taxa de atualização"
 
 msgid "How large everything is"
-msgstr "Tamanho geral"
+msgstr "Escala"
 
 msgid "Turned"
 msgstr "Rotação"
 
 msgid "Wait for the pictures of games"
-msgstr "Esperar as imagens dos jogos"
+msgstr "Taxa variável (VRR)"
 
 msgid "Smoother, if the screen can do it"
 msgstr "Mais fluido, se a tela permitir"
@@ -1369,7 +1369,7 @@ msgid "Lower half or smaller"
 msgstr "Metade inferior ou menor"
 
 msgid "Keep on top"
-msgstr "Manter no topo"
+msgstr "Sempre no topo"
 
 msgid "Show on all workspaces"
 msgstr "Mostrar em todos os espaços de trabalho"
@@ -1450,10 +1450,10 @@ msgid "More contrast"
 msgstr "Mais contraste"
 
 msgid "Nothing moves by itself"
-msgstr "Nada se move sozinho"
+msgstr "Reduzir movimento"
 
 msgid "Wait before a held key repeats"
-msgstr "Espera antes de uma tecla se repetir"
+msgstr "Atraso antes de repetir uma tecla"
 
 msgid "Lines and letters are easier to see"
 msgstr "Linhas e letras ficam mais fáceis de ver"
@@ -1543,7 +1543,7 @@ msgid "Headphones"
 msgstr "Fones de ouvido"
 
 msgid "Put the device into the mode in which it can be found."
-msgstr "Deixe o dispositivo visível para que ele possa ser encontrado."
+msgstr "Coloque o dispositivo no modo de pareamento."
 
 msgid "Forget this device"
 msgstr "Esquecer este dispositivo"
@@ -1576,7 +1576,7 @@ msgid "A switch or the airplane mode keeps Bluetooth off."
 msgstr "Uma chave ou o modo avião mantém o Bluetooth desligado."
 
 msgid "Bluetooth did not do it."
-msgstr "O Bluetooth não conseguiu."
+msgstr "Erro de Bluetooth."
 
 msgid "Connected, battery {level}"
 msgstr "Conectado, bateria em {level}"
@@ -1597,7 +1597,7 @@ msgid "Games show each picture at once"
 msgstr "Jogos sem sincronização vertical"
 
 msgid "Faster, but the picture can tear"
-msgstr "Mais rápido, mas a imagem pode se partir"
+msgstr "Mais rápido, mas a imagem pode ter cortes (tearing)"
 
 msgid "Press Shift, Ctrl and Alt one after the other"
 msgstr "Teclas de aderência"
@@ -1612,7 +1612,7 @@ msgid "Move the pointer with the numbers"
 msgstr "Teclas do mouse"
 
 msgid "Read the screen aloud"
-msgstr "Ler a tela em voz alta"
+msgstr "Leitor de tela"
 
 msgid "Super + Ctrl + Enter does it anywhere. It needs the program Orca"
 msgstr "Super + Ctrl + Enter faz isso em qualquer lugar. Precisa do programa Orca"
@@ -1645,7 +1645,7 @@ msgid "Without it each point is a square"
 msgstr "Sem isso, cada ponto é um quadrado"
 
 msgid "The screen is not read aloud"
-msgstr "A tela não está sendo lida"
+msgstr "O leitor de tela não está funcionando"
 
 msgid "The program Orca is missing, or it does not start."
 msgstr "O programa Orca não está instalado ou não inicia."
@@ -1654,7 +1654,7 @@ msgid "Menu"
 msgstr "Menu"
 
 msgid "Click when the pointer rests"
-msgstr "Clicar quando o ponteiro parar"
+msgstr "Clique automático ao parar o ponteiro"
 
 msgid "Seeing"
 msgstr "Visão"
@@ -1681,7 +1681,7 @@ msgid "Warmer light for the night"
 msgstr "Luz mais quente para a noite"
 
 msgid "How warm"
-msgstr "Tom quente"
+msgstr "Temperatura da cor"
 
 msgid "At night"
 msgstr "À noite"
@@ -1948,7 +1948,7 @@ msgid "Both are not the same"
 msgstr "As duas não são iguais"
 
 msgid "Name for the login"
-msgstr "Nome para entrar"
+msgstr "Nome de usuário"
 
 msgid "Small letters from a to z, and numbers"
 msgstr "Letras minúsculas de a até z e números"
@@ -2017,10 +2017,10 @@ msgid "Firewall"
 msgstr "Firewall"
 
 msgid "Last files"
-msgstr "Últimos arquivos"
+msgstr "Arquivos recentes"
 
 msgid "Last programs"
-msgstr "Últimos apps"
+msgstr "Apps recentes"
 
 msgid "What the computer remembers"
 msgstr "O que o computador lembra"
@@ -2236,7 +2236,7 @@ msgid " s"
 msgstr " s"
 
 msgid "What you have copied"
-msgstr "O que você copiou"
+msgstr "Histórico da área de transferência"
 
 msgid "How many copied things are kept"
 msgstr "Quantos itens copiados são guardados"
@@ -2257,7 +2257,7 @@ msgid "Enter runs it, and Tab runs it in a terminal"
 msgstr "Enter executa, e Tab executa em um terminal"
 
 msgid "Search what you have copied"
-msgstr "Buscar no que você copiou"
+msgstr "Buscar na área de transferência"
 
 msgid "Enter takes it again, to paste it. Delete forgets it"
 msgstr "Enter copia de novo, para colar. Delete esquece"
@@ -2269,7 +2269,7 @@ msgid "There is no such command"
 msgstr "Esse comando não existe"
 
 msgid "{} letters"
-msgstr "Letras: {}"
+msgstr "Caracteres: {}"
 
 msgid "A password"
 msgstr "Uma senha"
@@ -2673,7 +2673,7 @@ msgid "Put downloads into the trash after"
 msgstr "Mover downloads para a lixeira após"
 
 msgid "Forget what programs keep to be faster after"
-msgstr "Apagar dados temporários dos apps após"
+msgstr "Limpar o cache dos apps após"
 
 msgid "It is gone for good then. 0 is never"
 msgstr "Aí some para sempre. 0 é nunca"
@@ -2745,7 +2745,7 @@ msgid "End"
 msgstr "Encerrar"
 
 msgid "End at once"
-msgstr "Encerrar já"
+msgstr "Forçar encerramento"
 
 msgid "{name} cannot be ended: {why}"
 msgstr "Não é possível encerrar {name}: {why}"
@@ -2811,7 +2811,7 @@ msgid "That did not work: {reason}"
 msgstr "Não funcionou: {reason}"
 
 msgid "Draw less, for slow computers"
-msgstr "Desenhar menos, para computadores lentos"
+msgstr "Gráficos simplificados para computadores lentos"
 
 msgid "fast performance old light lag effects"
 msgstr "rápido desempenho antigo leve lento efeitos"
@@ -2913,13 +2913,13 @@ msgid "A button to maximize"
 msgstr "Um botão para maximizar"
 
 msgid "As high as the screen"
-msgstr "Ocupar toda a altura"
+msgstr "Maximizar na vertical"
 
 msgid "Show only the title"
 msgstr "Mostrar só o título"
 
 msgid "Behind the others"
-msgstr "Atrás das outras"
+msgstr "Enviar para trás"
 
 msgid "Where lines end"
 msgstr "Padrão (direita)"
@@ -2973,7 +2973,7 @@ msgid "virtual desktops rename"
 msgstr "áreas de trabalho virtuais renomear"
 
 msgid "Workspaces come and go by themselves"
-msgstr "Espaços de trabalho surgem e somem sozinhos"
+msgstr "Espaços de trabalho dinâmicos"
 
 msgid "There is always an empty one at the end"
 msgstr "Sempre há um vazio no final"
@@ -2982,31 +2982,31 @@ msgid "virtual desktops dynamic automatic"
 msgstr "áreas de trabalho virtuais dinâmicas automáticas"
 
 msgid "Hold a button and move to scroll"
-msgstr "Segurar um botão e mover para rolar"
+msgstr "Rolagem com um botão pressionado"
 
 msgid "Press it once in place of holding it"
 msgstr "Pressionar uma vez em vez de segurar"
 
 msgid "Hide it when nobody moves it"
-msgstr "Ocultar quando ninguém o move"
+msgstr "Ocultar quando inativo"
 
 msgid "More for the touchpad"
 msgstr "Mais para o touchpad"
 
 msgid "Scroll with"
-msgstr "Rolar com"
+msgstr "Método de rolagem"
 
 msgid "The right button when you press it down"
-msgstr "Botão direito ao pressionar o touchpad"
+msgstr "Clique direito ao pressionar o touchpad"
 
 msgid "Two fingers are"
-msgstr "Dois dedos são"
+msgstr "Clique com dois dedos"
 
 msgid "Lift the finger while you drag"
-msgstr "Levantar o dedo ao arrastar"
+msgstr "Trava de arrasto"
 
 msgid "Drag without a tap"
-msgstr "Arrastar sem tocar antes"
+msgstr "Arrastar com vários dedos"
 
 msgid "Switch the touchpad off"
 msgstr "Desativar o touchpad"
@@ -3030,13 +3030,13 @@ msgid "The forward button"
 msgstr "O botão de avançar"
 
 msgid "Two fingers are the middle button"
-msgstr "Dois dedos são o botão do meio"
+msgstr "Clique do meio com dois dedos"
 
 msgid "While there is a mouse"
-msgstr "Enquanto houver um mouse"
+msgstr "Com um mouse conectado"
 
 msgid "As usual"
-msgstr "Como de costume"
+msgstr "Padrão"
 
 msgid "Two fingers"
 msgstr "Dois dedos"
@@ -3087,7 +3087,7 @@ msgid "The middle"
 msgstr "O centro"
 
 msgid "Used part of the tablet"
-msgstr "Parte usada da mesa digitalizadora"
+msgstr "Área ativa da mesa digitalizadora"
 
 msgid "Usual"
 msgstr "Normal"
@@ -3099,10 +3099,10 @@ msgid "A heavy hand"
 msgstr "Mão pesada"
 
 msgid "How hard you press"
-msgstr "Força ao escrever"
+msgstr "Sensibilidade à pressão"
 
 msgid "The tablet lies the other way around"
-msgstr "A mesa fica virada ao contrário"
+msgstr "Mesa girada 180°"
 
 msgid "{keys} puts the windows of a workspace side by side, and once more in another way."
 msgstr "{keys} coloca as janelas de um espaço de trabalho lado a lado e, repetindo, de outro jeito."
@@ -3114,13 +3114,13 @@ msgid "Five taps of Shift switch that on and off"
 msgstr "Cinco toques no Shift ativam e desativam isso"
 
 msgid "How fast the numbers move it"
-msgstr "Velocidade ao mover com os números"
+msgstr "Velocidade das teclas do mouse"
 
 msgid "Another width for a window side by side"
 msgstr "Outra largura para uma janela lado a lado"
 
 msgid "Let a window go free from the others"
-msgstr "Soltar uma janela das outras"
+msgstr "Deixar uma janela flutuante"
 
 msgid "Show the whole window again"
 msgstr "Mostrar a janela inteira de novo"
@@ -3338,7 +3338,7 @@ msgid "touch fingers 2-in-1 convertible"
 msgstr "toque dedos 2 em 1 conversível"
 
 msgid "Delete backwards"
-msgstr "Apagar para trás"
+msgstr "Backspace"
 
 msgid "New line"
 msgstr "Nova linha"
@@ -3518,7 +3518,7 @@ msgid "Alarms"
 msgstr "Alarmes"
 
 msgid "Alarms ring again after"
-msgstr "Os alarmes tocam de novo após"
+msgstr "Duração da soneca"
 
 msgid "All day"
 msgstr "O dia todo"
@@ -3785,13 +3785,13 @@ msgid "Details"
 msgstr "Detalhes"
 
 msgid "Several programs have ended by themselves"
-msgstr "Vários apps fecharam sozinhos"
+msgstr "Vários apps fecharam inesperadamente"
 
 msgid "{name} ends again and again"
 msgstr "{name} fecha repetidamente"
 
 msgid "It has ended by itself {count} times."
-msgstr "Vezes que fechou sozinho: {count}."
+msgstr "Fechamentos inesperados: {count}."
 
 msgid "{name} did not start"
 msgstr "{name} não iniciou"
@@ -3800,7 +3800,7 @@ msgid "Something that it needs is missing or broken."
 msgstr "Algo de que ele precisa está faltando ou danificado."
 
 msgid "{name} has ended by itself"
-msgstr "{name} fechou sozinho"
+msgstr "{name} fechou inesperadamente"
 
 msgid "What was not saved in it may be lost."
 msgstr "O que não foi salvo nele pode ter se perdido."
@@ -3812,13 +3812,13 @@ msgid "Problems"
 msgstr "Problemas"
 
 msgid "Tell when a program ends by itself"
-msgstr "Avisar quando um app fecha sozinho"
+msgstr "Avisar quando um app fecha inesperadamente"
 
 msgid "crash crashes error broken closed report"
 msgstr "falha erro travou fechou quebrado relatório"
 
 msgid "Programs that have ended by themselves"
-msgstr "Apps que fecharam sozinhos"
+msgstr "Apps que fecharam inesperadamente"
 
 msgid "Crashes"
 msgstr "Falhas"
@@ -3827,7 +3827,7 @@ msgid "What is known of it stays on this computer, and is never sent"
 msgstr "O que se sabe sobre isso fica neste computador e nunca é enviado"
 
 msgid "No program has ended by itself."
-msgstr "Nenhum app fechou sozinho."
+msgstr "Nenhum app fechou inesperadamente."
 
 msgid "Nothing is kept as long as this is off."
 msgstr "Nada é guardado enquanto isto estiver desativado."
@@ -3848,10 +3848,10 @@ msgid "Ended with"
 msgstr "Terminou com"
 
 msgid "It ran for"
-msgstr "Ficou aberto por"
+msgstr "Tempo de execução"
 
 msgid "Its memory is kept in"
-msgstr "A memória dele está guardada em"
+msgstr "Despejo de memória em"
 
 msgid "For a report to those who make it"
 msgstr "Para um relatório a quem o desenvolve"
@@ -4040,13 +4040,13 @@ msgid "Begins …"
 msgstr "Começando…"
 
 msgid "Belongs to"
-msgstr "Pertence a"
+msgstr "Proprietário"
 
 msgid "Both folders can come together. What has the same name in them is asked for again."
-msgstr "As duas pastas podem ser unidas. O que tiver o mesmo nome nelas será perguntado de novo."
+msgstr "As duas pastas podem ser mescladas. O que tiver o mesmo nome nelas será perguntado de novo."
 
 msgid "Bring together"
-msgstr "Unir"
+msgstr "Mesclar"
 
 msgid "Change it"
 msgstr "Alterar"
@@ -4076,7 +4076,7 @@ msgid "Connects …"
 msgstr "Conectando…"
 
 msgid "Copy to the other side"
-msgstr "Copiar para o outro lado"
+msgstr "Copiar para o outro painel"
 
 msgid "Cut"
 msgstr "Recortar"
@@ -4106,7 +4106,7 @@ msgid "Find in this folder"
 msgstr "Buscar nesta pasta"
 
 msgid "Folder above"
-msgstr "Pasta acima"
+msgstr "Pasta superior"
 
 msgid "For all others as well"
 msgstr "Também para todos os outros"
@@ -4142,7 +4142,7 @@ msgid "Keep both"
 msgstr "Manter os dois"
 
 msgid "Leads to"
-msgstr "Leva a"
+msgstr "Destino"
 
 msgid "Leave all out"
 msgstr "Pular todos"
@@ -4160,7 +4160,7 @@ msgid "More"
 msgstr "Mais"
 
 msgid "Move to the other side"
-msgstr "Mover para o outro lado"
+msgstr "Mover para o outro painel"
 
 msgid "New"
 msgstr "Novo"
@@ -4322,7 +4322,7 @@ msgid "Try it all the same"
 msgstr "Tentar mesmo assim"
 
 msgid "Two sides"
-msgstr "Dois lados"
+msgstr "Dois painéis"
 
 msgid "Two would have the same name"
 msgstr "Dois teriam o mesmo nome"
@@ -4391,7 +4391,7 @@ msgid "Files: {files}, folders: {folders}"
 msgstr "Arquivos: {files}, pastas: {folders}"
 
 msgid "{name} stands for the old name, and {number} counts."
-msgstr "{name} é o nome antigo, e {number} conta."
+msgstr "{name} é o nome antigo, e {number} numera."
 
 msgid "{size} ({count} bytes)"
 msgstr "{size} ({count} bytes)"
@@ -4451,7 +4451,7 @@ msgid "In use now"
 msgstr "Em uso agora"
 
 msgid "What programs may do"
-msgstr "O que os apps podem fazer"
+msgstr "Permissões dos apps"
 
 msgid "Nobody uses it"
 msgstr "Ninguém está usando"
@@ -4463,7 +4463,7 @@ msgid "Where you are"
 msgstr "Sua localização"
 
 msgid "Go on without a window"
-msgstr "Continuar ativo sem janela"
+msgstr "Executar em segundo plano"
 
 msgid "Let it ask again"
 msgstr "Deixar que pergunte de novo"
@@ -4490,7 +4490,7 @@ msgid "flight radio off wireless bluetooth"
 msgstr "voo avião rádio desligar sem fio bluetooth"
 
 msgid "Turned in the hand"
-msgstr "Ângulo na mão"
+msgstr "Ângulo de rotação"
 
 msgid "For a mouse or a trackball that does not lie straight"
 msgstr "Para um mouse ou trackball que não fica reto"
@@ -4634,7 +4634,7 @@ msgid "No keyring: the password is asked for again after the next login"
 msgstr "Sem chaveiro: a senha será pedida de novo no próximo login"
 
 msgid "The same on both sides: {day}, {time}"
-msgstr "Igual nos dois lados: {day}, {time}"
+msgstr "Sincronizado: {day}, {time}"
 
 msgid "Its events stay on the server"
 msgstr "Os eventos dela continuam no servidor"
@@ -4652,7 +4652,7 @@ msgid "Such as cloud.example.org"
 msgstr "Por exemplo cloud.example.org"
 
 msgid "Make one for apps in your account there"
-msgstr "Crie uma para apps na sua conta desse serviço"
+msgstr "Crie uma senha de app na sua conta desse serviço"
 
 msgid "Email or user name"
 msgstr "E-mail ou nome de usuário"
@@ -4787,7 +4787,7 @@ msgid "The name and the password are asked for when you print"
 msgstr "O nome e a senha são pedidos quando você imprime"
 
 msgid "What it understands"
-msgstr "Que linguagem ela entende"
+msgstr "Linguagem da impressora"
 
 msgid "Most office printers know PCL"
 msgstr "A maioria das impressoras de escritório entende PCL"
@@ -4850,7 +4850,7 @@ msgid "All processors"
 msgstr "Todos os processadores"
 
 msgid "In a window that is wide enough and has only one side."
-msgstr "Em uma janela larga o bastante e com um só lado."
+msgstr "Em uma janela larga o bastante e com um só painel."
 
 msgid "Preview beside the files"
 msgstr "Prévia ao lado dos arquivos"
@@ -4862,7 +4862,7 @@ msgid "The window has no room for the preview now"
 msgstr "A janela não tem espaço para a prévia agora"
 
 msgid "The preview comes back when there is only one side"
-msgstr "A prévia volta quando houver um só lado"
+msgstr "A prévia volta quando houver um só painel"
 
 msgid "It is on another computer. The space key shows it."
 msgstr "Está em outro computador. A tecla de espaço mostra."
@@ -4919,10 +4919,10 @@ msgid "Record"
 msgstr "Gravar"
 
 msgid "It can use what is copied"
-msgstr "Pode usar o que é copiado"
+msgstr "Acesso à área de transferência"
 
 msgid "It can use the mouse and the keyboard"
-msgstr "Pode usar o mouse e o teclado"
+msgstr "Acesso ao mouse e ao teclado"
 
 msgid "Allow it the next time without asking"
 msgstr "Permitir da próxima vez sem perguntar"
@@ -5024,19 +5024,19 @@ msgid "Threads"
 msgstr "Threads"
 
 msgid "Time used"
-msgstr "Tempo usado"
+msgstr "Tempo de processador"
 
 msgid "Open files"
 msgstr "Arquivos abertos"
 
 msgid "Memory of its own"
-msgstr "Memória própria"
+msgstr "Memória privada"
 
 msgid "Shared with others"
-msgstr "Compartilhada com outros"
+msgstr "Memória compartilhada"
 
 msgid "Moved out of the memory"
-msgstr "Movida para fora da memória"
+msgstr "Em swap"
 
 msgid "Read from the disks"
 msgstr "Lido dos discos"
@@ -5045,7 +5045,7 @@ msgid "Written to the disks"
 msgstr "Gravado nos discos"
 
 msgid "As a tree"
-msgstr "Como árvore"
+msgstr "Em árvore"
 
 msgid "Every {seconds} s"
 msgstr "A cada {seconds} s"
@@ -5063,10 +5063,10 @@ msgid "Speed"
 msgstr "Velocidade"
 
 msgid "Load in 1, 5 and 15 minutes"
-msgstr "Carga em 1, 5 e 15 minutos"
+msgstr "Carga média (1, 5 e 15 min)"
 
 msgid "Switched on for"
-msgstr "Ligado há"
+msgstr "Tempo de atividade"
 
 msgid "Temperature"
 msgstr "Temperatura"
@@ -5075,7 +5075,7 @@ msgid "Used by programs"
 msgstr "Usada por apps"
 
 msgid "Kept for files, free at once"
-msgstr "Para arquivos, liberada na hora"
+msgstr "Cache de arquivos, liberado na hora"
 
 msgid "Free"
 msgstr "Livre"
@@ -5087,7 +5087,7 @@ msgid "Pressed together"
 msgstr "Comprimida"
 
 msgid "Busy"
-msgstr "Ocupado"
+msgstr "Atividade"
 
 msgid "Disk {name}"
 msgstr "Disco {name}"
@@ -5108,10 +5108,10 @@ msgid "Sent in all"
 msgstr "Enviado no total"
 
 msgid "Can carry"
-msgstr "Capacidade"
+msgstr "Velocidade do link"
 
 msgid "Own memory"
-msgstr "Memória própria"
+msgstr "Memória de vídeo"
 
 msgid "sleeps"
 msgstr "em repouso"
@@ -5162,7 +5162,7 @@ msgid "Not now (Space)"
 msgstr "Em pausa (Espaço)"
 
 msgid "As a tree (F5)"
-msgstr "Como árvore (F5)"
+msgstr "Em árvore (F5)"
 
 msgid "Columns"
 msgstr "Colunas"
@@ -5426,7 +5426,7 @@ msgid "Circle"
 msgstr "Círculo"
 
 msgid "Light around the pointer"
-msgstr "Luz ao redor do ponteiro"
+msgstr "Destacar o ponteiro"
 
 msgid "Take all marks away"
 msgstr "Apagar todos os traços"
@@ -5567,7 +5567,7 @@ msgid "The service for the sound does not run"
 msgstr "O serviço de som não está em execução"
 
 msgid "No speaker is chosen"
-msgstr "Nenhum alto-falante foi escolhido"
+msgstr "Nenhum dispositivo de saída selecionado"
 
 msgid "{device} could play it"
 msgstr "{device} poderia reproduzir"
@@ -5612,7 +5612,7 @@ msgid "NetworkManager has to run for Wi-Fi and the settings of the network"
 msgstr "O NetworkManager precisa estar em execução para o Wi-Fi e as configurações da rede"
 
 msgid "Nobody looks after the networks"
-msgstr "Nada gerencia as redes"
+msgstr "Nenhum serviço gerencia as redes"
 
 msgid "The computer is just connecting"
 msgstr "O computador está se conectando"
@@ -5639,16 +5639,16 @@ msgid "Start it anew, or go nearer to it"
 msgstr "Reinicie-o ou chegue mais perto dele"
 
 msgid "Without one no page is found by its name"
-msgstr "Sem um, nenhuma página é encontrada pelo nome"
+msgstr "Sem ele, nenhuma página é encontrada"
 
 msgid "No server for names (DNS) is set"
-msgstr "Nenhum servidor de nomes (DNS) está configurado"
+msgstr "Nenhum servidor DNS configurado"
 
 msgid "No page is found by its name. Another server may help, such as that of the router"
-msgstr "Nenhuma página é encontrada pelo nome. Outro servidor pode ajudar, por exemplo o do roteador"
+msgstr "Nenhuma página é encontrada. Outro servidor DNS pode ajudar, por exemplo o do roteador"
 
 msgid "The server for names (DNS) does not answer: {address}"
-msgstr "O servidor de nomes (DNS) não responde: {address}"
+msgstr "O servidor DNS não responde: {address}"
 
 msgid "Start the router anew, or ask the company that brings the internet to you"
 msgstr "Reinicie o roteador ou fale com seu provedor de internet"
@@ -5756,7 +5756,7 @@ msgid "How loud it is there"
 msgstr "Volume lá"
 
 msgid "Play sound on"
-msgstr "Reproduzir o som em"
+msgstr "Dispositivo de saída"
 
 msgid "Print there on"
 msgstr "Imprimir lá em"
@@ -5819,16 +5819,16 @@ msgid "Shelf for files, pictures and texts"
 msgstr "Prateleira para arquivos, imagens e textos"
 
 msgid "It comes when you pull something to this edge, and with its key"
-msgstr "Aparece quando você arrasta algo até esta borda e com a tecla dela"
+msgstr "Aparece quando você arrasta algo até esta borda e com o atalho dela"
 
 msgid "Only with the key"
-msgstr "Só com a tecla"
+msgstr "Só com o atalho"
 
 msgid "drag and drop tray hold temporary collect"
 msgstr "arrastar e soltar bandeja temporário juntar"
 
 msgid "Quiet while others see the screen"
-msgstr "Silêncio enquanto outros veem a tela"
+msgstr "Não perturbar ao compartilhar a tela"
 
 msgid "Nothing private pops up while you share the screen or record it"
 msgstr "Nada particular aparece enquanto você compartilha ou grava a tela"
