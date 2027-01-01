@@ -15,7 +15,7 @@ pub use allowed::{allow, allowed, every_processor, is_ours, processors};
 pub use end::{How, end};
 pub use ledger::{Ledger, Spent};
 pub use part::{percent, tenths};
-pub use process::Process;
+pub use process::{Process, State};
 pub use reader::{Need, Reader, Reading};
 pub use sensors::{Fan, Flow, Heat, Place, Sensed, Sensors, Watts};
 pub use watch::{Look, Watch};
