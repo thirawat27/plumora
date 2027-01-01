@@ -26,6 +26,17 @@ pub(crate) const PICTURES: [(&str, &str); 6] = [
     ("image/bmp", "bmp"),
 ];
 
+/// How good a way is for a picture, less is better, and the end of the name for its file. Browsers only tell a name.
+pub(crate) fn picture_in(way: &str) -> Option<(usize, &'static str)> {
+    if let Some(at) = PICTURES.iter().position(|(known, _)| *known == way) {
+        return Some((at, PICTURES[at].1));
+    }
+    let name = way.strip_prefix("application/octet-stream;name=")?.trim_matches('"').to_lowercase();
+    let end = name.rsplit_once('.')?.1;
+    let end = if end == "jpeg" { "jpg" } else { end };
+    PICTURES.iter().find(|(_, known)| *known == end).map(|(_, known)| (PICTURES.len(), *known))
+}
+
 /// Something that no file has to be for.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Thing {
@@ -54,7 +65,7 @@ pub(crate) enum Contents {
     Text(Arc<str>),
     /// Whether they go from where they are, once they have come to another place.
     Files(Arc<[PathBuf]>, bool),
-    /// One that also lies in these files, for programs that only know files.
+    /// One that also lies in these files. Programs that only know files get a picture as its file.
     Thing(Thing, Arc<[PathBuf]>),
 }
 
@@ -79,6 +90,8 @@ impl Contents {
         let (thing, files, texts) = match self {
             Self::Text(_) => (None, None, Some(TEXTS)),
             Self::Files(..) => (None, Some([FILES, COPIED]), Some(TEXTS)),
+            // A browser would open the file of a text, and not write the text where somebody lets go.
+            Self::Thing(thing @ Thing::Text(_), _) => (Some(thing.ways()), None, None),
             Self::Thing(thing, _) => (Some(thing.ways()), Some([FILES, COPIED]), None),
         };
         thing.into_iter().flatten().chain(files.into_iter().flatten()).chain(texts.into_iter().flatten())
@@ -120,13 +133,20 @@ impl Contents {
 
 #[cfg(test)]
 mod tests {
-    use super::{COPIED, Contents, FILES, TEXTS, Thing, files_in};
+    use super::{COPIED, Contents, FILES, TEXTS, Thing, files_in, picture_in};
 
     #[test]
-    fn a_thing_is_told_as_itself_and_as_a_file() {
+    fn pictures_are_known_by_their_kind_or_their_name() {
+        assert_eq!(picture_in("image/jpeg"), Some((1, "jpg")));
+        assert_eq!(picture_in("application/octet-stream;name=\"a b.JPEG\""), Some((6, "jpg")));
+        assert_eq!(picture_in("application/octet-stream;name=\"a.exe\""), None);
+        assert_eq!((picture_in("application/octet-stream"), picture_in("text/plain")), (None, None));
+    }
+
+    #[test]
+    fn a_text_is_told_as_itself_and_a_picture_as_a_file_too() {
         let text = Contents::Thing(Thing::Text("ก".into()), ["/a".into()].into());
-        assert_eq!((text.ways().next(), text.ways().count()), (Some(TEXTS[0]), 7));
-        assert_eq!((text.bytes("TEXT"), text.bytes(FILES)), ("ก".into(), b"file:///a\r\n".to_vec()));
+        assert_eq!((text.ways().collect::<Vec<_>>(), text.bytes("TEXT")), (TEXTS.to_vec(), "ก".into()));
         let picture = Contents::Thing(Thing::Picture([1, 2].into(), "jpg"), ["/a".into()].into());
         assert_eq!(picture.ways().collect::<Vec<_>>(), ["image/jpeg", FILES, COPIED]);
         assert_eq!(picture.bytes("image/jpeg"), [1, 2]);

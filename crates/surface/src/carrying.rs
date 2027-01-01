@@ -22,7 +22,7 @@ use wayland_client::{Dispatch, Proxy, QueueHandle};
 use wayland_protocols::wp::viewporter::client::wp_viewport::WpViewport;
 
 use crate::coming::{Coming, Reading};
-use crate::contents::{Contents, FILES, PICTURES, Thing, files_in};
+use crate::contents::{Contents, FILES, Thing, files_in};
 use crate::globals::Globals;
 use crate::layer::LayerId;
 
@@ -81,7 +81,7 @@ const MOST: u64 = 64 << 20;
 #[derive(Debug)]
 struct Names {
     to: LayerId,
-    way: &'static str,
+    way: Chosen,
     coming: Coming,
     offer: WlDataOffer,
     at: (f32, f32),
@@ -110,31 +110,48 @@ struct Over {
     layer: LayerId,
     at: (f32, f32),
     offer: Option<WlDataOffer>,
-    way: &'static str,
+    way: Chosen,
 }
 
 /// The ways in which another program brings something, as far as somebody here knows them.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub(crate) struct Ways {
     pub(crate) has_files: bool,
     pub(crate) text: Option<&'static str>,
-    pub(crate) picture: Option<&'static str>,
+    /// With the end of the name for its file.
+    pub(crate) picture: Option<(String, &'static str)>,
+}
+
+/// One of them, and for a picture that end as well.
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct Chosen {
+    way: String,
+    picture: Option<&'static str>,
+}
+
+impl Chosen {
+    fn plain(way: &str) -> Self {
+        Self { way: way.into(), picture: None }
+    }
 }
 
 impl Ways {
     /// Programs that show a picture often name its address as well, and files often come with their names as a text.
-    fn best(self, takes_everything: bool) -> Option<&'static str> {
-        let picture = self.picture.filter(|_| takes_everything);
-        picture.or(self.has_files.then_some(FILES)).or(self.text.filter(|_| takes_everything))
+    fn best(self, takes_everything: bool) -> Option<Chosen> {
+        if let Some((way, end)) = self.picture.filter(|_| takes_everything) {
+            return Some(Chosen { way, picture: Some(end) });
+        }
+        let text = self.text.filter(|_| takes_everything);
+        self.has_files.then_some(FILES).or(text).map(Chosen::plain)
     }
 }
 
 /// Files and a thing, out of what has come in this way.
-fn sorted(bytes: Vec<u8>, way: &str, takes_everything: bool) -> (Vec<PathBuf>, Option<Thing>) {
-    if let Some((_, end)) = PICTURES.iter().find(|(known, _)| *known == way) {
+fn sorted(bytes: Vec<u8>, chosen: &Chosen, takes_everything: bool) -> (Vec<PathBuf>, Option<Thing>) {
+    if let Some(end) = chosen.picture {
         return (Vec::new(), (!bytes.is_empty()).then(|| Thing::Picture(bytes.into(), end)));
     }
-    let files = if way == FILES { files_in(&bytes, FILES).0 } else { Vec::new() };
+    let files = if chosen.way == FILES { files_in(&bytes, FILES).0 } else { Vec::new() };
     // Addresses of pages come in the same way as files.
     let text = (files.is_empty() && takes_everything).then(|| String::from_utf8_lossy(&bytes).trim().to_string());
     (files, text.filter(|text| !text.is_empty()).map(|text| Thing::Text(text.into())))
@@ -242,12 +259,12 @@ impl Carrying {
             wl_data_device::Event::Enter { serial, surface, x, y, id } => {
                 let layer = layer_of(surface);
                 let is_greedy = layer.is_some_and(|layer| self.greedy.contains(&layer));
-                let own = self.now.as_ref().map(|_| FILES);
+                let own = self.now.as_ref().map(|_| Chosen::plain(FILES));
                 let others = || ways_of(id.as_ref()?).best(is_greedy).filter(|_| self.takes || is_greedy);
                 let way = own.or_else(others).filter(|_| layer.is_some());
                 self.moves = false;
                 if let Some(offer) = id {
-                    offer.accept(*serial, way.map(Into::into));
+                    offer.accept(*serial, way.as_ref().map(|chosen| chosen.way.clone()));
                     if way.is_some() && offer.version() >= 3 {
                         let stays = self.now.as_ref().is_some_and(|way| way.stays);
                         let (can, best) = match self.now {
@@ -280,7 +297,7 @@ impl Carrying {
                 let Over { layer, at: (x, y), offer, way } = self.over.take()?;
                 if let (None, Some(offer)) = (&self.now, &offer) {
                     let (coming, end) = Coming::new(MOST).ok()?;
-                    offer.receive(way.into(), end.as_fd());
+                    offer.receive(way.way.clone(), end.as_fd());
                     let (offer, moves) = (offer.clone(), self.moves);
                     self.names = Some(Names { to: layer, way, coming, offer, at: (x, y), moves });
                     return Some((layer, CarryEvent::Left));
@@ -324,7 +341,7 @@ impl Carrying {
         let Names { to, way, offer, at, moves, .. } = self.names.take()?;
         let is_done = matches!(read, Reading::Done(_));
         if let Reading::Done(bytes) = read {
-            let (files, thing) = sorted(bytes, way, self.greedy.contains(&to));
+            let (files, thing) = sorted(bytes, &way, self.greedy.contains(&to));
             self.brought = Some(Brought { files, thing, at, moves });
             if offer.version() >= 3 {
                 offer.finish();
@@ -388,30 +405,33 @@ fn mixed(pixels: &[u8]) -> Vec<u8> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Ways, mixed, sorted};
+    use super::{Chosen, Ways, mixed, sorted};
     use crate::contents::{FILES, Thing};
 
     #[test]
     fn the_best_way_is_chosen() {
-        let (text, picture) = (Some("text/plain"), Some("image/png"));
-        let all = Ways { has_files: true, text, picture };
-        assert_eq!((all.best(false), all.best(true)), (Some(FILES), picture));
+        let picture = Some(("image/png".to_string(), "png"));
+        let all = Ways { has_files: true, text: Some("text/plain"), picture };
+        let best = |ways: &Ways, everything| ways.clone().best(everything).map(|chosen| (chosen.way, chosen.picture));
+        let is = |way: &str, end| Some((way.to_string(), end));
+        assert_eq!((best(&all, false), best(&all, true)), (is(FILES, None), is("image/png", Some("png"))));
         let without = Ways { picture: None, ..all };
-        assert_eq!((without.best(false), without.best(true)), (Some(FILES), Some(FILES)));
-        let only = Ways { text, ..Ways::default() };
-        assert_eq!((only.best(false), only.best(true)), (None, text));
+        assert_eq!((best(&without, false), best(&without, true)), (is(FILES, None), is(FILES, None)));
+        let only = Ways { has_files: false, ..without };
+        assert_eq!((best(&only, false), best(&only, true)), (None, is("text/plain", None)));
     }
 
     #[test]
     fn files_texts_and_pictures_are_told_apart() {
-        let files = b"file:///a\r\n".to_vec();
-        assert_eq!(sorted(files, FILES, true), (vec!["/a".into()], None));
+        let (files, text) = (&Chosen::plain(FILES), &Chosen::plain("text/plain"));
+        assert_eq!(sorted(b"file:///a\r\n".to_vec(), files, true), (vec!["/a".into()], None));
         let page = b"https://a.b/c\r\n".to_vec();
-        assert_eq!(sorted(page.clone(), FILES, true).1, Some(Thing::Text("https://a.b/c".into())));
-        assert_eq!(sorted(page, FILES, false), (Vec::new(), None));
-        assert_eq!(sorted(b" \n".to_vec(), "text/plain", true), (Vec::new(), None));
-        assert_eq!(sorted(vec![7], "image/jpeg", true).1, Some(Thing::Picture([7].into(), "jpg")));
-        assert_eq!(sorted(Vec::new(), "image/png", true).1, None);
+        assert_eq!(sorted(page.clone(), files, true).1, Some(Thing::Text("https://a.b/c".into())));
+        assert_eq!(sorted(page, files, false), (Vec::new(), None));
+        assert_eq!(sorted(b" \n".to_vec(), text, true), (Vec::new(), None));
+        let picture = &Chosen { way: "image/jpeg".into(), picture: Some("jpg") };
+        assert_eq!(sorted(vec![7], picture, true).1, Some(Thing::Picture([7].into(), "jpg")));
+        assert_eq!(sorted(Vec::new(), picture, true).1, None);
     }
 
     #[test]

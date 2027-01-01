@@ -14,7 +14,7 @@ use wayland_client::{Dispatch, QueueHandle};
 
 use crate::carrying::Ways;
 use crate::coming::{Coming, Reading};
-use crate::contents::{COPIED, Contents, FILES, PICTURES, TEXTS, files_in};
+use crate::contents::{COPIED, Contents, FILES, TEXTS, files_in, picture_in};
 use crate::layer::LayerId;
 
 /// A field takes no more, whatever another program sends.
@@ -30,7 +30,8 @@ struct Offer {
     of: WlDataOffer,
     text: Option<usize>,
     files: Option<usize>,
-    picture: Option<usize>,
+    /// With how good the way is, and the end of its name.
+    picture: Option<(usize, String, &'static str)>,
 }
 
 #[derive(Debug, Default)]
@@ -135,7 +136,7 @@ impl Clipboard {
         known.map_or_else(Ways::default, |known| Ways {
             has_files: known.files.is_some(),
             text: known.text.map(|way| TEXTS[way]),
-            picture: known.picture.map(|way| PICTURES[way].0),
+            picture: known.picture.as_ref().map(|(_, way, end)| (way.clone(), *end)),
         })
     }
 
@@ -189,8 +190,12 @@ impl Clipboard {
     pub(crate) fn offer_told(&mut self, offer: &WlDataOffer, event: wl_data_offer::Event) {
         let wl_data_offer::Event::Offer { mime_type } = event else { return };
         let Some(known) = self.offers.iter_mut().find(|known| known.of == *offer) else { return };
-        let pictures = PICTURES.map(|(way, _)| way);
-        for (best, all) in [(&mut known.text, &TEXTS[..]), (&mut known.files, &WAYS), (&mut known.picture, &pictures)] {
+        if let Some((rank, end)) = picture_in(&mime_type)
+            && known.picture.as_ref().is_none_or(|(best, ..)| rank < *best)
+        {
+            known.picture = Some((rank, mime_type.clone(), end));
+        }
+        for (best, all) in [(&mut known.text, &TEXTS[..]), (&mut known.files, &WAYS)] {
             if let Some(way) = all.iter().position(|way| *way == mime_type) {
                 *best = Some(best.map_or(way, |best| best.min(way)));
             }
