@@ -48,12 +48,18 @@ fn choose(
     });
 }
 
+/// What the desktop itself speaks.
+const OURS: [&str; 15] = [
+    "ar_EG", "de_DE", "en_US", "es_ES", "fr_FR", "hi_IN", "id_ID", "ja_JP", "ko_KR", "pt_BR", "ru_RU", "th_TH",
+    "vi_VN", "zh_CN", "zh_TW",
+];
+
 /// Those that are installed. Where the system has no list, any of them works: then it is those of the desktop itself.
 fn read() -> Vec<(String, String)> {
     let listed = Command::new("locale").arg("-a").output().map(|out| out.stdout).unwrap_or_default();
     let mut all = installed(&String::from_utf8_lossy(&listed));
     if all.is_empty() {
-        all = installed("en_US.UTF-8\nth_TH.UTF-8\nar_EG.UTF-8");
+        all = installed(&OURS.map(|name| format!("{name}.UTF-8")).join("\n"));
     }
     all
 }

@@ -70,6 +70,22 @@ impl Language {
         names
     }
 
+    /// The names of files with what we say, such as `th`. Some languages are written in two ways, or are there as one
+    /// country has them; that is closer than English.
+    pub(crate) fn files(&self) -> Vec<String> {
+        let mut names = self.names();
+        let near = match (self.code.as_str(), self.country.as_str(), self.kind.as_str()) {
+            ("zh", "TW" | "HK" | "MO", _) | ("zh", _, "hant") => "zh_TW",
+            ("zh", ..) => "zh_CN",
+            ("pt", ..) => "pt_BR",
+            _ => return names,
+        };
+        if names.iter().all(|name| name != near) {
+            names.push(near.into());
+        }
+        names
+    }
+
     /// Whether it is read from the right. For a screen ask `Words`: it may have to say everything in English.
     pub fn is_from_right(&self) -> bool {
         match self.kind.as_str() {

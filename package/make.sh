@@ -15,6 +15,11 @@ mkdir -p "$out" "$root/usr/bin" "$root/usr/lib/plumora/lib" "$root/usr/share/doc
 
 cp -r /opt/luminus/. "$root/"
 cp -r "$here/../files/." "$root/"
+# Those languages that the programs have inside are not among them.
+mkdir -p "$root/usr/share/plumora/words"
+for words in "$here"/../assets/words/*.po; do
+    grep -q "/$(basename "$words")\"" "$here/../crates/words/src/words.rs" || cp "$words" "$root/usr/share/plumora/words/"
+done
 cp -r /usr/lib/plumora/licenses "$here/../LICENSE" "$root/usr/share/doc/plumora/"
 # The icons of the basic tools. Each drawing is there once, and has many names.
 icons=$root/usr/share/icons/Plumora

@@ -183,11 +183,24 @@ fn the_built_in_languages_have_the_same_texts() {
         texts
     };
     let thai = texts("th");
-    assert_eq!(thai, texts("ar"));
+    for file in fs::read_dir(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/words")).unwrap() {
+        let name = file.unwrap().path().file_stem().unwrap().to_string_lossy().into_owned();
+        assert_eq!(thai, texts(&name), "{name}");
+    }
     for name in DAYS.iter().chain(&MONTHS) {
         assert!(thai.contains(&(String::new(), name.to_string())), "{name}");
         assert!(thai.contains(&(SHORT.into(), name[..3].into())), "{name} in short");
     }
+}
+
+#[test]
+fn a_near_language_is_closer_than_english() {
+    let files = |locale| Language::from_locale(locale).files();
+    assert_eq!(files("th_TH.UTF-8"), ["th_TH", "th"]);
+    assert_eq!(files("zh_CN.UTF-8"), ["zh_CN", "zh"]);
+    assert_eq!(files("zh_HK.UTF-8"), ["zh_HK", "zh", "zh_TW"]);
+    assert_eq!(files("zh_SG"), ["zh_SG", "zh", "zh_CN"]);
+    assert_eq!(files("pt_PT"), ["pt_PT", "pt", "pt_BR"]);
 }
 
 #[test]

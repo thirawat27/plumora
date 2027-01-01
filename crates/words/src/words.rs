@@ -7,7 +7,7 @@ use std::path::Path;
 use crate::language::Language;
 use crate::po;
 
-/// These are always there.
+/// These are always there. All others are files, or every program would bring all languages along.
 const BUILT_IN: [(&str, &str); 2] =
     [("ar", include_str!("../../../assets/words/ar.po")), ("th", include_str!("../../../assets/words/th.po"))];
 
@@ -38,7 +38,7 @@ impl Words {
     }
 
     pub(crate) fn with(language: Language, folders: &[&Path]) -> Self {
-        let names = language.names();
+        let names = language.files();
         let mut own = HashMap::new();
         let mut add = |file: &str| {
             for text in po::read(file) {
