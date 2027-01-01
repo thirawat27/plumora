@@ -100,6 +100,13 @@ impl Journal {
     }
 }
 
+impl Drop for Journal {
+    /// A program that is just being started has the same file open for a moment, and would hold it on.
+    fn drop(&mut self) {
+        _ = flock(&self.file, FlockOperation::Unlock);
+    }
+}
+
 /// The jobs that nobody works on any more, the oldest first.
 pub fn left(folder: &Path) -> Vec<Left> {
     let paths = fs::read_dir(folder).into_iter().flatten().flatten().map(|entry| entry.path());
@@ -245,6 +252,19 @@ mod tests {
         assert_eq!(one.begun, [Some(begun), None]);
         one.forget();
         assert_eq!(fs::read_dir(&folder).unwrap().count(), 0);
+        fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
+    fn a_program_that_is_being_started_does_not_hold_a_journal() {
+        let folder = std::env::temp_dir().join(format!("plumora-journal-held-{}", std::process::id()));
+        let job = Job::into_folder(Kind::Copy, &["/from/a".into()], Path::new("/to"));
+        let journal = Journal::begin(&folder, &job).unwrap();
+        // What such a program has until it is there.
+        let same = journal.file.try_clone().unwrap();
+        drop(journal);
+        assert_eq!(left(&folder).len(), 1);
+        drop(same);
         fs::remove_dir_all(folder).unwrap();
     }
 
