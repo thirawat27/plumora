@@ -106,6 +106,8 @@ pub enum Act {
     Work(WorkAct),
     /// Opens the window again that was closed last. It fails when there is no start menu.
     Reopen,
+    /// Shows all windows at once, or stops that. It fails when there is no start menu.
+    Overview,
     /// Opens the shelf for things on their way, or closes it. It fails when there is no wallpaper.
     Shelf,
     /// Opens the control panel, or closes it. It fails when there is no bar.
@@ -163,6 +165,7 @@ pub enum Topic {
     Crashes,
     Spent,
     Reopen,
+    Overview,
     Shelf,
     Panel,
     Keypad,
@@ -230,6 +233,8 @@ pub enum State {
     Spent(Spent),
     /// Somebody wants to have the window again that was closed last.
     Reopen,
+    /// Somebody wants to see all windows at once, or no longer.
+    Overview,
     /// Somebody wants to open the shelf, or to close it.
     Shelf,
     /// Somebody wants to open the control panel, or to close it.
@@ -282,6 +287,7 @@ impl State {
             Self::Crashes(_) => Topic::Crashes,
             Self::Spent(_) => Topic::Spent,
             Self::Reopen => Topic::Reopen,
+            Self::Overview => Topic::Overview,
             Self::Shelf => Topic::Shelf,
             Self::Panel => Topic::Panel,
             Self::Keypad(_) => Topic::Keypad,

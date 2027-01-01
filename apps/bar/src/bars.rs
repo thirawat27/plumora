@@ -416,10 +416,12 @@ fn show_parts(
                     desktop.act(Act::Menu(None));
                 }
             }
-            // What this opens does not exist yet.
             Part::Overview => {
                 let response = show_button(ui, OVERVIEW, place, 30.0, false);
                 teller.tell(ui, &response, place, desktop.words.say("All windows"));
+                if response.clicked {
+                    desktop.act(Act::Overview);
+                }
             }
             Part::Desktop => {
                 let response = show_button(ui, DESKTOP, place, 30.0, false);

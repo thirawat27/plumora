@@ -340,6 +340,7 @@ fn run() -> Result<(), String> {
         Act::Work(does) => heard(&State::Work(does)),
         Act::Cast(does) => heard(&State::CastAct(does)),
         Act::Reopen => heard(&State::Reopen),
+        Act::Overview => heard(&State::Overview),
         Act::Shelf => heard(&State::Shelf),
         Act::Panel => heard(&State::Panel),
         Act::Keypad(is) => heard(&State::Keypad(is)),

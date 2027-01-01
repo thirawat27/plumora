@@ -77,6 +77,14 @@ within half a minute. A program counts once, with the workspace on the screen wh
 matter. Saving takes the place of a set with the same name. The start menu and the overview show these sets as well, a key gets
 one with `ask sets Work`, and `ask sets` shows all. In JSON such a set has `work` with `spaces`, `wallpaper` and `quiet`.
 
+## All windows at once
+
+```sh
+plumora overview        # shows all windows and workspaces at once, and once more goes back
+```
+
+It is what Super+Tab and the second button of the bar do.
+
 ## A window that was closed by mistake
 
 ```sh

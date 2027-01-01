@@ -107,6 +107,7 @@ impl Program for Menus {
             Topic::Ways,
             Topic::Work,
             Topic::Reopen,
+            Topic::Overview,
             Topic::Timers,
             Topic::Clips,
             // For what somebody can turn on and off with a sentence.
@@ -127,6 +128,9 @@ impl Program for Menus {
         }
         if let State::Reopen = state {
             return self.reopen(None, desktop);
+        }
+        if let State::Overview = state {
+            return self.ask_for("overview", desktop);
         }
         self.launcher.know(&state);
         let was_open = self.leaving.is_open();
