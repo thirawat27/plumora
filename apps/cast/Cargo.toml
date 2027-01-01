@@ -11,7 +11,7 @@ alovira.workspace = true
 plumora-base.workspace = true
 plumora-files.workspace = true
 plumora-look.workspace = true
-rustix = { workspace = true, features = ["event", "pipe", "process"] }
+rustix = { workspace = true, features = ["event", "fs", "pipe", "process"] }
 
 [lints]
 workspace = true

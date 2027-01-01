@@ -6,13 +6,15 @@ use alovira::input::Key;
 use alovira::{Button, Color, Icon, ImageId, Rect, TextStyle, Toggle, Ui, Weight, icons, rect, vec2};
 use plumora_look::link::{CastWanted, Uses};
 use plumora_look::settings::{VIDEO_MICROPHONE, VIDEO_POINTER, VIDEO_SOUND};
-use plumora_look::surface::{CastOf, Depth, Edges, Keys, Layer, Look, ScreenId, Window, WindowPicture};
+use plumora_look::surface::{CastOf, Depth, Edges, Keys, Layer, Look, ScreenId, WindowPicture};
 use plumora_look::words::to_say;
 use plumora_look::{
-    Desktop, Program, button, layout, layout_line, panel, rolls, show_window, told_choice, told_heading,
+    Desktop, Program, around, button, ground, layout, layout_line, panel, rolls, show_icon, show_window, told_choice,
+    told_heading,
 };
 
 use crate::asker::Asker;
+use crate::cards::{Cards, HEADING, NAME};
 use crate::sources::called;
 
 const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.45);
@@ -22,14 +24,12 @@ const WIDE: f32 = 720.0;
 const PAD: f32 = 24.0;
 const SIGN: f32 = 44.0;
 const HIGH: f32 = 36.0;
-const LINE: f32 = 40.0;
-const BETWEEN: f32 = 12.0;
-const HEADING: f32 = 30.0;
-/// Below the picture, on a card.
-const NAME: f32 = 30.0;
+const LINE: f32 = 46.0;
 const TITLE: TextStyle = TextStyle::new(18.0).weight(Weight::Semibold).max_lines(2);
 const TEXT: TextStyle = TextStyle::new(14.0).max_lines(4);
 const PART: TextStyle = TextStyle::new(13.0).weight(Weight::Semibold).max_lines(1);
+/// The sign beside a name.
+const SMALL: f32 = 18.0;
 const CARD: TextStyle = TextStyle::new(13.0).max_lines(1);
 
 /// What somebody has allowed.
@@ -251,8 +251,8 @@ impl Choose<'_> {
         let text = layout(ui, &text, &TEXT, Some(beside));
         let head = (title.size.y + 4.0 + text.size.y).max(SIGN);
         let lines = self.lines();
-        let low = lines.len() as f32 * LINE + if lines.is_empty() { 0.0 } else { 12.0 };
-        let cards = Cards::of(self, desktop, inner);
+        let low = lines.len() as f32 * LINE + if lines.is_empty() { 0.0 } else { 18.0 };
+        let cards = Cards::of((self.wanted.screens, self.wanted.windows), desktop, inner);
         let most = (all.height() - 48.0 - head - low - HIGH - 2.0 * PAD - 36.0).max(120.0);
         let list = cards.high.min(most);
         let between = if cards.high > 0.0 { 18.0 } else { 0.0 };
@@ -278,9 +278,16 @@ impl Choose<'_> {
         if cards.high > 0.0 {
             self.cards(ui, rect(place.min.x + PAD, y, inner, list), &cards, desktop);
         }
-        y += list + if lines.is_empty() { 0.0 } else { 12.0 };
-        for line in lines {
-            self.line(ui, rect(place.min.x + PAD, y, inner, LINE), line, desktop);
+        y += list + if lines.is_empty() { 0.0 } else { 18.0 };
+        if !lines.is_empty() {
+            ground(ui, rect(place.min.x + PAD, y, inner, lines.len() as f32 * LINE));
+        }
+        for (number, line) in lines.into_iter().enumerate() {
+            if number > 0 {
+                let between = ui.surface.text().fade(0.08);
+                ui.painter().fill(rect(place.min.x + PAD + 14.0, y, inner - 28.0, 1.0), 0.0, between);
+            }
+            self.line(ui, rect(place.min.x + PAD + 14.0, y, inner - 28.0, LINE), line, desktop);
             y += LINE;
         }
 
@@ -297,6 +304,9 @@ impl Choose<'_> {
             let answer = Button::new(desktop.words.say(name)).width(own);
             let (answer, is_on) = if is_yes { (answer.prominent(), self.can_go_on()) } else { (answer, true) };
             let place = rect(at(from, own), y, own, HIGH);
+            if !is_yes {
+                around(ui, place);
+            }
             let clicked = ui.at(id, place, |ui| ui.enabled(is_on, |ui| ui.add(answer))).inner.clicked;
             if clicked && (!is_yes || (is_read && self.can_go_on())) {
                 self.is_done = Some(is_yes);
@@ -305,24 +315,30 @@ impl Choose<'_> {
     }
 
     fn line(&mut self, ui: &mut Ui, place: Rect, line: Line, desktop: &Desktop) {
-        let (is, name) = match line {
-            Line::Uses => (self.chosen.uses.any(), to_say("It can use the mouse and the keyboard")),
-            Line::Remembers => (self.chosen.remembers, to_say("Allow it the next time without asking")),
-            Line::Sound => (self.chosen.sound, to_say("With what the computer plays")),
-            Line::Microphone => (self.chosen.microphone, to_say("With the microphone")),
-            Line::Pointer => (self.chosen.pointer, to_say("With the pointer")),
+        let (icon, is, name) = match line {
+            Line::Uses => (icons::MOUSE, self.chosen.uses.any(), to_say("It can use the mouse and the keyboard")),
+            Line::Remembers => (icons::CHECK, self.chosen.remembers, to_say("Allow it the next time without asking")),
+            Line::Sound => (icons::SPEAKER, self.chosen.sound, to_say("With what the computer plays")),
+            Line::Microphone => (icons::MICROPHONE, self.chosen.microphone, to_say("With the microphone")),
+            Line::Pointer => (icons::MOUSE, self.chosen.pointer, to_say("With the pointer")),
         };
         let name = desktop.words.say(name);
         let is_mirrored = desktop.words.is_from_right();
         let wide = 48.0;
-        let text = layout_line(ui, name, &TEXT, place.width() - wide - 12.0);
-        let left = if is_mirrored { place.max.x - text.size.x } else { place.min.x };
+        let text = layout_line(ui, name, &TEXT, place.width() - wide - 44.0);
+        let (sign, left) = if is_mirrored {
+            (place.max.x - 10.0, place.max.x - 32.0 - text.size.x)
+        } else {
+            (place.min.x + 10.0, place.min.x + 32.0)
+        };
+        let quiet = ui.surface.secondary();
+        ui.painter().icon(vec2(sign, place.center().y), 18.0, icon, quiet);
         let ink = ui.surface.text();
         ui.painter().text(vec2(left.round(), (place.center().y - 0.5 * text.size.y).round()), &text, ink);
         let left = if is_mirrored { place.min.x } else { place.max.x - wide };
         let accent = ui.ctx.theme.accent;
         let (id, mut now) = (ui.name(("line", name)), is);
-        ui.at(id, rect(left, place.min.y + 7.0, wide, LINE - 14.0), |ui| {
+        ui.at(id, rect(left, place.min.y + 9.0, wide, LINE - 18.0), |ui| {
             ui.add(Toggle::new(name, &mut now).hide_label().tint(accent).scale(0.86));
         });
         if now == is {
@@ -338,9 +354,9 @@ impl Choose<'_> {
     }
 
     fn cards(&mut self, ui: &mut Ui, room: Rect, cards: &Cards, desktop: &mut Desktop) {
-        let (around, scroll) = rolls(room, 0.6 * PAD);
+        let (roll, scroll) = rolls(room, 0.6 * PAD);
         let id = ui.name("cards");
-        ui.at(id, around, |ui| {
+        ui.at(id, roll, |ui| {
             scroll.id("sources").show(ui, |ui| {
                 let whole = ui.allocate(vec2(ui.available_width(), cards.high));
                 let scale = ui.ctx.pixels_per_point();
@@ -362,11 +378,16 @@ impl Choose<'_> {
                 };
                 for (screen, name, place) in &cards.screens {
                     let of = CastOf::Screen(*screen);
-                    let inner = self.card(ui, on(place), of, name);
+                    let inner = self.card(ui, on(place), (of, name, None), desktop);
                     self.screen(ui, inner, *screen);
                 }
                 for (window, place) in &cards.windows {
-                    let inner = self.card(ui, on(place), CastOf::Window(window.id), &window.title);
+                    let inner = self.card(
+                        ui,
+                        on(place),
+                        (CastOf::Window(window.id), &window.title, Some(&window.program)),
+                        desktop,
+                    );
                     show_window(ui, inner, (window.id, &window.program), 44.0, desktop);
                 }
             });
@@ -374,7 +395,13 @@ impl Choose<'_> {
     }
 
     /// Returns where its picture goes.
-    fn card(&mut self, ui: &mut Ui, place: Rect, of: CastOf, name: &str) -> Rect {
+    fn card(
+        &mut self,
+        ui: &mut Ui,
+        place: Rect,
+        (of, name, program): (CastOf, &str, Option<&str>),
+        desktop: &Desktop,
+    ) -> Rect {
         let is_marked = self.chosen.all.contains(&of);
         let response = button(ui, of, place, is_marked);
         told_choice(ui, &response, place, name, is_marked);
@@ -385,10 +412,22 @@ impl Choose<'_> {
         if response.clicked {
             self.mark(of);
         }
-        let text = layout_line(ui, name, &CARD, place.width() - 20.0);
+        let text = layout_line(ui, name, &CARD, place.width() - 24.0 - SMALL - 8.0);
         let ink = ui.surface.text();
-        let at = vec2(place.center().x - 0.5 * text.size.x, place.max.y - 0.5 * NAME - 0.5 * text.size.y - 1.0);
-        ui.painter().text(vec2(at.x.round(), at.y.round()), &text, ink);
+        let middle = place.max.y - 0.5 * NAME - 1.0;
+        let all = SMALL + 8.0 + text.size.x;
+        let first = place.center().x - 0.5 * all;
+        let (sign, left) =
+            if desktop.words.is_from_right() { (first + all - SMALL, first) } else { (first, first + SMALL + 8.0) };
+        let sign = rect(sign.round(), (middle - 0.5 * SMALL).round(), SMALL, SMALL);
+        match program {
+            Some(program) => {
+                let pixels = (SMALL * ui.ctx.pixels_per_point()).round() as u32;
+                show_icon(ui, sign, &desktop.programs.icon_of_window(program, pixels));
+            }
+            None => ui.painter().icon(sign.center(), SMALL, icons::DISPLAY, ink),
+        }
+        ui.painter().text(vec2(left.round(), (middle - 0.5 * text.size.y).round()), &text, ink);
         rect(place.min.x + 8.0, place.min.y + 8.0, place.width() - 16.0, place.height() - NAME - 12.0)
     }
 
@@ -410,48 +449,5 @@ impl Choose<'_> {
         ui.painter().image(place, 6.0, image);
         let line = ui.surface.text().fade(0.2);
         ui.painter().stroke(place, 6.0, 1.0, line);
-    }
-}
-
-/// Where everything lies that can be chosen, from the corner where lines begin.
-struct Cards {
-    headings: Vec<(f32, &'static str)>,
-    screens: Vec<(ScreenId, String, Rect)>,
-    windows: Vec<(Window, Rect)>,
-    one: alovira::Vec2,
-    high: f32,
-}
-
-impl Cards {
-    fn of(asks: &Choose, desktop: &Desktop, wide: f32) -> Self {
-        let columns = ((wide + BETWEEN) / (200.0 + BETWEEN)).floor().max(1.0);
-        let one = (wide - (columns - 1.0) * BETWEEN) / columns;
-        let one = vec2(one.floor(), (0.5625 * (one - 16.0) + NAME + 12.0).round());
-        let mut own = Self { headings: Vec::new(), screens: Vec::new(), windows: Vec::new(), one, high: 0.0 };
-        let lay = |own: &mut Self, count: usize, heading| -> Vec<Rect> {
-            if count == 0 {
-                return Vec::new();
-            }
-            let top = if own.high > 0.0 { own.high + 16.0 } else { 0.0 };
-            own.headings.push((top, heading));
-            let top = top + HEADING - 4.0;
-            let place = |number: usize| {
-                let (row, column) = ((number as f32 / columns).floor(), number as f32 % columns);
-                rect(column * (one.x + BETWEEN) + 1.0, top + row * (one.y + BETWEEN), one.x - 2.0, one.y)
-            };
-            let rows = (count as f32 / columns).ceil();
-            own.high = top + rows * (one.y + BETWEEN) - BETWEEN + 2.0;
-            (0..count).map(place).collect()
-        };
-        if asks.wanted.screens {
-            let places = lay(&mut own, desktop.screens.len(), to_say("Whole screens"));
-            let all = desktop.screens.iter().zip(places);
-            own.screens = all.map(|(screen, place)| (screen.id, screen.name.clone(), place)).collect();
-        }
-        if asks.wanted.windows {
-            let places = lay(&mut own, desktop.windows.len(), to_say("Windows"));
-            own.windows = desktop.windows.iter().cloned().zip(places).collect();
-        }
-        own
     }
 }

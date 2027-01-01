@@ -35,9 +35,12 @@ pub fn record(
     let ended = go_on(&mut work, chosen, part, file);
     let words = &work.desktop.words;
     let (title, text, file) = match &ended {
-        Ok(file) => {
-            let name = file.file_name().unwrap_or_default().to_string_lossy().into_owned();
-            (to_say("The video is saved"), name, Some(file.clone()))
+        Ok((file, has_all)) => {
+            let mut text = file.file_name().unwrap_or_default().to_string_lossy().into_owned();
+            if !has_all {
+                text = format!("{text}\n{}", words.say("Not all of the sound is in it: this computer gave none."));
+            }
+            (to_say("The video is saved"), text, Some(file.clone()))
         }
         Err(why) => (to_say("There is no video"), words.say(why).to_string(), None),
     };
@@ -49,7 +52,7 @@ pub fn record(
         file,
     };
     tell(Act::Notice(show));
-    ended.map(CastTold::Saved)
+    ended.map(|(file, _)| CastTold::Saved(file))
 }
 
 fn tell(act: Act) {
@@ -62,9 +65,16 @@ fn tell(act: Act) {
     }
 }
 
-fn go_on(work: &mut Work, chosen: &Chosen, part: Option<[u32; 4]>, file: Option<&Path>) -> Result<PathBuf, String> {
+fn go_on(
+    work: &mut Work,
+    chosen: &Chosen,
+    part: Option<[u32; 4]>,
+    file: Option<&Path>,
+) -> Result<(PathBuf, bool), String> {
     let of = *chosen.all.first().ok_or("nothing is chosen")?;
     let gear = gear::find()?;
+    let wanted = Sounds { computer: chosen.sound, microphone: chosen.microphone };
+    let sounds = wanted.that_are_there();
     let place = place::new(&work.desktop, file, gear.ending).map_err(|error| error.to_string())?;
     let ring = Ring::new().map_err(|error| error.to_string())?;
     let (frame, tells, done) = (Arc::new(Mutex::new(Frame::default())), ring.tells(), ring.tells());
@@ -75,7 +85,6 @@ fn go_on(work: &mut Work, chosen: &Chosen, part: Option<[u32; 4]>, file: Option<
     let to = CastTo::Keeper { rate: RATE, keeps: Box::new(keeps) };
     let cast = work.client.cast(of, chosen.pointer, to, move |said| tells(News::Cast(said)));
     let _cast = cast.map_err(|error| error.to_string())?;
-    let sounds = Sounds { computer: chosen.sound, microphone: chosen.microphone };
     let mut film = Some(Film::begin(frame, gear, sounds, place.hidden.clone(), move |ended| done(News::Done(ended))));
     let mut follower = follower();
     if let Some(follower) = &mut follower {
@@ -91,7 +100,10 @@ fn go_on(work: &mut Work, chosen: &Chosen, part: Option<[u32; 4]>, file: Option<
         let mut stops = is_over || is_ended;
         for news in ring.take() {
             match news {
-                News::Done(Ok(())) => return place.keep().map_err(|error| error.to_string()),
+                News::Done(Ok(())) => {
+                    let file = place.keep().map_err(|error| error.to_string())?;
+                    return Ok((file, sounds == wanted));
+                }
                 News::Done(Err(why)) => return Err(why),
                 News::Cast(CastSaid::Gone) => stops = true,
                 News::Cast(CastSaid::Failed(why)) => return Err(why),

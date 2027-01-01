@@ -4,6 +4,7 @@
 
 mod asker;
 mod begin;
+mod cards;
 mod choose;
 mod film;
 mod gear;

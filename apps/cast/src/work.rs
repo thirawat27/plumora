@@ -1,10 +1,15 @@
 //! What all of this needs, and how somebody is asked.
 
+use std::fs::File;
+use std::path::PathBuf;
+use std::thread;
 use std::time::Duration;
 
 use plumora_look::link::{CastSays, CastWanted};
 use plumora_look::surface::{Client, ScreenId};
 use plumora_look::{Desktop, run_on};
+
+use rustix::fs::{FlockOperation, flock};
 
 use crate::asker::Asker;
 use crate::choose::{Asks, Choose, Chosen};
@@ -37,6 +42,24 @@ impl Work {
         Ok(())
     }
 
+    /// Waits until no other one asks, as long as somebody wants to know it.
+    fn turn(&mut self) -> Option<Option<File>> {
+        let place =
+            std::env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from).unwrap_or_default().join("plumora-cast.lock");
+        // Without the file they lie on each other, which is better than no question.
+        let Ok(file) = File::options().create(true).truncate(false).write(true).open(place) else {
+            return Some(None);
+        };
+        while flock(&file, FlockOperation::NonBlockingLockExclusive).is_err() {
+            thread::sleep(Duration::from_millis(200));
+            self.asker.read();
+            if self.asker.is_gone() {
+                return None;
+            }
+        }
+        Some(Some(file))
+    }
+
     /// The screen that somebody looks at.
     pub fn screen(&self) -> Result<ScreenId, String> {
         let screen = self.desktop.used_screen().or(self.desktop.screens.first()).map(|screen| screen.id);
@@ -45,6 +68,8 @@ impl Work {
 
     /// Nothing if somebody does not want it, or if nobody waits for it any more.
     pub fn choose(&mut self, asks: Asks) -> Result<Option<Chosen>, String> {
+        // Nobody can answer two questions that lie on each other.
+        let Some(_turn) = self.turn() else { return Ok(None) };
         self.look_again()?;
         let screen = self.screen()?;
         let screens: Vec<_> = self.desktop.screens.iter().map(|screen| screen.id).collect();
@@ -54,7 +79,7 @@ impl Work {
         run_on(client, &mut choose)?;
         let chosen = choose.chosen();
         if chosen.is_some() {
-            std::thread::sleep(FADES);
+            thread::sleep(FADES);
             self.look_again()?;
         }
         Ok(chosen)

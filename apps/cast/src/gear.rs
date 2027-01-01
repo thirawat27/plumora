@@ -2,7 +2,9 @@
 
 use std::ffi::OsString;
 use std::path::Path;
-use std::process::{Command, Stdio};
+use std::process::{Child, Command, Stdio};
+use std::thread;
+use std::time::{Duration, Instant};
 
 use plumora_look::words::to_say;
 
@@ -20,6 +22,49 @@ pub struct Sounds {
     /// What it plays.
     pub computer: bool,
     pub microphone: bool,
+}
+
+const COMPUTER: &str = "@DEFAULT_MONITOR@";
+const MICROPHONE: &str = "@DEFAULT_SOURCE@";
+/// Until a device has given the first sound.
+const PATIENCE: Duration = Duration::from_secs(2);
+
+impl Sounds {
+    /// Only those that are really there. One that is not would end the whole video.
+    pub fn that_are_there(self) -> Self {
+        let computer = self.computer.then(|| try_out(COMPUTER));
+        let microphone = self.microphone.then(|| try_out(MICROPHONE));
+        let end = Instant::now() + PATIENCE;
+        let gives = |child: Option<Option<Child>>| child.flatten().is_some_and(|child| does_end(child, end));
+        Self { computer: gives(computer), microphone: gives(microphone) }
+    }
+}
+
+fn try_out(device: &str) -> Option<Child> {
+    let mut command = Command::new("gst-launch-1.0");
+    command.args([
+        "-q",
+        "pulsesrc",
+        "client-name=Plumora",
+        "num-buffers=1",
+        &format!("device={device}"),
+        "!",
+        "fakesink",
+    ]);
+    command.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn().ok()
+}
+
+fn does_end(mut child: Child, end: Instant) -> bool {
+    while Instant::now() < end {
+        match child.try_wait() {
+            Ok(None) => thread::sleep(Duration::from_millis(10)),
+            done => return done.is_ok_and(|status| status.is_some_and(|status| status.success())),
+        }
+    }
+    // It has given nothing, and nobody waits for it any more.
+    let _ = child.kill();
+    let _ = child.wait();
+    false
 }
 
 /// How the pictures come.
@@ -80,7 +125,7 @@ impl Gear {
             self.file,
             wide * high * 4
         );
-        let all = [(sounds.computer, "@DEFAULT_MONITOR@"), (sounds.microphone, "@DEFAULT_SOURCE@")];
+        let all = [(sounds.computer, COMPUTER), (sounds.microphone, MICROPHONE)];
         let all: Vec<&str> = all.into_iter().filter(|(is, _)| *is).map(|(_, device)| device).collect();
         if let Some(sound) = self.sound.filter(|_| !all.is_empty()) {
             let clean = "audioconvert ! audioresample ! audio/x-raw,rate=48000,channels=2";

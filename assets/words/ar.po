@@ -5339,3 +5339,15 @@ msgstr "إذا لم يجد الهاتف شيئًا فقد يحجب جدار ال
 
 msgid "Copy the address"
 msgstr "نسخ العنوان"
+
+msgid "Not all of the sound is in it: this computer gave none."
+msgstr "ليس فيه كل الصوت: لم يعطِ هذا الحاسوب أيًّا منه."
+
+msgid "The whole screen"
+msgstr "الشاشة كلها"
+
+msgid "Screen of the laptop"
+msgstr "شاشة الحاسوب المحمول"
+
+msgid "Screen {number} ({name})"
+msgstr "الشاشة {number} ({name})"

@@ -3,6 +3,10 @@
 use plumora_look::Desktop;
 use plumora_look::link::{CastSource, Remembered};
 use plumora_look::surface::CastOf;
+use plumora_look::words::to_say;
+
+/// Connectors that are only within a laptop.
+const INSIDE: [&str; 3] = ["eDP", "LVDS", "DSI"];
 
 /// How a program that wants something is called. The portal does not know all that are not in a container.
 pub fn called<'a>(desktop: &'a Desktop, who: &'a str) -> &'a str {
@@ -17,7 +21,20 @@ pub fn called<'a>(desktop: &'a Desktop, who: &'a str) -> &'a str {
 pub fn name_of(desktop: &Desktop, of: CastOf) -> String {
     match of {
         CastOf::Screen(id) => {
-            desktop.screens.iter().find(|screen| screen.id == id).map(|screen| screen.name.clone()).unwrap_or_default()
+            let words = &desktop.words;
+            let at = desktop.screens.iter().position(|screen| screen.id == id).unwrap_or_default();
+            let name = desktop.screens.get(at).map(|screen| screen.name.as_str()).unwrap_or_default();
+            // The connector says little to people, but it tells several of them from each other.
+            match name {
+                _ if desktop.screens.len() == 1 => words.say("The whole screen").to_string(),
+                name if INSIDE.iter().any(|inside| name.starts_with(inside)) => {
+                    words.say("Screen of the laptop").to_string()
+                }
+                name => {
+                    let number = (at + 1).to_string();
+                    words.fill(to_say("Screen {number} ({name})"), &[("number", &number), ("name", name)])
+                }
+            }
         }
         CastOf::Window(id) => {
             let window = desktop.windows.iter().find(|window| window.id == id);

@@ -5339,3 +5339,15 @@ msgstr "ถ้าโทรศัพท์เปิดไม่ได้ ไฟ�
 
 msgid "Copy the address"
 msgstr "คัดลอกที่อยู่"
+
+msgid "Not all of the sound is in it: this computer gave none."
+msgstr "มีเสียงไม่ครบ เพราะเครื่องนี้ไม่ได้ให้เสียงมา"
+
+msgid "The whole screen"
+msgstr "ทั้งหน้าจอ"
+
+msgid "Screen of the laptop"
+msgstr "จอของโน้ตบุ๊ก"
+
+msgid "Screen {number} ({name})"
+msgstr "จอ {number} ({name})"
