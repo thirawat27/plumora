@@ -87,6 +87,11 @@ impl Calendar {
         Ok(Self { shared, bell, tell })
     }
 
+    /// New events come into the calendar with this folder, or into the usual one without a name.
+    pub fn set_own(&self, calendar: &str) {
+        lock(&self.shared).store.set_own(calendar);
+    }
+
     pub fn act(&self, does: CalendarAct) -> Result<(), String> {
         let mut shared = lock(&self.shared);
         let now = Timestamp::now();

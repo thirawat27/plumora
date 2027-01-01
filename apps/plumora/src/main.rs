@@ -1,5 +1,6 @@
 //! `plumora`, for the terminal, for scripts and for keys.
 
+mod accounts;
 mod alarms;
 mod busy;
 mod calendar;
@@ -24,7 +25,7 @@ use std::os::unix::process::CommandExt;
 use std::process::{Command, ExitCode};
 
 use plumora_base::complain;
-use plumora_link::{Act, AlarmAct, ClipAct, CrashAct, MusicAct, SoundAct, TimerAct};
+use plumora_link::{AccountAct, Act, AlarmAct, ClipAct, CrashAct, MusicAct, SoundAct, TimerAct};
 use plumora_settings::{AWAKE, READER, TABLET};
 
 use failure::Failure;
@@ -73,6 +74,11 @@ plumora <command>
   alarms                   shows all of them
   calendar                 shows the next events
   calendar open <file>     puts the events of an .ics file into the calendar
+  calendar accounts        shows the calendars on servers, and how it goes with them
+  calendar add <address> <name>
+                           adds those of a server with CalDAV. The password is read from the input, or a window asks for it
+  calendar remove <number> takes the calendars of this account away from here. On the server they stay
+  calendar sync            looks at once whether a server has something new
   page ask <title> [text]  asks yes or no in a window, and ends with 0 or 1. For scripts
   page tell <title> [text]     only tells it
   page write <title> [text]    asks for a line, and writes it. `page secret` does not show it
@@ -183,6 +189,10 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["alarms"] => alarms::list(&mut out, json)?,
         ["calendar"] => calendar::list(&mut out, json)?,
         ["calendar", "open", file] => calendar::open(file)?,
+        ["calendar", "accounts"] => accounts::list(&mut out, json)?,
+        ["calendar", "add", address, name] => accounts::add(address, name)?,
+        ["calendar", "remove", number] => accounts::remove(number)?,
+        ["calendar", "sync"] => accounts::act(AccountAct::Now)?,
         ["panel"] => daemon::act(Act::Panel)?,
         ["play"] => daemon::act(Act::Music(MusicAct::Play))?,
         ["pause"] => daemon::act(Act::Music(MusicAct::Pause))?,

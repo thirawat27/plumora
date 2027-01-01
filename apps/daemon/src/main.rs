@@ -14,6 +14,7 @@ mod keeper;
 mod login;
 mod reader;
 mod reminders;
+mod servers;
 mod spent;
 mod starter;
 mod tablet;
@@ -55,6 +56,7 @@ use plumora_sound::Sound;
 use plumora_words::{Language, Words, to_say};
 use reader::Reader;
 use reminders::Says;
+use servers::Servers;
 use spent::Spends;
 use tablet::Tablets;
 use timers::Timers;
@@ -96,8 +98,8 @@ fn calendars() -> Option<PathBuf> {
 fn start_calendar(
     notices: &Arc<Notices>,
     says: &Arc<Says>,
-    tell: impl Fn(State) + Send + Sync + 'static,
-) -> Option<Calendar> {
+    tell: impl Fn(State) + Clone + Send + Sync + 'static,
+) -> Option<Arc<Servers>> {
     let (notices, says) = (Arc::clone(notices), Arc::clone(says));
     let remind = move |fresh: Vec<_>, missed: Vec<_>| reminders::remind(&notices, &says, &fresh, &missed);
     let Some(folder) = calendars() else {
@@ -105,9 +107,11 @@ fn start_calendar(
         return None;
     };
     let seen = state_folder().join("reminded");
-    Calendar::start(plumora_calendar::Ways { folder, seen, zone: plumora_words::zone, tell, remind })
-        .inspect_err(|error| complain!("plumora-daemon: there is no calendar: {error}"))
-        .ok()
+    let ways =
+        plumora_calendar::Ways { folder: folder.clone(), seen, zone: plumora_words::zone, tell: tell.clone(), remind };
+    let calendar = Calendar::start(ways);
+    let calendar = calendar.inspect_err(|error| complain!("plumora-daemon: there is no calendar: {error}")).ok()?;
+    Some(Servers::start(calendar, folder, state_folder().join("accounts"), tell))
 }
 
 fn run() -> Result<(), String> {
@@ -218,8 +222,9 @@ fn run() -> Result<(), String> {
         tells(state);
     });
     let airplane = Arc::new(Airplane::new(state_folder().join("airplane"), tell()));
-    let (tells, flies) = (tell(), Arc::clone(&airplane));
+    let (tells, flies, servers) = (tell(), Arc::clone(&airplane), calendar.clone());
     let network = Network::start(None, move |state| {
+        servers.iter().for_each(|servers| servers.hear(&state));
         login.hear(&state);
         flies.hear(&state);
         tells(state);
@@ -274,6 +279,7 @@ fn run() -> Result<(), String> {
         Act::Timer(does) => timers.act(does),
         Act::Calendar(does) => calendar.as_ref().ok_or("there is no calendar")?.act(does),
         Act::Alarm(does) => alarms.act(does),
+        Act::Account(does) => calendar.as_ref().ok_or("there is no calendar")?.account(does),
         Act::Using(program) => {
             usage.using(program);
             Ok(())

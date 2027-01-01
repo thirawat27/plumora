@@ -26,6 +26,7 @@ plumora-settings.workspace = true
 plumora-signs.workspace = true
 plumora-sound.workspace = true
 plumora-surface.workspace = true
+plumora-sync.workspace = true
 plumora-words.workspace = true
 rustix = { workspace = true, features = ["event", "fs", "time"] }
 

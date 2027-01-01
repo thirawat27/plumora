@@ -17,7 +17,7 @@ use crate::event::Series;
 use crate::files::{Look, is_name, look_of, names, new_uid, own_folder, read_file};
 use crate::text::{self, Part};
 
-/// The calendar into which new events come.
+/// The calendar into which new events come if nobody says something else.
 const OWN: &str = "personal";
 /// Bigger files hold no event of a person, and more of them no life.
 const BIGGEST: u64 = 1 << 20;
@@ -56,11 +56,18 @@ pub struct Store {
     /// Those that are no calendars, so that this is said once.
     broken: HashMap<Place, Look>,
     before: Vec<Before>,
+    /// The calendar for new events.
+    own: String,
 }
 
 impl Store {
     pub fn new(folder: PathBuf, here: TimeZone) -> Self {
-        Self { folder, here, files: HashMap::new(), broken: HashMap::new(), before: Vec::new() }
+        Self { folder, here, files: HashMap::new(), broken: HashMap::new(), before: Vec::new(), own: OWN.into() }
+    }
+
+    /// An empty name is for the usual one.
+    pub fn set_own(&mut self, calendar: &str) {
+        self.own = if calendar.is_empty() { OWN.into() } else { calendar.into() };
     }
 
     /// Somebody has gone to another zone, or changed it.
@@ -195,7 +202,7 @@ impl Store {
         let uid = new_uid().map_err(|error| error.to_string())?;
         let made = change::made(&uid, draft, &self.here, now);
         self.before.clear();
-        self.write((OWN.into(), format!("{uid}.ics")), Some(&made))
+        self.write((self.own.clone(), format!("{uid}.ics")), Some(&made))
     }
 
     pub fn change(
@@ -264,9 +271,9 @@ impl Store {
                 // Only if nothing else is in that file.
                 Some(place) if self.files.get(place).is_some_and(|kept| kept.all.len() == 1) => place.clone(),
                 _ => {
-                    let is_free = !self.path(&(OWN.into(), format!("{uid}.ics"))).exists();
+                    let is_free = !self.path(&(self.own.clone(), format!("{uid}.ics"))).exists();
                     let name = if is_free && is_name(&uid) { uid } else { new_uid().map_err(|it| it.to_string())? };
-                    (OWN.into(), format!("{name}.ics"))
+                    (self.own.clone(), format!("{name}.ics"))
                 }
             };
             self.write(place, Some(&part))?;
