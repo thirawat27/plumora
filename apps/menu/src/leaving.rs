@@ -12,7 +12,7 @@ use plumora_look::{Desktop, edged, rise};
 
 use crate::leave::{Does, Stage, Step, choices, way};
 use crate::leave_view::{self as view, CORNERS, Sheet};
-use crate::veil::Veil;
+use crate::veil::is_behind;
 
 pub const NAME: &str = "plumora-leave";
 
@@ -35,7 +35,6 @@ struct Open {
     marked: usize,
     /// Of the edged, as it was drawn the last time.
     high: f32,
-    veil: Veil,
 }
 
 impl Leaving {
@@ -51,7 +50,7 @@ impl Leaving {
         desktop.act(Act::Leaving(LeaveAct::Look(self.look)));
         let marked = marked.and_then(|leave| choices(&self.ways).iter().position(|it| *it == leave)).unwrap_or(0);
         let screen = screen.or(desktop.used_screen().or(desktop.screens.first()).map(|screen| screen.id));
-        self.open = Some(Open { screen, stage: Stage::Choose, marked, high: 0.0, veil: Veil::default() });
+        self.open = Some(Open { screen, stage: Stage::Choose, marked, high: 0.0 });
     }
 
     /// Begins with it at once.
@@ -147,8 +146,8 @@ impl Leaving {
     }
 
     pub fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
-        if let Some(open) = &mut self.open {
-            open.veil.draw(ui, layer.screen, desktop);
+        if self.open.is_some() && !is_behind(ui, layer.screen, desktop) {
+            return Look::default();
         }
         rise(ui, |ui| self.draw_panel(layer, ui, desktop))
     }

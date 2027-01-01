@@ -20,7 +20,7 @@ use crate::leave_view::{CORNERS, Sheet};
 use crate::leaving::{area, go, over_all};
 use crate::sets::{begin, put};
 use crate::used::Used;
-use crate::veil::Veil;
+use crate::veil::is_behind;
 
 pub const NAME: &str = "plumora-work";
 /// Of the name of a set.
@@ -40,7 +40,6 @@ struct Open {
     marked: usize,
     /// Of the edged, as it was drawn the last time.
     high: f32,
-    veil: Veil,
 }
 
 enum Stage {
@@ -98,7 +97,7 @@ impl Works {
     fn show(&mut self, stage: Stage, desktop: &Desktop) {
         let screen = desktop.used_screen().or(desktop.screens.first()).map(|screen| screen.id);
         let screen = self.open.as_ref().and_then(|open| open.screen).or(screen);
-        self.open = Some(Open { screen, stage, marked: 0, high: 0.0, veil: Veil::default() });
+        self.open = Some(Open { screen, stage, marked: 0, high: 0.0 });
     }
 
     fn switch(&mut self, name: &str, desktop: &mut Desktop) {
@@ -161,8 +160,8 @@ impl Works {
     }
 
     pub fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
-        if let Some(open) = &mut self.open {
-            open.veil.draw(ui, layer.screen, desktop);
+        if self.open.is_some() && !is_behind(ui, layer.screen, desktop) {
+            return Look::default();
         }
         rise(ui, |ui| self.draw_panel(layer, ui, desktop))
     }

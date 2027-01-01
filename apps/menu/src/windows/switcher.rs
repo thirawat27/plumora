@@ -5,14 +5,15 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use alovira::text::TextLayout;
-use alovira::{Color, Corners, Id, ImageId, Motion, Rect, TextStyle, Ui, Weight, rect, vec2};
+use alovira::{Corners, Id, Motion, Rect, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::settings::{SWITCHER, Switcher};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Window, WindowId, Wish};
 use plumora_look::words::to_say;
-use plumora_look::{Desktop, arrives, button, edged, layout, mark, rise, show_icon, show_window, told_choice};
+use plumora_look::{Desktop, button, edged, layout, mark, rise, show_icon, show_window, told_choice};
 
 use super::plan::{Plan, plan};
 use super::write_centered;
+use crate::veil::behind;
 
 pub const NAME: &str = "plumora-switcher";
 
@@ -24,8 +25,6 @@ const TITLE: TextStyle = TextStyle::new(13.5).max_lines(1);
 const CHOSEN: TextStyle = TITLE.weight(Weight::Bold);
 /// So much is seen of the others, so that the eye goes to the chosen one.
 const OTHERS: f32 = 0.6;
-/// Above what is open, which is seen as through frosted glass.
-const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.25);
 const CORNERS: f32 = 18.0;
 /// Between the panel and what is in it, and between that and the edges of the screen.
 const PADDING: f32 = 12.0;
@@ -79,7 +78,7 @@ pub fn draw(ui: &mut Ui, screen: ScreenId, desktop: &mut Desktop) -> Look {
     let Some(chosen) = windows.iter().position(|window| window.id == choosing.chosen) else { return nothing };
     let style = desktop.settings.get(&SWITCHER);
     let sheet = Sheet::new(ui.area(), style, windows.len(), desktop.words.is_from_right());
-    behind(ui, desktop);
+    behind(ui, screen, desktop);
     rise(ui, |ui| panel(ui, &sheet, (&windows, chosen), desktop))
 }
 
@@ -216,21 +215,6 @@ fn show_one(ui: &mut Ui, sheet: &Sheet, place: Rect, (window, is_chosen): (&Wind
         show_window(ui, sheet.picture(place), (window.id, &window.program), 56.0, desktop);
     }
     clicked
-}
-
-/// Everything stays where it is, but nothing except the panel is to be looked at.
-fn behind(ui: &mut Ui, desktop: &mut Desktop) {
-    let id = Id::new("what lies behind the windows to choose from");
-    if let Some(seen) = desktop.glance() {
-        let image = ui.ctx.add_image(seen.size.0, seen.size.1, seen.pixels);
-        ui.ctx.set(id, image);
-    }
-    let all = ui.area();
-    let there = arrives(ui, "behind");
-    if let Some(image) = ui.ctx.get::<Option<ImageId>>(id) {
-        ui.faded(there, |ui| ui.painter().image(all, 0.0, image));
-    }
-    ui.painter().fill(all, 0.0, DIM.fade(there));
 }
 
 fn along(row: Rect, from: f32, wide: f32, is_mirrored: bool) -> f32 {

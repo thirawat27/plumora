@@ -57,7 +57,7 @@ pub struct Desktop {
     is_traced: bool,
     /// When the window manager is asked again how long its pictures take.
     asks: Option<Instant>,
-    glance: Option<WindowPicture>,
+    glances: HashMap<ScreenId, WindowPicture>,
     /// The windows that somebody sees small now, with the size in pixels.
     watched: Vec<(WindowId, (u32, u32))>,
     is_other_watched: bool,
@@ -133,7 +133,7 @@ impl Desktop {
             passed: Vec::new(),
             is_traced: false,
             asks: None,
-            glance: None,
+            glances: HashMap::new(),
             watched: Vec::new(),
             is_other_watched: false,
             pictures: HashMap::new(),
@@ -282,8 +282,10 @@ impl Desktop {
                 Asked::Press(stroke, down) => client.press(stroke, down),
                 Asked::Writing(is) => client.follow_writing(is),
                 Asked::Glance(screen) => {
-                    self.glance = client.glance(screen, WINDOWS_SMALLER);
-                    self.glance.iter_mut().for_each(blur);
+                    if let Some(mut seen) = client.glance(screen, WINDOWS_SMALLER) {
+                        blur(&mut seen);
+                        self.glances.insert(screen, seen);
+                    }
                 }
             }
         }
@@ -291,13 +293,13 @@ impl Desktop {
 
     /// Looks at what is on this screen, right after this picture. The next one finds it in [`glance`](Self::glance).
     pub fn ask_for_glance(&mut self, screen: ScreenId) {
-        self.glance = None;
+        self.glances.remove(&screen);
         self.wishes.push(Asked::Glance(screen));
     }
 
     /// The windows on a screen as through frosted glass, once. Nothing where nobody may have a picture of it.
-    pub fn glance(&mut self) -> Option<WindowPicture> {
-        self.glance.take()
+    pub fn glance(&mut self, screen: ScreenId) -> Option<WindowPicture> {
+        self.glances.remove(&screen)
     }
 
     /// Whether somebody wants to know how long each picture takes.
