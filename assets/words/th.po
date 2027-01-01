@@ -4658,3 +4658,15 @@ msgstr "ใส่ที่อยู่เซิร์ฟเวอร์เอง
 
 msgid "New event: {title}"
 msgstr "กิจกรรมใหม่: {title}"
+
+msgid "Turn on: {name}"
+msgstr "เปิด {name}"
+
+msgid "Turn off: {name}"
+msgstr "ปิด {name}"
+
+msgid "It is so already"
+msgstr "เป็นแบบนี้อยู่แล้ว"
+
+msgid "This computer has no radio"
+msgstr "เครื่องนี้ไม่มีอุปกรณ์ไร้สาย"

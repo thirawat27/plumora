@@ -4658,3 +4658,15 @@ msgstr "إدخال عنوان الخادم"
 
 msgid "New event: {title}"
 msgstr "حدث جديد: {title}"
+
+msgid "Turn on: {name}"
+msgstr "تشغيل: {name}"
+
+msgid "Turn off: {name}"
+msgstr "إيقاف: {name}"
+
+msgid "It is so already"
+msgstr "هو كذلك بالفعل"
+
+msgid "This computer has no radio"
+msgstr "لا يوجد في هذا الحاسوب أي اتصال لاسلكي"

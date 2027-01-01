@@ -34,7 +34,8 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
 - **The bar**, one or several at any edge, with your programs, small live pictures of the windows, the icons and numbers of
   programs, the network, the sound, the battery and the clock. It goes away while a window fills the screen.
 - **The start menu**, with your favorites, all programs, your folders and the last files. Type to find a program, a window, a
-  file or a setting, or to do a sum.
+  file or a setting, or to do a sum. `meeting tomorrow at 10` makes an event, `wake me at 7` an alarm, and `turn off wifi` does
+  that, in English and Thai. All of it is understood on your computer.
 - **The control panel** at the end of the bar, or with Super+A: the network, Bluetooth, do not disturb, dark mode, the sound,
   the brightness, the battery, the music that plays, a calendar, and the notifications that you have not closed yet.
 - **A calendar with your events**, with reminders, as plain iCalendar files on your computer. Those of Nextcloud, iCloud, Fastmail and

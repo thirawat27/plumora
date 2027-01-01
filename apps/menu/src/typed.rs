@@ -1,19 +1,24 @@
-//! A sentence that says what is to be done, such as `meeting tomorrow at 10`. What was typed is done at once, so the line
+//! A sentence that says what is to be done, such as `meeting tomorrow at 10` or `dark mode on`. What was typed is done at once, so the line
 //! says all of it before.
 
 use jiff::civil::DateTime;
 use plumora_look::link::{Act, CalendarAct, Draft};
 use plumora_look::words::{self, Hours, Words};
 use plumora_look::{Desktop, Picture, hours, picture};
-use plumora_search::{Plan, plan};
+use plumora_search::{Plan, order, plan};
 
 use crate::entries::{Entry, Sign, What};
+use crate::known::Known;
+use crate::switches;
 use crate::timers::day_of;
 
 const EVENT: Picture = picture!("icons", "calendar");
 
-pub fn of(text: &str, desktop: &Desktop) -> Vec<Entry> {
+pub fn of(text: &str, known: &Known, desktop: &Desktop) -> Vec<Entry> {
     let (words, now) = (&desktop.words, words::now().datetime());
+    if let Some(order) = order(text) {
+        return vec![switches::entry(order, known, &desktop.settings, words)];
+    }
     plan(text, now).map(|plan| event(plan, now, hours(&desktop.settings, words), words)).into_iter().collect()
 }
 

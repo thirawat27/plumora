@@ -405,7 +405,7 @@ impl Open {
         }
         let mut entries = timers::of(&text, &others.timers, desktop);
         if entries.is_empty() {
-            entries = typed::of(&text, desktop);
+            entries = typed::of(&text, others, desktop);
         }
         entries.extend(find(&text, desktop, used, &files, disk.places.first().map(|place| &place.path)));
         entries.extend(ways_out(&text, &desktop.words, &others.ways));

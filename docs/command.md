@@ -211,6 +211,12 @@ Nothing is ever old until you choose it. Then it goes by itself, an hour after t
 earliest. Downloads always go into the trash first, and stay there for as long as everything else. `plumora --json clean` has
 an object in each line, with `kind`, `path` and `size` in bytes.
 
+## Switches in the start menu
+
+What can be on or off can be said in the start menu, in English or Thai: `dark mode on`, `turn off wifi`, `do not disturb`,
+`mute`, `เปิดโหมดมืด` or `ปิดบลูทูธ`. This works for dark mode, do not disturb, Wi-Fi, Bluetooth, airplane mode, night light, stay
+awake and the sound. Night light is then on at any hour. If something is not there, the line says why and leads to the settings.
+
 ## Timers
 
 ```sh

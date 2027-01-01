@@ -19,6 +19,7 @@ mod pictures;
 mod quick;
 mod sets;
 mod shots;
+mod switches;
 mod timers;
 mod typed;
 mod used;
