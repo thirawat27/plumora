@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Send to a phone
+Name[th]=ส่งไปยังโทรศัพท์
+Name[ar]=إرسال إلى هاتف
+Exec=plumora send
+Icon=phone
+Type=Application
+NoDisplay=true
+OnlyShowIn=Plumora;
