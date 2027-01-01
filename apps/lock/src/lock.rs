@@ -9,12 +9,13 @@ use std::time::{Duration, Instant};
 use alovira::{Color, Ui};
 use plumora_base::{Bell, Heard, User, complain};
 use plumora_look::door::dim;
-use plumora_look::link::{Notice, State, Topic};
-use plumora_look::settings::{LOCK_GRACE, LOCK_NOTICES};
+use plumora_look::link::{Act, Notice, Ringing, State, Topic, Weight};
+use plumora_look::settings::{LOCK_GRACE, LOCK_NOTICES, LockNotices};
 use plumora_look::surface::{Depth, Edges, Keys, Layer, Look, ScreenId};
 use plumora_look::words::now;
 use plumora_look::{Backdrop, Desktop, DoorKeys, Program};
 
+use crate::alarm;
 use crate::asked::{Asked, Next, Stand};
 use crate::checker::{Checker, Word};
 use crate::finger::{self, Finger};
@@ -54,6 +55,7 @@ pub struct Lock {
     from: i64,
     around: Around,
     notices: Vec<Notice>,
+    ringing: Vec<Ringing>,
     backdrops: HashMap<ScreenId, Backdrop>,
     keys: DoorKeys,
 }
@@ -74,6 +76,7 @@ impl Lock {
             from: now().timestamp().as_second(),
             around: Around::default(),
             notices: Vec::new(),
+            ringing: Vec::new(),
             backdrops: HashMap::new(),
             keys: DoorKeys::default(),
         }
@@ -201,12 +204,18 @@ impl Program for Lock {
     }
 
     fn topics(&self) -> &[Topic] {
-        &[Topic::Notices, Topic::Power]
+        &[Topic::Notices, Topic::Power, Topic::Ringing]
     }
 
     fn hear(&mut self, state: State, _: &mut Desktop) {
         match state {
-            State::Notices(notices) => self.notices = notices,
+            // An alarm that rings stands above the clock, and nobody has to read it twice.
+            State::Notices(mut notices) => {
+                let rings = |it: &Notice| it.weight == Weight::Urgent && it.icon.name == "alarm";
+                notices.retain(|notice| !(rings(notice) && notice.from.program == "plumora"));
+                self.notices = notices;
+            }
+            State::Ringing(ringing) => self.ringing = ringing,
             State::Power(power) => self.around.battery = power.battery,
             _ => {}
         }
@@ -259,6 +268,8 @@ impl Program for Lock {
         self.backdrops.entry(layer.screen).or_insert_with(Backdrop::soft).show(ui, &desktop.settings);
         let how = desktop.settings.get(&LOCK_NOTICES);
         self.around.news = view::news(&self.notices, self.from, how, &desktop.words);
+        let ringing = self.ringing.first().filter(|_| how != LockNotices::Nothing);
+        self.around.alarm = ringing.map(|ringing| alarm::title(desktop, ringing, how));
         let is_in_time = self.is_in_time(desktop);
         let before = self.asked.typed.len();
         dim(ui);
@@ -277,6 +288,9 @@ impl Program for Lock {
             }
         }
         match does {
+            Some(Does::Alarm(does)) => {
+                desktop.act(Act::Alarm(does));
+            }
             Some(_) if is_in_time => self.unlock(desktop),
             Some(Does::Answer) => self.answer(desktop),
             Some(Does::Something) if self.asked.stand == Stand::Open => self.unlock(desktop),

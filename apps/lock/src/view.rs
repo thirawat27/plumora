@@ -4,11 +4,12 @@ use alovira::input::Key;
 use alovira::{Color, Rect, TextStyle, Ui, icons, rect, vec2};
 use plumora_base::User;
 use plumora_look::door::{Card, Question, clock};
-use plumora_look::link::{Battery, Flow, Notice};
+use plumora_look::link::{AlarmAct, Battery, Flow, Notice};
 use plumora_look::settings::LockNotices;
 use plumora_look::words::Words;
 use plumora_look::{Desktop, layout};
 
+use crate::alarm;
 use crate::asked::{Asked, Stand};
 use crate::finger;
 
@@ -17,6 +18,8 @@ const MOST: usize = 3;
 
 pub enum Does {
     Answer,
+    /// With the alarm that rings.
+    Alarm(AlarmAct),
     /// Any other key or a click.
     Something,
 }
@@ -26,6 +29,8 @@ pub enum Does {
 pub struct Around {
     pub news: Vec<String>,
     pub battery: Option<Battery>,
+    /// What stands on the alarm that rings.
+    pub alarm: Option<String>,
 }
 
 /// Where the button for the keyboard on the screen is: in the corner below where lines begin.
@@ -50,16 +55,22 @@ pub fn show(
     if ui.ctx.input.take_key(Key::Escape) {
         plumora_base::forget(std::mem::take(&mut asked.typed));
     }
-    let (is_given, card) = Card::show(ui, desktop, all, |card| fill(card, user, asked));
-    clock(ui, desktop, rect(all.min.x, all.min.y, all.width(), card.min.y - all.min.y), &around.news);
+    let (is_given, card) = Card::show(ui, desktop, all, |card| fill(card, user, asked, around.alarm.is_none()));
+    let mut above = rect(all.min.x, all.min.y, all.width(), card.min.y - all.min.y);
+    let mut does = None;
+    if let Some(title) = &around.alarm {
+        does = alarm::show(ui, desktop, above, title).map(Does::Alarm);
+        above = Rect::from_min_max(vec2(above.min.x, above.min.y + alarm::ROOM), above.max);
+    }
+    clock(ui, desktop, above, &around.news);
     if let Some(battery) = around.battery {
         corner(ui, desktop, all, battery);
     }
-    is_given.then_some(Does::Answer).or(is_there.then_some(Does::Something))
+    does.or(is_given.then_some(Does::Answer)).or(is_there.then_some(Does::Something))
 }
 
-/// Says whether somebody has given the answer.
-fn fill(card: &mut Card, user: &User, asked: &mut Asked) -> bool {
+/// Says whether somebody has given the answer. With an alarm the keys reach more than the field.
+fn fill(card: &mut Card, user: &User, asked: &mut Asked, is_alone: bool) -> bool {
     card.person(Some(&plumora_look::programs::home().join(".face")), &user.name);
     let prompt = asked.prompt.as_ref();
     let name = match prompt.map_or("", |prompt| prompt.text.as_str()) {
@@ -70,7 +81,7 @@ fn fill(card: &mut Card, user: &User, asked: &mut Asked) -> bool {
         name: &name,
         is_secret: prompt.is_none_or(|prompt| prompt.is_secret),
         is_checked: asked.is_checked(),
-        is_alone: true,
+        is_alone,
         sees: None,
     };
     let is_given = card.field(question, &mut asked.typed);

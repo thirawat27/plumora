@@ -1,6 +1,7 @@
 //! `plumora-lock`, which locks the screens. The window manager keeps them locked, whatever becomes of this program, and
 //! the session starts it anew. What PAM says is heard by another process, so that no module of it runs in this one.
 
+mod alarm;
 mod asked;
 mod checker;
 mod finger;
