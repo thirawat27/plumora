@@ -28,6 +28,7 @@ mod printers;
 mod privacy;
 mod problems;
 mod programs;
+pub mod rights;
 mod sets;
 mod shortcuts;
 mod shots;

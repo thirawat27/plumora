@@ -108,6 +108,12 @@ msgstr "{program} กำลังใช้ไมโครโฟน"
 msgid "{program} uses the camera"
 msgstr "{program} กำลังใช้กล้อง"
 
+msgid "The camera is in use"
+msgstr "กำลังใช้กล้องอยู่"
+
+msgid "The microphone is in use"
+msgstr "กำลังใช้ไมโครโฟนอยู่"
+
 # Workspaces
 
 msgid "Workspace {number}"
@@ -4430,3 +4436,42 @@ msgstr "ไฟล์ โฟลเดอร์ ซ่อน รายการ �
 
 msgid "Folder"
 msgstr "โฟลเดอร์"
+
+msgid "Camera"
+msgstr "กล้อง"
+
+msgid "In use now"
+msgstr "กำลังใช้อยู่ตอนนี้"
+
+msgid "What programs may do"
+msgstr "สิ่งที่โปรแกรมทำได้"
+
+msgid "Nobody uses it"
+msgstr "ไม่มีใครใช้อยู่"
+
+msgid "A program without a name"
+msgstr "โปรแกรมที่ไม่มีชื่อ"
+
+msgid "Where you are"
+msgstr "ตำแหน่งของคุณ"
+
+msgid "Go on without a window"
+msgstr "ทำงานต่อเมื่อไม่มีหน้าต่าง"
+
+msgid "Let it ask again"
+msgstr "ให้ถามใหม่"
+
+msgid "No program has asked yet. Those of Flatpak ask before they use the camera or see the screen."
+msgstr "ยังไม่มีโปรแกรมใดขอ โปรแกรมของ Flatpak จะถามก่อนใช้กล้องหรือเห็นหน้าจอ"
+
+msgid "This is for programs that run in a box, such as those of Flatpak. Others can use all of it unasked."
+msgstr "ใช้กับโปรแกรมที่รันในกล่องแยก เช่น ของ Flatpak โปรแกรมอื่นใช้ทุกอย่างได้โดยไม่ต้องขอ"
+
+msgid "camera microphone webcam spy"
+msgstr "กล้อง ไมโครโฟน ไมค์ เว็บแคม แอบดู"
+
+msgid "permission rights camera microphone location flatpak"
+msgstr "สิทธิ์ อนุญาต กล้อง ไมโครโฟน ตำแหน่ง flatpak"
+
+msgid "flatpak running without window"
+msgstr "flatpak ทำงานเบื้องหลัง ไม่มีหน้าต่าง"

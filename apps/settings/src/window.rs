@@ -58,6 +58,7 @@ impl Program for Control {
             Topic::Usage,
             Topic::Crashes,
             Topic::Spent,
+            Topic::Camera,
         ]
     }
 

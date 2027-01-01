@@ -2,6 +2,7 @@
 
 mod alarms;
 mod battery;
+mod camera;
 mod chimes;
 mod cleaner;
 mod clips;
@@ -179,6 +180,7 @@ fn run() -> Result<(), String> {
     let (leaves, buttons, cleaner) = (Arc::clone(&leaving), Buttons::start(None), Cleaner::start());
     let sounds = Arc::clone(&chimes);
     let breaks = Arc::clone(&crashes);
+    camera::start(tell());
     let tells = tell();
     let tablets = Tablets::start(move |is| tells(State::Tablet(is)));
     let follow = move |settings: &Settings| {

@@ -12,7 +12,7 @@ use plumora_look::words::to_say;
 
 use crate::firewall::{Kind, read, set};
 use crate::here::Here;
-use crate::pages::thunder;
+use crate::pages::{rights, thunder};
 use crate::rows::{card, choice, failed, missing, number, row, switch, toggle};
 use crate::service::{Service, Why};
 
@@ -27,13 +27,28 @@ const GRACE: &str = to_say("Without a password for");
 const SLEEP: &str = to_say("Lock the screens before the computer sleeps");
 const NEWS: &str = to_say("New notifications on locked screens");
 
-pub const FINDS: &[&str] =
-    &[AFTER, GRACE, SLEEP, NEWS, FIREWALL, FILES, PROGRAMS, COPIED, MOST, thunder::HEADING, to_say("Security")];
+pub const FINDS: &[&str] = &[
+    AFTER,
+    GRACE,
+    SLEEP,
+    NEWS,
+    FIREWALL,
+    FILES,
+    PROGRAMS,
+    COPIED,
+    MOST,
+    thunder::HEADING,
+    rights::NOW,
+    rights::RIGHTS,
+    rights::BEHIND,
+    to_say("Security"),
+];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     lock(ui, here);
     firewall(ui, here);
     thunder::draw(ui, here);
+    rights::draw(ui, here);
     let heading = here.say("What the computer remembers");
     here.heading(ui, &heading);
     let places = [
@@ -70,11 +85,11 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
 fn lock(ui: &mut Ui, here: &mut Here) {
     let heading = here.say("Locked screens");
     here.heading(ui, &heading);
-    let minutes = format!(" {}", here.say("min"));
+    let (minutes, seconds) = (format!(" {}", here.say("min")), here.say(" s"));
     card(ui, here, |ui, here| {
         number(ui, here, AFTER, to_say("When nobody uses the computer. 0 is never"), &LOCK_AFTER, &minutes);
         if here.desktop.settings.get(&LOCK_AFTER) > 0 {
-            number(ui, here, GRACE, to_say("A key is enough so long"), &LOCK_GRACE, " s");
+            number(ui, here, GRACE, to_say("A key is enough so long"), &LOCK_GRACE, &seconds);
         }
         switch(ui, here, SLEEP, "", &LOCK_SLEEP);
         choice(ui, here, NEWS, &LOCK_NOTICES, &[to_say("How many"), to_say("None"), to_say("With their text")]);

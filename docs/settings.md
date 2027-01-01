@@ -333,6 +333,17 @@ The page "Bluetooth" also shows the phones and computers that KDE Connect knows,
 needs KDE Connect on both. The page "Privacy and security" shows what hangs on Thunderbolt and USB4, by `bolt`, and which of it
 may reach the computer. Both are kept by those programs and not in this file.
 
+## What programs may do
+
+The bar shows a sign as long as a program listens to a microphone or has a camera open, and says which one. The page "Privacy
+and security" shows the same. It also lists what programs in a box, such as those of Flatpak, were allowed or refused: the
+camera, the microphone, the place, pictures of the screen, notifications, and to go on without a window. Each answer can be
+changed or forgotten, and then the program asks again. `xdg-permission-store` keeps the answers, and not this file. Programs of
+Flatpak that go on without a window are listed where a portal knows them, and can be ended there.
+
+Programs without a box do not ask, so nothing can be taken from them. A camera that reaches a program through PipeWire is shown
+without the name of the program.
+
 ## Programs of others
 
 With `look.programs`, programs that are not from Plumora look like the desktop as far as they can: light or dark, with its

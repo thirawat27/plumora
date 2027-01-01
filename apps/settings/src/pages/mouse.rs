@@ -54,13 +54,13 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     here.heading(ui, &heading);
     ui.keyed(TOUCHPAD, |ui| touchpad(ui, here));
     pens::draw(ui, here);
-    let heading = here.say(POINTER);
+    let (heading, seconds) = (here.say(POINTER), here.say(" s"));
     here.heading(ui, &heading);
     card(ui, here, |ui, here| {
         number(ui, here, SIZE, to_say("Open programs follow after a restart"), &POINTER_SIZE, " px");
         theme(ui, here, LOOK, &POINTER_THEME, "cursors", "default");
         switch(ui, here, HIDE, "", &HIDE_POINTER);
-        number(ui, here, AFTER, to_say("0 is never"), &HIDE_AFTER, " s");
+        number(ui, here, AFTER, to_say("0 is never"), &HIDE_AFTER, &seconds);
     });
     ui.keyed("swipes", |ui| swipes::draw(ui, here));
     let heading = here.say(MORE);

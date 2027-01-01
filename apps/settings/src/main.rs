@@ -20,6 +20,7 @@ mod pens;
 mod people;
 mod phones;
 mod printers;
+mod rights;
 mod rows;
 mod service;
 mod side;

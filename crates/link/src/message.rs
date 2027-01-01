@@ -149,6 +149,7 @@ pub enum Topic {
     Panel,
     Keypad,
     Tablet,
+    Camera,
 }
 
 /// How something is, always all of it.
@@ -209,6 +210,8 @@ pub enum State {
     Keypad(Option<bool>),
     /// Whether the computer is used with fingers and without a keyboard.
     Tablet(bool),
+    /// The names of the programs that have a camera open. One that nobody knows has an empty name.
+    Camera(Vec<String>),
 }
 
 impl State {
@@ -246,6 +249,7 @@ impl State {
             Self::Panel => Topic::Panel,
             Self::Keypad(_) => Topic::Keypad,
             Self::Tablet(_) => Topic::Tablet,
+            Self::Camera(_) => Topic::Camera,
         }
     }
 }

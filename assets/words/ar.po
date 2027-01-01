@@ -108,6 +108,12 @@ msgstr "يستخدم {program} الميكروفون"
 msgid "{program} uses the camera"
 msgstr "يستخدم {program} الكاميرا"
 
+msgid "The camera is in use"
+msgstr "الكاميرا قيد الاستخدام"
+
+msgid "The microphone is in use"
+msgstr "الميكروفون قيد الاستخدام"
+
 # Workspaces
 
 msgid "Workspace {number}"
@@ -4430,3 +4436,42 @@ msgstr "ملفات مجلدات مخفية قائمة ترتيب فرز"
 
 msgid "Folder"
 msgstr "مجلد"
+
+msgid "Camera"
+msgstr "الكاميرا"
+
+msgid "In use now"
+msgstr "قيد الاستخدام الآن"
+
+msgid "What programs may do"
+msgstr "ما يُسمح به للبرامج"
+
+msgid "Nobody uses it"
+msgstr "لا أحد يستخدمها"
+
+msgid "A program without a name"
+msgstr "برنامج بلا اسم"
+
+msgid "Where you are"
+msgstr "موقعك"
+
+msgid "Go on without a window"
+msgstr "مواصلة العمل بلا نافذة"
+
+msgid "Let it ask again"
+msgstr "اجعله يسأل مجددًا"
+
+msgid "No program has asked yet. Those of Flatpak ask before they use the camera or see the screen."
+msgstr "لم يطلب أي برنامج بعد. برامج Flatpak تسأل قبل استخدام الكاميرا أو رؤية الشاشة."
+
+msgid "This is for programs that run in a box, such as those of Flatpak. Others can use all of it unasked."
+msgstr "هذا للبرامج التي تعمل في صندوق معزول مثل برامج Flatpak. أما غيرها فيستخدم كل ذلك دون سؤال."
+
+msgid "camera microphone webcam spy"
+msgstr "كاميرا ميكروفون تجسس"
+
+msgid "permission rights camera microphone location flatpak"
+msgstr "إذن صلاحيات كاميرا ميكروفون موقع flatpak"
+
+msgid "flatpak running without window"
+msgstr "flatpak يعمل في الخلفية بلا نافذة"

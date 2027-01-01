@@ -18,6 +18,7 @@ use crate::invite::Invite;
 use crate::people::{Form, Person};
 use crate::phones::Phone;
 use crate::printers::Printers;
+use crate::rights::Rights;
 use crate::service::Service;
 use crate::thunder::Thing;
 
@@ -108,6 +109,10 @@ pub struct Computer {
     pub firewall: Option<Service<Firewall>>,
     /// Nothing without such a socket.
     pub thunder: Option<Service<Option<Vec<Thing>>>>,
+    /// What programs in a box may do.
+    pub rights: Option<Service<Rights>>,
+    /// The programs that have a camera open now.
+    pub camera: Vec<String>,
     pub phones: Option<Service<Vec<Phone>>>,
     pub printers: Option<Service<Printers>>,
     /// The name and the address of a new one.
@@ -131,6 +136,7 @@ impl Computer {
             State::Crashes(crashes) => self.crashes = crashes,
             State::Spent(spent) => self.spent = spent,
             State::Ways(ways) => self.sleeps_deep = ways.sleeps_deep,
+            State::Camera(camera) => self.camera = camera,
             State::Screen(light) => self.screen = light,
             _ => {}
         }

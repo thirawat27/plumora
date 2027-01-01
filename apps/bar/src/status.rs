@@ -7,7 +7,7 @@ use alovira::{Color, Icon, Rect, Response, Sense, TextStyle, Ui, icons, rect, ve
 use plumora_look::link::{Battery, Device, Flow, Level, Network, Power, Sound, Stand, State, Trouble, Way};
 use plumora_look::programs::Start;
 use plumora_look::settings::{AWAKE, BAR_PERCENT};
-use plumora_look::words::Words;
+use plumora_look::words::{Words, to_say};
 use plumora_look::{Desktop, layout, start};
 
 use crate::rail::{BUTTON, Rail};
@@ -25,6 +25,7 @@ const PERCENT_IN_LINE: TextStyle = TextStyle::new(15.0).max_lines(1);
 
 const FULL_AGAIN: Color = Color::hex(0x2F_A8_66);
 const ATTENTION: Color = Color::hex(0xD9_73_0D);
+const ATTENTION_ON_DARK: Color = Color::hex(0xFF_A6_3D);
 /// Below this a battery is red.
 const LOW: u8 = 20;
 
@@ -42,6 +43,8 @@ pub struct Status {
     pub network: Network,
     pub sound: Sound,
     pub power: Power,
+    /// The programs that have a camera open.
+    pub camera: Vec<String>,
     pub wheel: Wheel,
 }
 
@@ -49,6 +52,10 @@ pub struct Status {
 enum What {
     Network,
     Sound,
+    /// Somebody listens to a microphone.
+    Listens,
+    /// Somebody looks through a camera.
+    Looks,
     /// No microphone hears anything.
     Deaf,
     /// It neither locks nor sleeps by itself.
@@ -109,6 +116,7 @@ impl Status {
             State::Network(network) => self.network = network,
             State::Sound(sound) => self.sound = sound,
             State::Power(power) => self.power = power,
+            State::Camera(camera) => self.camera = camera,
             _ => {}
         }
     }
@@ -122,6 +130,13 @@ impl Status {
         let percent = text.map(|text| layout(ui, &text, &style, None));
         let mut signs = Vec::new();
         let mut add = |what, long| signs.push((what, if rail.is_upright { HIGH } else { long }));
+        // First of all, as nobody should be heard or seen without knowing it.
+        if !self.camera.is_empty() {
+            add(What::Looks, SIGN);
+        }
+        if !self.sound.listeners.is_empty() && !self.sound.is_deaf() {
+            add(What::Listens, SIGN);
+        }
         if self.network.is_there {
             add(What::Network, SIGN);
         }
@@ -178,6 +193,21 @@ impl Status {
                     ui.painter().icon(place.center(), shown.size, sound_sign(output), color);
                     about_sound(output, words)
                 }
+                What::Looks => {
+                    let color = is_used(ui);
+                    ui.painter().icon(place.center(), shown.size, icons::CAMERA_SOLID, color);
+                    used_by(&self.camera, words, to_say("{program} uses the camera"), to_say("The camera is in use"))
+                }
+                What::Listens => {
+                    let color = is_used(ui);
+                    ui.painter().icon(place.center(), shown.size, icons::MICROPHONE_SOLID, color);
+                    used_by(
+                        &self.sound.listeners,
+                        words,
+                        to_say("{program} uses the microphone"),
+                        to_say("The microphone is in use"),
+                    )
+                }
                 What::Deaf => {
                     let color = ui.surface.text();
                     ui.painter().icon(place.center(), shown.size, icons::MICROPHONE_OFF, color);
@@ -228,6 +258,19 @@ fn show_network(ui: &mut Ui, place: Rect, size: f32, network: &Network, is_from_
     let corner = center + vec2(side * size * 0.42, size * 0.36);
     ui.painter().fill(Rect::from_center_size(corner, vec2(11.0, 11.0)), 5.5, ground);
     ui.painter().icon(corner, 8.0, sign, ground.contrasting());
+}
+
+/// So that nobody overlooks it, on a light bar and on a dark one.
+fn is_used(ui: &Ui) -> Color {
+    if ui.surface.text().luma() > 0.5 { ATTENTION_ON_DARK } else { ATTENTION }
+}
+
+/// One beside the other. Nobody knows the name of some.
+fn used_by(programs: &[String], words: &Words, by: &str, unknown: &str) -> String {
+    let one = |program: &String| {
+        if program.is_empty() { words.say(unknown).to_string() } else { words.fill(by, &[("program", program)]) }
+    };
+    programs.iter().map(one).collect::<Vec<_>>().join(" · ")
 }
 
 fn has_tunnel(network: &Network) -> bool {
@@ -317,7 +360,7 @@ mod tests {
     use plumora_look::link::{Battery, Device, Flow, Level, Network, Stand, Trouble, Tunnel, Way};
     use plumora_look::words::{Language, Words};
 
-    use super::{about_battery, about_network, about_sound};
+    use super::{about_battery, about_network, about_sound, used_by};
 
     fn words() -> Words {
         Words::of(Language::from_locale("en"))
@@ -343,6 +386,16 @@ mod tests {
         assert_eq!(about(Flow::Fills, Some(9)), "Battery · 82% · Full in 0:09 h");
         assert_eq!(about(Flow::Fills, None), "Battery · 82% · Charging");
         assert_eq!(about(Flow::Rests, Some(9)), "Battery · 82%");
+    }
+
+    #[test]
+    fn whoever_listens_or_looks_is_named() {
+        let of = |all: &[&str]| {
+            let all: Vec<String> = all.iter().map(ToString::to_string).collect();
+            used_by(&all, &words(), "{program} uses the camera", "The camera is in use")
+        };
+        assert_eq!(of(&["Firefox", "Cheese"]), "Firefox uses the camera · Cheese uses the camera");
+        assert_eq!(of(&[""]), "The camera is in use");
     }
 
     #[test]

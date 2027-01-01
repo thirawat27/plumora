@@ -298,7 +298,7 @@ impl Program for Bars {
     }
 }
 
-const USUAL: [Topic; 12] = [
+const USUAL: [Topic; 13] = [
     Topic::Signs,
     Topic::SignMenu,
     Topic::Badges,
@@ -311,6 +311,7 @@ const USUAL: [Topic; 12] = [
     Topic::Panel,
     Topic::Keypad,
     Topic::Coming,
+    Topic::Camera,
 ];
 
 const WITH_PANEL: [Topic; USUAL.len() + panel::TOPICS.len()] = {
