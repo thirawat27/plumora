@@ -13,7 +13,7 @@ use std::process::Command;
 use crate::containers::made;
 use crate::containers::{dockerfile, inside};
 use crate::distributions::{ALPINE, ANY, Distribution, others};
-use crate::package::{Package, version};
+use crate::package::{PROGRAMS, Package, version};
 use crate::steps::{quietly, run};
 
 pub fn tries(root: &Path, distribution: Distribution, package: &Package) -> Result<(), String> {
@@ -34,9 +34,13 @@ pub fn tries(root: &Path, distribution: Distribution, package: &Package) -> Resu
     let said = |error| format!("{}: {error}", folder.display());
     let name = package.file.file_name().unwrap_or_default();
     fs::copy(&package.file, folder.join(name)).map_err(said)?;
+    fs::copy(package.folder.join(PROGRAMS), folder.join(PROGRAMS)).map_err(said)?;
     fs::copy(root.join("tools/machine/inside.sh"), folder.join("inside.sh")).map_err(said)?;
     fs::write(folder.join("version"), format!("{}\n", version())).map_err(said)?;
-    run(Command::new("tar").current_dir(&folder).args(["-cf", "given.tar", "inside.sh", "version"]).arg(name))?;
+    run(Command::new("tar")
+        .current_dir(&folder)
+        .args(["-cf", "given.tar", "inside.sh", "version", PROGRAMS])
+        .arg(name))?;
     println!("{}: starting the machine", distribution.name);
     start_on_linux(root, &folder)
 }
