@@ -11,7 +11,7 @@ use crate::manager::*;
 use crate::rest::{AWAKE, POWER_BUTTON, PowerButton, SLEEP_ON_BATTERY, SLEEP_PLUGGED_IN};
 use crate::setting::Named;
 use crate::spaces::*;
-use crate::table::{BLUR, SIMPLE, STILL, Simple};
+use crate::table::{ACCENT, Accent, BLUR, SIMPLE, STILL, Simple};
 use crate::titles::*;
 
 /// Those that the window manager has too, with their name there.
@@ -174,6 +174,12 @@ pub fn chosen_lines(settings: &Settings) -> String {
         if settings.get(setting) != usual {
             line(name, value);
         }
+    }
+    // Of the area where a window would go. It lies on everything, so it is the one for dark surroundings.
+    let hint = |accent: Accent| format!("#{:06x}", accent.colors()[1]);
+    let color = hint(settings.get(&ACCENT));
+    if color != hint(Accent::Purple) {
+        line("hint color", &color);
     }
     // Otherwise it gives blur up by itself while the graphics card is too slow.
     if !settings.get(&BLUR) || settings.get(&SIMPLE) == Simple::On {
@@ -385,6 +391,14 @@ mod tests {
                 "keyboard options = caps:escape",
             ]
         );
+    }
+
+    #[test]
+    fn the_place_for_a_window_has_the_color_of_the_desktop() {
+        let mut settings = Settings::default();
+        assert!(!text(&settings, "").contains("hint color"));
+        settings.set_typed("look.accent", "green").unwrap();
+        assert!(text(&settings, "").contains("\nhint color = #48a062\n"));
     }
 
     #[test]
