@@ -51,7 +51,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 156] = [
+pub const THINGS: [Thing; 157] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -93,6 +93,12 @@ pub const THINGS: [Thing; 156] = [
         to_say("screen time rest eyes health minutes"),
     ),
     thing("time.hours", "time", to_say("12 or 24 hours"), to_say("clock format am pm")),
+    thing(
+        "time.second_calendar",
+        "time",
+        to_say("Second calendar"),
+        to_say("lunar moon chinese thai buddhist holy days islamic hijri"),
+    ),
     thing("", "display", to_say("Brightness"), to_say("screen light darker brighter")),
     thing("", "sound", to_say("Volume"), to_say("loud quiet mute audio")),
     thing("", "sound", to_say("Speakers and headphones"), to_say("output audio device")),

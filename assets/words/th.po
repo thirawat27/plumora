@@ -4727,3 +4727,30 @@ msgstr "วันอาสาฬหบูชา"
 
 msgid "Buddhist holy day"
 msgstr "วันพระ"
+
+msgid "Second calendar"
+msgstr "ปฏิทินที่สอง"
+
+msgid "Calendar of the control panel"
+msgstr "ปฏิทินในแผงควบคุม"
+
+msgid "Chinese lunar"
+msgstr "จันทรคติจีน"
+
+msgid "Thai lunar, with the holy days"
+msgstr "จันทรคติไทยพร้อมวันพระ"
+
+msgid "Islamic (Umm al-Qura)"
+msgstr "อิสลาม (อุมมุลกุรอ)"
+
+msgid "Small, below each day"
+msgstr "ตัวเล็กใต้แต่ละวัน"
+
+msgid "Its days are known until November 2028"
+msgstr "รู้วันแน่นอนถึงเดือนพฤศจิกายน 2571"
+
+msgid "Where the moon has to be seen first, a month can begin later"
+msgstr "ที่ใดต้องดูดวงจันทร์ก่อน เดือนอาจเริ่มช้ากว่านี้"
+
+msgid "lunar moon chinese thai buddhist holy days islamic hijri"
+msgstr "จันทรคติ วันพระ จีน ตรุษจีน อิสลาม ฮิจเราะห์ ข้างขึ้นข้างแรม"

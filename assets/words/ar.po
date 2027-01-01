@@ -4727,3 +4727,30 @@ msgstr "أسالها بوشا"
 
 msgid "Buddhist holy day"
 msgstr "يوم بوذي مقدس"
+
+msgid "Second calendar"
+msgstr "تقويم ثانٍ"
+
+msgid "Calendar of the control panel"
+msgstr "تقويم لوحة التحكم"
+
+msgid "Chinese lunar"
+msgstr "الصيني القمري"
+
+msgid "Thai lunar, with the holy days"
+msgstr "التايلاندي القمري مع الأيام المقدسة"
+
+msgid "Islamic (Umm al-Qura)"
+msgstr "الهجري (أم القرى)"
+
+msgid "Small, below each day"
+msgstr "بخط صغير تحت كل يوم"
+
+msgid "Its days are known until November 2028"
+msgstr "أيامه معروفة حتى نوفمبر 2028"
+
+msgid "Where the moon has to be seen first, a month can begin later"
+msgstr "قد يبدأ الشهر لاحقًا حيث تجب رؤية الهلال أولًا"
+
+msgid "lunar moon chinese thai buddhist holy days islamic hijri"
+msgstr "قمري هجري صيني تايلاندي بوذي إسلامي"
