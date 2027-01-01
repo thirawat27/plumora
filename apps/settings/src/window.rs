@@ -58,6 +58,7 @@ impl Program for Control {
             Topic::NoticeStand,
             Topic::Ways,
             Topic::Usage,
+            Topic::Accounts,
             Topic::Crashes,
             Topic::Spent,
             Topic::Camera,

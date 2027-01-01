@@ -4571,3 +4571,84 @@ msgstr "ความคืบหน้า"
 
 msgid "Select all"
 msgstr "เลือกทั้งหมด"
+
+msgid "Calendars on the internet"
+msgstr "ปฏิทินบนอินเทอร์เน็ต"
+
+msgid "caldav nextcloud icloud fastmail account sync events"
+msgstr "ปฏิทิน นัด ซิงก์ บัญชี ออนไลน์ caldav nextcloud icloud fastmail"
+
+msgid "New events come into"
+msgstr "เก็บนัดใหม่ไว้ที่"
+
+msgid "Service"
+msgstr "บริการ"
+
+msgid "User name"
+msgstr "ชื่อผู้ใช้"
+
+msgid "Those of Nextcloud, iCloud, Fastmail and others with CalDAV can be here as well. You can read and change them without the internet too."
+msgstr "ใช้ปฏิทินของ Nextcloud, iCloud, Fastmail และที่อื่นที่มี CalDAV ได้ที่นี่ เปิดดูและแก้ได้แม้ไม่มีอินเทอร์เน็ต"
+
+msgid "Add an account"
+msgstr "เพิ่มบัญชี"
+
+msgid "Remove the account from this computer"
+msgstr "เอาบัญชีนี้ออกจากเครื่อง"
+
+msgid "Open the keyring"
+msgstr "เปิดพวงกุญแจ"
+
+msgid "Look now"
+msgstr "ตรวจตอนนี้"
+
+msgid "Can only be read"
+msgstr "ดูได้อย่างเดียว"
+
+msgid "The server is being asked"
+msgstr "กำลังถามเซิร์ฟเวอร์"
+
+msgid "The user name or the password is not right"
+msgstr "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูก"
+
+msgid "The keyring with the password is locked"
+msgstr "พวงกุญแจที่เก็บรหัสผ่านล็อกอยู่"
+
+msgid "No answer. Changes wait here"
+msgstr "เซิร์ฟเวอร์ไม่ตอบ สิ่งที่แก้รออยู่ที่นี่"
+
+msgid "There is no calendar at this address"
+msgstr "ไม่มีปฏิทินที่ที่อยู่นี้"
+
+msgid "You have changed one that can only be read"
+msgstr "คุณแก้ปฏิทินที่ดูได้อย่างเดียว"
+
+msgid "This did not work: {why}"
+msgstr "ไม่สำเร็จ: {why}"
+
+msgid "No keyring: the password is asked for again after the next login"
+msgstr "ไม่มีพวงกุญแจ ต้องใส่รหัสผ่านใหม่เมื่อเข้าระบบครั้งหน้า"
+
+msgid "The same on both sides: {day}, {time}"
+msgstr "ตรงกันทั้งสองฝั่ง: {day} {time}"
+
+msgid "Its events stay on the server"
+msgstr "นัดยังอยู่บนเซิร์ฟเวอร์"
+
+msgid "Remove the account?"
+msgstr "เอาบัญชีนี้ออกหรือไม่"
+
+msgid "Log in"
+msgstr "เข้าสู่ระบบ"
+
+msgid "Only this computer"
+msgstr "เครื่องนี้เท่านั้น"
+
+msgid "Nextcloud or another"
+msgstr "Nextcloud หรือที่อื่น"
+
+msgid "Such as cloud.example.org"
+msgstr "เช่น cloud.example.org"
+
+msgid "Make one for apps in your account there"
+msgstr "สร้างรหัสสำหรับแอปในบัญชีของคุณที่นั่น"

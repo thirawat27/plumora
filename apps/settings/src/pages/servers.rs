@@ -1,0 +1,208 @@
+//! Calendars on the internet: which accounts there are, how it goes with them, and a form for a new one.
+
+use alovira::{Icon, ResponseExt, TextField, Ui, Widgets};
+use plumora_look::hours;
+use plumora_look::link::{Account, AccountAct, AccountStand, Accounts, Act, Secret};
+use plumora_look::words::{self, to_say};
+
+use crate::account::New;
+use crate::here::Here;
+use crate::rows::{card, one_of, one_of_said, press, row, toggle};
+
+pub const TITLE: &str = to_say("Calendars on the internet");
+pub const NEW_ONES: &str = to_say("New events come into");
+const KIND: &str = to_say("Service");
+const ADDRESS: &str = to_say("Address");
+const NAME: &str = to_say("User name");
+const PASSWORD: &str = to_say("Password");
+const FIELD: f32 = 260.0;
+/// What they are called, and where they are. The first one is wherever somebody has it.
+const KINDS: [(&str, &str); 3] =
+    [("Nextcloud", ""), ("iCloud", "https://caldav.icloud.com"), ("Fastmail", "https://caldav.fastmail.com")];
+
+pub fn draw(ui: &mut Ui, here: &mut Here) {
+    let Some(accounts) = here.computer.accounts.clone() else { return };
+    let heading = here.say(TITLE);
+    here.heading(ui, &heading);
+    card(ui, here, |ui, here| {
+        for account in &accounts.all {
+            ui.keyed(&account.id, |ui| one(ui, here, account));
+        }
+        if !accounts.all.is_empty() {
+            new_ones(ui, here, &accounts);
+        }
+        if here.computer.new_account.is_some() {
+            form(ui, here);
+        } else if accounts.all.is_empty() {
+            let text = here.say("Those of Nextcloud, iCloud, Fastmail and others with CalDAV can be here as well. You can read and change them without the internet too.");
+            ui.space(10.0);
+            here.note(ui, &text);
+            ui.space(10.0);
+        }
+    });
+    let name = here.say("Add an account");
+    ui.space(12.0);
+    if here.computer.new_account.is_none() && press(ui, here, &name) {
+        here.computer.new_account = Some(New::default());
+    }
+}
+
+fn one(ui: &mut Ui, here: &mut Here, account: &Account) {
+    let host = account.address.split("://").last().unwrap_or_default().split('/').next().unwrap_or_default();
+    let (title, note) = (format!("{} · {host}", account.name), note(here, account));
+    row(ui, here, &title, &note, |ui, here| {
+        let tip = here.say("Remove the account from this computer");
+        if ui.icon_button(Icon::Trash).tooltip(ui, &tip).clicked {
+            here.computer.leaving_account = Some(account.id.clone());
+        }
+        match account.stand {
+            AccountStand::Busy | AccountStand::Password => {}
+            AccountStand::Locked => {
+                if ui.button(&*here.say("Open the keyring")).clicked {
+                    here.act(Act::Account(AccountAct::Password { id: account.id.clone(), password: None }));
+                }
+            }
+            _ => {
+                if ui.button(&*here.say("Look now")).clicked {
+                    here.act(Act::Account(AccountAct::Now));
+                }
+            }
+        }
+    });
+    if here.computer.leaving_account.as_ref() == Some(&account.id) {
+        leave(ui, here, account);
+    }
+    if account.is_forgotten {
+        let text = here.say("No keyring: the password is asked for again after the next login");
+        here.note(ui, &text);
+        ui.space(8.0);
+    }
+    if account.stand == AccountStand::Password {
+        password(ui, here, account);
+    }
+    for calendar in &account.calendars {
+        let note = if calendar.can_write { String::new() } else { here.say("Can only be read") };
+        row(ui, here, &calendar.name, &note, |ui, here| {
+            if let Some(is) = toggle(ui, &calendar.name, calendar.is_used) {
+                let (id, folder) = (account.id.clone(), calendar.folder.clone());
+                here.act(Act::Account(AccountAct::Use { id, folder, is }));
+            }
+        });
+    }
+}
+
+fn note(here: &Here, account: &Account) -> String {
+    match &account.stand {
+        AccountStand::Busy => here.say("The server is being asked"),
+        AccountStand::Fine => synced(here, account),
+        AccountStand::Password => here.say("The user name or the password is not right"),
+        AccountStand::Locked => here.say("The keyring with the password is locked"),
+        AccountStand::Away => here.say("No answer. Changes wait here"),
+        AccountStand::NoCalendars => here.say("There is no calendar at this address"),
+        AccountStand::ReadOnly => here.say("You have changed one that can only be read"),
+        AccountStand::Other(why) => here.fill("This did not work: {why}", &[("why", why)]),
+    }
+}
+
+fn synced(here: &Here, account: &Account) -> String {
+    let time = account.synced.and_then(|time| jiff::Timestamp::from_second(time).ok());
+    let Some(time) = time.map(|time| time.to_zoned_datetime(words::zone())) else { return String::new() };
+    let all = &here.desktop.words;
+    let clock = all.time(time.time(), hours(&here.desktop.settings, all), false);
+    let day = all.near(time.date(), words::now().date());
+    here.fill("The same on both sides: {day}, {time}", &[("day", &day), ("time", &clock)])
+}
+
+fn leave(ui: &mut Ui, here: &mut Here, account: &Account) {
+    let (name, note) = (here.say("Remove the account?"), here.say("Its events stay on the server"));
+    row(ui, here, &name, &note, |ui, here| {
+        if ui.button(&*here.say("Cancel")).clicked {
+            here.computer.leaving_account = None;
+        }
+        if ui.prominent_button(&*here.say("Remove")).clicked {
+            here.computer.leaving_account = None;
+            here.act(Act::Account(AccountAct::Remove(account.id.clone())));
+        }
+    });
+}
+
+/// Another one for an account that is there already.
+fn password(ui: &mut Ui, here: &mut Here, account: &Account) {
+    let mut typed = match here.computer.account_password.take() {
+        Some((id, typed)) if id == account.id => typed,
+        other => {
+            here.computer.account_password = other;
+            String::new()
+        }
+    };
+    let name = here.say(PASSWORD);
+    row(ui, here, &name, "", |ui, here| {
+        let field = ui.add(TextField::new(name.as_str(), &mut typed).password().width(FIELD));
+        let is_sent = ui.prominent_button(&*here.say("Log in")).clicked || field.submitted(ui);
+        if is_sent && !typed.is_empty() {
+            let password = Some(Secret(std::mem::take(&mut typed)));
+            here.act(Act::Account(AccountAct::Password { id: account.id.clone(), password }));
+        }
+    });
+    if !typed.is_empty() {
+        here.computer.account_password = Some((account.id.clone(), typed));
+    }
+}
+
+fn new_ones(ui: &mut Ui, here: &mut Here, accounts: &Accounts) {
+    let far = accounts.all.iter().flat_map(|one| &one.calendars).filter(|one| one.is_used && one.can_write);
+    let (folders, names): (Vec<_>, Vec<_>) = [(String::new(), here.say("Only this computer"))]
+        .into_iter()
+        .chain(far.map(|one| (one.folder.clone(), one.name.clone())))
+        .unzip();
+    let mut place = folders.iter().position(|folder| *folder == accounts.new_ones).unwrap_or(0);
+    let name = here.say(NEW_ONES);
+    row(ui, here, &name, "", |ui, here| {
+        if one_of_said(ui, &name, &mut place, &names) {
+            here.act(Act::Account(AccountAct::NewOnes(folders[place].clone())));
+        }
+    });
+}
+
+fn form(ui: &mut Ui, here: &mut Here) {
+    let Some(mut new) = here.computer.new_account.take() else { return };
+    let (mut is_open, mut is_sent) = (true, false);
+    let name = here.say(KIND);
+    row(ui, here, &name, "", |ui, here| {
+        let names = [to_say("Nextcloud or another"), KINDS[1].0, KINDS[2].0];
+        one_of(ui, here, &name, &mut new.kind, &names);
+    });
+    if new.kind == 0 {
+        let (name, note) = (here.say(ADDRESS), here.say("Such as cloud.example.org"));
+        row(ui, here, &name, &note, |ui, _| {
+            is_sent |= ui.add(TextField::new(name.as_str(), &mut new.address).width(FIELD)).submitted(ui);
+        });
+    }
+    let name = here.say(NAME);
+    row(ui, here, &name, "", |ui, _| {
+        is_sent |= ui.add(TextField::new(name.as_str(), &mut new.name).width(FIELD)).submitted(ui);
+    });
+    let name = here.say(PASSWORD);
+    let note = if new.kind == 0 { "" } else { to_say("Make one for apps in your account there") };
+    let note = if note.is_empty() { String::new() } else { here.say(note) };
+    row(ui, here, &name, &note, |ui, _| {
+        is_sent |= ui.add(TextField::new(name.as_str(), &mut new.password).password().width(FIELD)).submitted(ui);
+    });
+    let is_whole =
+        !(new.name.trim().is_empty() || new.password.is_empty() || new.kind == 0 && new.address.trim().is_empty());
+    row(ui, here, "", "", |ui, here| {
+        if ui.button(&*here.say("Cancel")).clicked {
+            is_open = false;
+        }
+        ui.enabled(is_whole, |ui| is_sent |= ui.prominent_button(&*here.say("Log in")).clicked);
+    });
+    if is_sent && is_whole {
+        let address = if new.kind == 0 { new.address.clone() } else { KINDS[new.kind].1.to_string() };
+        let (name, password) = (new.name.trim().to_string(), Secret(std::mem::take(&mut new.password)));
+        here.act(Act::Account(AccountAct::Add { address, name, password }));
+        is_open = false;
+    }
+    if is_open {
+        here.computer.new_account = Some(new);
+    }
+}

@@ -1,12 +1,15 @@
 //! What every page needs: the words, the settings, and how the computer is.
 
 use alovira::{Rect, TextStyle, Ui, Weight, vec2};
-use plumora_look::link::{Act, Bluetooth, Crash, Light, Network, NoticeStand, Power, Sound, Spent, State, Usage};
+use plumora_look::link::{
+    Accounts, Act, Bluetooth, Crash, Light, Network, NoticeStand, Power, Sound, Spent, State, Usage,
+};
 use plumora_look::programs::{Kind, Startup};
 use plumora_look::settings::{Choice, Setting, Switch, Text};
 use plumora_look::surface::Monitor;
 use plumora_look::{Desktop, layout, told_heading, told_text};
 
+use crate::account::New;
 use crate::alarm::Edited;
 use crate::cleaning::Cleaning;
 use crate::clock::Clock;
@@ -96,6 +99,13 @@ pub struct Computer {
     pub zones: Option<Vec<String>>,
     /// The alarm that somebody makes or changes.
     pub alarm: Option<Edited>,
+    /// The calendars on the internet. Nothing until the daemon has told it.
+    pub accounts: Option<Accounts>,
+    pub new_account: Option<New>,
+    /// Somebody is asked whether this one is to go.
+    pub leaving_account: Option<String>,
+    /// What somebody types for this one.
+    pub account_password: Option<(String, String)>,
     /// How long the screen was used today, if that is counted.
     pub usage: Option<Usage>,
     /// The programs that have ended by themselves, and the number of the one whose details are shown.
@@ -139,6 +149,7 @@ impl Computer {
             State::Power(power) => self.power = Some(power),
             State::NoticeStand(stand) => self.notices = Some(stand),
             State::Usage(usage) => self.usage = usage,
+            State::Accounts(accounts) => self.accounts = Some(accounts),
             State::Crashes(crashes) => self.crashes = crashes,
             State::Spent(spent) => self.spent = spent,
             State::Ways(ways) => self.sleeps_deep = ways.sleeps_deep,

@@ -4571,3 +4571,84 @@ msgstr "التقدم"
 
 msgid "Select all"
 msgstr "تحديد الكل"
+
+msgid "Calendars on the internet"
+msgstr "تقاويم على الإنترنت"
+
+msgid "caldav nextcloud icloud fastmail account sync events"
+msgstr "تقويم حساب مزامنة مواعيد caldav nextcloud icloud fastmail"
+
+msgid "New events come into"
+msgstr "المواعيد الجديدة تُحفظ في"
+
+msgid "Service"
+msgstr "الخدمة"
+
+msgid "User name"
+msgstr "اسم المستخدم"
+
+msgid "Those of Nextcloud, iCloud, Fastmail and others with CalDAV can be here as well. You can read and change them without the internet too."
+msgstr "يمكن أن تكون هنا أيضًا تقاويم Nextcloud وiCloud وFastmail وغيرها مما يدعم CalDAV. ويمكنك قراءتها وتغييرها دون إنترنت أيضًا."
+
+msgid "Add an account"
+msgstr "إضافة حساب"
+
+msgid "Remove the account from this computer"
+msgstr "إزالة الحساب من هذا الحاسوب"
+
+msgid "Open the keyring"
+msgstr "فتح حلقة المفاتيح"
+
+msgid "Look now"
+msgstr "التحقق الآن"
+
+msgid "Can only be read"
+msgstr "للقراءة فقط"
+
+msgid "The server is being asked"
+msgstr "جارٍ سؤال الخادم"
+
+msgid "The user name or the password is not right"
+msgstr "اسم المستخدم أو كلمة المرور غير صحيحة"
+
+msgid "The keyring with the password is locked"
+msgstr "حلقة المفاتيح التي فيها كلمة المرور مقفلة"
+
+msgid "No answer. Changes wait here"
+msgstr "لا رد. التغييرات تنتظر هنا"
+
+msgid "There is no calendar at this address"
+msgstr "لا يوجد تقويم في هذا العنوان"
+
+msgid "You have changed one that can only be read"
+msgstr "غيّرتَ تقويمًا للقراءة فقط"
+
+msgid "This did not work: {why}"
+msgstr "لم ينجح هذا: {why}"
+
+msgid "No keyring: the password is asked for again after the next login"
+msgstr "لا توجد حلقة مفاتيح: ستُطلب كلمة المرور بعد الدخول التالي"
+
+msgid "The same on both sides: {day}, {time}"
+msgstr "متطابق على الجانبين: {day}، {time}"
+
+msgid "Its events stay on the server"
+msgstr "تبقى مواعيده على الخادم"
+
+msgid "Remove the account?"
+msgstr "إزالة الحساب؟"
+
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+msgid "Only this computer"
+msgstr "هذا الحاسوب فقط"
+
+msgid "Nextcloud or another"
+msgstr "Nextcloud أو غيره"
+
+msgid "Such as cloud.example.org"
+msgstr "مثل cloud.example.org"
+
+msgid "Make one for apps in your account there"
+msgstr "أنشئ كلمة مرور للتطبيقات في حسابك هناك"

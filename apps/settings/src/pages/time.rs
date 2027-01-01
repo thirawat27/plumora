@@ -9,7 +9,7 @@ use plumora_look::{hours, layout};
 
 use crate::clock::{Clock, read, set_from_network, set_time, set_zone};
 use crate::here::Here;
-use crate::pages::alarms;
+use crate::pages::{alarms, servers};
 use crate::rows::{card, choice, fact, failed, one_of_said, row, switch, toggle};
 use crate::service::{Service, Why};
 
@@ -23,7 +23,8 @@ const BY_HAND: &str = to_say("Set the time");
 /// As it is typed.
 const FORM: &str = "%Y-%m-%d %H:%M";
 
-pub const FINDS: &[&str] = &[NETWORK, BY_HAND, ZONE, CLOCK, SECONDS, DATE, EVENT, alarms::TITLE, alarms::LATER];
+pub const FINDS: &[&str] =
+    &[NETWORK, BY_HAND, ZONE, CLOCK, SECONDS, DATE, EVENT, alarms::TITLE, alarms::LATER, servers::TITLE];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let told = here.computer.clock.get_or_insert_with(|| Service::new(read)).look(ui);
@@ -58,6 +59,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         switch(ui, here, EVENT, to_say("Those of today, from your calendar"), &BAR_EVENT);
     });
     alarms::draw(ui, here);
+    servers::draw(ui, here);
     here.part(ui, to_say("Date and time"));
     failed(ui, here, told.why.as_ref());
     let Some(clock) = &told.is else {

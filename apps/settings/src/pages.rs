@@ -30,6 +30,7 @@ mod privacy;
 mod problems;
 mod programs;
 pub mod rights;
+mod servers;
 mod sets;
 mod shortcuts;
 mod shots;

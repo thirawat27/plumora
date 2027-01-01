@@ -51,7 +51,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 155] = [
+pub const THINGS: [Thing; 156] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -79,6 +79,12 @@ pub const THINGS: [Thing; 155] = [
     thing("menu.favorites", "bar", to_say("Favorites of the start menu"), to_say("pinned apps launcher")),
     thing("alarms.all", "time", to_say("Alarms"), to_say("alarm clock wake up ring morning")),
     thing("alarms.later", "time", to_say("Alarms ring again after"), to_say("alarm snooze later minutes")),
+    thing(
+        "",
+        "time",
+        to_say("Calendars on the internet"),
+        to_say("caldav nextcloud icloud fastmail account sync events"),
+    ),
     thing("screen_time.count", "display", to_say("Screen time"), to_say("usage how long today programs health")),
     thing(
         "screen_time.break",
