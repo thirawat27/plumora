@@ -105,22 +105,30 @@ fn pixels_of(icon: &Icon, size: u32) -> Option<Vec<u8>> {
         Icon::Drawing(picture) => draw(picture.svg, size),
         Icon::File(path, _) => {
             let bytes = read(path)?;
-            if bytes.starts_with(PNG) { shrink(&bytes, size) } else { draw(&bytes, size) }
-        }
-        Icon::Pixels(pixels) => {
-            let (wide, high) = pixels.size;
-            let mut picture = Pixmap::new(wide, high)?;
-            if picture.data().len() != pixels.bytes.len() {
-                return None;
+            if bytes.starts_with(PNG) {
+                return shrink(&bytes, size);
             }
-            picture.data_mut().copy_from_slice(&pixels.bytes);
-            for [colors @ .., clear] in picture.data_mut().as_chunks_mut::<4>().0 {
-                let part = |color: u8| ((u16::from(color) * u16::from(*clear) + 127) / 255) as u8;
-                *colors = colors.map(part);
+            match crate::xpm::pixels(&bytes) {
+                Some((whole, pixels)) => bare(whole, &pixels, size),
+                None => draw(&bytes, size),
             }
-            fit(picture, size)
         }
+        Icon::Pixels(pixels) => bare(pixels.size, &pixels.bytes, size),
     }
+}
+
+/// From pixels whose colors are not multiplied with their opacity.
+fn bare((wide, high): (u32, u32), bytes: &[u8], size: u32) -> Option<Vec<u8>> {
+    let mut picture = Pixmap::new(wide, high)?;
+    if picture.data().len() != bytes.len() {
+        return None;
+    }
+    picture.data_mut().copy_from_slice(bytes);
+    for [colors @ .., clear] in picture.data_mut().as_chunks_mut::<4>().0 {
+        let part = |color: u8| ((u16::from(color) * u16::from(*clear) + 127) / 255) as u8;
+        *colors = colors.map(part);
+    }
+    fit(picture, size)
 }
 
 /// The same with an icon. One that cannot be read becomes that of any program.

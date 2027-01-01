@@ -90,7 +90,8 @@ fn the_best_size_of_the_best_theme_is_found() {
     is("program", 40, "system/icons/hicolor/scalable/apps/program.svg");
     is("loose", 48, "home/.icons/loose.svg");
     is("old", 0, "system/pixmaps/old.png");
-    for name in ["older", "nothing", "", ".", "..", "../B/outside", ".png", "a\0b"] {
+    is("older.xpm", 48, "system/pixmaps/older.xpm");
+    for name in ["nothing", "", ".", "..", "../B/outside", ".png", "a\0b"] {
         is(name, 48, "");
     }
     let mut find = disk.finder("no-such-theme");

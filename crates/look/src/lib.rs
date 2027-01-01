@@ -41,6 +41,7 @@ mod tips;
 mod told;
 mod widgets;
 mod window;
+mod xpm;
 
 pub use arrival::{arrives, rise, turn};
 pub use arrows::{follow_arrows, spot};

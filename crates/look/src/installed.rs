@@ -151,7 +151,7 @@ impl Programs {
             }
             let key = (format!("{folder}/{name}"), pixels);
             let find = || {
-                let file = inside(Path::new(folder), &["png", "svg"].map(|end| format!("{name}.{end}")), 4);
+                let file = inside(Path::new(folder), &["png", "svg", "xpm"].map(|end| format!("{name}.{end}")), 4);
                 file.map_or(Icon::Drawing(PROGRAM), |file| Icon::File(file.into(), self.age))
             };
             let mut known = self.known.borrow_mut();

@@ -11,8 +11,8 @@ use crate::theme::{LAST, Size, Theme};
 
 /// More themes do not build on each other.
 const MOST: usize = 16;
-/// In one folder a picture counts before a drawing.
-const KINDS: [&str; 2] = ["png", "svg"];
+/// In one folder a picture counts before a drawing, and both before what only old programs have.
+const KINDS: [&str; 3] = ["png", "svg", "xpm"];
 
 /// The icons of a theme and of those that it builds on. It remembers what it has seen, so take a new one when
 /// [`Changes`](crate::Changes) tells of something, or when the person takes another theme.
@@ -58,7 +58,7 @@ impl Icons {
         Self { folders: of_themes.chain(loose).collect(), orders: HashMap::new(), found: HashMap::new() }
     }
 
-    /// The PNG or SVG that fits best for so many pixels. `name` is what `Icon=` says, also the place of a file.
+    /// The picture that fits best for so many pixels. `name` is what `Icon=` says, also the place of a file.
     pub fn find(&mut self, name: &str, pixels: u32) -> Option<PathBuf> {
         if name.starts_with('/') {
             return Some(PathBuf::from(name)).filter(|it| is_picture(it) && it.is_file());

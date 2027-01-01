@@ -27,7 +27,7 @@ pub const FOLDERS: [(&str, &str, Picture); 8] = [
 const FILES: [(&str, Picture); 14] = [
     ("txt log md rst org nfo", drawn!("file-text")),
     ("pdf ps djvu", drawn!("file-pdf")),
-    ("png jpg jpeg gif webp svg bmp tiff tif heic avif ico xcf psd raw", drawn!("file-picture")),
+    ("png jpg jpeg gif webp svg bmp tiff tif heic avif ico xpm xcf psd raw", drawn!("file-picture")),
     ("mp3 ogg oga flac wav m4a aac opus mid wma", drawn!("file-sound")),
     ("mp4 mkv webm avi mov m4v mpg mpeg wmv ogv", drawn!("file-video")),
     ("doc docx odt rtf pages tex", drawn!("file-document")),
