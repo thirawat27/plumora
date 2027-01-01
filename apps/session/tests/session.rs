@@ -271,6 +271,45 @@ fn a_picture_is_taken_by_one_at_a_time_and_never_of_locked_screens() {
 }
 
 #[test]
+fn somebody_draws_on_the_screen_beside_the_pictures_until_the_same_comes_again() {
+    let manager = "trap 'exit 0' TERM; printf 'wayland-7\\n\\n'; exec >&-; while :; do sleep 0.05; done";
+    let folder = Folder::new("draws", manager);
+    write_program(&folder.0.join("plumora-lock"), "echo locked; exec sleep 5");
+    let shot = "case $1 in *'\"draw\"'*) echo start >> \"$0.did\"; exec sleep 50;; esac; echo '{\"Ok\":\"copied\"}'";
+    write_program(&folder.0.join("plumora-shot"), shot);
+    let did = |count| {
+        let did = || fs::read_to_string(folder.0.join("plumora-shot.did")).unwrap_or_default().lines().count();
+        assert!((0..500).any(|_| did() == count || {
+            std::thread::sleep(Duration::from_millis(10));
+            false
+        }));
+    };
+    let mut child = folder.session().spawn().unwrap();
+    ask(&folder, SessionAct::Restart);
+    let socket = folder.0.join("run/plumora/wayland-7.session");
+    let begin = || {
+        let socket = socket.clone();
+        let wanted = ShotWanted { what: ShotWhat::Draw, ..ShotWanted::default() };
+        std::thread::spawn(move || ask_shot(&socket, wanted).map_err(|error| error.to_string()))
+    };
+    let first = begin();
+    did(1);
+    // What was drawn can be on a picture.
+    assert_eq!(ask_shot(&socket, ShotWanted::default()).unwrap(), ShotDone::Copied);
+    assert!(!first.is_finished());
+    assert_eq!(begin().join().unwrap(), Ok(ShotDone::Left));
+    assert_eq!(first.join().unwrap(), Ok(ShotDone::Left));
+    // And it can begin anew, until nobody may see the screens any more.
+    let second = begin();
+    did(2);
+    ask(&folder, SessionAct::Lock { away: false });
+    assert_eq!(second.join().unwrap(), Ok(ShotDone::Left));
+    assert!(begin().join().unwrap().unwrap_err().contains("locked"));
+    ask(&folder, SessionAct::End);
+    assert!(child.wait().unwrap().success());
+}
+
+#[test]
 fn what_is_shown_to_somebody_talks_with_whoever_asked() {
     let manager = "trap 'exit 0' TERM; printf 'wayland-7\\n\\n'; exec >&-; while :; do sleep 0.05; done";
     let folder = Folder::new("casts", manager);
