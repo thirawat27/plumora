@@ -1,0 +1,5936 @@
+# The texts of Plumora. A file with this name in /usr/local/share/plumora/words adds to these or replaces them.
+# What stands in braces, such as {time}, is filled in by the program and keeps its English name.
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# The bar, its menus and its tips
+
+msgid "Start menu"
+msgstr "시작 메뉴"
+
+msgid "Panel with switches and calendar"
+msgstr "스위치와 달력이 있는 패널"
+
+msgid "All windows"
+msgstr "모든 창"
+
+msgid "More icons"
+msgstr "더 많은 아이콘"
+
+msgid "Cable"
+msgstr "유선"
+
+msgid "Mobile network"
+msgstr "모바일 네트워크"
+
+msgid "No network"
+msgstr "네트워크 없음"
+
+msgid "A web page wants something first"
+msgstr "먼저 웹페이지에서 확인이 필요합니다"
+
+msgid "VPN is on"
+msgstr "VPN 켜짐"
+
+msgid "Silent"
+msgstr "음소거됨"
+
+msgid "UPS"
+msgstr "UPS"
+
+msgid "Charging"
+msgstr "충전 중"
+
+msgid "Full in {hours}:{minutes} h"
+msgstr "완충까지 {hours}:{minutes}"
+
+msgid "{hours}:{minutes} h left"
+msgstr "{hours}:{minutes} 남음"
+
+msgid "Show the desktop"
+msgstr "바탕 화면 보기"
+
+msgid "Minimized"
+msgstr "최소화됨"
+
+msgid "New window"
+msgstr "새 창"
+
+msgid "Open with the other graphics card"
+msgstr "다른 그래픽 카드로 열기"
+
+msgid "Keep on the bar"
+msgstr "작업 표시줄에 고정"
+
+msgid "Remove from the bar"
+msgstr "작업 표시줄에서 제거"
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "Close the window"
+msgstr "창 닫기"
+
+msgid "Copy where it is"
+msgstr "위치 복사"
+
+msgid "Open the folder it is in"
+msgstr "파일이 있는 폴더 열기"
+
+msgid "Close all windows"
+msgstr "모든 창 닫기"
+
+msgid "No open windows"
+msgstr "열린 창 없음"
+
+msgid "Arrange the bar"
+msgstr "작업 표시줄 편집"
+
+msgid "Settings of the bar"
+msgstr "작업 표시줄 설정"
+
+msgid "Programs in the background"
+msgstr "백그라운드 앱"
+
+msgid "This program does not answer"
+msgstr "이 앱이 응답하지 않습니다"
+
+msgid "There is nothing in this menu"
+msgstr "이 메뉴에는 항목이 없습니다"
+
+msgid "{program} uses the microphone"
+msgstr "{program}에서 마이크 사용 중"
+
+msgid "{program} uses the camera"
+msgstr "{program}에서 카메라 사용 중"
+
+msgid "The camera is in use"
+msgstr "카메라 사용 중"
+
+msgid "The microphone is in use"
+msgstr "마이크 사용 중"
+
+# Workspaces
+
+msgid "Workspace {number}"
+msgstr "작업 공간 {number}"
+
+msgid "Workspaces"
+msgstr "작업 공간"
+
+msgid "Next workspace"
+msgstr "다음 작업 공간"
+
+msgid "Previous workspace"
+msgstr "이전 작업 공간"
+
+msgid "Add a workspace"
+msgstr "작업 공간 추가"
+
+msgid "Remove this workspace"
+msgstr "이 작업 공간 제거"
+
+msgid "Rename"
+msgstr "이름 변경"
+
+msgid "Save"
+msgstr "저장"
+
+# The panel
+#. Of a switch
+
+msgid "On"
+msgstr "켜짐"
+
+#. Of a switch
+
+msgid "Off"
+msgstr "꺼짐"
+
+msgid "Not available"
+msgstr "사용할 수 없음"
+
+msgid "Settings"
+msgstr "설정"
+
+msgid "Back"
+msgstr "뒤로"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Dark mode"
+msgstr "다크 모드"
+
+msgid "Night light"
+msgstr "야간 조명"
+
+msgid "Do not disturb"
+msgstr "방해 금지"
+
+msgid "Notifications"
+msgstr "알림"
+
+msgid "No notifications"
+msgstr "알림 없음"
+
+msgid "Next month"
+msgstr "다음 달"
+
+msgid "Previous month"
+msgstr "이전 달"
+
+msgid "Control panel"
+msgstr "제어 센터"
+
+msgid "{month} {year}"
+msgstr "{year}년 {month}"
+
+msgid "Back to today"
+msgstr "오늘로 돌아가기"
+
+msgid "Open in the settings"
+msgstr "설정에서 열기"
+
+msgid "Settings of the notifications"
+msgstr "알림 설정"
+
+msgid "Close all"
+msgstr "모두 닫기"
+
+msgid "just now"
+msgstr "방금"
+
+msgid "{count} min ago"
+msgstr "{count}분 전"
+
+msgid "{count} h ago"
+msgstr "{count}시간 전"
+
+msgid "{count} d ago"
+msgstr "{count}일 전"
+
+msgid "As it is set"
+msgstr "설정에 따름"
+
+msgid "{count} devices"
+msgstr "기기 {count}대"
+
+msgid "Play"
+msgstr "재생"
+
+msgid "Pause"
+msgstr "일시 정지"
+
+msgid "Play the one before"
+msgstr "이전 항목 재생"
+
+msgid "Play the next one"
+msgstr "다음 항목 재생"
+
+msgid "Place in what is played"
+msgstr "재생 위치"
+
+# Networks
+
+msgid "Network"
+msgstr "네트워크"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "유선 네트워크"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "모바일 데이터"
+
+msgid "Hotspot"
+msgstr "핫스팟"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "다른 기기가 이 컴퓨터를 통해 인터넷에 연결됩니다. 그동안 이 컴퓨터의 Wi-Fi 연결은 끊어집니다."
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Airplane mode"
+msgstr "비행기 모드"
+
+msgid "Connected"
+msgstr "연결됨"
+
+msgid "Not connected"
+msgstr "연결 안 됨"
+
+msgid "Connecting…"
+msgstr "연결 중…"
+
+msgid "Almost there…"
+msgstr "거의 다 됐습니다…"
+
+msgid "Connect"
+msgstr "연결"
+
+msgid "Disconnect"
+msgstr "연결 끊기"
+
+msgid "Forget"
+msgstr "저장 안 함"
+
+msgid "Saved"
+msgstr "저장됨"
+
+msgid "Hidden network"
+msgstr "숨겨진 네트워크"
+
+msgid "Name of the network"
+msgstr "네트워크 이름"
+
+msgid "Network details"
+msgstr "네트워크 세부 정보"
+
+msgid "Password"
+msgstr "비밀번호"
+
+msgid "Show the password"
+msgstr "비밀번호 표시"
+
+msgid "Private key"
+msgstr "개인 키"
+
+msgid "Password of the certificate"
+msgstr "인증서 비밀번호"
+
+msgid "All networks"
+msgstr "모든 네트워크"
+
+msgid "Search again"
+msgstr "다시 검색"
+
+msgid "Searching…"
+msgstr "검색 중…"
+
+msgid "No networks nearby"
+msgstr "주변에 네트워크 없음"
+
+msgid "No internet"
+msgstr "인터넷 없음"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "컴퓨터가 네트워크에 연결되어 있지만 인터넷에는 연결되지 않습니다."
+
+msgid "No cable"
+msgstr "케이블 없음"
+
+msgid "This computer has no Wi-Fi."
+msgstr "이 컴퓨터에는 Wi-Fi가 없습니다."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "컴퓨터의 키나 스위치로 Wi-Fi가 꺼져 있습니다."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "이 컴퓨터에서 NetworkManager가 실행되지 않아 여기서 네트워크를 선택할 수 없습니다."
+
+msgid "Open the login page"
+msgstr "로그인 페이지 열기"
+
+msgid "This network wants you to log in on a web page first."
+msgstr "이 네트워크를 사용하려면 먼저 웹페이지에서 로그인해야 합니다."
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "이 네트워크에는 비밀번호가 없습니다. 주변의 다른 사람이 전송 내용을 볼 수도 있습니다."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "이 네트워크의 보안 방식은 오래되어 쉽게 뚫립니다. 네트워크 세부 정보에서만 설정할 수 있습니다."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "이 네트워크에는 회사나 학교 계정이 필요합니다. 네트워크 세부 정보에 입력하세요."
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "이 VPN의 비밀번호 입력 방식은 여기에 표시할 수 없습니다. 네트워크 세부 정보에 비밀번호를 저장한 다음 VPN을 다시 켜세요."
+
+msgid "The connection did not work. Try again."
+msgstr "연결하지 못했습니다. 다시 시도하세요."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "네트워크 서비스가 응답하지 않습니다. 잠시 후 다시 시도하세요."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "네트워크가 응답하지 않습니다. 공유기를 다시 시작하면 해결될 수 있습니다."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "이 설정을 변경할 권한이 없습니다. 이 컴퓨터의 관리자에게 문의하세요."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "네트워크에서 이 컴퓨터의 연결을 거부했습니다. 비밀번호가 틀렸거나 네트워크가 너무 멀리 있을 수 있습니다."
+
+msgid "The password has at least 8 characters."
+msgstr "비밀번호는 8자 이상입니다."
+
+msgid "This network is not nearby any more."
+msgstr "이 네트워크가 더 이상 주변에 없습니다."
+
+msgid "The password is wrong. Try again."
+msgstr "비밀번호가 틀렸습니다. 다시 시도하세요."
+
+# Sound and brightness
+
+msgid "Volume"
+msgstr "음량"
+
+msgid "Mute"
+msgstr "음소거"
+
+msgid "Volume of each app"
+msgstr "앱별 음량"
+
+msgid "Play on"
+msgstr "출력 장치"
+
+msgid "Listen with"
+msgstr "입력 장치"
+
+msgid "Microphone"
+msgstr "마이크"
+
+msgid "The sound system does not answer"
+msgstr "사운드 시스템이 응답하지 않습니다"
+
+msgid "Brightness"
+msgstr "밝기"
+
+msgid "Keyboard light"
+msgstr "키보드 조명"
+
+# The battery and power
+
+msgid "Battery"
+msgstr "배터리"
+
+msgid "Plugged in"
+msgstr "전원 연결됨"
+
+msgid "On battery"
+msgstr "배터리 사용 중"
+
+msgid "The battery is almost empty"
+msgstr "배터리가 거의 없습니다"
+
+msgid "Plug the computer in soon."
+msgstr "곧 전원에 연결하세요."
+
+msgid "Power"
+msgstr "전원"
+
+msgid "Saving"
+msgstr "절전"
+
+msgid "Balanced"
+msgstr "균형"
+
+msgid "Fast"
+msgstr "고성능"
+
+msgid "Stay awake"
+msgstr "켜진 상태 유지"
+
+#. How long the computer stays awake
+
+msgid "Until {time}."
+msgstr "{time}까지"
+
+msgid "{minutes} min"
+msgstr "{minutes}분"
+
+# Leaving
+
+msgid "Lock"
+msgstr "잠금"
+
+msgid "Switch person"
+msgstr "사용자 전환"
+
+msgid "Log out"
+msgstr "로그아웃"
+
+msgid "Sleep"
+msgstr "절전 모드"
+
+msgid "Hibernate"
+msgstr "최대 절전 모드"
+
+msgid "Restart"
+msgstr "다시 시작"
+
+msgid "Shut down"
+msgstr "시스템 종료"
+
+msgid "Log out?"
+msgstr "로그아웃할까요?"
+
+msgid "Restart the computer?"
+msgstr "컴퓨터를 다시 시작할까요?"
+
+msgid "Shut the computer down?"
+msgstr "컴퓨터를 종료할까요?"
+
+#. What was asked is done when these seconds are over
+
+msgid "By itself in {seconds} s"
+msgstr "{seconds}초 후 자동 실행"
+
+msgid "Stay"
+msgstr "돌아가기"
+
+msgid "Do it anyway"
+msgstr "그래도 계속"
+
+msgid "The programs are closing…"
+msgstr "앱을 닫는 중…"
+
+msgid "Something is still working and asks you to wait."
+msgstr "아직 작업 중인 앱이 있어 기다려야 합니다."
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "아직 열려 있는 앱입니다. 저장하지 않은 내용이 있을 수 있습니다."
+
+msgid "Restart into the settings of the firmware"
+msgstr "펌웨어 설정으로 다시 시작"
+
+msgid "Restart into {system}"
+msgstr "{system}(으)로 다시 시작"
+
+msgid "How do you want to leave?"
+msgstr "어떻게 마칠까요?"
+
+msgid "Everything stays open, and hardly any energy is used."
+msgstr "모든 항목이 열린 채로 유지되고 전력을 거의 쓰지 않습니다."
+
+msgid "Everything stays open, and no energy is used. It takes longer to come back."
+msgstr "모든 항목이 열린 채로 유지되고 전력을 전혀 쓰지 않습니다. 다시 켜지는 데 더 오래 걸립니다."
+
+msgid "Your programs are closed, and somebody else can log in."
+msgstr "앱이 닫히고 다른 사람이 로그인할 수 있습니다."
+
+msgid "Your programs are closed, and the computer starts anew."
+msgstr "앱이 닫히고 컴퓨터가 다시 시작됩니다."
+
+msgid "Your programs are closed, and the computer goes off."
+msgstr "앱이 닫히고 컴퓨터가 꺼집니다."
+
+msgid "suspend standby"
+msgstr "절전 대기 잠자기 서스펜드"
+
+msgid "suspend to disk"
+msgstr "최대 절전 하이버네이트 디스크 저장"
+
+msgid "sign out quit leave"
+msgstr "로그아웃 나가기 종료"
+
+msgid "reboot"
+msgstr "재부팅 리부팅 재시작"
+
+msgid "power off switch off"
+msgstr "전원 끄기 종료 셧다운"
+
+msgid "One moment…"
+msgstr "잠시만요…"
+
+msgid "Not saved?"
+msgstr "저장하지 않았나요?"
+
+msgid "and {count} more"
+msgstr "외 {count}개"
+
+msgid "The computer does not go to sleep"
+msgstr "컴퓨터가 절전 모드로 전환되지 않습니다"
+
+msgid "You are still logged in"
+msgstr "아직 로그인되어 있습니다"
+
+msgid "The computer stays on"
+msgstr "컴퓨터가 계속 켜져 있습니다"
+
+msgid "It was not allowed."
+msgstr "허용되지 않았습니다."
+
+msgid "This computer cannot do that."
+msgstr "이 컴퓨터에서는 할 수 없습니다."
+
+msgid "The part of the system that does it has not answered as it should."
+msgstr "이 작업을 처리하는 시스템 구성 요소가 제대로 응답하지 않았습니다."
+
+msgid "Log out or shut down"
+msgstr "로그아웃 또는 종료"
+
+# The settings
+
+msgid "Personal"
+msgstr "개인"
+
+msgid "Devices"
+msgstr "기기"
+
+msgid "System"
+msgstr "시스템"
+
+msgid "Personalize"
+msgstr "개인 설정"
+
+msgid "Bar"
+msgstr "작업 표시줄"
+
+msgid "Display"
+msgstr "디스플레이"
+
+msgid "Sound"
+msgstr "소리"
+
+msgid "Date and time"
+msgstr "날짜 및 시간"
+
+msgid "About"
+msgstr "정보"
+
+msgid "Desktop"
+msgstr "데스크톱"
+
+msgid "Operating system"
+msgstr "운영 체제"
+
+msgid "Kernel"
+msgstr "커널"
+
+msgid "Processor"
+msgstr "프로세서"
+
+msgid "Memory"
+msgstr "메모리"
+
+msgid "Graphics"
+msgstr "그래픽"
+
+msgid "Version"
+msgstr "버전"
+
+msgid "Edge of the screen"
+msgstr "화면 가장자리"
+
+msgid "Hide the bar"
+msgstr "작업 표시줄 숨기기"
+
+msgid "Size"
+msgstr "크기"
+
+msgid "Titles beside the windows"
+msgstr "창 옆에 제목 표시"
+
+msgid "Windows of all workspaces"
+msgstr "모든 작업 공간의 창"
+
+msgid "Join the windows of a program"
+msgstr "같은 앱의 창 묶기"
+
+msgid "Battery in percent"
+msgstr "배터리 잔량(%)"
+
+msgid "Seconds"
+msgstr "초"
+
+msgid "Date below the time"
+msgstr "시간 아래에 날짜 표시"
+
+msgid "Add a bar"
+msgstr "작업 표시줄 추가"
+
+msgid "At the bottom"
+msgstr "아래쪽"
+
+msgid "At the top"
+msgstr "위쪽"
+
+msgid "At the left"
+msgstr "왼쪽"
+
+msgid "At the right"
+msgstr "오른쪽"
+
+msgid "Never"
+msgstr "안 함"
+
+msgid "While it is not used"
+msgstr "사용하지 않을 때"
+
+msgid "While a window fills the screen"
+msgstr "창이 화면을 채울 때"
+
+msgid "Bar {number}"
+msgstr "작업 표시줄 {number}"
+
+msgid "As long as there is room"
+msgstr "공간이 있을 때"
+
+msgid "Always"
+msgstr "항상"
+
+msgid "When there is no room"
+msgstr "공간이 부족할 때"
+
+msgid "Remove this bar"
+msgstr "이 작업 표시줄 제거"
+
+msgid "Screens"
+msgstr "화면"
+
+msgid "The brightness of this screen cannot be changed from here."
+msgstr "이 화면의 밝기는 여기서 바꿀 수 없습니다."
+
+msgid "Screen {number}"
+msgstr "화면 {number}"
+
+msgid "Networks nearby"
+msgstr "주변 네트워크"
+
+msgid "Nobody looks after the networks. It needs NetworkManager."
+msgstr "네트워크를 관리하는 서비스가 없습니다. NetworkManager가 필요합니다."
+
+msgid "No network can be heard."
+msgstr "검색된 네트워크가 없습니다."
+
+msgid "Connecting"
+msgstr "연결 중"
+
+msgid "A switch at the computer keeps it off"
+msgstr "컴퓨터의 스위치로 꺼져 있습니다"
+
+msgid "Forget this network"
+msgstr "이 네트워크 저장 안 함"
+
+msgid "Used before"
+msgstr "이전에 사용함"
+
+msgid "Open: everybody can read along"
+msgstr "개방형: 누구나 내용을 엿볼 수 있습니다"
+
+msgid "Protected by WEP, which is broken"
+msgstr "취약한 WEP 보안을 사용합니다"
+
+msgid "Needs an account"
+msgstr "계정 필요"
+
+msgid "Needs a password"
+msgstr "비밀번호 필요"
+
+msgid "The password is wrong."
+msgstr "비밀번호가 틀렸습니다."
+
+msgid "The network did not let the computer in. The password may be wrong."
+msgstr "네트워크에서 컴퓨터의 연결을 거부했습니다. 비밀번호가 틀렸을 수 있습니다."
+
+msgid "The network gave the computer no address."
+msgstr "네트워크에서 컴퓨터에 주소를 할당하지 않았습니다."
+
+msgid "The network is too far away."
+msgstr "네트워크가 너무 멀리 있습니다."
+
+msgid "You are not allowed to change the network."
+msgstr "네트워크를 변경할 권한이 없습니다."
+
+msgid "This network needs more than a password."
+msgstr "이 네트워크에는 비밀번호 외에 다른 정보도 필요합니다."
+
+msgid "The network did not connect."
+msgstr "네트워크에 연결하지 못했습니다."
+
+msgid "See-through panels"
+msgstr "투명한 패널"
+
+msgid "Wallpaper"
+msgstr "배경 화면"
+
+msgid "Color of the wallpaper"
+msgstr "배경 화면 색상"
+
+msgid "Picture"
+msgstr "사진"
+
+msgid "What is behind shines through, blurred"
+msgstr "뒤에 있는 내용이 흐릿하게 비칩니다"
+
+msgid "One color"
+msgstr "단색"
+
+msgid "Own picture"
+msgstr "내 사진"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Sky by the time of day"
+msgstr "시간에 따라 바뀌는 하늘"
+
+msgid "There is no such file"
+msgstr "파일이 없습니다"
+
+msgid "Where the picture is, such as /home/me/sea.jpg"
+msgstr "사진 위치(예: /home/me/sea.jpg)"
+
+msgid "Use"
+msgstr "사용"
+
+msgid "Energy mode"
+msgstr "에너지 모드"
+
+msgid "Light of the keyboard"
+msgstr "키보드 조명"
+
+msgid "Batteries of other devices"
+msgstr "다른 기기의 배터리"
+
+msgid "Beside its sign on the bar"
+msgstr "작업 표시줄의 아이콘 옆에 표시"
+
+msgid "The energy mode cannot be chosen on this computer. It needs power-profiles-daemon."
+msgstr "이 컴퓨터에서는 에너지 모드를 선택할 수 없습니다. power-profiles-daemon이 필요합니다."
+
+msgid "Device without a name"
+msgstr "이름 없는 기기"
+
+msgid "Save energy"
+msgstr "에너지 절약"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours}시간 {minutes}분"
+
+msgid "{time} left"
+msgstr "{time} 남음"
+
+msgid "Full in {time}"
+msgstr "완충까지 {time}"
+
+msgid "Hear with"
+msgstr "출력 장치"
+
+msgid "Sensitivity"
+msgstr "감도"
+
+msgid "Programs"
+msgstr "앱"
+
+msgid "Speaker"
+msgstr "스피커"
+
+msgid "The sound does not answer. It needs PipeWire or PulseAudio."
+msgstr "사운드 시스템이 응답하지 않습니다. PipeWire 또는 PulseAudio가 필요합니다."
+
+msgid "There is nothing to play on."
+msgstr "소리를 재생할 장치가 없습니다."
+
+msgid "There is no microphone."
+msgstr "마이크가 없습니다."
+
+msgid "Listens now: {programs}"
+msgstr "마이크 사용 중: {programs}"
+
+msgid "Turn the sound on"
+msgstr "소리 켜기"
+
+msgid "Turn the sound off"
+msgstr "소리 끄기"
+
+msgid "Hours"
+msgstr "시간 형식"
+
+msgid "Time zone"
+msgstr "시간대"
+
+msgid "12 hours"
+msgstr "12시간"
+
+msgid "24 hours"
+msgstr "24시간"
+
+msgid "As in the language"
+msgstr "언어에 따름"
+
+msgid "Back to the usual"
+msgstr "기본값으로 되돌리기"
+
+msgid "Find a setting"
+msgstr "설정 검색"
+
+msgid "Nothing found"
+msgstr "검색 결과 없음"
+
+# Dates and times
+#. The long date: Monday, 28 December 2026
+
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{year}년 {month} {day}일 {weekday}"
+
+#. A day where there is little room: Mon 28
+
+msgid "{weekday} {day}"
+msgstr "{day}일 ({weekday})"
+
+#. The short date: Mon 28 Dec 2026
+
+msgid "{weekday} {day} {month} {year}"
+msgstr "{year}년 {month} {day}일 ({weekday})"
+
+#. Before noon
+
+msgid "{time} AM"
+msgstr "오전 {time}"
+
+#. After noon
+
+msgid "{time} PM"
+msgstr "오후 {time}"
+
+msgid "Monday"
+msgstr "월요일"
+
+msgid "Tuesday"
+msgstr "화요일"
+
+msgid "Wednesday"
+msgstr "수요일"
+
+msgid "Thursday"
+msgstr "목요일"
+
+msgid "Friday"
+msgstr "금요일"
+
+msgid "Saturday"
+msgstr "토요일"
+
+msgid "Sunday"
+msgstr "일요일"
+
+msgid "January"
+msgstr "1월"
+
+msgid "February"
+msgstr "2월"
+
+msgid "March"
+msgstr "3월"
+
+msgid "April"
+msgstr "4월"
+
+msgid "May"
+msgstr "5월"
+
+msgid "June"
+msgstr "6월"
+
+msgid "July"
+msgstr "7월"
+
+msgid "August"
+msgstr "8월"
+
+msgid "September"
+msgstr "9월"
+
+msgid "October"
+msgstr "10월"
+
+msgid "November"
+msgstr "11월"
+
+msgid "December"
+msgstr "12월"
+
+msgctxt "short"
+msgid "Mon"
+msgstr "월"
+
+msgctxt "short"
+msgid "Tue"
+msgstr "화"
+
+msgctxt "short"
+msgid "Wed"
+msgstr "수"
+
+msgctxt "short"
+msgid "Thu"
+msgstr "목"
+
+msgctxt "short"
+msgid "Fri"
+msgstr "금"
+
+msgctxt "short"
+msgid "Sat"
+msgstr "토"
+
+msgctxt "short"
+msgid "Sun"
+msgstr "일"
+
+msgctxt "short"
+msgid "Jan"
+msgstr "1월"
+
+msgctxt "short"
+msgid "Feb"
+msgstr "2월"
+
+msgctxt "short"
+msgid "Mar"
+msgstr "3월"
+
+msgctxt "short"
+msgid "Apr"
+msgstr "4월"
+
+msgctxt "short"
+msgid "May"
+msgstr "5월"
+
+msgctxt "short"
+msgid "Jun"
+msgstr "6월"
+
+msgctxt "short"
+msgid "Jul"
+msgstr "7월"
+
+msgctxt "short"
+msgid "Aug"
+msgstr "8월"
+
+msgctxt "short"
+msgid "Sep"
+msgstr "9월"
+
+msgctxt "short"
+msgid "Oct"
+msgstr "10월"
+
+msgctxt "short"
+msgid "Nov"
+msgstr "11월"
+
+msgctxt "short"
+msgid "Dec"
+msgstr "12월"
+
+msgid "As before"
+msgstr "이전 크기로"
+
+msgid "Maximize"
+msgstr "최대화"
+
+msgid "Minimize"
+msgstr "최소화"
+
+msgid "Accent color"
+msgstr "강조 색상"
+
+msgid "Light mode"
+msgstr "라이트 모드"
+
+msgid "Purple"
+msgstr "보라색"
+
+msgid "Blue"
+msgstr "파란색"
+
+msgid "Teal"
+msgstr "청록색"
+
+msgid "Green"
+msgstr "초록색"
+
+msgid "Orange"
+msgstr "주황색"
+
+msgid "Pink"
+msgstr "분홍색"
+
+msgid "Gray"
+msgstr "회색"
+
+msgid "Windows"
+msgstr "창"
+
+msgid "Mouse and touchpad"
+msgstr "마우스 및 터치패드"
+
+msgid "Keyboard"
+msgstr "키보드"
+
+msgid "Usual programs"
+msgstr "기본 앱"
+
+msgid "Languages of the keyboard"
+msgstr "키보드 언어"
+
+msgid "Add a language"
+msgstr "언어 추가"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock 키의 기능"
+
+msgid "How fast a held key repeats"
+msgstr "키 반복 속도"
+
+msgid "Wait before it repeats"
+msgstr "반복 전 대기 시간"
+
+msgid "Numbers at the right side are on after the login"
+msgstr "로그인 후 오른쪽 숫자 키패드 켜기"
+
+msgid "Try it here"
+msgstr "여기서 테스트"
+
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Nothing"
+msgstr "없음"
+
+msgid "Times in a second"
+msgstr "초당 횟수"
+
+msgid "Add one to choose for yourself"
+msgstr "직접 선택하려면 하나를 추가하세요"
+
+msgid "That of the system"
+msgstr "시스템 설정에 따름"
+
+msgid "Super+Space goes to the next one"
+msgstr "Super+Space로 다음 언어로 전환합니다"
+
+msgid "Further up"
+msgstr "위로 이동"
+
+msgid "Remove"
+msgstr "제거"
+
+msgid "Mouse"
+msgstr "마우스"
+
+msgid "Touchpad"
+msgstr "터치패드"
+
+msgid "Pointer"
+msgstr "포인터"
+
+msgid "Speed of the pointer"
+msgstr "포인터 속도"
+
+msgid "How far it scrolls"
+msgstr "스크롤 양"
+
+msgid "Move the page and not the view"
+msgstr "화면 대신 내용 이동"
+
+msgid "For the left hand"
+msgstr "왼손잡이용"
+
+msgid "Always as fast as the hand"
+msgstr "항상 손의 속도에 맞춤"
+
+msgid "Both buttons are the middle one"
+msgstr "두 버튼을 함께 눌러 가운데 클릭"
+
+msgid "Tap to click"
+msgstr "탭하여 클릭"
+
+msgid "Tap and drag"
+msgstr "탭하여 드래그"
+
+msgid "Rest while you type"
+msgstr "입력 중 사용 안 함"
+
+msgid "Size of the pointer"
+msgstr "포인터 크기"
+
+msgid "Look of the pointer"
+msgstr "포인터 모양"
+
+msgid "Good for games"
+msgstr "게임할 때 좋습니다"
+
+msgid "As on a phone"
+msgstr "휴대전화와 같은 방식"
+
+msgid "Changes the buttons with each other"
+msgstr "좌우 버튼의 기능을 서로 바꿉니다"
+
+msgid "When they are pressed at once"
+msgstr "두 버튼을 동시에 눌렀을 때"
+
+msgid "Two fingers are the right button"
+msgstr "두 손가락으로 오른쪽 클릭"
+
+msgid "Open programs follow after a restart"
+msgstr "열려 있는 앱에는 다시 시작한 후 적용됩니다"
+
+msgid "Icons"
+msgstr "아이콘"
+
+msgid "Web"
+msgstr "웹"
+
+msgid "Mail"
+msgstr "메일"
+
+msgid "Files and folders"
+msgstr "파일 및 폴더"
+
+msgid "Texts"
+msgstr "텍스트"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Pictures"
+msgstr "사진"
+
+msgid "Music"
+msgstr "음악"
+
+msgid "Videos"
+msgstr "동영상"
+
+msgid "Terminal"
+msgstr "터미널"
+
+msgid "Store"
+msgstr "스토어"
+
+msgid "No programs are installed that could be chosen."
+msgstr "선택할 수 있는 앱이 설치되어 있지 않습니다."
+
+msgid "Room around windows"
+msgstr "창 주변 여백"
+
+msgid "Round corners"
+msgstr "둥근 모서리"
+
+msgid "Shadows"
+msgstr "그림자"
+
+msgid "Use the window below the pointer"
+msgstr "포인터 아래의 창 활성화"
+
+msgid "Bring it to the front too"
+msgstr "맨 앞으로 가져오기"
+
+msgid "Corners of the screen"
+msgstr "화면 모서리"
+
+msgid "Where they share the screen"
+msgstr "나란히 놓인 창"
+
+msgid "Without a click"
+msgstr "클릭하지 않아도 됩니다"
+
+msgid "As many as there are after the login"
+msgstr "로그인 후 작업 공간 수"
+
+msgid "Workspace before"
+msgstr "이전 작업 공간"
+
+msgid "At the top left"
+msgstr "왼쪽 위"
+
+msgid "At the top right"
+msgstr "오른쪽 위"
+
+msgid "At the bottom left"
+msgstr "왼쪽 아래"
+
+msgid "At the bottom right"
+msgstr "오른쪽 아래"
+
+msgid "Size of the picture"
+msgstr "해상도"
+
+msgid "Pictures in a second"
+msgstr "주사율"
+
+msgid "How large everything is"
+msgstr "전체 배율"
+
+msgid "Turned"
+msgstr "화면 방향"
+
+msgid "Wait for the pictures of games"
+msgstr "게임 프레임에 맞추기"
+
+msgid "Smoother, if the screen can do it"
+msgstr "화면이 지원하면 더 부드럽게 표시됩니다"
+
+msgid "Use this screen"
+msgstr "이 화면 사용"
+
+msgid "Its place among the others"
+msgstr "다른 화면과의 배치"
+
+msgid "Can you see everything?"
+msgstr "화면이 모두 잘 보이나요?"
+
+msgid "Otherwise it goes back in {seconds} seconds"
+msgstr "응답이 없으면 {seconds}초 후 되돌아갑니다"
+
+msgid "Keep it"
+msgstr "유지"
+
+msgid "Go back"
+msgstr "되돌리기"
+
+msgid "Not at all"
+msgstr "회전 안 함"
+
+msgid "To the left"
+msgstr "왼쪽으로"
+
+msgid "Upside down"
+msgstr "거꾸로"
+
+msgid "To the right"
+msgstr "오른쪽으로"
+
+msgid "best"
+msgstr "권장"
+
+msgid "Further to the left"
+msgstr "왼쪽으로 이동"
+
+msgid "Further to the right"
+msgstr "오른쪽으로 이동"
+
+msgid "Shortcuts"
+msgstr "단축키"
+
+msgid "Your own"
+msgstr "사용자 지정"
+
+msgid "Keys for a program"
+msgstr "앱 단축키"
+
+msgid "Keys for a command"
+msgstr "명령 단축키"
+
+msgid "Workspaces and screens"
+msgstr "작업 공간 및 화면"
+
+msgid "Next window"
+msgstr "다음 창"
+
+msgid "Window before"
+msgstr "이전 창"
+
+msgid "Next window of the same program"
+msgstr "같은 앱의 다음 창"
+
+msgid "Menu of the window"
+msgstr "창 메뉴"
+
+msgid "Move with the arrows"
+msgstr "화살표 키로 이동"
+
+msgid "Change the size with the arrows"
+msgstr "화살표 키로 크기 조절"
+
+msgid "Left half"
+msgstr "왼쪽 절반"
+
+msgid "Right half"
+msgstr "오른쪽 절반"
+
+msgid "Upper half or whole screen"
+msgstr "위쪽 절반 또는 전체 화면"
+
+msgid "Lower half or smaller"
+msgstr "아래쪽 절반 또는 작게"
+
+msgid "Keep on top"
+msgstr "항상 위에 표시"
+
+msgid "Show on all workspaces"
+msgstr "모든 작업 공간에 표시"
+
+msgid "Arrange the windows by themselves"
+msgstr "창 자동 배치"
+
+msgid "Put windows into tabs"
+msgstr "창을 탭으로 묶기"
+
+msgid "Put the window aside"
+msgstr "창 잠시 치워 두기"
+
+msgid "Show what was put aside"
+msgstr "치워 둔 창 표시"
+
+msgid "Workspace to the left"
+msgstr "왼쪽 작업 공간"
+
+msgid "Workspace to the right"
+msgstr "오른쪽 작업 공간"
+
+msgid "Take the window to the left workspace"
+msgstr "창을 왼쪽 작업 공간으로 이동"
+
+msgid "Take the window to the right workspace"
+msgstr "창을 오른쪽 작업 공간으로 이동"
+
+msgid "New workspace"
+msgstr "새 작업 공간"
+
+msgid "Remove the workspace"
+msgstr "작업 공간 제거"
+
+msgid "Next screen"
+msgstr "다음 화면"
+
+msgid "Take the window to the next screen"
+msgstr "창을 다음 화면으로 이동"
+
+msgid "Next language of the keyboard"
+msgstr "다음 키보드 언어"
+
+msgid "Picture of the screen"
+msgstr "스크린샷"
+
+msgid "{keys} did something else before: {name}"
+msgstr "{keys} 단축키는 이전에 다른 기능에 쓰였습니다: {name}"
+
+msgid "Take the keys away"
+msgstr "단축키 제거"
+
+msgid "Press the keys"
+msgstr "키를 누르세요"
+
+msgid "Choose other keys"
+msgstr "다른 단축키 선택"
+
+msgid "Choose keys"
+msgstr "단축키 선택"
+
+msgid "Programs at the login"
+msgstr "로그인 시 실행할 앱"
+
+msgid "Add a program"
+msgstr "앱 추가"
+
+msgid "Comes with the system"
+msgstr "시스템 기본 제공"
+
+msgid "Autostart"
+msgstr "자동 시작"
+
+msgid "Easier to use"
+msgstr "접근성"
+
+msgid "More contrast"
+msgstr "고대비"
+
+msgid "Nothing moves by itself"
+msgstr "움직임 없애기"
+
+msgid "Wait before a held key repeats"
+msgstr "누른 키가 반복되기 전 대기 시간"
+
+msgid "Lines and letters are easier to see"
+msgstr "선과 글자가 더 잘 보입니다"
+
+msgid "Menus and windows open at once"
+msgstr "메뉴와 창이 바로 열립니다"
+
+msgid "Longer if your hands need more time"
+msgstr "손 움직임에 시간이 더 필요하면 길게 설정하세요"
+
+msgid "Language and region"
+msgstr "언어 및 지역"
+
+msgid "Language"
+msgstr "언어"
+
+msgid "Region"
+msgstr "지역"
+
+msgid "Dates, numbers and money as in"
+msgstr "날짜, 숫자, 통화 형식"
+
+msgid "As the language"
+msgstr "언어와 동일"
+
+msgid "This counts from the next login on. Languages that are missing here have to be installed first."
+msgstr "다음 로그인부터 적용됩니다. 여기에 없는 언어는 먼저 설치해야 합니다."
+
+msgid "Storage"
+msgstr "저장 공간"
+
+msgid "Disks"
+msgstr "디스크"
+
+msgid "Free space"
+msgstr "남은 공간"
+
+msgid "The largest folders of yours"
+msgstr "가장 큰 내 폴더"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "Still counting …"
+msgstr "계산 중…"
+
+msgid "Home folder"
+msgstr "홈 폴더"
+
+msgid "{free} of {size} free"
+msgstr "{size} 중 {free} 남음"
+
+msgid "Fill the screen or not"
+msgstr "창 최대화/이전 크기로"
+
+msgid "Whole screen without bars"
+msgstr "작업 표시줄 없는 전체 화면"
+
+msgid "Put the window away"
+msgstr "창 최소화"
+
+msgid "Show a part of the screen larger"
+msgstr "화면 일부 확대"
+
+msgid "Less large"
+msgstr "축소"
+
+msgid "No service looks after Bluetooth. It needs BlueZ."
+msgstr "Bluetooth를 관리하는 서비스가 없습니다. BlueZ가 필요합니다."
+
+msgid "This computer has no Bluetooth."
+msgstr "이 컴퓨터에는 Bluetooth가 없습니다."
+
+msgid "Your devices"
+msgstr "내 기기"
+
+msgid "Devices nearby"
+msgstr "주변 기기"
+
+msgid "Search for devices"
+msgstr "기기 검색"
+
+msgid "Stop searching"
+msgstr "검색 중지"
+
+msgid "Headphones"
+msgstr "헤드폰"
+
+msgid "Put the device into the mode in which it can be found."
+msgstr "기기를 검색 가능 모드로 전환하세요."
+
+msgid "Forget this device"
+msgstr "이 기기 등록 해제"
+
+msgid "Does the device show the number {number}?"
+msgstr "기기에 숫자 {number}이(가) 표시되나요?"
+
+msgid "Type {number} on the device, and then Enter."
+msgstr "기기에서 {number}을(를) 입력한 다음 Enter를 누르세요."
+
+msgid "Type the code of the device"
+msgstr "기기의 코드 입력"
+
+msgid "It is often 0000 or 1234."
+msgstr "보통 0000 또는 1234입니다."
+
+msgid "Yes"
+msgstr "예"
+
+msgid "No"
+msgstr "아니요"
+
+msgid "The device did not agree."
+msgstr "기기에서 연결을 승인하지 않았습니다."
+
+msgid "The device does not answer. It may be off or too far away."
+msgstr "기기가 응답하지 않습니다. 꺼져 있거나 너무 멀리 있을 수 있습니다."
+
+msgid "A switch or the airplane mode keeps Bluetooth off."
+msgstr "스위치 또는 비행기 모드로 Bluetooth가 꺼져 있습니다."
+
+msgid "Bluetooth did not do it."
+msgstr "Bluetooth 작업을 완료하지 못했습니다."
+
+msgid "Connected, battery {level}"
+msgstr "연결됨, 배터리 {level}"
+
+msgid "Each window keeps its own language"
+msgstr "창마다 언어를 따로 유지"
+
+msgid "The middle button writes what is marked"
+msgstr "가운데 버튼으로 선택한 텍스트 붙여넣기"
+
+msgid "Hide it while you type"
+msgstr "입력 중 숨기기"
+
+msgid "Open windows where they were the last time"
+msgstr "창을 마지막 위치에서 열기"
+
+msgid "Games show each picture at once"
+msgstr "게임 화면 즉시 표시"
+
+msgid "Faster, but the picture can tear"
+msgstr "더 빠르지만 화면이 찢어져 보일 수 있습니다"
+
+msgid "Press Shift, Ctrl and Alt one after the other"
+msgstr "Shift, Ctrl, Alt를 차례로 누르기"
+
+msgid "Keys count only when they are held"
+msgstr "길게 누른 키만 인식"
+
+msgid "Do not count a key twice"
+msgstr "중복 키 입력 무시"
+
+msgid "Move the pointer with the numbers"
+msgstr "숫자 키로 포인터 이동"
+
+msgid "Read the screen aloud"
+msgstr "화면 내용 읽어 주기"
+
+msgid "Super + Ctrl + Enter does it anywhere. It needs the program Orca"
+msgstr "Super + Ctrl + Enter로 언제든지 켜고 끕니다. Orca 프로그램이 필요합니다"
+
+msgid "screen reader orca speech blind voice narrator"
+msgstr "스크린 리더 orca 음성 시각 장애 목소리 읽어주기 내레이터"
+
+msgid "Magnifier"
+msgstr "돋보기"
+
+msgid "zoom larger screen lens"
+msgstr "확대 줌 크게 화면 돋보기 렌즈"
+
+msgid "How much larger with each press"
+msgstr "한 번 누를 때 확대되는 정도"
+
+msgid "Super and = or -. Shortcuts has other keys"
+msgstr "Super와 = 또는 - 키를 누릅니다. 단축키에서 바꿀 수 있습니다"
+
+msgid "Only around the pointer"
+msgstr "포인터 주변만"
+
+msgid "How wide that part is. 0 is the whole screen"
+msgstr "확대할 영역의 너비입니다. 0이면 전체 화면입니다"
+
+msgid "Soft edges in the larger picture"
+msgstr "확대 화면의 가장자리를 부드럽게"
+
+msgid "Without it each point is a square"
+msgstr "끄면 점이 사각형으로 보입니다"
+
+msgid "The screen is not read aloud"
+msgstr "화면 내용을 읽어 줄 수 없습니다"
+
+msgid "The program Orca is missing, or it does not start."
+msgstr "Orca 프로그램이 없거나 시작되지 않습니다."
+
+msgid "Menu"
+msgstr "메뉴"
+
+msgid "Click when the pointer rests"
+msgstr "포인터가 멈추면 클릭"
+
+msgid "Seeing"
+msgstr "시각"
+
+msgid "Keyboard and mouse"
+msgstr "키보드 및 마우스"
+
+msgid "A tap counts for the next key"
+msgstr "한 번 누르면 다음 키에 적용됩니다"
+
+msgid "Against keys that are touched by mistake"
+msgstr "실수로 누른 키를 무시합니다"
+
+msgid "For hands that tremble"
+msgstr "손 떨림이 있을 때 유용합니다"
+
+msgid "Those at the right side of the keyboard"
+msgstr "키보드 오른쪽의 숫자 키입니다"
+
+msgid "0 is never"
+msgstr "0은 안 함입니다"
+
+msgid "Warmer light for the night"
+msgstr "밤에는 더 따뜻한 화면"
+
+msgid "How warm"
+msgstr "색온도"
+
+msgid "At night"
+msgstr "밤에"
+
+msgid "From"
+msgstr "시작"
+
+msgid "Until"
+msgstr "종료"
+
+msgid "Less is warmer. Some screens cannot do this"
+msgstr "값이 낮을수록 따뜻합니다. 일부 화면에서는 지원되지 않습니다"
+
+msgid "Search apps, files and settings"
+msgstr "앱, 파일, 설정 검색"
+
+msgid "Favorites"
+msgstr "즐겨찾기"
+
+msgid "All apps"
+msgstr "모든 앱"
+
+msgid "Last used"
+msgstr "최근 사용"
+
+msgid "Games"
+msgstr "게임"
+
+msgid "Programming"
+msgstr "프로그래밍"
+
+msgid "Office"
+msgstr "사무"
+
+msgid "Design"
+msgstr "디자인"
+
+msgid "Media"
+msgstr "미디어"
+
+msgid "Internet"
+msgstr "인터넷"
+
+msgid "Learning"
+msgstr "교육"
+
+msgid "Tools"
+msgstr "도구"
+
+msgid "Others"
+msgstr "기타"
+
+msgid "Places"
+msgstr "위치"
+
+msgid "Recent files"
+msgstr "최근 파일"
+
+msgid "Nothing here yet"
+msgstr "아직 항목이 없습니다"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Add to the favorites"
+msgstr "즐겨찾기에 추가"
+
+msgid "Remove from the favorites"
+msgstr "즐겨찾기에서 제거"
+
+msgid "night light theme colors black"
+msgstr "야간 조명 다크 테마 색상 검정 어두운"
+
+msgid "Blur behind panels"
+msgstr "패널 뒤 흐리게"
+
+msgid "transparent glass see through"
+msgstr "투명 유리 반투명"
+
+msgid "background picture desktop image"
+msgstr "배경 사진 바탕화면 이미지 월페이퍼"
+
+msgid "icon theme symbols"
+msgstr "아이콘 테마 기호"
+
+msgid "Place and size of the bar"
+msgstr "작업 표시줄의 위치와 크기"
+
+msgid "taskbar dock panel edge hide position"
+msgstr "작업표시줄 독 패널 가장자리 숨기기 위치"
+
+msgid "Programs on the bar"
+msgstr "작업 표시줄의 앱"
+
+msgid "pinned taskbar dock apps"
+msgstr "고정 작업표시줄 독 앱"
+
+msgid "Titles of windows on the bar"
+msgstr "작업 표시줄의 창 제목"
+
+msgid "names labels taskbar"
+msgstr "이름 레이블 작업표시줄 제목"
+
+msgid "Windows of all workspaces on the bar"
+msgstr "작업 표시줄에 모든 작업 공간의 창 표시"
+
+msgid "virtual desktops taskbar"
+msgstr "가상 데스크톱 작업표시줄"
+
+msgid "Windows of a program as one button"
+msgstr "같은 앱의 창을 버튼 하나로 표시"
+
+msgid "group combine taskbar"
+msgstr "그룹 묶기 합치기 작업표시줄"
+
+msgid "Seconds of the clock"
+msgstr "시계에 초 표시"
+
+msgid "time bar"
+msgstr "시간 시계 초 작업표시줄"
+
+msgid "Date on the bar"
+msgstr "작업 표시줄에 날짜 표시"
+
+msgid "day calendar clock"
+msgstr "요일 달력 시계 날짜"
+
+msgid "charge number bar"
+msgstr "충전 잔량 숫자 퍼센트 작업표시줄"
+
+msgid "Favorites of the start menu"
+msgstr "시작 메뉴 즐겨찾기"
+
+msgid "pinned apps launcher"
+msgstr "고정 앱 실행기"
+
+msgid "12 or 24 hours"
+msgstr "12시간제 또는 24시간제"
+
+msgid "clock format am pm"
+msgstr "시계 형식 오전 오후"
+
+msgid "screen light darker brighter"
+msgstr "화면 밝게 어둡게 밝기"
+
+msgid "loud quiet mute audio"
+msgstr "소리 크게 작게 음소거 오디오"
+
+msgid "Speakers and headphones"
+msgstr "스피커 및 헤드폰"
+
+msgid "output audio device"
+msgstr "출력 오디오 장치"
+
+msgid "input audio recording mute"
+msgstr "입력 오디오 녹음 음소거"
+
+msgid "wireless wlan internet connection password"
+msgstr "무선 와이파이 인터넷 연결 비밀번호"
+
+msgid "tunnel private network"
+msgstr "터널 사설 네트워크 가상 사설망"
+
+msgid "battery saver performance fast power plan"
+msgstr "배터리 절약 성능 고성능 전원 관리"
+
+msgid "About this computer"
+msgstr "이 컴퓨터 정보"
+
+msgid "version system memory processor information"
+msgstr "버전 시스템 메모리 프로세서 정보 사양"
+
+msgid "Your password is needed"
+msgstr "비밀번호가 필요합니다"
+
+msgid "The password of {name} is needed"
+msgstr "{name}의 비밀번호가 필요합니다"
+
+msgid "Asked by {program}"
+msgstr "요청한 앱: {program}"
+
+msgid "That was not right. Try again."
+msgstr "올바르지 않습니다. 다시 시도하세요."
+
+msgid "This computer cannot check a password: polkit is not complete."
+msgstr "이 컴퓨터에서는 비밀번호를 확인할 수 없습니다. polkit이 완전히 설치되지 않았습니다."
+
+msgid "Allow"
+msgstr "허용"
+
+msgid "Try again"
+msgstr "다시 시도"
+
+msgid "Time from the internet"
+msgstr "인터넷에서 시간 가져오기"
+
+msgid "Set the time"
+msgstr "시간 설정"
+
+msgid "Set"
+msgstr "설정"
+
+msgid "Nothing was changed, as it was not allowed."
+msgstr "허용되지 않아 아무것도 변경하지 않았습니다."
+
+msgid "This computer has no program that asks for it"
+msgstr "이 컴퓨터에는 권한을 요청하는 프로그램이 없습니다"
+
+msgid "The clock is right"
+msgstr "시계가 정확합니다"
+
+msgid "Nobody has answered yet"
+msgstr "아직 응답이 없습니다"
+
+msgid "Year, month, day, hours and minutes"
+msgstr "년, 월, 일, 시, 분"
+
+msgid "People"
+msgstr "사용자"
+
+msgid "Other people"
+msgstr "다른 사용자"
+
+msgid "Add a person"
+msgstr "사용자 추가"
+
+msgid "Administrator"
+msgstr "관리자"
+
+msgid "User account"
+msgstr "사용자 계정"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Not an administrator"
+msgstr "관리자 아님"
+
+msgid "May change the computer for everybody"
+msgstr "모든 사용자에게 적용되는 설정을 변경할 수 있습니다"
+
+msgid "Remove {name}?"
+msgstr "{name} 계정을 제거할까요?"
+
+msgid "Files that are removed cannot be brought back"
+msgstr "삭제한 파일은 복구할 수 없습니다"
+
+msgid "Remove the files, too"
+msgstr "파일도 함께 삭제"
+
+msgid "Keep the files"
+msgstr "파일 유지"
+
+msgid "Change"
+msgstr "변경"
+
+msgid "New password"
+msgstr "새 비밀번호"
+
+msgid "Once more"
+msgstr "한 번 더 입력"
+
+msgid "Both are not the same"
+msgstr "두 비밀번호가 서로 다릅니다"
+
+msgid "Name for the login"
+msgstr "로그인 이름"
+
+msgid "Small letters from a to z, and numbers"
+msgstr "영문 소문자 a~z와 숫자"
+
+msgid "Add"
+msgstr "추가"
+
+msgid "The accounts cannot be changed here. It needs the accounts service, accountsservice."
+msgstr "여기서 계정을 변경할 수 없습니다. 계정 서비스 accountsservice가 필요합니다."
+
+msgid "Printers"
+msgstr "프린터"
+
+msgid "Printer"
+msgstr "프린터"
+
+msgid "Print on"
+msgstr "인쇄할 프린터"
+
+msgid "Add a printer"
+msgstr "프린터 추가"
+
+msgid "Waiting to be printed"
+msgstr "인쇄 대기 중"
+
+msgid "There is nothing to print with. It needs CUPS, and its service has to run."
+msgstr "인쇄 시스템이 없습니다. CUPS가 필요하며 해당 서비스가 실행 중이어야 합니다."
+
+msgid "There is no printer. Those in the network come by themselves when they are on."
+msgstr "프린터가 없습니다. 네트워크에 있는 프린터는 켜져 있으면 자동으로 나타납니다."
+
+msgid "Do not print it"
+msgstr "인쇄 취소"
+
+msgid "If a program does not ask"
+msgstr "앱에서 따로 묻지 않을 때"
+
+msgid "Ready"
+msgstr "준비됨"
+
+msgid "Prints now"
+msgstr "인쇄 중"
+
+msgid "Stopped"
+msgstr "중지됨"
+
+msgid "Go on"
+msgstr "계속"
+
+msgid "Address"
+msgstr "주소"
+
+msgid "Its name or number in the network, such as 192.168.1.9"
+msgstr "네트워크상의 이름 또는 번호(예: 192.168.1.9)"
+
+msgid "Nothing answers at {address}. The printer may be off, or the address wrong."
+msgstr "{address}에서 응답이 없습니다. 프린터가 꺼져 있거나 주소가 틀렸을 수 있습니다."
+
+msgid "Privacy and security"
+msgstr "개인 정보 보호 및 보안"
+
+msgid "Security"
+msgstr "보안"
+
+msgid "Firewall"
+msgstr "방화벽"
+
+msgid "Last files"
+msgstr "최근 파일"
+
+msgid "Last programs"
+msgstr "최근 앱"
+
+msgid "What the computer remembers"
+msgstr "컴퓨터에 남는 기록"
+
+msgid "Those that programs have opened"
+msgstr "앱에서 연 파일입니다"
+
+msgid "Those from the start menu"
+msgstr "시작 메뉴에서 연 앱입니다"
+
+msgid "There is nothing"
+msgstr "기록 없음"
+
+msgid "Forget them"
+msgstr "기록 지우기"
+
+msgid "There is no firewall. Install firewalld or ufw to have one."
+msgstr "방화벽이 없습니다. 사용하려면 firewalld 또는 ufw를 설치하세요."
+
+msgid "Its service has to be started and ended by hand here"
+msgstr "이 컴퓨터에서는 방화벽 서비스를 직접 시작하고 종료해야 합니다"
+
+msgid "Others in the network only reach what is allowed"
+msgstr "네트워크의 다른 기기는 허용된 항목에만 접근할 수 있습니다"
+
+msgid "Others in the network can reach every open program"
+msgstr "네트워크의 다른 기기가 열려 있는 모든 프로그램에 접근할 수 있습니다"
+
+msgid "Others go online through this computer"
+msgstr "다른 기기가 이 컴퓨터를 통해 인터넷에 연결되어 있습니다"
+
+msgid "Starting"
+msgstr "시작하는 중"
+
+msgid "Lets others go online through this computer. Its own Wi-Fi may end meanwhile."
+msgstr "다른 기기가 이 컴퓨터를 통해 인터넷에 연결할 수 있습니다. 그동안 이 컴퓨터의 Wi-Fi 연결이 끊어질 수 있습니다."
+
+msgid "At least 8 signs. Others need it to join."
+msgstr "8자 이상이어야 합니다. 다른 기기가 연결할 때 필요합니다."
+
+msgid "Start"
+msgstr "시작"
+
+msgid "Others cannot go online through this computer. It may need dnsmasq."
+msgstr "다른 기기가 이 컴퓨터를 통해 인터넷에 연결할 수 없습니다. dnsmasq가 필요할 수 있습니다."
+
+msgid "The hotspot did not start."
+msgstr "핫스팟이 시작되지 않았습니다."
+
+msgid "Show a code"
+msgstr "QR 코드 표시"
+
+msgid "Hide the code"
+msgstr "QR 코드 숨기기"
+
+msgid "Wi-Fi code"
+msgstr "Wi-Fi QR 코드"
+
+msgid "Point the camera of a phone at it to join. Whoever sees it knows the password."
+msgstr "휴대전화 카메라로 비추면 연결됩니다. 이 코드를 본 사람은 비밀번호를 알 수 있습니다."
+
+msgid "You are not allowed to see the password."
+msgstr "비밀번호를 볼 권한이 없습니다."
+
+msgid "The system does not keep a password for it."
+msgstr "시스템에 저장된 비밀번호가 없습니다."
+
+msgid "Programs in the start menu"
+msgstr "시작 메뉴의 앱"
+
+msgid "hide rename edit command launcher"
+msgstr "숨기기 이름변경 편집 명령 실행기"
+
+msgid "Hide in the start menu"
+msgstr "시작 메뉴에서 숨기기"
+
+msgid "Show it in the start menu"
+msgstr "시작 메뉴에 표시"
+
+msgid "Command"
+msgstr "명령"
+
+msgid "Hidden"
+msgstr "숨김"
+
+msgid "As it was"
+msgstr "원래대로"
+
+msgid "Look for a program"
+msgstr "앱 검색"
+
+msgid "No program is called like that."
+msgstr "이름이 일치하는 앱이 없습니다."
+
+msgid "Nothing can start with this command."
+msgstr "이 명령으로 실행할 수 있는 것이 없습니다."
+
+msgid "Kinds of files"
+msgstr "파일 형식"
+
+msgid "Look for one, such as png"
+msgstr "형식 검색(예: png)"
+
+msgid "No program opens such files."
+msgstr "이 형식의 파일을 여는 앱이 없습니다."
+
+msgid "animations motion effects"
+msgstr "애니메이션 움직임 효과"
+
+msgid "sticky keys"
+msgstr "고정키 고정 키"
+
+msgid "virtual desktops"
+msgstr "가상 데스크톱"
+
+msgid "resolution refresh rate scale zoom rotate"
+msgstr "해상도 주사율 배율 확대 회전"
+
+msgid "blue light filter"
+msgstr "블루라이트 필터 청색광"
+
+msgid "scroll direction"
+msgstr "스크롤 방향"
+
+msgid "layout input typing"
+msgstr "자판 배열 입력 타자 한글"
+
+msgid "hotkeys"
+msgstr "단축키 핫키"
+
+msgid "autostart"
+msgstr "자동시작 시작프로그램"
+
+msgid "default apps"
+msgstr "기본앱 연결 프로그램"
+
+msgid "free space full"
+msgstr "남은 공간 용량 가득 부족"
+
+msgid "open with file types"
+msgstr "파일 열기 연결 프로그램 확장자"
+
+msgid "share internet tethering"
+msgstr "인터넷 공유 테더링"
+
+msgid "print paper"
+msgstr "인쇄 프린트 종이 용지"
+
+msgid "name password login"
+msgstr "이름 비밀번호 로그인"
+
+msgid "new user account"
+msgstr "새 사용자 계정 추가"
+
+msgid "security network protection"
+msgstr "보안 네트워크 보호"
+
+msgid "history recent files clear"
+msgstr "기록 최근 파일 삭제 지우기"
+
+msgid "Send"
+msgstr "보내기"
+
+msgid "Reply"
+msgstr "답장"
+
+msgid "Write an answer"
+msgstr "답장 입력"
+
+msgid "silent focus messages quiet hours"
+msgstr "무음 집중 메시지 조용한 시간"
+
+msgid "Where they pop up"
+msgstr "표시 위치"
+
+msgid "messages popups banners"
+msgstr "메시지 팝업 배너"
+
+msgid "How long they stay"
+msgstr "표시 시간"
+
+msgid "Also over a window that fills the screen"
+msgstr "화면을 채운 창 위에도 표시"
+
+msgid "Programs with notifications"
+msgstr "알림을 보내는 앱"
+
+msgid "Every day between two hours"
+msgstr "매일 정해진 시간 동안"
+
+msgid "Below, where lines end"
+msgstr "오른쪽 아래"
+
+msgid "As all others"
+msgstr "다른 앱과 동일"
+
+msgid "Without popping up"
+msgstr "팝업 없이"
+
+msgid "Another program shows the notifications now. When it ends, Plumora does."
+msgstr "지금은 다른 프로그램이 알림을 표시하고 있습니다. 그 프로그램이 종료되면 Plumora가 표시합니다."
+
+msgid "Only urgent ones pop up. The others are kept"
+msgstr "긴급한 알림만 팝업으로 표시됩니다. 나머지는 보관됩니다"
+
+msgid "Urgent ones stay until you close them"
+msgstr "긴급한 알림은 닫을 때까지 표시됩니다"
+
+msgid "A program"
+msgstr "앱"
+
+msgid " s"
+msgstr " 초"
+
+msgid "What you have copied"
+msgstr "복사한 항목"
+
+msgid "How many copied things are kept"
+msgstr "보관할 복사 항목 수"
+
+msgid "Never written to the disk, and without passwords"
+msgstr "디스크에 기록하지 않으며 비밀번호는 제외됩니다"
+
+msgid "clipboard history paste"
+msgstr "클립보드 기록 붙여넣기"
+
+msgid "Run a command"
+msgstr "명령 실행"
+
+msgid "Type a command"
+msgstr "명령 입력"
+
+msgid "Enter runs it, and Tab runs it in a terminal"
+msgstr "Enter로 실행하고, Tab으로 터미널에서 실행합니다"
+
+msgid "Search what you have copied"
+msgstr "복사한 항목 검색"
+
+msgid "Enter takes it again, to paste it. Delete forgets it"
+msgstr "Enter를 누르면 다시 복사되어 붙여넣을 수 있습니다. Delete를 누르면 삭제됩니다"
+
+msgid "Nothing is copied yet"
+msgstr "아직 복사한 항목이 없습니다"
+
+msgid "There is no such command"
+msgstr "없는 명령입니다"
+
+msgid "{} letters"
+msgstr "{}자"
+
+msgid "A password"
+msgstr "비밀번호"
+
+msgid "It is not kept, so that nobody finds it here"
+msgstr "다른 사람이 여기서 볼 수 없도록 보관하지 않습니다"
+
+msgid "Timer: {long}"
+msgstr "타이머: {long}"
+
+msgid "Time is up"
+msgstr "시간이 다 됐습니다"
+
+msgid "Begins now"
+msgstr "지금 시작합니다"
+
+msgid "Ends at {time}. Choose it to stop it"
+msgstr "{time}에 끝납니다. 선택하면 중지합니다"
+
+msgid "{hours} h"
+msgstr "{hours}시간"
+
+msgid "{seconds} s"
+msgstr "{seconds}초"
+
+msgid "Emoji"
+msgstr "이모지"
+
+msgid "Search emoji"
+msgstr "이모지 검색"
+
+msgid "Enter copies it, to paste it"
+msgstr "Enter를 누르면 복사되어 붙여넣을 수 있습니다"
+
+msgid "The whole screen, without bars"
+msgstr "작업 표시줄 없는 전체 화면"
+
+msgid "Only the title"
+msgstr "제목만"
+
+msgid "Leave it where I put it"
+msgstr "놓아둔 자리에 유지"
+
+msgid "Part of the screen"
+msgstr "화면 일부"
+
+msgid "To another workspace"
+msgstr "다른 작업 공간으로"
+
+msgid "To another screen"
+msgstr "다른 화면으로"
+
+msgid "Upper half"
+msgstr "위쪽 절반"
+
+msgid "Lower half"
+msgstr "아래쪽 절반"
+
+msgid "Quarter at the top left"
+msgstr "왼쪽 위 1/4"
+
+msgid "Quarter at the top right"
+msgstr "오른쪽 위 1/4"
+
+msgid "Quarter at the bottom left"
+msgstr "왼쪽 아래 1/4"
+
+msgid "Quarter at the bottom right"
+msgstr "오른쪽 아래 1/4"
+
+msgid "Window without a name"
+msgstr "이름 없는 창"
+
+msgid "No windows here"
+msgstr "여기에는 창이 없습니다"
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab 표시 방식"
+
+msgid "Pictures of the windows"
+msgstr "창 미리 보기"
+
+msgid "Names"
+msgstr "이름"
+
+msgid "Overview"
+msgstr "개요"
+
+msgid "Sets of programs"
+msgstr "앱 모음"
+
+msgid "group of apps open together session"
+msgstr "앱 그룹 함께 열기 세션 묶음"
+
+msgid "Forget this set"
+msgstr "이 모음 삭제"
+
+msgid "Keep these programs as a set"
+msgstr "이 앱들을 모음으로 저장"
+
+msgid "Name of the set, then Enter"
+msgstr "모음 이름을 입력하고 Enter를 누르세요"
+
+msgid "Open what belongs together, press Super+Tab and keep it as a set."
+msgstr "함께 쓰는 앱을 열고 Super+Tab을 눌러 모음으로 저장하세요."
+
+msgid "This computer cannot check a password now."
+msgstr "지금은 이 컴퓨터에서 비밀번호를 확인할 수 없습니다."
+
+msgid "Press a key to go on."
+msgstr "계속하려면 아무 키나 누르세요."
+
+msgid "Caps Lock is on."
+msgstr "Caps Lock이 켜져 있습니다."
+
+msgid "1 new notification"
+msgstr "새 알림 1개"
+
+msgid "{count} new notifications"
+msgstr "새 알림 {count}개"
+
+msgid "Everything stays open, and nobody sees it without your password."
+msgstr "모든 항목이 열린 채로 유지되며, 비밀번호 없이는 아무도 볼 수 없습니다."
+
+msgid "lock screen away"
+msgstr "화면 잠금 잠금화면 자리비움"
+
+msgid "The screens are not locked"
+msgstr "화면이 잠기지 않았습니다"
+
+msgid "Lock the screens after"
+msgstr "화면 잠금까지의 시간"
+
+msgid "lock screen password away minutes"
+msgstr "화면 잠금 비밀번호 자리비움 분"
+
+msgid "Without a password for"
+msgstr "비밀번호 없이 해제 가능한 시간"
+
+msgid "lock screen seconds"
+msgstr "화면 잠금 초 잠금화면"
+
+msgid "Lock the screens before the computer sleeps"
+msgstr "절전 모드 전에 화면 잠그기"
+
+msgid "lock screen password"
+msgstr "화면 잠금 비밀번호 잠금화면"
+
+msgid "New notifications on locked screens"
+msgstr "잠금 화면의 새 알림"
+
+msgid "lock screen messages"
+msgstr "잠금화면 메시지 알림"
+
+msgid "Screens off after"
+msgstr "화면 끄기까지의 시간"
+
+msgid "display blank energy minutes"
+msgstr "디스플레이 화면 꺼짐 에너지 분"
+
+msgid "Lock the screens"
+msgstr "화면 잠금"
+
+msgid "min"
+msgstr "분"
+
+msgid "When nobody uses the computer. 0 is never"
+msgstr "컴퓨터를 사용하지 않을 때의 시간입니다. 0은 안 함입니다"
+
+msgid "Locked screens"
+msgstr "잠금 화면"
+
+msgid "A key is enough so long"
+msgstr "이 시간 동안은 아무 키나 누르면 풀립니다"
+
+msgid "With their text"
+msgstr "내용 표시"
+
+msgid "How many"
+msgstr "개수만 표시"
+
+msgid "None"
+msgstr "표시 안 함"
+
+msgid "Picture of the account"
+msgstr "계정 사진"
+
+msgid "photo face avatar"
+msgstr "사진 얼굴 아바타 프로필"
+
+msgid "This file is no picture."
+msgstr "사진 파일이 아닙니다."
+
+msgid "Fingerprints"
+msgstr "지문"
+
+msgid "finger touch reader login"
+msgstr "손가락 지문 터치 인식기 로그인"
+
+msgid "usb fido passkey yubikey token unlock"
+msgstr "usb fido 패스키 passkey yubikey 토큰 잠금해제"
+
+msgid "Right index finger"
+msgstr "오른손 검지"
+
+msgid "Left index finger"
+msgstr "왼손 검지"
+
+msgid "Right thumb"
+msgstr "오른손 엄지"
+
+msgid "Left thumb"
+msgstr "왼손 엄지"
+
+msgid "Right middle finger"
+msgstr "오른손 중지"
+
+msgid "Left middle finger"
+msgstr "왼손 중지"
+
+msgid "Right ring finger"
+msgstr "오른손 약지"
+
+msgid "Left ring finger"
+msgstr "왼손 약지"
+
+msgid "Right little finger"
+msgstr "오른손 새끼손가락"
+
+msgid "Left little finger"
+msgstr "왼손 새끼손가락"
+
+msgid "That was too short. Once more."
+msgstr "너무 짧았습니다. 한 번 더 하세요."
+
+msgid "Lay the finger in the middle, once more."
+msgstr "손가락을 가운데에 맞춰 한 번 더 대세요."
+
+msgid "Lift the finger, and once more."
+msgstr "손가락을 뗐다가 한 번 더 대세요."
+
+msgid "That was not clear. Once more."
+msgstr "잘 인식되지 않았습니다. 한 번 더 하세요."
+
+msgid "The reader knows this finger already."
+msgstr "이미 등록된 손가락입니다."
+
+msgid "The reader has no room for another finger."
+msgstr "인식기에 손가락을 더 등록할 공간이 없습니다."
+
+msgid "The reader is no longer there."
+msgstr "지문 인식기 연결이 끊어졌습니다."
+
+msgid "The reader could not learn the finger."
+msgstr "손가락을 등록하지 못했습니다."
+
+msgid "They also open the locked screens and the login, where the system is set up for that."
+msgstr "시스템에 설정되어 있으면 화면 잠금 해제와 로그인에도 사용됩니다."
+
+msgid "Add a finger"
+msgstr "지문 추가"
+
+msgid "Draw the finger over the reader, again and again"
+msgstr "인식기 위로 손가락을 반복해서 쓸어내리세요"
+
+msgid "Lay the finger on the reader and lift it, again and again"
+msgstr "인식기에 손가락을 댔다 떼기를 반복하세요"
+
+msgid "{note} ({seen} of {times})"
+msgstr "{note} ({seen}/{times})"
+
+msgid "Or use your fingerprint."
+msgstr "또는 지문을 사용하세요."
+
+msgid "That was not the right finger. Try again."
+msgstr "지문이 일치하지 않습니다. 다시 시도하세요."
+
+msgid "Too many wrong fingers. Only the password is left."
+msgstr "지문이 여러 번 일치하지 않았습니다. 비밀번호로만 잠금을 풀 수 있습니다."
+
+msgid "Sleep after"
+msgstr "절전 모드까지의 시간"
+
+msgid "Sleep on battery after"
+msgstr "배터리 사용 시 절전 모드까지의 시간"
+
+msgid "Hibernate when the battery is nearly empty"
+msgstr "배터리가 거의 없으면 최대 절전 모드로 전환"
+
+msgid "Sleep when the lid is closed"
+msgstr "덮개를 닫으면 절전 모드로 전환"
+
+msgid "Power button"
+msgstr "전원 버튼"
+
+msgid "While it is plugged in"
+msgstr "전원에 연결되어 있을 때"
+
+msgid "What is open goes to the disk while the computer sleeps"
+msgstr "절전 모드에서 열린 내용을 디스크에 저장합니다"
+
+msgid "Ask what to do"
+msgstr "동작 물어보기"
+
+msgid "suspend idle energy minutes"
+msgstr "절전 대기 유휴 에너지 분"
+
+msgid "laptop suspend close"
+msgstr "노트북 덮개 절전 닫기"
+
+msgid "shut down key off"
+msgstr "종료 시스템종료 전원 버튼 끄기"
+
+msgid "suspend disk low charge"
+msgstr "절전 디스크 배터리 부족 최대절전"
+
+msgid "The microphones are off"
+msgstr "마이크가 꺼져 있습니다"
+
+msgid "Microphones off or on"
+msgstr "마이크 끄기/켜기"
+
+msgid "Hold it to talk"
+msgstr "누르고 있는 동안 말하기"
+
+# The files on the desktop
+
+msgid "Open the folder of the desktop"
+msgstr "바탕 화면 폴더 열기"
+
+msgid "New folder"
+msgstr "새 폴더"
+
+msgid "Sort by"
+msgstr "정렬 기준"
+
+msgid "Kind"
+msgstr "종류"
+
+msgid "Last change"
+msgstr "수정한 날짜"
+
+msgid "Undo"
+msgstr "실행 취소"
+
+msgid "Redo"
+msgstr "다시 실행"
+
+msgid "Move to the trash"
+msgstr "휴지통으로 이동"
+
+msgid "Wallpaper and desktop"
+msgstr "배경 화면 및 바탕 화면"
+
+msgid "{count} more"
+msgstr "{count}개 더"
+
+msgid "Something else has this name already"
+msgstr "같은 이름의 다른 항목이 이미 있습니다"
+
+msgid "No file can have this name"
+msgstr "파일 이름으로 쓸 수 없습니다"
+
+msgid "There is something else called “{name}” now"
+msgstr "이제 이름이 “{name}”인 다른 항목이 있습니다"
+
+msgid "You may not change “{name}”"
+msgstr "“{name}”을(를) 변경할 권한이 없습니다"
+
+msgid "“{name}” stays as it is: this did not work"
+msgstr "작업을 완료하지 못해 “{name}”은(는) 그대로 유지됩니다"
+
+msgid "“{name}” could not be opened"
+msgstr "“{name}”을(를) 열 수 없습니다"
+
+msgid "Files on the desktop"
+msgstr "바탕 화면의 파일"
+
+msgid "Shows what is in the desktop folder"
+msgstr "바탕 화면 폴더의 내용을 표시합니다"
+
+msgid "Clock on the desktop"
+msgstr "바탕 화면 시계"
+
+msgid "Large, with the date"
+msgstr "날짜와 함께 크게 표시합니다"
+
+msgid "desktop icons folder show hide"
+msgstr "바탕화면 아이콘 폴더 표시 숨기기"
+
+msgid "time date widget wallpaper"
+msgstr "시간 날짜 위젯 배경화면"
+
+msgid "Clean up by itself"
+msgstr "자동 정리"
+
+msgid "Empty the trash of what is older than"
+msgstr "휴지통에서 다음 기간이 지난 항목 비우기"
+
+msgid "Put downloads into the trash after"
+msgstr "다운로드한 파일을 휴지통으로 옮길 시점"
+
+msgid "Forget what programs keep to be faster after"
+msgstr "앱 캐시를 삭제할 시점"
+
+msgid "It is gone for good then. 0 is never"
+msgstr "완전히 삭제되어 되돌릴 수 없습니다. 0은 안 함입니다"
+
+msgid "When nobody has opened them since"
+msgstr "아무도 열지 않은 채 지난 기간입니다"
+
+msgid "They make it again when they need it"
+msgstr "필요하면 앱이 다시 만듭니다"
+
+msgid "days"
+msgstr "일"
+
+msgid "Looking for what is old …"
+msgstr "오래된 항목을 찾는 중…"
+
+msgid "Nothing is old now"
+msgstr "지금은 오래된 항목이 없습니다"
+
+msgid "{count} of them are old now: {size}"
+msgstr "오래된 항목 {count}개: {size}"
+
+msgid "{count} of them could not go"
+msgstr "{count}개를 정리하지 못했습니다"
+
+msgid "Clean up now"
+msgstr "지금 정리"
+
+msgid "In the trash"
+msgstr "휴지통에 있음"
+
+msgid "Goes into the trash"
+msgstr "휴지통으로 이동"
+
+msgid "clean up delete old bin days"
+msgstr "정리 삭제 오래된 휴지통 일"
+
+msgid "clean up cache temporary days"
+msgstr "정리 캐시 임시파일 일"
+
+msgid "Task manager"
+msgstr "작업 관리자"
+
+msgid "Disk"
+msgstr "디스크"
+
+msgid "{used} of {all}"
+msgstr "{all} 중 {used}"
+
+msgid "{in}/s · {out}/s"
+msgstr "{in}/s · {out}/s"
+
+msgid "The desktop"
+msgstr "데스크톱"
+
+msgid "The system"
+msgstr "시스템"
+
+msgid "{count} processes"
+msgstr "프로세스 {count}개"
+
+msgid "Processes"
+msgstr "프로세스"
+
+msgid "Find a program"
+msgstr "앱 검색"
+
+msgid "End"
+msgstr "종료"
+
+msgid "End at once"
+msgstr "강제 종료"
+
+msgid "{name} cannot be ended: {why}"
+msgstr "{name}을(를) 종료할 수 없습니다: {why}"
+
+msgid "{name} does not answer. What is not saved in it is lost"
+msgstr "{name}이(가) 응답하지 않습니다. 저장하지 않은 내용은 사라집니다"
+
+msgid "{name} is asked to end …"
+msgstr "{name}에 종료를 요청하는 중…"
+
+msgid "{name} is needed here"
+msgstr "{name}은(는) 필요하므로 종료할 수 없습니다"
+
+msgid "What needs the most now"
+msgstr "지금 가장 많이 사용 중인 앱"
+
+msgid "slow busy memory processor programs"
+msgstr "느림 바쁨 메모리 프로세서 앱 렉"
+
+msgid "{processor} of the processor"
+msgstr "프로세서 {processor}"
+
+msgid "{size}/s"
+msgstr "{size}/s"
+
+msgid "Font"
+msgstr "글꼴"
+
+msgid "letters typeface text"
+msgstr "글자 서체 폰트 텍스트"
+
+msgid "Programs look like the desktop"
+msgstr "앱 모양을 데스크톱에 맞추기"
+
+msgid "gtk qt theme style apps"
+msgstr "gtk qt 테마 스타일 앱"
+
+msgid "Those of GTK, Qt and others get the same colors, font and icons"
+msgstr "GTK, Qt 등의 앱에 같은 색상, 글꼴, 아이콘을 적용합니다"
+
+msgid "Those of GTK need the program gsettings for it, which is not there"
+msgstr "GTK 앱에 적용하려면 gsettings 프로그램이 필요하지만 설치되어 있지 않습니다"
+
+msgid "The look as a file"
+msgstr "모양을 파일로 저장"
+
+msgid "theme save open share export import"
+msgstr "테마 저장 열기 공유 내보내기 가져오기"
+
+msgid "To keep it, or to give it to somebody"
+msgstr "보관하거나 다른 사람에게 줄 수 있습니다"
+
+msgid "Where the file is"
+msgstr "파일 위치"
+
+msgid "It is saved"
+msgstr "저장했습니다"
+
+msgid "The desktop looks like that now"
+msgstr "데스크톱에 이 모양을 적용했습니다"
+
+msgid "That did not work: {reason}"
+msgstr "완료하지 못했습니다: {reason}"
+
+msgid "Draw less, for slow computers"
+msgstr "느린 컴퓨터를 위해 간소하게 표시"
+
+msgid "fast performance old light lag effects"
+msgstr "빠르게 성능 오래된 가벼운 렉 효과 느림"
+
+msgid "By itself"
+msgstr "자동"
+
+msgid "Panels are not see-through any more"
+msgstr "이제 패널이 투명하지 않습니다"
+
+msgid "This computer is faster like that. The settings can undo it on the page Personalize."
+msgstr "이렇게 하면 이 컴퓨터가 더 빨라집니다. 설정의 개인 설정 페이지에서 되돌릴 수 있습니다."
+
+msgid "Welcome"
+msgstr "환영합니다"
+
+msgid "Choose your language. You can change everything here later in the settings."
+msgstr "언어를 선택하세요. 여기서 정한 내용은 나중에 설정에서 모두 바꿀 수 있습니다."
+
+msgid "Your keyboard"
+msgstr "키보드"
+
+msgid "Add the languages in which you write."
+msgstr "입력할 때 쓰는 언어를 추가하세요."
+
+msgid "Your network"
+msgstr "네트워크"
+
+msgid "How this computer gets to the internet."
+msgstr "이 컴퓨터를 인터넷에 연결하는 방법입니다."
+
+msgid "Your look"
+msgstr "모양"
+
+msgid "Everything follows at once."
+msgstr "선택하면 바로 적용됩니다."
+
+msgid "That is all"
+msgstr "모두 마쳤습니다"
+
+msgid "A few things that are good to know."
+msgstr "알아 두면 좋은 몇 가지입니다."
+
+msgid "Opens the start menu. Type to find anything"
+msgstr "시작 메뉴를 엽니다. 입력하면 무엇이든 찾을 수 있습니다"
+
+msgid "Shows all windows and workspaces"
+msgstr "모든 창과 작업 공간을 표시합니다"
+
+msgid "Goes to the next language of the keyboard"
+msgstr "다음 키보드 언어로 전환합니다"
+
+msgid "Locks the screens"
+msgstr "화면을 잠급니다"
+
+msgid "Opens the control panel: sound, network, light"
+msgstr "소리, 네트워크, 밝기가 있는 제어 센터를 엽니다"
+
+msgid "Your language counts from the next login on."
+msgstr "언어는 다음 로그인부터 적용됩니다."
+
+msgid "Log out now"
+msgstr "지금 로그아웃"
+
+msgid "Next"
+msgstr "다음"
+
+msgid "Begin"
+msgstr "시작하기"
+
+msgid "Skip all"
+msgstr "모두 건너뛰기"
+
+msgid "Look"
+msgstr "모양"
+
+msgid "Titles of windows"
+msgstr "창 제목 표시줄"
+
+msgid "A double click"
+msgstr "두 번 클릭"
+
+msgid "The middle button"
+msgstr "가운데 버튼"
+
+msgid "The right button"
+msgstr "오른쪽 버튼"
+
+msgid "The wheel rolls the window up and down"
+msgstr "휠로 창 접기/펼치기"
+
+msgid "Where the buttons are"
+msgstr "버튼 위치"
+
+msgid "A button to minimize"
+msgstr "최소화 버튼"
+
+msgid "A button to maximize"
+msgstr "최대화 버튼"
+
+msgid "As high as the screen"
+msgstr "화면 높이에 맞추기"
+
+msgid "Show only the title"
+msgstr "제목만 표시"
+
+msgid "Behind the others"
+msgstr "다른 창 뒤로 보내기"
+
+msgid "Where lines end"
+msgstr "오른쪽"
+
+msgid "Left"
+msgstr "왼쪽"
+
+msgid "Right"
+msgstr "오른쪽"
+
+msgid "title bar titlebar maximize shade"
+msgstr "제목표시줄 제목 표시줄 최대화 접기"
+
+msgid "title bar titlebar"
+msgstr "제목표시줄 제목 표시줄 타이틀바"
+
+msgid "shade title bar"
+msgstr "접기 제목표시줄 말아올리기"
+
+msgid "title bar left right close"
+msgstr "제목표시줄 왼쪽 오른쪽 닫기"
+
+msgid "title bar buttons minimize maximize"
+msgstr "제목표시줄 버튼 최소화 최대화"
+
+msgid "New windows open"
+msgstr "새 창 위치"
+
+msgid "In the middle"
+msgstr "가운데"
+
+msgid "Where there is room"
+msgstr "빈 공간"
+
+msgid "At the pointer"
+msgstr "포인터 위치"
+
+msgid "placement position center"
+msgstr "배치 위치 가운데"
+
+msgid "How many there are"
+msgstr "작업 공간 수"
+
+msgid "Names of the workspaces"
+msgstr "작업 공간 이름"
+
+msgid "Name of workspace {number}"
+msgstr "작업 공간 {number} 이름"
+
+msgid "virtual desktops rename"
+msgstr "가상 데스크톱 이름변경"
+
+msgid "Workspaces come and go by themselves"
+msgstr "작업 공간 자동 추가 및 제거"
+
+msgid "There is always an empty one at the end"
+msgstr "맨 끝에 항상 빈 작업 공간이 하나 있습니다"
+
+msgid "virtual desktops dynamic automatic"
+msgstr "가상 데스크톱 동적 자동"
+
+msgid "Hold a button and move to scroll"
+msgstr "버튼을 누른 채 움직여 스크롤"
+
+msgid "Press it once in place of holding it"
+msgstr "누르고 있는 대신 한 번 누르기"
+
+msgid "Hide it when nobody moves it"
+msgstr "움직이지 않으면 숨기기"
+
+msgid "More for the touchpad"
+msgstr "터치패드 추가 설정"
+
+msgid "Scroll with"
+msgstr "스크롤 방식"
+
+msgid "The right button when you press it down"
+msgstr "눌러서 오른쪽 클릭하는 방식"
+
+msgid "Two fingers are"
+msgstr "두 손가락 동작"
+
+msgid "Lift the finger while you drag"
+msgstr "드래그 중 손가락 떼기 허용"
+
+msgid "Drag without a tap"
+msgstr "탭 없이 드래그"
+
+msgid "Switch the touchpad off"
+msgstr "터치패드 끄기"
+
+msgid "Swipes with three fingers"
+msgstr "세 손가락으로 쓸기"
+
+msgid "Swipes with four fingers"
+msgstr "네 손가락으로 쓸기"
+
+msgid "Pen"
+msgstr "펜"
+
+msgid "Pen: {name}"
+msgstr "펜: {name}"
+
+msgid "The back button"
+msgstr "뒤로 버튼"
+
+msgid "The forward button"
+msgstr "앞으로 버튼"
+
+msgid "Two fingers are the middle button"
+msgstr "두 손가락으로 가운데 클릭"
+
+msgid "While there is a mouse"
+msgstr "마우스가 연결되어 있을 때"
+
+msgid "As usual"
+msgstr "기본값"
+
+msgid "Two fingers"
+msgstr "두 손가락"
+
+msgid "Three fingers"
+msgstr "세 손가락"
+
+msgid "Four fingers"
+msgstr "네 손가락"
+
+msgid "The corner at the right"
+msgstr "오른쪽 모서리"
+
+msgid "One finger at the edge"
+msgstr "가장자리에서 한 손가락"
+
+msgid "For a moment"
+msgstr "잠시 동안"
+
+msgid "Until the next tap"
+msgstr "다음에 탭할 때까지"
+
+msgid "Up"
+msgstr "위로"
+
+msgid "Down"
+msgstr "아래로"
+
+msgid "These fingers drag, so they do nothing else."
+msgstr "이 손가락 수는 드래그에 사용되므로 다른 동작은 하지 않습니다."
+
+msgid "Close the overview"
+msgstr "개요 닫기"
+
+msgid "Windows side by side"
+msgstr "창 나란히 배치"
+
+msgid "All screens"
+msgstr "모든 화면"
+
+msgid "Writes on"
+msgstr "입력할 화면"
+
+msgid "All of it"
+msgstr "전체"
+
+msgid "The middle"
+msgstr "가운데"
+
+msgid "Used part of the tablet"
+msgstr "태블릿 사용 영역"
+
+msgid "Usual"
+msgstr "보통"
+
+msgid "A light hand"
+msgstr "약한 필압"
+
+msgid "A heavy hand"
+msgstr "강한 필압"
+
+msgid "How hard you press"
+msgstr "펜을 누르는 힘"
+
+msgid "The tablet lies the other way around"
+msgstr "태블릿을 반대로 놓고 사용"
+
+msgid "{keys} puts the windows of a workspace side by side, and once more in another way."
+msgstr "{keys} 키로 작업 공간의 창을 나란히 배치하고, 다시 누르면 다른 방식으로 배치합니다."
+
+msgid "Tap it quickly"
+msgstr "빠르게 연속으로 누르세요"
+
+msgid "Five taps of Shift switch that on and off"
+msgstr "Shift를 다섯 번 눌러 켜고 끕니다"
+
+msgid "How fast the numbers move it"
+msgstr "숫자 키로 이동하는 속도"
+
+msgid "Another width for a window side by side"
+msgstr "나란히 놓인 창의 너비 바꾸기"
+
+msgid "Let a window go free from the others"
+msgstr "나란히 놓인 창에서 분리"
+
+msgid "Show the whole window again"
+msgstr "창 전체 다시 표시"
+
+msgid "mouse keys numpad"
+msgstr "마우스키 마우스 키 숫자패드"
+
+msgid "cursor pointer idle"
+msgstr "커서 포인터 유휴"
+
+msgid "trackball trackpoint wheel"
+msgstr "트랙볼 트랙포인트 휠"
+
+msgid "acceleration touchpad"
+msgstr "가속 터치패드"
+
+msgid "edge scrolling touchpad"
+msgstr "가장자리 스크롤 터치패드"
+
+msgid "click areas clickfinger touchpad middle"
+msgstr "클릭 영역 손가락 클릭 터치패드 가운데"
+
+msgid "drag lock touchpad"
+msgstr "드래그 잠금 터치패드"
+
+msgid "three finger drag touchpad"
+msgstr "세 손가락 드래그 터치패드"
+
+msgid "disable touchpad external mouse"
+msgstr "터치패드 끄기 비활성화 외장 마우스"
+
+msgid "gestures touchpad"
+msgstr "제스처 터치패드"
+
+msgid "stylus drawing tablet wacom"
+msgstr "스타일러스 그림 태블릿 와콤 wacom"
+
+msgid "Bars and keys together"
+msgstr "작업 표시줄과 단축키 구성"
+
+msgid "Arrangement"
+msgstr "배치"
+
+msgid "My own"
+msgstr "사용자 지정"
+
+msgid "For arranging windows"
+msgstr "창 배치 중심"
+
+msgid "One bar at the bottom, and the usual keys"
+msgstr "아래쪽 작업 표시줄 하나와 기본 단축키"
+
+msgid "One bar with the programs in its middle"
+msgstr "앱이 가운데에 있는 작업 표시줄 하나"
+
+msgid "A bar at the top, the programs at the bottom"
+msgstr "위쪽에 작업 표시줄, 아래쪽에 앱"
+
+msgid "A thin bar at the top, and Super shows all windows"
+msgstr "위쪽에 얇은 작업 표시줄, Super로 모든 창 보기"
+
+msgid "A thin bar with the workspaces, and keys for arranging windows"
+msgstr "작업 공간이 있는 얇은 작업 표시줄과 창 배치 단축키"
+
+msgid "Not what you wanted?"
+msgstr "원하던 구성이 아닌가요?"
+
+msgid "Back to what it was before"
+msgstr "이전으로 되돌리기"
+
+msgid "This is what changes"
+msgstr "변경되는 내용"
+
+msgid "Use it"
+msgstr "사용하기"
+
+msgid "Buttons of the windows"
+msgstr "창 버튼"
+
+msgid "On the other side"
+msgstr "반대쪽"
+
+msgid "layout arrangement dock top bar preset"
+msgstr "레이아웃 배치 독 위쪽 작업표시줄 프리셋"
+
+msgid "No button"
+msgstr "버튼 없음"
+
+msgid "When pressed"
+msgstr "누를 때"
+
+msgid "When let go"
+msgstr "뗄 때"
+
+msgid "Phones and other computers"
+msgstr "휴대전화 및 다른 컴퓨터"
+
+msgid "They need KDE Connect, here and on the phone."
+msgstr "이 컴퓨터와 휴대전화에 모두 KDE Connect가 필요합니다."
+
+msgid "None is near. Open KDE Connect on the phone, in the same network."
+msgstr "주변에 기기가 없습니다. 같은 네트워크에 연결된 휴대전화에서 KDE Connect를 여세요."
+
+msgid "Say yes there, if it shows {code}"
+msgstr "기기에 {code}이(가) 표시되면 수락하세요"
+
+msgid "It wants to join. It has to show {code}"
+msgstr "연결을 요청했습니다. 기기에 {code}이(가) 표시되어야 합니다"
+
+msgid "Not near"
+msgstr "주변에 없음"
+
+msgid "Let it ring"
+msgstr "벨 울리기"
+
+msgid "Thunderbolt and USB4"
+msgstr "Thunderbolt 및 USB4"
+
+msgid "Nothing is connected."
+msgstr "연결된 기기가 없습니다."
+
+msgid "Waits until you allow it"
+msgstr "허용을 기다리는 중"
+
+msgid "Not connected now"
+msgstr "현재 연결되지 않음"
+
+msgid "Allow always"
+msgstr "항상 허용"
+
+msgid "Such a device can reach the memory of the computer. Only allow those that you know."
+msgstr "이러한 기기는 컴퓨터의 메모리에 접근할 수 있습니다. 아는 기기만 허용하세요."
+
+msgid "dock cable security devices"
+msgstr "독 케이블 보안 기기 썬더볼트"
+
+msgid "android iphone kde connect mobile ring"
+msgstr "안드로이드 아이폰 kde connect 휴대폰 핸드폰 벨소리"
+
+# The login screen
+
+msgid "Somebody else"
+msgstr "다른 사용자"
+
+msgid "Old password"
+msgstr "현재 비밀번호"
+
+msgid "New password again"
+msgstr "새 비밀번호 확인"
+
+msgid "Your password has expired. Choose a new one."
+msgstr "비밀번호가 만료되었습니다. 새 비밀번호를 정하세요."
+
+msgid "The new passwords are not the same. Try again."
+msgstr "새 비밀번호가 서로 다릅니다. 다시 시도하세요."
+
+msgid "No password is needed. Press Enter to log in."
+msgstr "비밀번호가 필요 없습니다. Enter를 눌러 로그인하세요."
+
+msgid "The desktop is starting…"
+msgstr "데스크톱을 시작하는 중…"
+
+msgid "Your password has expired. Log in on a console with Ctrl+Alt+F3 to choose a new one, then come back."
+msgstr "비밀번호가 만료되었습니다. Ctrl+Alt+F3으로 콘솔에 로그인하여 새 비밀번호를 정한 다음 돌아오세요."
+
+msgid "This account has expired. Ask whoever looks after this computer."
+msgstr "이 계정은 만료되었습니다. 이 컴퓨터의 관리자에게 문의하세요."
+
+msgid "This account may not log in here now."
+msgstr "지금은 이 계정으로 로그인할 수 없습니다."
+
+msgid "The login service does not answer. Press Enter to try again, or log in on a console with Ctrl+Alt+F3."
+msgstr "로그인 서비스가 응답하지 않습니다. Enter를 눌러 다시 시도하거나 Ctrl+Alt+F3으로 콘솔에 로그인하세요."
+
+msgid "There is no desktop on this computer that could be started."
+msgstr "이 컴퓨터에는 시작할 수 있는 데스크톱이 없습니다."
+
+msgid "The desktop could not be started. Choose another one, or try again."
+msgstr "데스크톱을 시작하지 못했습니다. 다른 데스크톱을 선택하거나 다시 시도하세요."
+
+msgid "This did not work. Press Enter to try again."
+msgstr "완료하지 못했습니다. Enter를 눌러 다시 시도하세요."
+
+msgid "Keyboard on the screen"
+msgstr "화면 키보드"
+
+msgid "Tablet mode"
+msgstr "태블릿 모드"
+
+msgid "Fingers"
+msgstr "터치"
+
+msgid "In tablet mode"
+msgstr "태블릿 모드에서"
+
+msgid "Whenever you write"
+msgstr "글자를 입력할 때마다"
+
+msgid "Only when you ask"
+msgstr "직접 열 때만"
+
+msgid "Super + Ctrl + O opens it anywhere"
+msgstr "Super + Ctrl + O로 언제든지 엽니다"
+
+msgid "Without a keyboard"
+msgstr "키보드가 없을 때"
+
+msgid "The bar is larger, and keys come on the screen"
+msgstr "작업 표시줄이 커지고 화면에 키보드가 나타납니다"
+
+msgid "virtual keyboard osk touch type fingers"
+msgstr "가상 키보드 화상 키보드 osk 터치 입력 손가락"
+
+msgid "touch fingers 2-in-1 convertible"
+msgstr "터치 손가락 투인원 2-in-1 컨버터블"
+
+msgid "Delete backwards"
+msgstr "앞 글자 지우기"
+
+msgid "New line"
+msgstr "줄 바꿈"
+
+msgid "Space"
+msgstr "스페이스"
+
+msgid "Letters"
+msgstr "문자"
+
+msgid "Numbers and signs"
+msgstr "숫자 및 기호"
+
+msgid "More signs and keys"
+msgstr "기호 및 키 더 보기"
+
+msgid "Next language"
+msgstr "다음 언어"
+
+msgid "Close the keyboard"
+msgstr "키보드 닫기"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Alt"
+msgstr "Alt"
+
+msgid "Open the folder"
+msgstr "폴더 열기"
+
+msgid "Picture of the whole screen, at once"
+msgstr "전체 화면 바로 캡처"
+
+msgid "Picture of the window, at once"
+msgstr "창 바로 캡처"
+
+msgid "Copy a color from the screen"
+msgstr "화면에서 색상 복사"
+
+msgid "Change the part"
+msgstr "영역 변경"
+
+msgid "Line"
+msgstr "선"
+
+msgid "Arrow"
+msgstr "화살표"
+
+msgid "Box"
+msgstr "사각형"
+
+msgid "Marker"
+msgstr "형광펜"
+
+msgid "Text"
+msgstr "텍스트"
+
+msgid "Make illegible"
+msgstr "알아볼 수 없게 가리기"
+
+msgid "Color of the desktop"
+msgstr "데스크톱 강조 색상"
+
+msgid "Red"
+msgstr "빨간색"
+
+msgid "Yellow"
+msgstr "노란색"
+
+msgid "Black"
+msgstr "검은색"
+
+msgid "White"
+msgstr "흰색"
+
+msgid "Middle"
+msgstr "보통"
+
+msgid "Thick"
+msgstr "굵게"
+
+msgid "Thin"
+msgstr "가늘게"
+
+msgid "Part"
+msgstr "영역"
+
+msgid "Window"
+msgstr "창"
+
+msgid "Whole screen"
+msgstr "전체 화면"
+
+msgid "{count} s"
+msgstr "{count}초"
+
+msgid "In {count} seconds"
+msgstr "{count}초 후"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "{program} wants a color from the screen"
+msgstr "{program}에서 화면의 색상을 요청합니다"
+
+msgid "Click the color that you want"
+msgstr "원하는 색상을 클릭하세요"
+
+msgid "{program} wants a picture of the screen"
+msgstr "{program}에서 스크린샷을 요청합니다"
+
+msgid "It sees everything that is on it now. It gets only this one picture."
+msgstr "지금 화면에 있는 모든 내용을 볼 수 있습니다. 이 스크린샷 한 장만 전달됩니다."
+
+msgid "Screenshots"
+msgstr "스크린샷"
+
+msgid "Screenshot"
+msgstr "스크린샷"
+
+msgid "Write a text"
+msgstr "텍스트 입력"
+
+msgid "Click a window"
+msgstr "창을 클릭하세요"
+
+msgid "Drag over the part that you want"
+msgstr "원하는 영역을 드래그하세요"
+
+msgid "The color can be pasted"
+msgstr "색상을 붙여넣을 수 있습니다"
+
+msgid "not saved: {why}"
+msgstr "저장 안 됨: {why}"
+
+msgid "The picture is saved, and can be pasted"
+msgstr "스크린샷을 저장했습니다. 붙여넣을 수도 있습니다"
+
+msgid "The picture is saved"
+msgstr "스크린샷을 저장했습니다"
+
+msgid "The picture can be pasted"
+msgstr "스크린샷을 붙여넣을 수 있습니다"
+
+msgid "Pictures of the screen"
+msgstr "스크린샷"
+
+msgid "Folder for pictures of the screen"
+msgstr "스크린샷 폴더"
+
+msgid "The pointer is in pictures of the screen"
+msgstr "스크린샷에 포인터 포함"
+
+msgid "Saved ones can be pasted, too"
+msgstr "저장한 스크린샷도 붙여넣을 수 있음"
+
+msgid "In your pictures, or a whole path such as ~/Shots"
+msgstr "사진 폴더 안의 위치 또는 전체 경로(예: ~/Shots)"
+
+msgid "screenshot save print"
+msgstr "스크린샷 캡처 저장 화면인쇄"
+
+msgid "screenshot cursor"
+msgstr "스크린샷 캡처 커서"
+
+msgid "screenshot clipboard copy"
+msgstr "스크린샷 캡처 클립보드 복사"
+
+msgid "Alarm"
+msgstr "알람"
+
+msgid "Alarm at {time}"
+msgstr "{time} 알람"
+
+msgid "Alarms"
+msgstr "알람"
+
+msgid "Alarms ring again after"
+msgstr "다시 울림 간격"
+
+msgid "All day"
+msgstr "하루 종일"
+
+msgid "All days of this event"
+msgstr "이 일정의 모든 날짜"
+
+msgid "An alarm rings at its time, and stays until you stop it."
+msgstr "알람은 정한 시간에 울리고 끌 때까지 계속됩니다."
+
+msgid "And {number} more"
+msgstr "외 {number}개"
+
+msgid "Beeps"
+msgstr "삐 소리"
+
+msgid "Bells"
+msgstr "종소리"
+
+msgid "Counts how long you use the screen today. It never leaves this computer"
+msgstr "오늘 화면을 사용한 시간을 셉니다. 이 컴퓨터 밖으로 전송되지 않습니다"
+
+msgid "Event"
+msgstr "일정"
+
+msgid "Every day"
+msgstr "매일"
+
+msgid "Every month"
+msgstr "매월"
+
+msgid "Every week"
+msgstr "매주"
+
+msgid "Every year"
+msgstr "매년"
+
+msgid "Five minutes away are a break. 0 is never"
+msgstr "5분 동안 자리를 비우면 휴식으로 봅니다. 0은 안 함입니다"
+
+msgid "Forget this alarm"
+msgstr "이 알람 삭제"
+
+msgid "From Monday to Friday"
+msgstr "월요일~금요일"
+
+msgid "Hours and minutes, such as 7:30"
+msgstr "시와 분(예: 7:30)"
+
+msgid "In its own way"
+msgstr "사용자 지정"
+
+msgid "It has no time"
+msgstr "시간이 없습니다"
+
+msgid "It repeats. What is to be deleted?"
+msgstr "반복되는 일정입니다. 무엇을 삭제할까요?"
+
+msgid "Later"
+msgstr "나중에"
+
+msgid "Morning"
+msgstr "아침"
+
+msgid "New alarm"
+msgstr "새 알람"
+
+msgid "New event"
+msgstr "새 일정"
+
+msgid "Next day"
+msgstr "다음 날"
+
+msgid "Next event instead of the date"
+msgstr "날짜 대신 다음 일정 표시"
+
+msgid "Next event on the bar"
+msgstr "작업 표시줄에 다음 일정 표시"
+
+msgid "Nothing is counted. This window manager does not say whether somebody is there."
+msgstr "사용 시간을 셀 수 없습니다. 이 창 관리자는 사용자가 자리에 있는지 알려 주지 않습니다."
+
+msgid "Nothing is planned"
+msgstr "일정 없음"
+
+msgid "On these days"
+msgstr "반복 요일"
+
+msgid "Once"
+msgstr "한 번"
+
+msgid "One day before"
+msgstr "하루 전"
+
+msgid "Only this day"
+msgstr "이날만"
+
+msgid "Previous"
+msgstr "이전"
+
+msgid "Previous day"
+msgstr "이전 날"
+
+msgid "Remind of a break after"
+msgstr "휴식 알림 간격"
+
+msgid "Reminder"
+msgstr "미리 알림"
+
+msgid "Repeats"
+msgstr "반복"
+
+msgid "Rings once, the next time that it is so late"
+msgstr "다음에 이 시간이 되면 한 번 울립니다"
+
+msgid "Screen time"
+msgstr "화면 사용 시간"
+
+msgid "Stop"
+msgstr "중지"
+
+msgid "That day at {time}"
+msgstr "당일 {time}"
+
+msgid "The calendar could not keep this."
+msgstr "캘린더에 저장하지 못했습니다."
+
+msgid "The day before at {time}"
+msgstr "전날 {time}"
+
+msgid "The event is deleted."
+msgstr "일정을 삭제했습니다."
+
+msgid "Those of today, from your calendar"
+msgstr "캘린더에 있는 오늘 일정입니다"
+
+msgid "Time"
+msgstr "시간"
+
+msgid "Time for a break"
+msgstr "쉴 시간입니다"
+
+msgid "Today"
+msgstr "오늘"
+
+msgid "Tomorrow"
+msgstr "내일"
+
+msgid "What for"
+msgstr "알람 이름"
+
+msgid "What is planned?"
+msgstr "어떤 일정인가요?"
+
+msgid "When it begins"
+msgstr "시작할 때"
+
+msgid "When you choose “Later”"
+msgstr "“나중에”를 선택했을 때"
+
+msgid "While you were away"
+msgstr "자리를 비운 동안"
+
+msgid "Without a title"
+msgstr "제목 없음"
+
+msgid "Without one it rings once"
+msgstr "요일을 고르지 않으면 한 번만 울립니다"
+
+msgid "You have missed an alarm"
+msgstr "놓친 알람이 있습니다"
+
+msgid "You have used the computer for {minutes} min. Look at something far away, and walk a little."
+msgstr "컴퓨터를 {minutes}분 동안 사용했습니다. 먼 곳을 바라보고 조금 걸어 보세요."
+
+msgid "alarm clock wake up ring morning"
+msgstr "알람 시계 기상 벨 아침"
+
+msgid "alarm snooze later minutes"
+msgstr "알람 다시울림 스누즈 나중에 분"
+
+msgid "calendar appointment clock"
+msgstr "캘린더 달력 약속 일정 시계"
+
+msgid "screen time rest eyes health minutes"
+msgstr "화면 시간 휴식 눈 건강 분"
+
+msgid "usage how long today programs health"
+msgstr "사용 시간 오늘 앱 건강"
+
+msgid "{days} days before"
+msgstr "{days}일 전"
+
+msgid "{day}, {time}"
+msgstr "{day} {time}"
+
+msgid "{from} – {until}"
+msgstr "{from}~{until}"
+
+msgid "{hours} h before"
+msgstr "{hours}시간 전"
+
+msgid "{minutes} min after"
+msgstr "{minutes}분 후"
+
+msgid "{minutes} min before"
+msgstr "{minutes}분 전"
+
+msgid "{number} planned"
+msgstr "일정 {number}개"
+
+msgid "Delete"
+msgstr "삭제"
+
+msgid "No reminder"
+msgstr "미리 알림 없음"
+
+msgid "OK"
+msgstr "확인"
+
+msgid "One moment …"
+msgstr "잠시만요…"
+
+msgid "For a film or a talk. It does not lock, darken or sleep by itself"
+msgstr "영화나 발표할 때 좋습니다. 자동으로 잠기거나 어두워지거나 절전 모드로 전환되지 않습니다"
+
+msgid "caffeine presentation film idle sleep"
+msgstr "카페인 프레젠테이션 발표 영화 유휴 절전"
+
+msgid "The computer stays awake"
+msgstr "컴퓨터가 켜진 상태로 유지됩니다"
+
+msgid "Write marked text in the other keyboard layout"
+msgstr "선택한 텍스트를 다른 자판으로 다시 쓰기"
+
+msgid "The text stays as it is"
+msgstr "텍스트를 그대로 두었습니다"
+
+msgid "Mark the text first that was typed with the wrong layout."
+msgstr "잘못된 자판으로 입력한 텍스트를 먼저 선택하세요."
+
+msgid "There is only one keyboard layout. Add another one in the settings."
+msgstr "자판이 하나뿐입니다. 설정에서 하나 더 추가하세요."
+
+msgid "The marked text cannot be typed with one of your keyboard layouts."
+msgstr "선택한 텍스트는 현재 자판으로 입력할 수 없는 내용입니다."
+
+msgid "Sounds of the desktop"
+msgstr "데스크톱 소리"
+
+msgid "For messages, the charger and another volume"
+msgstr "메시지, 충전기 연결, 음량 변경 시 소리를 냅니다"
+
+msgid "message notification charger beep"
+msgstr "메시지 알림음 충전기 효과음"
+
+msgid "The battery is at {level} %"
+msgstr "배터리가 {level}% 남았습니다"
+
+msgid "Plug the computer in, or save what is open."
+msgstr "전원에 연결하거나 열려 있는 내용을 저장하세요."
+
+msgid "Details"
+msgstr "세부 정보"
+
+msgid "Several programs have ended by themselves"
+msgstr "앱 여러 개가 예기치 않게 종료되었습니다"
+
+msgid "{name} ends again and again"
+msgstr "{name}이(가) 계속 종료됩니다"
+
+msgid "It has ended by itself {count} times."
+msgstr "예기치 않게 {count}번 종료되었습니다."
+
+msgid "{name} did not start"
+msgstr "{name}이(가) 시작되지 않았습니다"
+
+msgid "Something that it needs is missing or broken."
+msgstr "필요한 구성 요소가 없거나 손상되었습니다."
+
+msgid "{name} has ended by itself"
+msgstr "{name}이(가) 예기치 않게 종료되었습니다"
+
+msgid "What was not saved in it may be lost."
+msgstr "저장하지 않은 내용이 사라졌을 수 있습니다."
+
+msgid "Open again"
+msgstr "다시 열기"
+
+msgid "Problems"
+msgstr "문제"
+
+msgid "Tell when a program ends by itself"
+msgstr "앱이 예기치 않게 종료되면 알리기"
+
+msgid "crash crashes error broken closed report"
+msgstr "충돌 크래시 오류 고장 강제종료 튕김 신고"
+
+msgid "Programs that have ended by themselves"
+msgstr "예기치 않게 종료된 앱"
+
+msgid "Crashes"
+msgstr "비정상 종료"
+
+msgid "What is known of it stays on this computer, and is never sent"
+msgstr "관련 정보는 이 컴퓨터에만 남고 전송되지 않습니다"
+
+msgid "No program has ended by itself."
+msgstr "예기치 않게 종료된 앱이 없습니다."
+
+msgid "Nothing is kept as long as this is off."
+msgstr "꺼져 있는 동안에는 아무것도 기록하지 않습니다."
+
+msgid "Forget all of them"
+msgstr "모두 지우기"
+
+msgid "{count} times"
+msgstr "{count}번"
+
+msgid "Forget it"
+msgstr "지우기"
+
+msgid "Program file"
+msgstr "프로그램 파일"
+
+msgid "Ended with"
+msgstr "종료 코드"
+
+msgid "It ran for"
+msgstr "실행된 시간"
+
+msgid "Its memory is kept in"
+msgstr "메모리 덤프 위치"
+
+msgid "For a report to those who make it"
+msgstr "개발자에게 보낼 보고서"
+
+msgid "Without names of files and without what you have typed"
+msgstr "파일 이름과 입력한 내용은 포함되지 않습니다"
+
+msgid "Copied"
+msgstr "복사됨"
+
+msgid "It used memory that is not its own"
+msgstr "자신의 것이 아닌 메모리를 사용했습니다"
+
+msgid "It found a mistake in itself and stopped"
+msgstr "내부 오류를 발견하고 중지했습니다"
+
+msgid "It asked for something that the processor cannot do"
+msgstr "프로세서가 할 수 없는 작업을 요청했습니다"
+
+msgid "It did something that it may not do"
+msgstr "허용되지 않은 작업을 했습니다"
+
+msgid "Something that it needs is missing or broken"
+msgstr "필요한 구성 요소가 없거나 손상되었습니다"
+
+msgid "It has ended with a mistake"
+msgstr "오류와 함께 종료되었습니다"
+
+msgid "A part of the desktop"
+msgstr "데스크톱 구성 요소"
+
+msgid "Window after {time}, {processor} of the processor"
+msgstr "{time} 후 창 표시, 프로세서 {processor}"
+
+msgid "{processor} of the processor, no window"
+msgstr "프로세서 {processor}, 창 없음"
+
+msgid "Disk in all"
+msgstr "디스크 합계"
+
+msgid "Most memory"
+msgstr "최대 메모리"
+
+msgid "Processor time"
+msgstr "프로세서 시간"
+
+msgid "Began with the login, and its window was there after {time}"
+msgstr "로그인 시 시작됨, {time} 후 창 표시"
+
+msgid "Began with the login"
+msgstr "로그인 시 시작됨"
+
+msgid "This computer tells only administrators how much it needs, and nothing of temperatures and fans."
+msgstr "이 컴퓨터는 전력 사용량을 관리자에게만 알려 주며, 온도와 팬 정보는 제공하지 않습니다."
+
+msgid "This computer tells nothing of temperatures, fans and watts. A virtual machine mostly does not."
+msgstr "이 컴퓨터는 온도, 팬, 소비 전력 정보를 제공하지 않습니다. 가상 머신에서는 대개 그렇습니다."
+
+msgid "How much the processor needs is told only to administrators."
+msgstr "프로세서의 전력 사용량은 관리자만 볼 수 있습니다."
+
+msgid "This computer does not tell how much it needs."
+msgstr "이 컴퓨터는 전력 사용량을 알려 주지 않습니다."
+
+msgid "This computer does not tell how warm it is."
+msgstr "이 컴퓨터는 온도를 알려 주지 않습니다."
+
+msgid "This computer tells of no fan."
+msgstr "이 컴퓨터에서 확인된 팬이 없습니다."
+
+msgid "Temperatures"
+msgstr "온도"
+
+msgid "Fans"
+msgstr "팬"
+
+msgid "Watts"
+msgstr "소비 전력"
+
+msgid "Mainboard"
+msgstr "메인보드"
+
+msgid "Something else"
+msgstr "기타"
+
+msgid "too much from {degrees} on"
+msgstr "{degrees}부터 너무 뜨거움"
+
+msgid "stands still"
+msgstr "멈춰 있음"
+
+msgid "{count} a minute"
+msgstr "분당 {count}회"
+
+msgid "The whole computer"
+msgstr "컴퓨터 전체"
+
+msgid "out of the battery"
+msgstr "배터리에서 나가는 전력"
+
+msgid "is charged with it"
+msgstr "배터리 충전 중"
+
+msgid "Sensors"
+msgstr "센서"
+
+msgid "Since login"
+msgstr "로그인 이후"
+
+msgid "Added up since {time}. It is forgotten when you log out"
+msgstr "{time}부터의 합계입니다. 로그아웃하면 사라집니다"
+
+msgid "Nothing is added up, because the daemon of the desktop is not there."
+msgstr "데스크톱 데몬이 실행되지 않아 합계를 낼 수 없습니다."
+
+msgid "Sets of work"
+msgstr "작업 모음"
+
+msgid "Switch to it"
+msgstr "전환"
+
+msgid "Only open its programs"
+msgstr "앱만 열기"
+
+msgid "Switch, or keep what is open now"
+msgstr "전환하거나 지금 열린 항목 저장"
+
+msgid "switch activity save session workspace"
+msgstr "전환 활동 저장 세션 작업공간"
+
+msgid "Arrange everything as you need it for your work, and keep it. Later one step brings it back."
+msgstr "작업에 맞게 모두 배치한 다음 저장하세요. 나중에 한 번에 불러올 수 있습니다."
+
+msgid "Windows that do not belong to it are closed. You are asked before anything is lost."
+msgstr "여기에 속하지 않는 창은 닫힙니다. 내용이 사라질 수 있으면 먼저 물어봅니다."
+
+msgid "Only opens {programs}"
+msgstr "{programs}만 엽니다"
+
+msgid "Keep what is open now"
+msgstr "지금 열린 항목 저장"
+
+msgid "Programs, workspaces, wallpaper and do not disturb"
+msgstr "앱, 작업 공간, 배경 화면, 방해 금지"
+
+msgid "The programs are kept with their workspaces, the wallpaper, and whether nothing pops up. It takes the place of a set with the same name."
+msgstr "앱과 앱이 있는 작업 공간, 배경 화면, 방해 금지 상태가 저장됩니다. 이름이 같은 모음은 새 모음으로 바뀝니다."
+
+msgid "Name, such as Work or Photos"
+msgstr "이름(예: 업무, 사진)"
+
+msgid "Keep"
+msgstr "저장"
+
+msgid "Leave them open"
+msgstr "열어 두기"
+
+msgid "Programs with their workspaces, the wallpaper and do not disturb, in one step."
+msgstr "앱과 작업 공간, 배경 화면, 방해 금지를 한 번에 불러옵니다."
+
+msgid "Choose or keep…"
+msgstr "선택 또는 저장…"
+
+msgid "Keys for a set"
+msgstr "모음 단축키"
+
+msgid "1 item"
+msgstr "항목 1개"
+
+msgid "A folder cannot go into itself."
+msgstr "폴더를 그 폴더 안으로 옮길 수 없습니다."
+
+msgid "Always for this kind: {name}"
+msgstr "이 종류는 항상 이 앱으로: {name}"
+
+msgid "Another command"
+msgstr "다른 명령"
+
+msgid "As a list"
+msgstr "목록으로 보기"
+
+msgid "As pictures"
+msgstr "아이콘으로 보기"
+
+msgid "Begins …"
+msgstr "시작하는 중…"
+
+msgid "Belongs to"
+msgstr "소유자"
+
+msgid "Both folders can come together. What has the same name in them is asked for again."
+msgstr "두 폴더를 합칠 수 있습니다. 안에 이름이 같은 항목이 있으면 다시 물어봅니다."
+
+msgid "Bring together"
+msgstr "합치기"
+
+msgid "Change it"
+msgstr "수정"
+
+msgid "Change the commands"
+msgstr "명령 편집"
+
+msgid "Change what is in it"
+msgstr "내용 편집"
+
+msgid "Checks the copy of “{name}”"
+msgstr "“{name}” 사본을 확인하는 중"
+
+msgid "Choose everything"
+msgstr "모두 선택"
+
+msgid "Close the tab"
+msgstr "탭 닫기"
+
+msgid "Connect to another computer"
+msgstr "다른 컴퓨터에 연결"
+
+msgid "Connect …"
+msgstr "연결…"
+
+msgid "Connects …"
+msgstr "연결하는 중…"
+
+msgid "Copy to the other side"
+msgstr "반대쪽으로 복사"
+
+msgid "Cut"
+msgstr "잘라내기"
+
+msgid "Delete for good"
+msgstr "완전히 삭제"
+
+msgid "Drive with {size}"
+msgstr "{size} 드라이브"
+
+msgid "Drives"
+msgstr "드라이브"
+
+msgid "Empty the trash"
+msgstr "휴지통 비우기"
+
+msgid "Everything in the trash is deleted for good."
+msgstr "휴지통에 있는 모든 항목이 완전히 삭제됩니다."
+
+msgid "Files"
+msgstr "파일"
+
+msgid "Find in the name"
+msgstr "이름에서 찾을 내용"
+
+msgid "Find in this folder"
+msgstr "이 폴더에서 검색"
+
+msgid "Folder above"
+msgstr "상위 폴더"
+
+msgid "For all others as well"
+msgstr "나머지에도 모두 적용"
+
+msgid "Forward"
+msgstr "앞으로"
+
+msgid "Go into it"
+msgstr "들어가기"
+
+msgid "Group"
+msgstr "그룹"
+
+msgid "Hidden files"
+msgstr "숨김 파일"
+
+msgid "Home"
+msgstr "홈"
+
+msgid "In it"
+msgstr "내용"
+
+msgid "It can only be put back on its own disk."
+msgstr "원래 있던 디스크로만 복원할 수 있습니다."
+
+msgid "It did not work."
+msgstr "완료하지 못했습니다."
+
+msgid "It is not there any more."
+msgstr "더 이상 존재하지 않습니다."
+
+msgid "Keep both"
+msgstr "둘 다 유지"
+
+msgid "Leads to"
+msgstr "연결 대상"
+
+msgid "Leave all out"
+msgstr "모두 건너뛰기"
+
+msgid "Leave it"
+msgstr "그대로 두기"
+
+msgid "Leave out"
+msgstr "건너뛰기"
+
+msgid "Looks for it …"
+msgstr "찾는 중…"
+
+msgid "More"
+msgstr "더 보기"
+
+msgid "Move to the other side"
+msgstr "반대쪽으로 이동"
+
+msgid "New"
+msgstr "새로 만들기"
+
+msgid "New name"
+msgstr "새 이름"
+
+msgid "New tab"
+msgstr "새 탭"
+
+msgid "New text file"
+msgstr "새 텍스트 파일"
+
+msgid "No original is lost. It can go on where it ended, or stay as it is."
+msgstr "원본은 사라지지 않았습니다. 중단된 곳부터 계속하거나 그대로 둘 수 있습니다."
+
+msgid "No program could be started for this."
+msgstr "이 파일을 열 앱을 시작하지 못했습니다."
+
+msgid "Nobody can bring it back."
+msgstr "복구할 수 없습니다."
+
+msgid "Nothing was found"
+msgstr "검색 결과가 없습니다"
+
+msgid "Number of the first"
+msgstr "시작 번호"
+
+msgid "Open a terminal here"
+msgstr "여기서 터미널 열기"
+
+msgid "Open beside this"
+msgstr "옆에 나란히 열기"
+
+msgid "Open in a new tab"
+msgstr "새 탭에서 열기"
+
+msgid "Open with"
+msgstr "연결 프로그램"
+
+msgid "Open with …"
+msgstr "다른 앱으로 열기…"
+
+msgid "Other computers"
+msgstr "다른 컴퓨터"
+
+msgid "Other drives are not seen: UDisks2 is missing or does not run."
+msgstr "다른 드라이브를 볼 수 없습니다. UDisks2가 없거나 실행되고 있지 않습니다."
+
+msgid "Own commands"
+msgstr "사용자 지정 명령"
+
+msgid "Owner"
+msgstr "소유자"
+
+msgid "Pack"
+msgstr "압축"
+
+msgid "Paste"
+msgstr "붙여넣기"
+
+msgid "Paused"
+msgstr "일시 정지됨"
+
+msgid "Properties"
+msgstr "속성"
+
+msgid "Put back"
+msgstr "복원"
+
+msgid "Put in its place"
+msgstr "바꿀 내용"
+
+msgid "Read it"
+msgstr "읽기"
+
+msgid "Rename all …"
+msgstr "모두 이름 변경…"
+
+msgid "Rename {count} files"
+msgstr "파일 {count}개 이름 변경"
+
+msgid "Replace"
+msgstr "바꾸기"
+
+msgid "Run it as a program"
+msgstr "프로그램으로 실행"
+
+msgid "See what is in it"
+msgstr "내용 보기"
+
+msgid "Something else has this name already."
+msgstr "같은 이름의 다른 항목이 이미 있습니다."
+
+msgid "Something was interrupted"
+msgstr "중단된 작업이 있습니다"
+
+msgid "Take away safely"
+msgstr "안전하게 제거"
+
+msgid "The commands could not be kept."
+msgstr "명령을 저장하지 못했습니다."
+
+msgid "The drive can be taken away now"
+msgstr "이제 드라이브를 분리해도 됩니다"
+
+msgid "The other way round"
+msgstr "역순"
+
+msgid "The program for this is not installed."
+msgstr "이 작업에 필요한 프로그램이 설치되어 있지 않습니다."
+
+msgid "The same with {count} more."
+msgstr "{count}개가 더 같은 상태입니다."
+
+msgid "The trash is empty"
+msgstr "휴지통이 비어 있습니다"
+
+msgid "This computer"
+msgstr "이 컴퓨터"
+
+msgid "There already"
+msgstr "기존 파일"
+
+msgid "There are only hidden files here"
+msgstr "숨김 파일만 있습니다"
+
+msgid "There is no more room on the disk."
+msgstr "디스크에 남은 공간이 없습니다."
+
+msgid "There is nothing to show of this file"
+msgstr "이 파일은 미리 볼 수 없습니다"
+
+msgid "There seems to be too little room on the disk for all of it. Nothing has begun."
+msgstr "디스크 공간이 전체를 담기에 부족해 보입니다. 아직 아무것도 시작하지 않았습니다."
+
+msgid "This disk can only be read."
+msgstr "이 디스크는 읽기 전용입니다."
+
+msgid "This disk cannot have such a large file."
+msgstr "이 디스크에는 이렇게 큰 파일을 저장할 수 없습니다."
+
+msgid "This disk cannot have such a name."
+msgstr "이 디스크에서는 이런 이름을 쓸 수 없습니다."
+
+msgid "This does not work"
+msgstr "할 수 없는 작업입니다"
+
+msgid "This folder cannot be read."
+msgstr "이 폴더를 읽을 수 없습니다."
+
+msgid "This folder is empty"
+msgstr "빈 폴더입니다"
+
+msgid "Trash"
+msgstr "휴지통"
+
+msgid "Try it all the same"
+msgstr "그래도 시도"
+
+msgid "Two sides"
+msgstr "양쪽 보기"
+
+msgid "Two would have the same name"
+msgstr "같은 이름이 두 개 생깁니다"
+
+msgid "Type a folder"
+msgstr "폴더 입력"
+
+msgid "Type an address such as smb://computer/folder, sftp://computer or davs://computer/folder."
+msgstr "주소를 입력하세요(예: smb://computer/folder, sftp://computer, davs://computer/folder)."
+
+msgid "Unpack here"
+msgstr "여기에 압축 풀기"
+
+msgid "What is replaced goes into the trash."
+msgstr "바뀐 항목은 휴지통으로 이동합니다."
+
+msgid "Where it is"
+msgstr "위치"
+
+msgid "You may not do this here."
+msgstr "여기서 이 작업을 할 권한이 없습니다."
+
+msgid "ZIP, for every computer"
+msgstr "ZIP, 모든 컴퓨터에서 사용 가능"
+
+msgid "tar.xz, small but slow"
+msgstr "tar.xz, 작지만 느림"
+
+msgid "tar.zst, small and fast"
+msgstr "tar.zst, 작고 빠름"
+
+msgid "today, {time}"
+msgstr "오늘 {time}"
+
+msgid "{count} chosen"
+msgstr "{count}개 선택됨"
+
+msgid "{count} chosen, {size}"
+msgstr "{count}개 선택됨, {size}"
+
+msgid "{count} files and folders"
+msgstr "파일 및 폴더 {count}개"
+
+msgid "{count} files and folders are deleted for good."
+msgstr "파일 및 폴더 {count}개가 완전히 삭제됩니다."
+
+msgid "{count} found so far …"
+msgstr "지금까지 {count}개 찾음…"
+
+msgid "{count} h left"
+msgstr "{count}시간 남음"
+
+msgid "{count} items"
+msgstr "항목 {count}개"
+
+msgid "{count} min left"
+msgstr "{count}분 남음"
+
+msgid "{count} s left"
+msgstr "{count}초 남음"
+
+msgid "{done} of {all}"
+msgstr "{all} 중 {done}"
+
+msgid "Files: {files}, folders: {folders}"
+msgstr "파일: {files}, 폴더: {folders}"
+
+msgid "{name} stands for the old name, and {number} counts."
+msgstr "{name}은(는) 이전 이름이고 {number}은(는) 순서대로 매기는 번호입니다."
+
+msgid "{size} ({count} bytes)"
+msgstr "{size} ({count}바이트)"
+
+msgid "{size} free"
+msgstr "{size} 남음"
+
+msgid "“{name}”"
+msgstr "“{name}”"
+
+msgid "“{name}” and {count} more were on their way to “{folder}”."
+msgstr "“{name}” 외 {count}개를 “{folder}”(으)로 옮기던 중이었습니다."
+
+msgid "“{name}” can be taken away now"
+msgstr "이제 “{name}”을(를) 분리해도 됩니다"
+
+msgid "“{name}” is deleted for good."
+msgstr "“{name}”이(가) 완전히 삭제됩니다."
+
+msgid "“{name}” is there already"
+msgstr "“{name}”이(가) 이미 있습니다"
+
+msgid "“{name}” was on its way to “{folder}”."
+msgstr "“{name}”을(를) “{folder}”(으)로 옮기던 중이었습니다."
+
+msgid "“{name}”, {size}"
+msgstr "“{name}”, {size}"
+
+msgid "“{name}”: {why}"
+msgstr "“{name}”: {why}"
+
+msgid "“{name}”: {why} The original is where it was."
+msgstr "“{name}”: {why} 원본은 원래 위치에 그대로 있습니다."
+
+msgid "“{text}”"
+msgstr "“{text}”"
+
+msgid "Documents"
+msgstr "문서"
+
+msgid "Downloads"
+msgstr "다운로드"
+
+msgid "How folders look"
+msgstr "폴더 보기 방식"
+
+msgid "files folders hidden list sort order preview"
+msgstr "파일 폴더 숨김 목록 정렬 순서 미리보기"
+
+msgid "Folder"
+msgstr "폴더"
+
+msgid "Camera"
+msgstr "카메라"
+
+msgid "In use now"
+msgstr "지금 사용 중"
+
+msgid "What programs may do"
+msgstr "앱 권한"
+
+msgid "Nobody uses it"
+msgstr "사용 중인 앱 없음"
+
+msgid "A program without a name"
+msgstr "이름 없는 앱"
+
+msgid "Where you are"
+msgstr "현재 위치"
+
+msgid "Go on without a window"
+msgstr "창 없이 계속 실행"
+
+msgid "Let it ask again"
+msgstr "다음에 다시 묻기"
+
+msgid "No program has asked yet. Those of Flatpak ask before they use the camera or see the screen."
+msgstr "아직 권한을 요청한 앱이 없습니다. Flatpak 앱은 카메라를 사용하거나 화면을 보기 전에 권한을 요청합니다."
+
+msgid "This is for programs that run in a box, such as those of Flatpak. Others can use all of it unasked."
+msgstr "Flatpak처럼 샌드박스에서 실행되는 앱에 적용됩니다. 다른 앱은 묻지 않고 모두 사용할 수 있습니다."
+
+msgid "camera microphone webcam spy"
+msgstr "카메라 마이크 웹캠 감시"
+
+msgid "permission rights camera microphone location flatpak"
+msgstr "권한 카메라 마이크 위치 flatpak"
+
+msgid "flatpak running without window"
+msgstr "flatpak 백그라운드 실행 창 없이"
+
+msgid "Wi-Fi, mobile networks and Bluetooth off at once"
+msgstr "Wi-Fi, 모바일 네트워크, Bluetooth를 한 번에 끕니다"
+
+msgid "flight radio off wireless bluetooth"
+msgstr "비행기 무선 끄기 와이파이 블루투스"
+
+msgid "Turned in the hand"
+msgstr "손에 쥔 각도"
+
+msgid "For a mouse or a trackball that does not lie straight"
+msgstr "똑바로 놓지 않고 쓰는 마우스나 트랙볼에 사용합니다"
+
+msgid "angle degrees trackball"
+msgstr "각도 기울기 트랙볼"
+
+msgid "Exactly as it is set there, with small and large letters"
+msgstr "공유기에 설정된 그대로 대소문자를 구분해 입력하세요"
+
+msgid "Leave it empty if the network has none"
+msgstr "비밀번호가 없는 네트워크이면 비워 두세요"
+
+msgid "wifi wireless ssid name join"
+msgstr "와이파이 wifi 무선 ssid 이름 연결"
+
+msgid "Screen and sleep"
+msgstr "화면 및 절전"
+
+msgid "Buttons and lid"
+msgstr "버튼 및 덮개"
+
+msgid "Speakers"
+msgstr "스피커"
+
+msgid "Colors"
+msgstr "색상"
+
+msgid "Wallpaper, icons and font"
+msgstr "배경 화면, 아이콘, 글꼴"
+
+msgid "Place and time on the screen"
+msgstr "화면에서의 위치와 표시 시간"
+
+msgid "Clock on the bar"
+msgstr "작업 표시줄 시계"
+
+msgid "Special keys"
+msgstr "특수 키"
+
+msgid "While a key is held"
+msgstr "키를 누르고 있을 때"
+
+msgid "Clock and battery"
+msgstr "시계 및 배터리"
+
+msgid "Is yours not here?"
+msgstr "찾는 항목이 없나요?"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "Color profile"
+msgstr "색상 프로필"
+
+msgid "More colors and brighter light in films and games that have it"
+msgstr "지원하는 영화와 게임에서 더 풍부한 색상과 밝은 빛을 표시합니다"
+
+msgid "For a screen that was measured. ICC files in {folder} are here"
+msgstr "색상을 측정한 화면에 사용합니다. {folder}에 있는 ICC 파일이 여기에 표시됩니다"
+
+msgid "high dynamic range bright colors"
+msgstr "하이 다이내믹 레인지 hdr 밝은 색상"
+
+msgid "icc calibration colors measured"
+msgstr "icc 캘리브레이션 보정 색상 측정"
+
+msgid "No profile"
+msgstr "프로필 없음"
+
+msgid "Search"
+msgstr "검색"
+
+msgid "Nothing here"
+msgstr "항목 없음"
+
+msgid "Clear text"
+msgstr "텍스트 지우기"
+
+msgid "Decrease"
+msgstr "줄이기"
+
+msgid "Increase"
+msgstr "늘리기"
+
+msgid "Progress"
+msgstr "진행률"
+
+msgid "Select all"
+msgstr "모두 선택"
+
+msgid "Calendars on the internet"
+msgstr "인터넷 캘린더"
+
+msgid "caldav nextcloud icloud fastmail account sync events"
+msgstr "caldav nextcloud icloud fastmail 계정 동기화 일정 캘린더"
+
+msgid "New events come into"
+msgstr "새 일정을 저장할 캘린더"
+
+msgid "Those of Nextcloud, iCloud, Fastmail and others with CalDAV can be here as well. You can read and change them without the internet too."
+msgstr "Nextcloud, iCloud, Fastmail 등 CalDAV를 지원하는 캘린더도 여기에 표시할 수 있습니다. 인터넷 없이도 읽고 수정할 수 있습니다."
+
+msgid "Add an account"
+msgstr "계정 추가"
+
+msgid "Remove the account from this computer"
+msgstr "이 컴퓨터에서 계정 제거"
+
+msgid "Open the keyring"
+msgstr "키링 열기"
+
+msgid "Look now"
+msgstr "지금 확인"
+
+msgid "Can only be read"
+msgstr "읽기 전용"
+
+msgid "The server is being asked"
+msgstr "서버에 확인하는 중"
+
+msgid "The user name or the password is not right"
+msgstr "사용자 이름 또는 비밀번호가 올바르지 않습니다"
+
+msgid "The keyring with the password is locked"
+msgstr "비밀번호가 들어 있는 키링이 잠겨 있습니다"
+
+msgid "No answer. Changes wait here"
+msgstr "응답이 없습니다. 변경 내용은 여기에 보관됩니다"
+
+msgid "There is no calendar at this address"
+msgstr "이 주소에는 캘린더가 없습니다"
+
+msgid "You have changed one that can only be read"
+msgstr "읽기 전용 일정을 변경했습니다"
+
+msgid "This did not work: {why}"
+msgstr "완료하지 못했습니다: {why}"
+
+msgid "No keyring: the password is asked for again after the next login"
+msgstr "키링이 없어 다음 로그인 후 비밀번호를 다시 묻습니다"
+
+msgid "The same on both sides: {day}, {time}"
+msgstr "양쪽이 같음: {day} {time}"
+
+msgid "Its events stay on the server"
+msgstr "일정은 서버에 그대로 남습니다"
+
+msgid "Remove the account?"
+msgstr "계정을 제거할까요?"
+
+msgid "Log in"
+msgstr "로그인"
+
+msgid "Only this computer"
+msgstr "이 컴퓨터만"
+
+msgid "Such as cloud.example.org"
+msgstr "예: cloud.example.org"
+
+msgid "Make one for apps in your account there"
+msgstr "해당 계정에서 앱 비밀번호를 만드세요"
+
+msgid "Email or user name"
+msgstr "이메일 또는 사용자 이름"
+
+msgid "The server is found by itself"
+msgstr "서버는 자동으로 찾습니다"
+
+msgid "{name} lets no calendar program in with a password"
+msgstr "{name}에서는 캘린더 앱이 비밀번호로 로그인할 수 없습니다"
+
+msgid "Enter the address of the server"
+msgstr "서버 주소를 입력하세요"
+
+msgid "Muharram"
+msgstr "무하람"
+
+msgid "Safar"
+msgstr "사파르"
+
+msgid "Rabi I"
+msgstr "라비 알아우왈"
+
+msgid "Rabi II"
+msgstr "라비 알타니"
+
+msgid "Jumada I"
+msgstr "주마다 알울라"
+
+msgid "Jumada II"
+msgstr "주마다 알타니"
+
+msgid "Rajab"
+msgstr "라자브"
+
+msgid "Shaban"
+msgstr "샤반"
+
+msgid "Ramadan"
+msgstr "라마단"
+
+msgid "Shawwal"
+msgstr "샤왈"
+
+msgid "Dhu al-Qadah"
+msgstr "둘카다"
+
+msgid "Dhu al-Hijjah"
+msgstr "둘힛자"
+
+msgid "{day} {month} {year} AH"
+msgstr "이슬람력 {year}년 {month} {day}일"
+
+msgid "Chinese New Year"
+msgstr "중국 설날"
+
+msgid "Day {day} of Chinese month {month}"
+msgstr "중국 음력 {month}월 {day}일"
+
+msgid "Day {day} of the second Chinese month {month}"
+msgstr "중국 음력 윤{month}월 {day}일"
+
+msgid "wax {day}"
+msgstr "차는 달 {day}"
+
+msgid "wane {day}"
+msgstr "기우는 달 {day}"
+
+msgid "Waxing {day}, month {month}"
+msgstr "{month}월 차는 달 {day}일"
+
+msgid "Waning {day}, month {month}"
+msgstr "{month}월 기우는 달 {day}일"
+
+msgid "Makha Bucha"
+msgstr "마카부차"
+
+msgid "Visakha Bucha"
+msgstr "위사카부차"
+
+msgid "Asalha Bucha"
+msgstr "아산하부차"
+
+msgid "Buddhist holy day"
+msgstr "불교 재일"
+
+msgid "Second calendar"
+msgstr "보조 달력"
+
+msgid "Calendar of the control panel"
+msgstr "제어 센터의 달력"
+
+msgid "Chinese lunar"
+msgstr "중국 음력"
+
+msgid "Thai lunar, with the holy days"
+msgstr "태국 음력(불교 재일 포함)"
+
+msgid "Islamic (Umm al-Qura)"
+msgstr "이슬람력(움 알쿠라)"
+
+msgid "Small, below each day"
+msgstr "각 날짜 아래에 작게 표시"
+
+msgid "Its days are known until November 2028"
+msgstr "2028년 11월까지의 날짜를 지원합니다"
+
+msgid "Where the moon has to be seen first, a month can begin later"
+msgstr "달을 직접 관측해야 하는 지역에서는 한 달이 더 늦게 시작될 수 있습니다"
+
+msgid "lunar moon chinese thai buddhist holy days islamic hijri"
+msgstr "음력 달 중국 태국 불교 재일 이슬람 히즈라"
+
+msgid "Add a printer that Windows shares"
+msgstr "Windows 공유 프린터 추가"
+
+msgid "print paper windows samba smb network shared"
+msgstr "인쇄 프린트 용지 windows 윈도우 samba smb 네트워크 공유"
+
+msgid "This needs Samba. Install the package “smbclient” or “samba-client”, and come back."
+msgstr "Samba가 필요합니다. “smbclient” 또는 “samba-client” 패키지를 설치한 다음 다시 여세요."
+
+msgid "Computer"
+msgstr "컴퓨터"
+
+msgid "The name under which Windows shares it"
+msgstr "Windows에서 공유한 이름"
+
+msgid "Windows asks who prints"
+msgstr "인쇄할 때 Windows에 로그인 필요"
+
+msgid "The name and the password are asked for when you print"
+msgstr "인쇄할 때 이름과 비밀번호를 묻습니다"
+
+msgid "What it understands"
+msgstr "프린터 언어"
+
+msgid "Most office printers know PCL"
+msgstr "사무용 프린터는 대부분 PCL을 지원합니다"
+
+msgid "Say when it will not last for an event"
+msgstr "일정이 끝날 때까지 버티지 못하면 알리기"
+
+msgid "The next one of today in your calendar"
+msgstr "캘린더에 있는 오늘의 다음 일정 기준입니다"
+
+msgid "Say when the battery will not last for an event"
+msgstr "배터리가 일정이 끝날 때까지 버티지 못하면 알리기"
+
+msgid "charge calendar meeting warning empty plug"
+msgstr "충전 캘린더 회의 경고 방전 전원"
+
+msgid "The battery will not last for “{event}” at {time}"
+msgstr "{time}에 시작하는 “{event}” 동안 배터리가 버티지 못합니다"
+
+msgid "The battery will be empty before “{event}” ends at {time}"
+msgstr "“{event}”이(가) {time}에 끝나기 전에 배터리가 방전됩니다"
+
+msgid "Plug it in now."
+msgstr "지금 전원에 연결하세요."
+
+msgid "New event: {title}"
+msgstr "새 일정: {title}"
+
+msgid "Turn on: {name}"
+msgstr "켜기: {name}"
+
+msgid "Turn off: {name}"
+msgstr "끄기: {name}"
+
+msgid "It is so already"
+msgstr "이미 적용되어 있습니다"
+
+msgid "This computer has no radio"
+msgstr "이 컴퓨터에는 무선 장치가 없습니다"
+
+msgid "Processors…"
+msgstr "프로세서 선택…"
+
+msgid "{name} runs on {count} of {all} processors until it ends"
+msgstr "{name}이(가) 종료될 때까지 프로세서 {all}개 중 {count}개에서 실행됩니다"
+
+msgid "{name} belongs to somebody else, who alone can choose its processors"
+msgstr "{name}은(는) 다른 사용자의 것이므로 그 사용자만 프로세서를 선택할 수 있습니다"
+
+msgid "The processors stay as they are: {why}"
+msgstr "프로세서 설정을 바꾸지 못했습니다: {why}"
+
+msgid "Processor {number}"
+msgstr "프로세서 {number}"
+
+msgid "Until the program ends"
+msgstr "앱이 종료될 때까지 적용됩니다"
+
+msgid "All processors"
+msgstr "모든 프로세서"
+
+msgid "In a window that is wide enough and has only one side."
+msgstr "창이 충분히 넓고 한쪽만 표시할 때 나타납니다."
+
+msgid "Preview beside the files"
+msgstr "파일 옆에 미리 보기"
+
+msgid "Choose a file to see here what is in it"
+msgstr "파일을 선택하면 여기에 내용이 표시됩니다"
+
+msgid "The window has no room for the preview now"
+msgstr "지금은 창에 미리 보기를 표시할 공간이 없습니다"
+
+msgid "The preview comes back when there is only one side"
+msgstr "한쪽만 표시하면 미리 보기가 다시 나타납니다"
+
+msgid "It is on another computer. The space key shows it."
+msgstr "다른 컴퓨터에 있는 파일입니다. 스페이스 키를 누르면 표시됩니다."
+
+msgid "Stop the video"
+msgstr "녹화 중지"
+
+msgid "Show something else"
+msgstr "다른 항목 공유"
+
+msgid "End it"
+msgstr "종료"
+
+msgid "{program} can use this computer"
+msgstr "{program}에서 이 컴퓨터를 조작할 수 있습니다"
+
+msgid "{program} shows {what}"
+msgstr "{program}에서 {what} 공유 중"
+
+msgid "Record a video"
+msgstr "동영상 녹화"
+
+msgid "Choose what is in it. A red sign on the bar ends it."
+msgstr "녹화할 내용을 선택하세요. 작업 표시줄의 빨간 표시를 누르면 끝납니다."
+
+msgid "What {program} sees from now on"
+msgstr "지금부터 {program}에서 볼 내용"
+
+msgid "Until then it sees what it has seen so far."
+msgstr "그때까지는 지금까지 보던 내용이 그대로 보입니다."
+
+msgid "{program} wants to use this computer"
+msgstr "{program}에서 이 컴퓨터를 조작하려고 합니다"
+
+msgid "It can move the pointer and write, as somebody who sits here. A sign on the bar ends it."
+msgstr "이 자리에 앉은 사람처럼 포인터를 움직이고 입력할 수 있습니다. 작업 표시줄의 표시를 누르면 끝납니다."
+
+msgid "{program} wants to see and use this computer"
+msgstr "{program}에서 이 컴퓨터를 보고 조작하려고 합니다"
+
+msgid "Somebody far away sees the whole screen, and everything that comes onto it. A sign on the bar ends it."
+msgstr "멀리 있는 사람이 전체 화면과 화면에 나타나는 모든 내용을 봅니다. 작업 표시줄의 표시를 누르면 끝납니다."
+
+msgid "{program} wants to show your screen"
+msgstr "{program}에서 화면을 공유하려고 합니다"
+
+msgid "Others see what you choose here, and everything that happens there. A sign on the bar ends it."
+msgstr "여기서 선택한 대상과 그곳에서 일어나는 모든 일을 다른 사람이 봅니다. 작업 표시줄의 표시를 누르면 끝납니다."
+
+msgid "Show this"
+msgstr "공유"
+
+msgid "Record"
+msgstr "녹화"
+
+msgid "It can use what is copied"
+msgstr "복사한 내용을 사용할 수 있음"
+
+msgid "It can use the mouse and the keyboard"
+msgstr "마우스와 키보드를 사용할 수 있음"
+
+msgid "Allow it the next time without asking"
+msgstr "다음부터 묻지 않고 허용"
+
+msgid "With what the computer plays"
+msgstr "컴퓨터에서 재생되는 소리 포함"
+
+msgid "With the microphone"
+msgstr "마이크 포함"
+
+msgid "With the pointer"
+msgstr "포인터 포함"
+
+msgid "Whole screens"
+msgstr "전체 화면"
+
+msgid "This needs GStreamer with its good plugins. Install them, and try again."
+msgstr "GStreamer와 good 플러그인이 필요합니다. 설치한 다음 다시 시도하세요."
+
+msgid "Screen recordings"
+msgstr "화면 녹화"
+
+msgid "Screen recording"
+msgstr "화면 녹화"
+
+msgid "The video is saved"
+msgstr "동영상을 저장했습니다"
+
+msgid "There is no video"
+msgstr "동영상이 만들어지지 않았습니다"
+
+msgid "Folder for videos of the screen"
+msgstr "화면 녹화 폴더"
+
+msgid "recording record film save"
+msgstr "녹화 기록 영상 파일 저장"
+
+msgid "Videos have what the computer plays in them"
+msgstr "동영상에 컴퓨터 소리 포함"
+
+msgid "recording record audio"
+msgstr "녹화 기록 소리 오디오"
+
+msgid "Videos have the microphone in them"
+msgstr "동영상에 마이크 소리 포함"
+
+msgid "recording record voice"
+msgstr "녹화 기록 음성 목소리"
+
+msgid "The pointer is in videos of the screen"
+msgstr "화면 녹화에 포인터 포함"
+
+msgid "recording record cursor"
+msgstr "녹화 기록 커서"
+
+msgid "Video of the screen: begin and end"
+msgstr "화면 녹화 시작 및 종료"
+
+msgid "Videos of the screen"
+msgstr "화면 녹화"
+
+msgid "In your videos, or a whole path such as ~/Films"
+msgstr "동영상 폴더 안의 위치 또는 전체 경로(예: ~/Films)"
+
+msgid "You can also choose it for each of them"
+msgstr "녹화할 때마다 따로 선택할 수도 있습니다"
+
+msgid "It has ended."
+msgstr "종료되었습니다."
+
+msgid "Copy the command line"
+msgstr "명령줄 복사"
+
+msgid "Number"
+msgstr "번호"
+
+msgid "Command line"
+msgstr "명령줄"
+
+msgid "File"
+msgstr "파일"
+
+msgid "Started by"
+msgstr "시작한 프로세스"
+
+msgid "User"
+msgstr "사용자"
+
+msgid "Began"
+msgstr "시작 시간"
+
+msgid "State"
+msgstr "상태"
+
+msgid "Priority"
+msgstr "우선순위"
+
+msgid "Threads"
+msgstr "스레드"
+
+msgid "Time used"
+msgstr "프로세서 시간"
+
+msgid "Open files"
+msgstr "열린 파일"
+
+msgid "Memory of its own"
+msgstr "전용 메모리"
+
+msgid "Shared with others"
+msgstr "공유 메모리"
+
+msgid "Moved out of the memory"
+msgstr "스왑된 메모리"
+
+msgid "Read from the disks"
+msgstr "디스크에서 읽은 양"
+
+msgid "Written to the disks"
+msgstr "디스크에 쓴 양"
+
+msgid "As a tree"
+msgstr "트리로 보기"
+
+msgid "Every {seconds} s"
+msgstr "{seconds}초마다"
+
+msgid "Part of the memory"
+msgstr "메모리 비율"
+
+msgid "Reads"
+msgstr "읽기"
+
+msgid "Writes"
+msgstr "쓰기"
+
+msgid "Speed"
+msgstr "속도"
+
+msgid "Load in 1, 5 and 15 minutes"
+msgstr "1분, 5분, 15분 부하"
+
+msgid "Switched on for"
+msgstr "가동 시간"
+
+msgid "Temperature"
+msgstr "온도"
+
+msgid "Used by programs"
+msgstr "앱이 사용 중"
+
+msgid "Kept for files, free at once"
+msgstr "파일 캐시, 즉시 확보 가능"
+
+msgid "Free"
+msgstr "사용 가능"
+
+msgid "{size} in {room}"
+msgstr "{size}을(를) {room}(으)로"
+
+msgid "Pressed together"
+msgstr "압축됨"
+
+msgid "Busy"
+msgstr "사용률"
+
+msgid "Disk {name}"
+msgstr "디스크 {name}"
+
+msgid "How full the disks are"
+msgstr "디스크 사용량"
+
+msgid "Receives"
+msgstr "받기"
+
+msgid "Sends"
+msgstr "보내기"
+
+msgid "Received in all"
+msgstr "총 받은 양"
+
+msgid "Sent in all"
+msgstr "총 보낸 양"
+
+msgid "Can carry"
+msgstr "최대 속도"
+
+msgid "Own memory"
+msgstr "전용 메모리"
+
+msgid "sleeps"
+msgstr "절전 중"
+
+msgid "{name} stays as it is: {why}"
+msgstr "{name}을(를) 바꾸지 못했습니다: {why}"
+
+msgid "Works"
+msgstr "실행 중"
+
+msgid "Waits"
+msgstr "대기 중"
+
+msgid "Waits for a disk"
+msgstr "디스크 대기 중"
+
+msgid "Higher"
+msgstr "높음"
+
+msgid "Normal"
+msgstr "보통"
+
+msgid "A bit lower"
+msgstr "약간 낮음"
+
+msgid "Lower"
+msgstr "낮음"
+
+msgid "Copy the number"
+msgstr "번호 복사"
+
+msgid "Let it go on"
+msgstr "계속 실행"
+
+msgid "Let it pause"
+msgstr "일시 정지"
+
+msgid "It belongs to somebody else"
+msgstr "다른 사용자의 것입니다"
+
+msgid "Only administrators can raise it"
+msgstr "관리자만 높일 수 있습니다"
+
+msgid "The numbers change"
+msgstr "숫자 실시간 갱신 중"
+
+msgid "Not now (Space)"
+msgstr "갱신 멈춤(스페이스)"
+
+msgid "As a tree (F5)"
+msgstr "트리로 보기(F5)"
+
+msgid "Columns"
+msgstr "열"
+
+msgid "As many as there is room for"
+msgstr "공간이 되는 만큼"
+
+msgid "{days} d {hours} h"
+msgstr "{days}일 {hours}시간"
+
+msgid "To another computer"
+msgstr "다른 컴퓨터로 옮기기"
+
+msgid "What you have chosen as a file"
+msgstr "내가 선택한 설정을 파일로 저장"
+
+msgid "move new computer backup export import transfer migrate"
+msgstr "이전 새컴퓨터 백업 내보내기 가져오기 옮기기 마이그레이션"
+
+msgid "Look, keys, bars, sets and all else that you have chosen. Not in it: passwords, accounts, networks, files, and what you have copied or used. The screens and the devices of a computer stay as they are."
+msgstr "모양, 단축키, 작업 표시줄, 모음 등 직접 선택한 모든 설정입니다. 비밀번호, 계정, 네트워크, 파일, 복사하거나 사용한 기록은 포함되지 않습니다. 컴퓨터의 화면과 기기 설정은 그대로 유지됩니다."
+
+msgid "To go on with them elsewhere"
+msgstr "다른 곳에서도 그대로 이어서 쓸 수 있습니다"
+
+msgid "It is all here now"
+msgstr "모두 가져왔습니다"
+
+msgid "It is saved without this: {names}"
+msgstr "다음을 제외하고 저장했습니다: {names}"
+
+msgid "It is as it was before"
+msgstr "이전 상태로 되돌렸습니다"
+
+msgid "Some keys in this file run a command. Take them only if the file is from you."
+msgstr "이 파일의 일부 단축키는 명령을 실행합니다. 직접 만든 파일일 때만 가져오세요."
+
+msgid "Everything is like that already"
+msgstr "이미 모두 똑같이 설정되어 있습니다"
+
+msgid "You can go back afterwards"
+msgstr "나중에 되돌릴 수 있습니다"
+
+msgid "Also the keys that run a command"
+msgstr "명령을 실행하는 단축키도 포함"
+
+msgid "Each of them"
+msgstr "각각 표시"
+
+msgid "Left out, as it is unknown or not for this computer: {names}"
+msgstr "알 수 없거나 이 컴퓨터에 맞지 않아 제외됨: {names}"
+
+msgid "Join with a code"
+msgstr "QR 코드로 연결"
+
+msgid "wifi wireless qr scan camera picture zbar"
+msgstr "와이파이 wifi 무선 qr 스캔 카메라 사진 zbar"
+
+msgid "It needs the programs zbarcam and zbarimg of ZBar, which are not there"
+msgstr "ZBar의 zbarcam 및 zbarimg 프로그램이 필요하지만 설치되어 있지 않습니다"
+
+msgid "The camera needs the program zbarcam of ZBar, which is not there"
+msgstr "카메라로 읽으려면 ZBar의 zbarcam 프로그램이 필요하지만 설치되어 있지 않습니다"
+
+msgid "There is no camera, but a picture of the code will do"
+msgstr "카메라가 없지만 QR 코드 사진으로도 연결할 수 있습니다"
+
+msgid "From a phone that shares its Wi-Fi, a router or a card"
+msgstr "Wi-Fi를 공유하는 휴대전화, 공유기 또는 카드의 코드"
+
+msgid "Scan a code"
+msgstr "QR 코드 스캔"
+
+msgid "From a picture"
+msgstr "사진에서 읽기"
+
+msgid "Hold the code before the camera"
+msgstr "QR 코드를 카메라 앞에 대세요"
+
+msgid "Near enough to fill half of the picture, and still"
+msgstr "화면의 절반 정도 차도록 가까이 대고 움직이지 마세요"
+
+msgid "Looking at the picture"
+msgstr "사진을 확인하는 중"
+
+msgid "Picture of the code"
+msgstr "QR 코드 사진"
+
+msgid "With a password, which is in the code. It hides its name"
+msgstr "비밀번호가 코드에 들어 있습니다. 숨겨진 네트워크입니다"
+
+msgid "With a password, which is in the code"
+msgstr "비밀번호가 코드에 들어 있습니다"
+
+msgid "This code is not for a Wi-Fi network"
+msgstr "Wi-Fi 네트워크용 코드가 아닙니다"
+
+msgid "The code is broken: its name or its password cannot be right"
+msgstr "코드가 잘못되었습니다. 이름이나 비밀번호가 올바를 수 없는 값입니다"
+
+msgid "This network needs an account, which cannot be in a code"
+msgstr "이 네트워크에는 코드에 담을 수 없는 계정이 필요합니다"
+
+msgid "No code can be seen in it"
+msgstr "사진에서 QR 코드를 찾을 수 없습니다"
+
+msgid "The camera does not open. Another program may use it"
+msgstr "카메라를 열 수 없습니다. 다른 앱에서 사용 중일 수 있습니다"
+
+msgid "The picture cannot be read"
+msgstr "사진을 읽을 수 없습니다"
+
+msgid "No code came, so it has stopped"
+msgstr "QR 코드가 보이지 않아 중지했습니다"
+
+msgid "Read the code"
+msgstr "QR 코드 읽기"
+
+msgid "Send to a phone"
+msgstr "휴대전화로 보내기"
+
+msgid "Get files from a phone"
+msgstr "휴대전화에서 파일 받기"
+
+msgid "This computer is in no network. Connect it to the Wi-Fi of the phone first."
+msgstr "이 컴퓨터가 네트워크에 연결되어 있지 않습니다. 먼저 휴대전화와 같은 Wi-Fi에 연결하세요."
+
+msgid "No address could be opened for the phone."
+msgstr "휴대전화용 주소를 열지 못했습니다."
+
+msgid "Send files to the computer"
+msgstr "컴퓨터로 파일 보내기"
+
+msgid "They come into its folder for downloads."
+msgstr "컴퓨터의 다운로드 폴더에 저장됩니다."
+
+msgid "Files from the computer"
+msgstr "컴퓨터에서 보낸 파일"
+
+msgid "Tap a button to keep the file."
+msgstr "저장할 파일의 버튼을 탭하세요."
+
+msgid "Download"
+msgstr "다운로드"
+
+msgid "Choose files"
+msgstr "파일 선택"
+
+msgid "Sent"
+msgstr "보냄"
+
+msgid "Failed"
+msgstr "실패"
+
+msgid "“{name}” did not come through. Try it again."
+msgstr "“{name}”을(를) 받지 못했습니다. 다시 시도하세요."
+
+msgid "{done} of {count} files are on the phone."
+msgstr "파일 {count}개 중 {done}개를 휴대전화로 보냈습니다."
+
+msgid "“{name}” is in your downloads."
+msgstr "“{name}”이(가) 다운로드 폴더에 있습니다."
+
+msgid "{count} files"
+msgstr "파일 {count}개"
+
+msgid "The time is over. Nobody has used the address."
+msgstr "시간이 다 되었습니다. 아무도 주소를 사용하지 않았습니다."
+
+msgid "This is over. The address no longer works."
+msgstr "종료되었습니다. 이 주소는 더 이상 작동하지 않습니다."
+
+msgid "The last files are still on their way. Leave the window open."
+msgstr "마지막 파일을 아직 전송하고 있습니다. 창을 닫지 마세요."
+
+msgid "The code with the address for the phone"
+msgstr "휴대전화용 주소가 담긴 QR 코드"
+
+msgid "Point the camera of the phone at the code. The phone has to be in the same network."
+msgstr "휴대전화 카메라로 QR 코드를 비추세요. 휴대전화가 같은 네트워크에 있어야 합니다."
+
+msgid "It is not encrypted: others in this network could read along, so only use it in your own. The address ends with this window, or after ten minutes."
+msgstr "암호화되지 않아 같은 네트워크의 다른 사람이 볼 수 있으니 내 네트워크에서만 사용하세요. 이 창을 닫거나 10분이 지나면 주소가 사라집니다."
+
+msgid "If the phone finds nothing, a firewall on this computer may block port {port}, or the Wi-Fi keeps its devices apart."
+msgstr "휴대전화에서 열리지 않으면 이 컴퓨터의 방화벽이 {port}번 포트를 차단하고 있거나 Wi-Fi가 기기 간 연결을 막고 있을 수 있습니다."
+
+msgid "Copy the address"
+msgstr "주소 복사"
+
+msgid "Not all of the sound is in it: this computer gave none."
+msgstr "소리가 모두 녹음되지는 않았습니다. 이 컴퓨터에서 소리를 받지 못했습니다."
+
+msgid "The whole screen"
+msgstr "전체 화면"
+
+msgid "Screen of the laptop"
+msgstr "노트북 화면"
+
+msgid "Screen {number} ({name})"
+msgstr "화면 {number}({name})"
+
+msgid "Quality of videos"
+msgstr "동영상 품질"
+
+msgid "Size of videos"
+msgstr "동영상 크기"
+
+msgid "Kind of the files with videos"
+msgstr "동영상 파일 형식"
+
+msgid "Time to get ready for a video"
+msgstr "녹화 준비 시간"
+
+msgid "Small files"
+msgstr "작은 파일"
+
+msgid "MP4 plays nearly everywhere, and WebM is free of patents"
+msgstr "MP4는 거의 모든 곳에서 재생되고, WebM은 특허에서 자유롭습니다"
+
+msgid "The best one"
+msgstr "최상"
+
+msgid "At once"
+msgstr "바로 시작"
+
+msgid "Quality"
+msgstr "품질"
+
+msgid "Kind of the file"
+msgstr "파일 형식"
+
+msgid "Back to the pictures"
+msgstr "스크린샷으로 돌아가기"
+
+msgid "This computer cannot make files of this kind. Choose another one."
+msgstr "이 컴퓨터에서는 이 형식의 파일을 만들 수 없습니다. 다른 형식을 선택하세요."
+
+msgid "recording record fps frames smooth"
+msgstr "녹화 기록 fps 프레임 부드럽게"
+
+msgid "recording record bitrate sharp"
+msgstr "녹화 기록 비트레이트 선명"
+
+msgid "recording record resolution 1080p 720p"
+msgstr "녹화 기록 해상도 1080p 720p"
+
+msgid "recording record mp4 webm format"
+msgstr "녹화 기록 mp4 webm 형식 포맷"
+
+msgid "recording record countdown timer"
+msgstr "녹화 기록 카운트다운 타이머"
+
+msgid "Frames in a second"
+msgstr "초당 프레임"
+
+msgid "See it larger: Super and + or −"
+msgstr "확대해서 보기: Super와 + 또는 −"
+
+msgid "Circle"
+msgstr "원"
+
+msgid "Light around the pointer"
+msgstr "포인터 주변 강조"
+
+msgid "Take all marks away"
+msgstr "그린 내용 모두 지우기"
+
+msgid "Make the tools small"
+msgstr "도구 작게 만들기"
+
+msgid "End drawing"
+msgstr "그리기 종료"
+
+msgid "Draw again"
+msgstr "다시 그리기"
+
+msgid "Marks go away by themselves"
+msgstr "그린 내용 자동으로 지우기"
+
+msgid "Use the computer, and keep the marks"
+msgstr "그린 내용을 둔 채 컴퓨터 사용"
+
+msgid "Show the tools"
+msgstr "도구 표시"
+
+msgid "Draw on the screen: begin and end"
+msgstr "화면에 그리기 시작 및 종료"
+
+msgid "Very sharp"
+msgstr "매우 선명함"
+
+msgid "{rate} fps · {quality} %"
+msgstr "{rate}fps · {quality}%"
+
+msgid "How videos look"
+msgstr "동영상 화질 및 형식"
+
+msgid "More are smoother, and need a faster computer"
+msgstr "높을수록 부드럽지만 더 빠른 컴퓨터가 필요합니다"
+
+msgid "More is sharper, and makes larger files"
+msgstr "높을수록 선명하지만 파일이 커집니다"
+
+msgid "Of what is on the screen"
+msgstr "화면에 보이는 크기 대비"
+
+msgid "Counts down before it begins"
+msgstr "시작 전에 카운트다운을 표시합니다"
+
+msgid "Countdown"
+msgstr "카운트다운"
+
+msgid "Use these the next time, too"
+msgstr "다음에도 이 설정 사용"
+
+msgid "Adjust it yourself"
+msgstr "직접 조절"
+
+msgid "{number} s"
+msgstr "{number}초"
+
+msgid "Draw on the screen"
+msgstr "화면에 그리기"
+
+msgid "Move the sliders"
+msgstr "슬라이더를 움직이세요"
+
+msgid "Open the closed window again"
+msgstr "닫은 창 다시 열기"
+
+msgid "Open again: {name}"
+msgstr "다시 열기: {name}"
+
+msgid "No window was closed yet"
+msgstr "아직 닫은 창이 없습니다"
+
+msgid "reopen closed window again undo restore"
+msgstr "닫은 창 다시열기 실행취소 복원"
+
+msgid "The computer is slow"
+msgstr "컴퓨터가 느림"
+
+msgid "There is no internet"
+msgstr "인터넷이 안 됨"
+
+msgid "There is no sound"
+msgstr "소리가 안 남"
+
+msgid "The battery empties fast"
+msgstr "배터리가 빨리 닳음"
+
+msgid "Mend it"
+msgstr "해결하기"
+
+msgid "Show"
+msgstr "보기"
+
+msgid "Everything else has to wait for it"
+msgstr "다른 모든 작업이 기다리게 됩니다"
+
+msgid "Many programs together need the whole processor"
+msgstr "여러 앱이 함께 프로세서를 모두 사용하고 있습니다"
+
+msgid "{program} needs {part} of the processor"
+msgstr "{program}에서 프로세서의 {part} 사용 중"
+
+msgid "The memory is full: {program} has {size}"
+msgstr "메모리가 가득 찼습니다. {program}에서 {size} 사용 중"
+
+msgid "The computer puts some of it on the disk now, which takes long"
+msgstr "컴퓨터가 메모리 내용 일부를 디스크로 옮기고 있어 오래 걸립니다"
+
+msgid "The disk is nearly full: only {size} are free"
+msgstr "디스크가 거의 찼습니다. {size}만 남았습니다"
+
+msgid "Programs cannot keep what they need, and can lose what you do"
+msgstr "앱이 필요한 내용을 저장하지 못해 작업한 내용이 사라질 수 있습니다"
+
+msgid "The computer is too hot: {degrees} °C"
+msgstr "컴퓨터가 너무 뜨겁습니다: {degrees} °C"
+
+msgid "It slows down to cool. Keep its openings free, and take the dust out"
+msgstr "열을 식히려고 속도를 낮춥니다. 통풍구를 막지 말고 먼지를 제거하세요"
+
+msgid "The computer saves energy, and works slower for it"
+msgstr "에너지를 절약하느라 컴퓨터가 더 느리게 작동합니다"
+
+msgid "It is plugged in, so that it does not have to"
+msgstr "전원에 연결되어 있으므로 절약하지 않아도 됩니다"
+
+msgid "Plug them in, or connect them with Bluetooth"
+msgstr "케이블로 연결하거나 Bluetooth로 연결하세요"
+
+msgid "There are no speakers and no headphones"
+msgstr "스피커나 헤드폰이 없습니다"
+
+msgid "PipeWire or PulseAudio has to run. Logging out and in again starts it"
+msgstr "PipeWire 또는 PulseAudio가 실행 중이어야 합니다. 로그아웃했다가 다시 로그인하면 시작됩니다"
+
+msgid "The service for the sound does not run"
+msgstr "소리 서비스가 실행되고 있지 않습니다"
+
+msgid "No speaker is chosen"
+msgstr "선택한 스피커가 없습니다"
+
+msgid "{device} could play it"
+msgstr "{device}에서 재생할 수 있습니다"
+
+msgid "The sound is off"
+msgstr "소리가 꺼져 있습니다"
+
+msgid "The volume is nearly zero"
+msgstr "음량이 거의 0입니다"
+
+msgid "It would come out of {device}"
+msgstr "소리는 {device}에서 나옵니다"
+
+msgid "The sound of {name} is off"
+msgstr "{name}의 소리가 꺼져 있습니다"
+
+msgid "{name} plays with nearly no volume"
+msgstr "{name}의 음량이 거의 0입니다"
+
+msgid "Only this program cannot be heard"
+msgstr "이 앱의 소리만 들리지 않습니다"
+
+msgid "What works all the time needs the most energy"
+msgstr "계속 작동하는 앱이 에너지를 가장 많이 씁니다"
+
+msgid "The screen is very bright"
+msgstr "화면이 매우 밝습니다"
+
+msgid "Half of it is enough in most rooms, and saves a lot"
+msgstr "대부분의 실내에서는 절반이면 충분하고 에너지도 많이 아낄 수 있습니다"
+
+msgid "The computer is as fast as it can be"
+msgstr "컴퓨터가 최고 속도로 작동하고 있습니다"
+
+msgid "That needs more energy, also when you do little"
+msgstr "가벼운 작업을 할 때도 에너지를 더 씁니다"
+
+msgid "Ask whoever looks after the network, or start the router anew"
+msgstr "네트워크 관리자에게 문의하거나 공유기를 다시 시작하세요"
+
+msgid "NetworkManager has to run for Wi-Fi and the settings of the network"
+msgstr "Wi-Fi와 네트워크 설정을 사용하려면 NetworkManager가 실행 중이어야 합니다"
+
+msgid "Nobody looks after the networks"
+msgstr "네트워크를 관리하는 서비스가 없습니다"
+
+msgid "The computer is just connecting"
+msgstr "컴퓨터가 연결하는 중입니다"
+
+msgid "That can take half a minute"
+msgstr "30초 정도 걸릴 수 있습니다"
+
+msgid "The network wants you to log in on a web page"
+msgstr "네트워크를 사용하려면 웹페이지에서 로그인해야 합니다"
+
+msgid "That is usual in hotels, trains and cafes"
+msgstr "호텔, 기차, 카페에서 흔히 있는 일입니다"
+
+msgid "The network gives the computer no address"
+msgstr "네트워크에서 컴퓨터에 주소를 할당하지 않습니다"
+
+msgid "The network has no way to others"
+msgstr "네트워크에서 외부로 나가는 경로가 없습니다"
+
+msgid "The router does not answer ({address})"
+msgstr "공유기가 응답하지 않습니다({address})"
+
+msgid "Start it anew, or go nearer to it"
+msgstr "공유기를 다시 시작하거나 더 가까이 가세요"
+
+msgid "Without one no page is found by its name"
+msgstr "이 서버가 없으면 이름으로 웹페이지를 찾을 수 없습니다"
+
+msgid "No server for names (DNS) is set"
+msgstr "이름 서버(DNS)가 설정되어 있지 않습니다"
+
+msgid "No page is found by its name. Another server may help, such as that of the router"
+msgstr "이름으로 웹페이지를 찾을 수 없습니다. 공유기 주소 등 다른 서버를 사용하면 해결될 수 있습니다"
+
+msgid "The server for names (DNS) does not answer: {address}"
+msgstr "이름 서버(DNS)가 응답하지 않습니다: {address}"
+
+msgid "Start the router anew, or ask the company that brings the internet to you"
+msgstr "공유기를 다시 시작하거나 인터넷 서비스 업체에 문의하세요"
+
+msgid "The network works, but it has no internet itself"
+msgstr "네트워크는 작동하지만 인터넷에 연결되어 있지 않습니다"
+
+msgid "It keeps Wi-Fi, mobile networks and Bluetooth off"
+msgstr "Wi-Fi, 모바일 네트워크, Bluetooth가 꺼진 상태로 유지됩니다"
+
+msgid "Airplane mode is on"
+msgstr "비행기 모드가 켜져 있습니다"
+
+msgid "No cable is plugged in, and the computer has no Wi-Fi"
+msgstr "케이블이 연결되어 있지 않고 컴퓨터에 Wi-Fi도 없습니다"
+
+msgid "If it should have Wi-Fi, its driver may be missing"
+msgstr "Wi-Fi가 있어야 하는 컴퓨터라면 드라이버가 없을 수 있습니다"
+
+msgid "Look for a switch at the side, or a key with an antenna"
+msgstr "옆면의 스위치나 안테나 그림이 있는 키를 찾아보세요"
+
+msgid "A switch at the computer keeps Wi-Fi off"
+msgstr "컴퓨터의 스위치로 Wi-Fi가 꺼져 있습니다"
+
+msgid "No cable is plugged in either"
+msgstr "케이블도 연결되어 있지 않습니다"
+
+msgid "Wi-Fi is off"
+msgstr "Wi-Fi가 꺼져 있습니다"
+
+msgid "Choose a network, and type its password if it wants one"
+msgstr "네트워크를 선택하고 필요하면 비밀번호를 입력하세요"
+
+msgid "The password for the network was wrong"
+msgstr "네트워크 비밀번호가 틀렸습니다"
+
+msgid "The network is too far away"
+msgstr "네트워크가 너무 멀리 있습니다"
+
+msgid "Go nearer to it"
+msgstr "더 가까이 가세요"
+
+msgid "The network has not let the computer in"
+msgstr "네트워크에서 컴퓨터의 연결을 거부했습니다"
+
+msgid "No Wi-Fi network can be heard here"
+msgstr "여기서는 Wi-Fi 네트워크가 검색되지 않습니다"
+
+msgid "The computer is not connected to any network"
+msgstr "컴퓨터가 네트워크에 연결되어 있지 않습니다"
+
+msgid "Looking for what is wrong …"
+msgstr "문제를 찾는 중…"
+
+msgid "Nothing is wrong: it is fast enough, online, and can be heard."
+msgstr "문제가 없습니다. 속도, 인터넷 연결, 소리가 모두 정상입니다."
+
+msgid "End {program}?"
+msgstr "{program}을(를) 종료할까요?"
+
+msgid "What is not saved there can be lost"
+msgstr "저장하지 않은 내용이 사라질 수 있습니다"
+
+msgid "slow lag hangs hot fan disk full help wrong"
+msgstr "느림 렉 멈춤 뜨거움 팬 디스크 가득 도움말 문제"
+
+msgid "no internet offline wi-fi network help wrong"
+msgstr "인터넷 안됨 오프라인 와이파이 wi-fi 네트워크 도움말 문제"
+
+msgid "no sound silent mute speakers headphones help wrong"
+msgstr "소리 안남 무음 음소거 스피커 헤드폰 도움말 문제"
+
+msgid "battery drains charge short help wrong"
+msgstr "배터리 빨리 닳음 방전 충전 도움말 문제"
+
+msgid "You are in the network “{name}”"
+msgstr "“{name}” 네트워크에 연결되었습니다"
+
+msgid "Put it back"
+msgstr "되돌리기"
+
+msgid "The sound comes out of {name}"
+msgstr "소리 출력: {name}"
+
+msgid "The volume is {name}"
+msgstr "음량: {name}"
+
+msgid "The usual printer is {name}"
+msgstr "기본 프린터: {name}"
+
+msgid "The programs of “{name}” open"
+msgstr "“{name}” 모음의 앱을 엽니다"
+
+msgid "Nothing disturbs you"
+msgstr "방해 금지 모드가 켜졌습니다"
+
+msgid "Notifications pop up again"
+msgstr "알림이 다시 팝업으로 표시됩니다"
+
+msgid "What changes in your networks"
+msgstr "네트워크별 자동 설정"
+
+msgid "How loud it is there"
+msgstr "이 네트워크에서의 음량"
+
+msgid "Play sound on"
+msgstr "소리 출력 장치"
+
+msgid "Print there on"
+msgstr "여기서 사용할 프린터"
+
+msgid "Open a set of programs"
+msgstr "앱 모음 열기"
+
+msgid "Hide what changes here"
+msgstr "자동 설정 숨기기"
+
+msgid "What changes here"
+msgstr "자동 설정"
+
+msgid "Leave it as it is"
+msgstr "그대로 두기"
+
+msgid "The gear of a network that you know sets how loud it is there, and what opens."
+msgstr "저장된 네트워크의 톱니바퀴에서 그곳에서의 음량과 열릴 앱을 정할 수 있습니다."
+
+msgid "Change nothing there"
+msgstr "아무것도 변경 안 함"
+
+msgid "office home place wi-fi location profile mute printer automatic"
+msgstr "사무실 회사 집 장소 wi-fi 위치 프로필 음소거 프린터 자동"
+
+msgid "Shelf"
+msgstr "선반"
+
+msgid "Pull things here, and out again"
+msgstr "여기로 끌어 놓고, 필요할 때 다시 꺼내세요"
+
+msgid "Files, pictures and texts can wait here for their new place"
+msgstr "파일, 사진, 텍스트를 옮길 때까지 여기에 둘 수 있습니다"
+
+msgid "Take all"
+msgstr "모두 꺼내기"
+
+msgid "Clear all"
+msgstr "모두 비우기"
+
+msgid "Really clear?"
+msgstr "정말 비울까요?"
+
+msgid "Take “{name}” off the shelf"
+msgstr "선반에서 “{name}” 제거"
+
+msgid "Not there any more"
+msgstr "더 이상 존재하지 않습니다"
+
+msgid "This could not be saved here"
+msgstr "여기에 저장하지 못했습니다"
+
+msgid "There is no room for more"
+msgstr "더 담을 공간이 없습니다"
+
+msgid "This could not be opened"
+msgstr "열 수 없습니다"
+
+msgid "Shelf for files, pictures and texts"
+msgstr "파일, 사진, 텍스트를 두는 선반"
+
+msgid "It comes when you pull something to this edge, and with its key"
+msgstr "이 가장자리로 무언가를 끌어오거나 단축키를 누르면 나타납니다"
+
+msgid "Only with the key"
+msgstr "단축키로만"
+
+msgid "drag and drop tray hold temporary collect"
+msgstr "드래그 앤 드롭 끌어놓기 임시 보관 모으기 트레이"
+
+msgid "Quiet while others see the screen"
+msgstr "화면을 공유할 때 알림 숨기기"
+
+msgid "Nothing private pops up while you share the screen or record it"
+msgstr "화면을 공유하거나 녹화하는 동안 사적인 내용이 팝업으로 나타나지 않습니다"
+
+msgid "Record this part"
+msgstr "이 영역 녹화"
+
+msgid "Security keys"
+msgstr "보안 키"
+
+msgid "Security key {number}"
+msgstr "보안 키 {number}"
+
+msgid "Add a security key"
+msgstr "보안 키 추가"
+
+msgid "PIN of the key, if it has one"
+msgstr "보안 키의 PIN(있는 경우)"
+
+msgid "It needs pam_u2f and pamu2fcfg, which are not installed here"
+msgstr "pam_u2f와 pamu2fcfg가 필요하지만 설치되어 있지 않습니다"
+
+msgid "Touch the key as soon as it blinks"
+msgstr "보안 키가 깜박이면 바로 터치하세요"
+
+msgid "Plug it in first"
+msgstr "먼저 보안 키를 꽂으세요"
+
+msgid "Whoever touches one of them while it is plugged in opens the locked screens without the password, so take it with you."
+msgstr "보안 키가 꽂혀 있을 때 누구든 터치하면 비밀번호 없이 화면 잠금이 풀립니다. 자리를 비울 때는 가지고 가세요."
+
+msgid "Or touch your security key."
+msgstr "또는 보안 키를 터치하세요."
+
+msgid "Choose an icon"
+msgstr "아이콘 선택"
+
+msgid "Change the shortcut"
+msgstr "바로가기 변경"
+
+msgid "New shortcut"
+msgstr "새 바로가기"
+
+msgid "There is one like that already."
+msgstr "같은 바로가기가 이미 있습니다."
+
+msgid "Nothing can be written into this folder."
+msgstr "이 폴더에는 쓸 수 없습니다."
+
+msgid "It could not be saved."
+msgstr "저장하지 못했습니다."
+
+msgid "Program"
+msgstr "앱"
+
+msgid "File or folder"
+msgstr "파일 또는 폴더"
+
+msgid "Web page"
+msgstr "웹페이지"
+
+msgid "Look for an icon, or write where a picture is"
+msgstr "아이콘을 검색하거나 사진 위치를 입력하세요"
+
+msgid "Choose a program from the list."
+msgstr "목록에서 앱을 선택하세요."
+
+msgid "Choose a file or a folder from the list."
+msgstr "목록에서 파일이나 폴더를 선택하세요."
+
+msgid "Write the address of the page, such as example.com."
+msgstr "페이지 주소를 입력하세요(예: example.com)."
+
+msgid "It needs a name."
+msgstr "이름이 필요합니다."
+
+msgid "There is no folder for the desktop."
+msgstr "바탕 화면 폴더가 없습니다."
+
+msgid "It is on the desktop now."
+msgstr "바탕 화면에 추가했습니다."
+
+msgid "Not everything came onto the desktop."
+msgstr "일부 항목은 바탕 화면에 추가하지 못했습니다."
+
+msgid "Put on the desktop"
+msgstr "바탕 화면에 추가"
+
+msgid "Remove from the desktop"
+msgstr "바탕 화면에서 제거"
+
+msgid "Write a name, or where it is"
+msgstr "이름 또는 위치 입력"
+
+msgid "Bar at the bottom"
+msgstr "아래쪽 작업 표시줄"
+
+msgid "Programs in the middle"
+msgstr "가운데 앱"
+
+msgid "Bar at the top"
+msgstr "위쪽 작업 표시줄"
+
+msgid "Thin bar at the top"
+msgstr "위쪽 얇은 작업 표시줄"

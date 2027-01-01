@@ -1,0 +1,5936 @@
+# The texts of Plumora. A file with this name in /usr/local/share/plumora/words adds to these or replaces them.
+# What stands in braces, such as {time}, is filled in by the program and keeps its English name.
+msgid ""
+msgstr ""
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# The bar, its menus and its tips
+
+msgid "Start menu"
+msgstr "Menu Bắt đầu"
+
+msgid "Panel with switches and calendar"
+msgstr "Bảng có các nút bật tắt và lịch"
+
+msgid "All windows"
+msgstr "Tất cả cửa sổ"
+
+msgid "More icons"
+msgstr "Thêm biểu tượng"
+
+msgid "Cable"
+msgstr "Có dây"
+
+msgid "Mobile network"
+msgstr "Mạng di động"
+
+msgid "No network"
+msgstr "Không có mạng"
+
+msgid "A web page wants something first"
+msgstr "Cần thao tác trên trang web trước"
+
+msgid "VPN is on"
+msgstr "VPN đang bật"
+
+msgid "Silent"
+msgstr "Im lặng"
+
+msgid "UPS"
+msgstr "UPS"
+
+msgid "Charging"
+msgstr "Đang sạc"
+
+msgid "Full in {hours}:{minutes} h"
+msgstr "Đầy sau {hours}:{minutes} giờ"
+
+msgid "{hours}:{minutes} h left"
+msgstr "Còn {hours}:{minutes} giờ"
+
+msgid "Show the desktop"
+msgstr "Hiện màn hình nền"
+
+msgid "Minimized"
+msgstr "Đã thu nhỏ"
+
+msgid "New window"
+msgstr "Cửa sổ mới"
+
+msgid "Open with the other graphics card"
+msgstr "Mở bằng card đồ họa khác"
+
+msgid "Keep on the bar"
+msgstr "Ghim vào thanh tác vụ"
+
+msgid "Remove from the bar"
+msgstr "Bỏ khỏi thanh tác vụ"
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Close the window"
+msgstr "Đóng cửa sổ"
+
+msgid "Copy where it is"
+msgstr "Sao chép vị trí"
+
+msgid "Open the folder it is in"
+msgstr "Mở thư mục chứa tệp"
+
+msgid "Close all windows"
+msgstr "Đóng tất cả cửa sổ"
+
+msgid "No open windows"
+msgstr "Không có cửa sổ nào đang mở"
+
+msgid "Arrange the bar"
+msgstr "Sắp xếp thanh tác vụ"
+
+msgid "Settings of the bar"
+msgstr "Cài đặt thanh tác vụ"
+
+msgid "Programs in the background"
+msgstr "Ứng dụng chạy nền"
+
+msgid "This program does not answer"
+msgstr "Ứng dụng này không phản hồi"
+
+msgid "There is nothing in this menu"
+msgstr "Menu này không có mục nào"
+
+msgid "{program} uses the microphone"
+msgstr "{program} đang dùng micrô"
+
+msgid "{program} uses the camera"
+msgstr "{program} đang dùng camera"
+
+msgid "The camera is in use"
+msgstr "Camera đang được sử dụng"
+
+msgid "The microphone is in use"
+msgstr "Micrô đang được sử dụng"
+
+# Workspaces
+
+msgid "Workspace {number}"
+msgstr "Vùng làm việc {number}"
+
+msgid "Workspaces"
+msgstr "Vùng làm việc"
+
+msgid "Next workspace"
+msgstr "Vùng làm việc tiếp theo"
+
+msgid "Previous workspace"
+msgstr "Vùng làm việc trước"
+
+msgid "Add a workspace"
+msgstr "Thêm vùng làm việc"
+
+msgid "Remove this workspace"
+msgstr "Xóa vùng làm việc này"
+
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgid "Save"
+msgstr "Lưu"
+
+# The panel
+#. Of a switch
+
+msgid "On"
+msgstr "Bật"
+
+#. Of a switch
+
+msgid "Off"
+msgstr "Tắt"
+
+msgid "Not available"
+msgstr "Không khả dụng"
+
+msgid "Settings"
+msgstr "Cài đặt"
+
+msgid "Back"
+msgstr "Quay lại"
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "Dark mode"
+msgstr "Chế độ tối"
+
+msgid "Night light"
+msgstr "Ánh sáng đêm"
+
+msgid "Do not disturb"
+msgstr "Không làm phiền"
+
+msgid "Notifications"
+msgstr "Thông báo"
+
+msgid "No notifications"
+msgstr "Không có thông báo"
+
+msgid "Next month"
+msgstr "Tháng sau"
+
+msgid "Previous month"
+msgstr "Tháng trước"
+
+msgid "Control panel"
+msgstr "Trung tâm điều khiển"
+
+msgid "{month} {year}"
+msgstr "{month} năm {year}"
+
+msgid "Back to today"
+msgstr "Về hôm nay"
+
+msgid "Open in the settings"
+msgstr "Mở trong Cài đặt"
+
+msgid "Settings of the notifications"
+msgstr "Cài đặt thông báo"
+
+msgid "Close all"
+msgstr "Đóng tất cả"
+
+msgid "just now"
+msgstr "vừa xong"
+
+msgid "{count} min ago"
+msgstr "{count} phút trước"
+
+msgid "{count} h ago"
+msgstr "{count} giờ trước"
+
+msgid "{count} d ago"
+msgstr "{count} ngày trước"
+
+msgid "As it is set"
+msgstr "Theo cài đặt"
+
+msgid "{count} devices"
+msgstr "{count} thiết bị"
+
+msgid "Play"
+msgstr "Phát"
+
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgid "Play the one before"
+msgstr "Phát mục trước"
+
+msgid "Play the next one"
+msgstr "Phát mục tiếp theo"
+
+msgid "Place in what is played"
+msgstr "Vị trí phát"
+
+# Networks
+
+msgid "Network"
+msgstr "Mạng"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Mạng có dây"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Dữ liệu di động"
+
+msgid "Hotspot"
+msgstr "Điểm phát sóng"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Các thiết bị khác truy cập internet qua máy tính này. Trong lúc đó, máy sẽ ngắt khỏi mạng Wi-Fi đang dùng."
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Airplane mode"
+msgstr "Chế độ máy bay"
+
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgid "Not connected"
+msgstr "Chưa kết nối"
+
+msgid "Connecting…"
+msgstr "Đang kết nối…"
+
+msgid "Almost there…"
+msgstr "Sắp xong…"
+
+msgid "Connect"
+msgstr "Kết nối"
+
+msgid "Disconnect"
+msgstr "Ngắt kết nối"
+
+msgid "Forget"
+msgstr "Quên"
+
+msgid "Saved"
+msgstr "Đã lưu"
+
+msgid "Hidden network"
+msgstr "Mạng ẩn"
+
+msgid "Name of the network"
+msgstr "Tên mạng"
+
+msgid "Network details"
+msgstr "Chi tiết mạng"
+
+msgid "Password"
+msgstr "Mật khẩu"
+
+msgid "Show the password"
+msgstr "Hiện mật khẩu"
+
+msgid "Private key"
+msgstr "Khóa riêng tư"
+
+msgid "Password of the certificate"
+msgstr "Mật khẩu chứng chỉ"
+
+msgid "All networks"
+msgstr "Tất cả mạng"
+
+msgid "Search again"
+msgstr "Tìm lại"
+
+msgid "Searching…"
+msgstr "Đang tìm…"
+
+msgid "No networks nearby"
+msgstr "Không có mạng nào ở gần"
+
+msgid "No internet"
+msgstr "Không có internet"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Máy tính đã kết nối, nhưng mạng này không vào được internet."
+
+msgid "No cable"
+msgstr "Chưa cắm cáp"
+
+msgid "This computer has no Wi-Fi."
+msgstr "Máy tính này không có Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Wi-Fi đã bị tắt bằng phím hoặc công tắc trên máy tính."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Không thể chọn mạng ở đây vì NetworkManager không chạy trên máy tính này."
+
+msgid "Open the login page"
+msgstr "Mở trang đăng nhập"
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Bạn cần đăng nhập trên một trang web trước khi dùng mạng này."
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Mạng này không có mật khẩu. Người ở gần có thể đọc được những gì bạn gửi."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Kiểu bảo mật của mạng này đã lỗi thời và dễ bị phá. Chỉ có thể thiết lập trong phần chi tiết mạng."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Mạng này cần tài khoản của công ty hoặc trường học. Hãy nhập tài khoản trong phần chi tiết mạng."
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "VPN này hỏi mật khẩu theo cách không thể hiển thị ở đây. Hãy lưu mật khẩu trong phần chi tiết mạng rồi bật lại VPN."
+
+msgid "The connection did not work. Try again."
+msgstr "Không kết nối được. Hãy thử lại."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Dịch vụ mạng không phản hồi. Hãy thử lại sau giây lát."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Mạng không phản hồi. Khởi động lại router có thể khắc phục được."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Bạn không có quyền thay đổi mục này. Hãy hỏi người quản lý máy tính này."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Mạng đã từ chối máy tính này. Có thể mật khẩu sai hoặc mạng ở quá xa."
+
+msgid "The password has at least 8 characters."
+msgstr "Mật khẩu có ít nhất 8 ký tự."
+
+msgid "This network is not nearby any more."
+msgstr "Mạng này không còn ở gần nữa."
+
+msgid "The password is wrong. Try again."
+msgstr "Mật khẩu sai. Hãy thử lại."
+
+# Sound and brightness
+
+msgid "Volume"
+msgstr "Âm lượng"
+
+msgid "Mute"
+msgstr "Tắt tiếng"
+
+msgid "Volume of each app"
+msgstr "Âm lượng từng ứng dụng"
+
+msgid "Play on"
+msgstr "Phát qua"
+
+msgid "Listen with"
+msgstr "Thu âm bằng"
+
+msgid "Microphone"
+msgstr "Micrô"
+
+msgid "The sound system does not answer"
+msgstr "Hệ thống âm thanh không phản hồi"
+
+msgid "Brightness"
+msgstr "Độ sáng"
+
+msgid "Keyboard light"
+msgstr "Đèn bàn phím"
+
+# The battery and power
+
+msgid "Battery"
+msgstr "Pin"
+
+msgid "Plugged in"
+msgstr "Đã cắm sạc"
+
+msgid "On battery"
+msgstr "Đang dùng pin"
+
+msgid "The battery is almost empty"
+msgstr "Pin sắp hết"
+
+msgid "Plug the computer in soon."
+msgstr "Hãy sớm cắm sạc cho máy tính."
+
+msgid "Power"
+msgstr "Nguồn"
+
+msgid "Saving"
+msgstr "Tiết kiệm"
+
+msgid "Balanced"
+msgstr "Cân bằng"
+
+msgid "Fast"
+msgstr "Nhanh"
+
+msgid "Stay awake"
+msgstr "Giữ máy luôn thức"
+
+#. How long the computer stays awake
+
+msgid "Until {time}."
+msgstr "Đến {time}."
+
+msgid "{minutes} min"
+msgstr "{minutes} phút"
+
+# Leaving
+
+msgid "Lock"
+msgstr "Khóa"
+
+msgid "Switch person"
+msgstr "Chuyển người dùng"
+
+msgid "Log out"
+msgstr "Đăng xuất"
+
+msgid "Sleep"
+msgstr "Ngủ"
+
+msgid "Hibernate"
+msgstr "Ngủ đông"
+
+msgid "Restart"
+msgstr "Khởi động lại"
+
+msgid "Shut down"
+msgstr "Tắt máy"
+
+msgid "Log out?"
+msgstr "Đăng xuất?"
+
+msgid "Restart the computer?"
+msgstr "Khởi động lại máy tính?"
+
+msgid "Shut the computer down?"
+msgstr "Tắt máy tính?"
+
+#. What was asked is done when these seconds are over
+
+msgid "By itself in {seconds} s"
+msgstr "Tự thực hiện sau {seconds} giây"
+
+msgid "Stay"
+msgstr "Ở lại"
+
+msgid "Do it anyway"
+msgstr "Vẫn tiếp tục"
+
+msgid "The programs are closing…"
+msgstr "Đang đóng các ứng dụng…"
+
+msgid "Something is still working and asks you to wait."
+msgstr "Có ứng dụng vẫn đang làm việc và cần bạn chờ."
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Những ứng dụng này vẫn đang mở. Có thể còn nội dung chưa lưu."
+
+msgid "Restart into the settings of the firmware"
+msgstr "Khởi động lại vào cài đặt firmware"
+
+msgid "Restart into {system}"
+msgstr "Khởi động lại vào {system}"
+
+msgid "How do you want to leave?"
+msgstr "Bạn muốn rời đi thế nào?"
+
+msgid "Everything stays open, and hardly any energy is used."
+msgstr "Mọi thứ vẫn mở và máy gần như không tốn điện."
+
+msgid "Everything stays open, and no energy is used. It takes longer to come back."
+msgstr "Mọi thứ vẫn mở và máy không tốn điện. Sẽ mất nhiều thời gian hơn để mở lại."
+
+msgid "Your programs are closed, and somebody else can log in."
+msgstr "Các ứng dụng sẽ đóng và người khác có thể đăng nhập."
+
+msgid "Your programs are closed, and the computer starts anew."
+msgstr "Các ứng dụng sẽ đóng và máy tính khởi động lại."
+
+msgid "Your programs are closed, and the computer goes off."
+msgstr "Các ứng dụng sẽ đóng và máy tính sẽ tắt."
+
+msgid "suspend standby"
+msgstr "ngủ tạm dừng chế độ chờ"
+
+msgid "suspend to disk"
+msgstr "ngủ đông lưu vào ổ đĩa"
+
+msgid "sign out quit leave"
+msgstr "đăng xuất thoát rời khỏi"
+
+msgid "reboot"
+msgstr "khởi động lại reboot"
+
+msgid "power off switch off"
+msgstr "tắt máy tắt nguồn shutdown"
+
+msgid "One moment…"
+msgstr "Chờ một chút…"
+
+msgid "Not saved?"
+msgstr "Chưa lưu?"
+
+msgid "and {count} more"
+msgstr "và {count} mục khác"
+
+msgid "The computer does not go to sleep"
+msgstr "Máy tính sẽ không ngủ"
+
+msgid "You are still logged in"
+msgstr "Bạn vẫn đang đăng nhập"
+
+msgid "The computer stays on"
+msgstr "Máy tính vẫn bật"
+
+msgid "It was not allowed."
+msgstr "Thao tác không được phép."
+
+msgid "This computer cannot do that."
+msgstr "Máy tính này không làm được việc đó."
+
+msgid "The part of the system that does it has not answered as it should."
+msgstr "Thành phần hệ thống phụ trách việc này không phản hồi đúng cách."
+
+msgid "Log out or shut down"
+msgstr "Đăng xuất hoặc tắt máy"
+
+# The settings
+
+msgid "Personal"
+msgstr "Cá nhân"
+
+msgid "Devices"
+msgstr "Thiết bị"
+
+msgid "System"
+msgstr "Hệ thống"
+
+msgid "Personalize"
+msgstr "Cá nhân hóa"
+
+msgid "Bar"
+msgstr "Thanh tác vụ"
+
+msgid "Display"
+msgstr "Màn hình"
+
+msgid "Sound"
+msgstr "Âm thanh"
+
+msgid "Date and time"
+msgstr "Ngày và giờ"
+
+msgid "About"
+msgstr "Giới thiệu"
+
+msgid "Desktop"
+msgstr "Màn hình nền"
+
+msgid "Operating system"
+msgstr "Hệ điều hành"
+
+msgid "Kernel"
+msgstr "Nhân"
+
+msgid "Processor"
+msgstr "CPU"
+
+msgid "Memory"
+msgstr "Bộ nhớ"
+
+msgid "Graphics"
+msgstr "Đồ họa"
+
+msgid "Version"
+msgstr "Phiên bản"
+
+msgid "Edge of the screen"
+msgstr "Cạnh màn hình"
+
+msgid "Hide the bar"
+msgstr "Ẩn thanh tác vụ"
+
+msgid "Size"
+msgstr "Kích thước"
+
+msgid "Titles beside the windows"
+msgstr "Tiêu đề bên cạnh cửa sổ"
+
+msgid "Windows of all workspaces"
+msgstr "Cửa sổ của mọi vùng làm việc"
+
+msgid "Join the windows of a program"
+msgstr "Gộp cửa sổ của cùng ứng dụng"
+
+msgid "Battery in percent"
+msgstr "Phần trăm pin"
+
+msgid "Seconds"
+msgstr "Giây"
+
+msgid "Date below the time"
+msgstr "Ngày bên dưới giờ"
+
+msgid "Add a bar"
+msgstr "Thêm thanh tác vụ"
+
+msgid "At the bottom"
+msgstr "Dưới cùng"
+
+msgid "At the top"
+msgstr "Trên cùng"
+
+msgid "At the left"
+msgstr "Bên trái"
+
+msgid "At the right"
+msgstr "Bên phải"
+
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgid "While it is not used"
+msgstr "Khi không dùng đến"
+
+msgid "While a window fills the screen"
+msgstr "Khi có cửa sổ phủ kín màn hình"
+
+msgid "Bar {number}"
+msgstr "Thanh tác vụ {number}"
+
+msgid "As long as there is room"
+msgstr "Khi còn đủ chỗ"
+
+msgid "Always"
+msgstr "Luôn luôn"
+
+msgid "When there is no room"
+msgstr "Khi hết chỗ"
+
+msgid "Remove this bar"
+msgstr "Xóa thanh tác vụ này"
+
+msgid "Screens"
+msgstr "Màn hình"
+
+msgid "The brightness of this screen cannot be changed from here."
+msgstr "Không thể chỉnh độ sáng của màn hình này từ đây."
+
+msgid "Screen {number}"
+msgstr "Màn hình {number}"
+
+msgid "Networks nearby"
+msgstr "Mạng ở gần"
+
+msgid "Nobody looks after the networks. It needs NetworkManager."
+msgstr "Không có dịch vụ nào quản lý mạng. Cần có NetworkManager."
+
+msgid "No network can be heard."
+msgstr "Không tìm thấy mạng nào."
+
+msgid "Connecting"
+msgstr "Đang kết nối"
+
+msgid "A switch at the computer keeps it off"
+msgstr "Đang bị tắt bằng công tắc trên máy tính"
+
+msgid "Forget this network"
+msgstr "Quên mạng này"
+
+msgid "Used before"
+msgstr "Đã từng dùng"
+
+msgid "Open: everybody can read along"
+msgstr "Mạng mở: ai cũng có thể đọc được dữ liệu"
+
+msgid "Protected by WEP, which is broken"
+msgstr "Bảo mật bằng WEP, không còn an toàn"
+
+msgid "Needs an account"
+msgstr "Cần tài khoản"
+
+msgid "Needs a password"
+msgstr "Cần mật khẩu"
+
+msgid "The password is wrong."
+msgstr "Mật khẩu sai."
+
+msgid "The network did not let the computer in. The password may be wrong."
+msgstr "Mạng không cho máy tính kết nối. Có thể mật khẩu sai."
+
+msgid "The network gave the computer no address."
+msgstr "Mạng không cấp địa chỉ cho máy tính."
+
+msgid "The network is too far away."
+msgstr "Mạng ở quá xa."
+
+msgid "You are not allowed to change the network."
+msgstr "Bạn không có quyền thay đổi mạng."
+
+msgid "This network needs more than a password."
+msgstr "Mạng này cần nhiều thông tin hơn là mật khẩu."
+
+msgid "The network did not connect."
+msgstr "Không kết nối được với mạng."
+
+msgid "See-through panels"
+msgstr "Bảng trong suốt"
+
+msgid "Wallpaper"
+msgstr "Hình nền"
+
+msgid "Color of the wallpaper"
+msgstr "Màu nền"
+
+msgid "Picture"
+msgstr "Ảnh"
+
+msgid "What is behind shines through, blurred"
+msgstr "Nội dung phía sau hiện mờ qua bảng"
+
+msgid "One color"
+msgstr "Một màu"
+
+msgid "Own picture"
+msgstr "Ảnh của bạn"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Sky by the time of day"
+msgstr "Bầu trời theo giờ trong ngày"
+
+msgid "There is no such file"
+msgstr "Không có tệp này"
+
+msgid "Where the picture is, such as /home/me/sea.jpg"
+msgstr "Vị trí của ảnh, ví dụ /home/me/sea.jpg"
+
+msgid "Use"
+msgstr "Sử dụng"
+
+msgid "Energy mode"
+msgstr "Chế độ năng lượng"
+
+msgid "Light of the keyboard"
+msgstr "Đèn bàn phím"
+
+msgid "Batteries of other devices"
+msgstr "Pin của các thiết bị khác"
+
+msgid "Beside its sign on the bar"
+msgstr "Bên cạnh biểu tượng pin trên thanh tác vụ"
+
+msgid "The energy mode cannot be chosen on this computer. It needs power-profiles-daemon."
+msgstr "Không thể chọn chế độ năng lượng trên máy tính này. Cần có power-profiles-daemon."
+
+msgid "Device without a name"
+msgstr "Thiết bị không có tên"
+
+msgid "Save energy"
+msgstr "Tiết kiệm năng lượng"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} giờ {minutes} phút"
+
+msgid "{time} left"
+msgstr "Còn {time}"
+
+msgid "Full in {time}"
+msgstr "Đầy sau {time}"
+
+msgid "Hear with"
+msgstr "Phát qua"
+
+msgid "Sensitivity"
+msgstr "Độ nhạy"
+
+msgid "Programs"
+msgstr "Ứng dụng"
+
+msgid "Speaker"
+msgstr "Loa"
+
+msgid "The sound does not answer. It needs PipeWire or PulseAudio."
+msgstr "Hệ thống âm thanh không phản hồi. Cần có PipeWire hoặc PulseAudio."
+
+msgid "There is nothing to play on."
+msgstr "Không có thiết bị nào để phát âm thanh."
+
+msgid "There is no microphone."
+msgstr "Không có micrô."
+
+msgid "Listens now: {programs}"
+msgstr "Đang dùng micrô: {programs}"
+
+msgid "Turn the sound on"
+msgstr "Bật âm thanh"
+
+msgid "Turn the sound off"
+msgstr "Tắt âm thanh"
+
+msgid "Hours"
+msgstr "Kiểu giờ"
+
+msgid "Time zone"
+msgstr "Múi giờ"
+
+msgid "12 hours"
+msgstr "12 giờ"
+
+msgid "24 hours"
+msgstr "24 giờ"
+
+msgid "As in the language"
+msgstr "Theo ngôn ngữ"
+
+msgid "Back to the usual"
+msgstr "Về mặc định"
+
+msgid "Find a setting"
+msgstr "Tìm cài đặt"
+
+msgid "Nothing found"
+msgstr "Không tìm thấy gì"
+
+# Dates and times
+#. The long date: Monday, 28 December 2026
+
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{weekday}, {day} {month}, {year}"
+
+#. A day where there is little room: Mon 28
+
+msgid "{weekday} {day}"
+msgstr "{weekday}, {day}"
+
+#. The short date: Mon 28 Dec 2026
+
+msgid "{weekday} {day} {month} {year}"
+msgstr "{weekday}, {day} {month}, {year}"
+
+#. Before noon
+
+msgid "{time} AM"
+msgstr "{time} SA"
+
+#. After noon
+
+msgid "{time} PM"
+msgstr "{time} CH"
+
+msgid "Monday"
+msgstr "Thứ Hai"
+
+msgid "Tuesday"
+msgstr "Thứ Ba"
+
+msgid "Wednesday"
+msgstr "Thứ Tư"
+
+msgid "Thursday"
+msgstr "Thứ Năm"
+
+msgid "Friday"
+msgstr "Thứ Sáu"
+
+msgid "Saturday"
+msgstr "Thứ Bảy"
+
+msgid "Sunday"
+msgstr "Chủ Nhật"
+
+msgid "January"
+msgstr "tháng 1"
+
+msgid "February"
+msgstr "tháng 2"
+
+msgid "March"
+msgstr "tháng 3"
+
+msgid "April"
+msgstr "tháng 4"
+
+msgid "May"
+msgstr "tháng 5"
+
+msgid "June"
+msgstr "tháng 6"
+
+msgid "July"
+msgstr "tháng 7"
+
+msgid "August"
+msgstr "tháng 8"
+
+msgid "September"
+msgstr "tháng 9"
+
+msgid "October"
+msgstr "tháng 10"
+
+msgid "November"
+msgstr "tháng 11"
+
+msgid "December"
+msgstr "tháng 12"
+
+msgctxt "short"
+msgid "Mon"
+msgstr "T2"
+
+msgctxt "short"
+msgid "Tue"
+msgstr "T3"
+
+msgctxt "short"
+msgid "Wed"
+msgstr "T4"
+
+msgctxt "short"
+msgid "Thu"
+msgstr "T5"
+
+msgctxt "short"
+msgid "Fri"
+msgstr "T6"
+
+msgctxt "short"
+msgid "Sat"
+msgstr "T7"
+
+msgctxt "short"
+msgid "Sun"
+msgstr "CN"
+
+msgctxt "short"
+msgid "Jan"
+msgstr "thg 1"
+
+msgctxt "short"
+msgid "Feb"
+msgstr "thg 2"
+
+msgctxt "short"
+msgid "Mar"
+msgstr "thg 3"
+
+msgctxt "short"
+msgid "Apr"
+msgstr "thg 4"
+
+msgctxt "short"
+msgid "May"
+msgstr "thg 5"
+
+msgctxt "short"
+msgid "Jun"
+msgstr "thg 6"
+
+msgctxt "short"
+msgid "Jul"
+msgstr "thg 7"
+
+msgctxt "short"
+msgid "Aug"
+msgstr "thg 8"
+
+msgctxt "short"
+msgid "Sep"
+msgstr "thg 9"
+
+msgctxt "short"
+msgid "Oct"
+msgstr "thg 10"
+
+msgctxt "short"
+msgid "Nov"
+msgstr "thg 11"
+
+msgctxt "short"
+msgid "Dec"
+msgstr "thg 12"
+
+msgid "As before"
+msgstr "Khôi phục"
+
+msgid "Maximize"
+msgstr "Phóng to"
+
+msgid "Minimize"
+msgstr "Thu nhỏ"
+
+msgid "Accent color"
+msgstr "Màu nhấn"
+
+msgid "Light mode"
+msgstr "Chế độ sáng"
+
+msgid "Purple"
+msgstr "Tím"
+
+msgid "Blue"
+msgstr "Xanh dương"
+
+msgid "Teal"
+msgstr "Xanh ngọc"
+
+msgid "Green"
+msgstr "Xanh lá"
+
+msgid "Orange"
+msgstr "Cam"
+
+msgid "Pink"
+msgstr "Hồng"
+
+msgid "Gray"
+msgstr "Xám"
+
+msgid "Windows"
+msgstr "Cửa sổ"
+
+msgid "Mouse and touchpad"
+msgstr "Chuột và bàn di chuột"
+
+msgid "Keyboard"
+msgstr "Bàn phím"
+
+msgid "Usual programs"
+msgstr "Ứng dụng mặc định"
+
+msgid "Languages of the keyboard"
+msgstr "Ngôn ngữ bàn phím"
+
+msgid "Add a language"
+msgstr "Thêm ngôn ngữ"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock dùng làm"
+
+msgid "How fast a held key repeats"
+msgstr "Tốc độ lặp khi giữ phím"
+
+msgid "Wait before it repeats"
+msgstr "Thời gian chờ trước khi lặp"
+
+msgid "Numbers at the right side are on after the login"
+msgstr "Bật phím số bên phải sau khi đăng nhập"
+
+msgid "Try it here"
+msgstr "Thử ở đây"
+
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Nothing"
+msgstr "Không làm gì"
+
+msgid "Times in a second"
+msgstr "Số lần mỗi giây"
+
+msgid "Add one to choose for yourself"
+msgstr "Thêm một ngôn ngữ để tự chọn"
+
+msgid "That of the system"
+msgstr "Theo hệ thống"
+
+msgid "Super+Space goes to the next one"
+msgstr "Nhấn Super+Space để chuyển sang ngôn ngữ tiếp theo"
+
+msgid "Further up"
+msgstr "Chuyển lên"
+
+msgid "Remove"
+msgstr "Xóa"
+
+msgid "Mouse"
+msgstr "Chuột"
+
+msgid "Touchpad"
+msgstr "Bàn di chuột"
+
+msgid "Pointer"
+msgstr "Con trỏ"
+
+msgid "Speed of the pointer"
+msgstr "Tốc độ con trỏ"
+
+msgid "How far it scrolls"
+msgstr "Khoảng cuộn"
+
+msgid "Move the page and not the view"
+msgstr "Cuộn tự nhiên"
+
+msgid "For the left hand"
+msgstr "Dành cho tay trái"
+
+msgid "Always as fast as the hand"
+msgstr "Luôn nhanh theo tay"
+
+msgid "Both buttons are the middle one"
+msgstr "Nhấn cả hai nút thành nút giữa"
+
+msgid "Tap to click"
+msgstr "Chạm để nhấp"
+
+msgid "Tap and drag"
+msgstr "Chạm và kéo"
+
+msgid "Rest while you type"
+msgstr "Tạm tắt khi bạn gõ"
+
+msgid "Size of the pointer"
+msgstr "Kích thước con trỏ"
+
+msgid "Look of the pointer"
+msgstr "Kiểu con trỏ"
+
+msgid "Good for games"
+msgstr "Phù hợp khi chơi game"
+
+msgid "As on a phone"
+msgstr "Giống như trên điện thoại"
+
+msgid "Changes the buttons with each other"
+msgstr "Đổi chức năng hai nút cho nhau"
+
+msgid "When they are pressed at once"
+msgstr "Khi nhấn cùng lúc"
+
+msgid "Two fingers are the right button"
+msgstr "Hai ngón tay là nút phải"
+
+msgid "Open programs follow after a restart"
+msgstr "Ứng dụng đang mở sẽ thay đổi sau khi khởi động lại"
+
+msgid "Icons"
+msgstr "Biểu tượng"
+
+msgid "Web"
+msgstr "Web"
+
+msgid "Mail"
+msgstr "Thư"
+
+msgid "Files and folders"
+msgstr "Tệp và thư mục"
+
+msgid "Texts"
+msgstr "Văn bản"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Pictures"
+msgstr "Ảnh"
+
+msgid "Music"
+msgstr "Nhạc"
+
+msgid "Videos"
+msgstr "Video"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Store"
+msgstr "Cửa hàng"
+
+msgid "No programs are installed that could be chosen."
+msgstr "Chưa cài ứng dụng nào có thể chọn."
+
+msgid "Room around windows"
+msgstr "Khoảng trống quanh cửa sổ"
+
+msgid "Round corners"
+msgstr "Góc bo tròn"
+
+msgid "Shadows"
+msgstr "Bóng đổ"
+
+msgid "Use the window below the pointer"
+msgstr "Dùng cửa sổ dưới con trỏ"
+
+msgid "Bring it to the front too"
+msgstr "Đưa cả cửa sổ lên trước"
+
+msgid "Corners of the screen"
+msgstr "Góc màn hình"
+
+msgid "Where they share the screen"
+msgstr "Khi nhiều cửa sổ chia sẻ màn hình"
+
+msgid "Without a click"
+msgstr "Không cần nhấp"
+
+msgid "As many as there are after the login"
+msgstr "Số vùng làm việc sau khi đăng nhập"
+
+msgid "Workspace before"
+msgstr "Vùng làm việc trước"
+
+msgid "At the top left"
+msgstr "Trên cùng bên trái"
+
+msgid "At the top right"
+msgstr "Trên cùng bên phải"
+
+msgid "At the bottom left"
+msgstr "Dưới cùng bên trái"
+
+msgid "At the bottom right"
+msgstr "Dưới cùng bên phải"
+
+msgid "Size of the picture"
+msgstr "Độ phân giải"
+
+msgid "Pictures in a second"
+msgstr "Tần số quét"
+
+msgid "How large everything is"
+msgstr "Tỷ lệ hiển thị"
+
+msgid "Turned"
+msgstr "Xoay"
+
+msgid "Wait for the pictures of games"
+msgstr "Chờ hình ảnh của game"
+
+msgid "Smoother, if the screen can do it"
+msgstr "Mượt hơn nếu màn hình hỗ trợ"
+
+msgid "Use this screen"
+msgstr "Dùng màn hình này"
+
+msgid "Its place among the others"
+msgstr "Vị trí so với các màn hình khác"
+
+msgid "Can you see everything?"
+msgstr "Bạn có nhìn thấy mọi thứ không?"
+
+msgid "Otherwise it goes back in {seconds} seconds"
+msgstr "Nếu không, màn hình sẽ trở lại như cũ sau {seconds} giây"
+
+msgid "Keep it"
+msgstr "Giữ lại"
+
+msgid "Go back"
+msgstr "Trở lại như cũ"
+
+msgid "Not at all"
+msgstr "Không xoay"
+
+msgid "To the left"
+msgstr "Sang trái"
+
+msgid "Upside down"
+msgstr "Lộn ngược"
+
+msgid "To the right"
+msgstr "Sang phải"
+
+msgid "best"
+msgstr "tốt nhất"
+
+msgid "Further to the left"
+msgstr "Dời sang trái"
+
+msgid "Further to the right"
+msgstr "Dời sang phải"
+
+msgid "Shortcuts"
+msgstr "Phím tắt"
+
+msgid "Your own"
+msgstr "Của bạn"
+
+msgid "Keys for a program"
+msgstr "Phím tắt cho ứng dụng"
+
+msgid "Keys for a command"
+msgstr "Phím tắt cho lệnh"
+
+msgid "Workspaces and screens"
+msgstr "Vùng làm việc và màn hình"
+
+msgid "Next window"
+msgstr "Cửa sổ tiếp theo"
+
+msgid "Window before"
+msgstr "Cửa sổ trước"
+
+msgid "Next window of the same program"
+msgstr "Cửa sổ tiếp theo của cùng ứng dụng"
+
+msgid "Menu of the window"
+msgstr "Menu cửa sổ"
+
+msgid "Move with the arrows"
+msgstr "Di chuyển bằng phím mũi tên"
+
+msgid "Change the size with the arrows"
+msgstr "Đổi kích thước bằng phím mũi tên"
+
+msgid "Left half"
+msgstr "Nửa bên trái"
+
+msgid "Right half"
+msgstr "Nửa bên phải"
+
+msgid "Upper half or whole screen"
+msgstr "Nửa trên hoặc toàn màn hình"
+
+msgid "Lower half or smaller"
+msgstr "Nửa dưới hoặc nhỏ hơn"
+
+msgid "Keep on top"
+msgstr "Luôn ở trên cùng"
+
+msgid "Show on all workspaces"
+msgstr "Hiện trên mọi vùng làm việc"
+
+msgid "Arrange the windows by themselves"
+msgstr "Tự sắp xếp cửa sổ"
+
+msgid "Put windows into tabs"
+msgstr "Gộp cửa sổ thành thẻ"
+
+msgid "Put the window aside"
+msgstr "Cất tạm cửa sổ"
+
+msgid "Show what was put aside"
+msgstr "Hiện cửa sổ đã cất"
+
+msgid "Workspace to the left"
+msgstr "Vùng làm việc bên trái"
+
+msgid "Workspace to the right"
+msgstr "Vùng làm việc bên phải"
+
+msgid "Take the window to the left workspace"
+msgstr "Đưa cửa sổ sang vùng làm việc bên trái"
+
+msgid "Take the window to the right workspace"
+msgstr "Đưa cửa sổ sang vùng làm việc bên phải"
+
+msgid "New workspace"
+msgstr "Vùng làm việc mới"
+
+msgid "Remove the workspace"
+msgstr "Xóa vùng làm việc"
+
+msgid "Next screen"
+msgstr "Màn hình tiếp theo"
+
+msgid "Take the window to the next screen"
+msgstr "Đưa cửa sổ sang màn hình tiếp theo"
+
+msgid "Next language of the keyboard"
+msgstr "Ngôn ngữ bàn phím tiếp theo"
+
+msgid "Picture of the screen"
+msgstr "Chụp màn hình"
+
+msgid "{keys} did something else before: {name}"
+msgstr "{keys} trước đây dùng cho: {name}"
+
+msgid "Take the keys away"
+msgstr "Xóa phím tắt"
+
+msgid "Press the keys"
+msgstr "Nhấn tổ hợp phím"
+
+msgid "Choose other keys"
+msgstr "Chọn phím khác"
+
+msgid "Choose keys"
+msgstr "Chọn phím"
+
+msgid "Programs at the login"
+msgstr "Ứng dụng mở khi đăng nhập"
+
+msgid "Add a program"
+msgstr "Thêm ứng dụng"
+
+msgid "Comes with the system"
+msgstr "Có sẵn trong hệ thống"
+
+msgid "Autostart"
+msgstr "Tự khởi động"
+
+msgid "Easier to use"
+msgstr "Trợ năng"
+
+msgid "More contrast"
+msgstr "Tăng độ tương phản"
+
+msgid "Nothing moves by itself"
+msgstr "Tắt hiệu ứng chuyển động"
+
+msgid "Wait before a held key repeats"
+msgstr "Thời gian chờ trước khi phím giữ lặp lại"
+
+msgid "Lines and letters are easier to see"
+msgstr "Đường nét và chữ dễ nhìn hơn"
+
+msgid "Menus and windows open at once"
+msgstr "Menu và cửa sổ mở ngay lập tức"
+
+msgid "Longer if your hands need more time"
+msgstr "Đặt lâu hơn nếu tay bạn cần thêm thời gian"
+
+msgid "Language and region"
+msgstr "Ngôn ngữ và khu vực"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Region"
+msgstr "Khu vực"
+
+msgid "Dates, numbers and money as in"
+msgstr "Ngày, số và tiền tệ theo"
+
+msgid "As the language"
+msgstr "Theo ngôn ngữ"
+
+msgid "This counts from the next login on. Languages that are missing here have to be installed first."
+msgstr "Áp dụng từ lần đăng nhập sau. Ngôn ngữ không có ở đây cần được cài đặt trước."
+
+msgid "Storage"
+msgstr "Lưu trữ"
+
+msgid "Disks"
+msgstr "Ổ đĩa"
+
+msgid "Free space"
+msgstr "Dung lượng trống"
+
+msgid "The largest folders of yours"
+msgstr "Thư mục lớn nhất của bạn"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Still counting …"
+msgstr "Đang tính…"
+
+msgid "Home folder"
+msgstr "Thư mục chính"
+
+msgid "{free} of {size} free"
+msgstr "Còn trống {free} trong {size}"
+
+msgid "Fill the screen or not"
+msgstr "Phóng to hoặc khôi phục cửa sổ"
+
+msgid "Whole screen without bars"
+msgstr "Toàn màn hình, không có thanh tác vụ"
+
+msgid "Put the window away"
+msgstr "Thu nhỏ cửa sổ"
+
+msgid "Show a part of the screen larger"
+msgstr "Phóng to một phần màn hình"
+
+msgid "Less large"
+msgstr "Giảm phóng to"
+
+msgid "No service looks after Bluetooth. It needs BlueZ."
+msgstr "Không có dịch vụ nào quản lý Bluetooth. Cần có BlueZ."
+
+msgid "This computer has no Bluetooth."
+msgstr "Máy tính này không có Bluetooth."
+
+msgid "Your devices"
+msgstr "Thiết bị của bạn"
+
+msgid "Devices nearby"
+msgstr "Thiết bị ở gần"
+
+msgid "Search for devices"
+msgstr "Tìm thiết bị"
+
+msgid "Stop searching"
+msgstr "Dừng tìm"
+
+msgid "Headphones"
+msgstr "Tai nghe"
+
+msgid "Put the device into the mode in which it can be found."
+msgstr "Hãy bật chế độ ghép nối trên thiết bị."
+
+msgid "Forget this device"
+msgstr "Quên thiết bị này"
+
+msgid "Does the device show the number {number}?"
+msgstr "Thiết bị có hiện số {number} không?"
+
+msgid "Type {number} on the device, and then Enter."
+msgstr "Nhập {number} trên thiết bị rồi nhấn Enter."
+
+msgid "Type the code of the device"
+msgstr "Nhập mã của thiết bị"
+
+msgid "It is often 0000 or 1234."
+msgstr "Thường là 0000 hoặc 1234."
+
+msgid "Yes"
+msgstr "Có"
+
+msgid "No"
+msgstr "Không"
+
+msgid "The device did not agree."
+msgstr "Thiết bị không đồng ý kết nối."
+
+msgid "The device does not answer. It may be off or too far away."
+msgstr "Thiết bị không phản hồi. Có thể thiết bị đã tắt hoặc ở quá xa."
+
+msgid "A switch or the airplane mode keeps Bluetooth off."
+msgstr "Bluetooth đang bị tắt bởi công tắc hoặc chế độ máy bay."
+
+msgid "Bluetooth did not do it."
+msgstr "Bluetooth không thực hiện được."
+
+msgid "Connected, battery {level}"
+msgstr "Đã kết nối, pin {level}"
+
+msgid "Each window keeps its own language"
+msgstr "Mỗi cửa sổ giữ ngôn ngữ riêng"
+
+msgid "The middle button writes what is marked"
+msgstr "Nút giữa dán văn bản đã chọn"
+
+msgid "Hide it while you type"
+msgstr "Ẩn khi bạn gõ"
+
+msgid "Open windows where they were the last time"
+msgstr "Mở cửa sổ ở vị trí lần trước"
+
+msgid "Games show each picture at once"
+msgstr "Game hiện hình ảnh ngay lập tức"
+
+msgid "Faster, but the picture can tear"
+msgstr "Nhanh hơn, nhưng hình có thể bị xé"
+
+msgid "Press Shift, Ctrl and Alt one after the other"
+msgstr "Nhấn lần lượt Shift, Ctrl và Alt"
+
+msgid "Keys count only when they are held"
+msgstr "Chỉ nhận phím khi được giữ"
+
+msgid "Do not count a key twice"
+msgstr "Bỏ qua phím nhấn lặp"
+
+msgid "Move the pointer with the numbers"
+msgstr "Di chuyển con trỏ bằng phím số"
+
+msgid "Read the screen aloud"
+msgstr "Đọc to nội dung màn hình"
+
+msgid "Super + Ctrl + Enter does it anywhere. It needs the program Orca"
+msgstr "Nhấn Super + Ctrl + Enter để bật tắt ở bất cứ đâu. Cần có chương trình Orca"
+
+msgid "screen reader orca speech blind voice narrator"
+msgstr "trình đọc màn hình orca giọng nói khiếm thị mù đọc to"
+
+msgid "Magnifier"
+msgstr "Kính lúp"
+
+msgid "zoom larger screen lens"
+msgstr "phóng to thu phóng màn hình kính lúp"
+
+msgid "How much larger with each press"
+msgstr "Mức phóng to mỗi lần nhấn"
+
+msgid "Super and = or -. Shortcuts has other keys"
+msgstr "Super và = hoặc -. Có thể đổi trong phần Phím tắt"
+
+msgid "Only around the pointer"
+msgstr "Chỉ quanh con trỏ"
+
+msgid "How wide that part is. 0 is the whole screen"
+msgstr "Chiều rộng của vùng phóng to. 0 là toàn màn hình"
+
+msgid "Soft edges in the larger picture"
+msgstr "Làm mịn cạnh khi phóng to"
+
+msgid "Without it each point is a square"
+msgstr "Nếu tắt, mỗi điểm ảnh là một ô vuông"
+
+msgid "The screen is not read aloud"
+msgstr "Nội dung màn hình không được đọc to"
+
+msgid "The program Orca is missing, or it does not start."
+msgstr "Chưa có chương trình Orca hoặc Orca không khởi động được."
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Click when the pointer rests"
+msgstr "Nhấp khi con trỏ dừng lại"
+
+msgid "Seeing"
+msgstr "Thị giác"
+
+msgid "Keyboard and mouse"
+msgstr "Bàn phím và chuột"
+
+msgid "A tap counts for the next key"
+msgstr "Nhấn một lần sẽ áp dụng cho phím tiếp theo"
+
+msgid "Against keys that are touched by mistake"
+msgstr "Tránh nhận phím bị chạm nhầm"
+
+msgid "For hands that tremble"
+msgstr "Dành cho người bị run tay"
+
+msgid "Those at the right side of the keyboard"
+msgstr "Các phím số ở bên phải bàn phím"
+
+msgid "0 is never"
+msgstr "0 là không bao giờ"
+
+msgid "Warmer light for the night"
+msgstr "Ánh sáng ấm hơn vào ban đêm"
+
+msgid "How warm"
+msgstr "Độ ấm"
+
+msgid "At night"
+msgstr "Vào ban đêm"
+
+msgid "From"
+msgstr "Từ"
+
+msgid "Until"
+msgstr "Đến"
+
+msgid "Less is warmer. Some screens cannot do this"
+msgstr "Số nhỏ hơn thì ấm hơn. Một số màn hình không hỗ trợ"
+
+msgid "Search apps, files and settings"
+msgstr "Tìm ứng dụng, tệp và cài đặt"
+
+msgid "Favorites"
+msgstr "Yêu thích"
+
+msgid "All apps"
+msgstr "Tất cả ứng dụng"
+
+msgid "Last used"
+msgstr "Dùng gần đây"
+
+msgid "Games"
+msgstr "Trò chơi"
+
+msgid "Programming"
+msgstr "Lập trình"
+
+msgid "Office"
+msgstr "Văn phòng"
+
+msgid "Design"
+msgstr "Thiết kế"
+
+msgid "Media"
+msgstr "Đa phương tiện"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Learning"
+msgstr "Học tập"
+
+msgid "Tools"
+msgstr "Công cụ"
+
+msgid "Others"
+msgstr "Khác"
+
+msgid "Places"
+msgstr "Vị trí"
+
+msgid "Recent files"
+msgstr "Tệp gần đây"
+
+msgid "Nothing here yet"
+msgstr "Chưa có gì ở đây"
+
+msgid "Copy"
+msgstr "Sao chép"
+
+msgid "Add to the favorites"
+msgstr "Thêm vào yêu thích"
+
+msgid "Remove from the favorites"
+msgstr "Bỏ khỏi yêu thích"
+
+msgid "night light theme colors black"
+msgstr "ánh sáng đêm chế độ tối giao diện màu đen"
+
+msgid "Blur behind panels"
+msgstr "Làm mờ phía sau bảng"
+
+msgid "transparent glass see through"
+msgstr "trong suốt kính nhìn xuyên"
+
+msgid "background picture desktop image"
+msgstr "hình nền ảnh nền màn hình"
+
+msgid "icon theme symbols"
+msgstr "bộ biểu tượng icon"
+
+msgid "Place and size of the bar"
+msgstr "Vị trí và kích thước thanh tác vụ"
+
+msgid "taskbar dock panel edge hide position"
+msgstr "thanh tác vụ taskbar dock bảng cạnh ẩn vị trí"
+
+msgid "Programs on the bar"
+msgstr "Ứng dụng trên thanh tác vụ"
+
+msgid "pinned taskbar dock apps"
+msgstr "ghim thanh tác vụ dock ứng dụng"
+
+msgid "Titles of windows on the bar"
+msgstr "Tiêu đề cửa sổ trên thanh tác vụ"
+
+msgid "names labels taskbar"
+msgstr "tên nhãn tiêu đề thanh tác vụ"
+
+msgid "Windows of all workspaces on the bar"
+msgstr "Cửa sổ của mọi vùng làm việc trên thanh tác vụ"
+
+msgid "virtual desktops taskbar"
+msgstr "màn hình ảo desktop ảo thanh tác vụ"
+
+msgid "Windows of a program as one button"
+msgstr "Gộp cửa sổ cùng ứng dụng thành một nút"
+
+msgid "group combine taskbar"
+msgstr "nhóm gộp thanh tác vụ"
+
+msgid "Seconds of the clock"
+msgstr "Hiện giây trên đồng hồ"
+
+msgid "time bar"
+msgstr "giờ giây thanh tác vụ"
+
+msgid "Date on the bar"
+msgstr "Ngày trên thanh tác vụ"
+
+msgid "day calendar clock"
+msgstr "ngày lịch đồng hồ"
+
+msgid "charge number bar"
+msgstr "pin sạc phần trăm thanh tác vụ"
+
+msgid "Favorites of the start menu"
+msgstr "Mục yêu thích trong menu Bắt đầu"
+
+msgid "pinned apps launcher"
+msgstr "ứng dụng đã ghim trình khởi chạy"
+
+msgid "12 or 24 hours"
+msgstr "12 hoặc 24 giờ"
+
+msgid "clock format am pm"
+msgstr "đồng hồ định dạng sáng chiều sa ch"
+
+msgid "screen light darker brighter"
+msgstr "màn hình sáng tối độ sáng"
+
+msgid "loud quiet mute audio"
+msgstr "to nhỏ im lặng tắt tiếng âm thanh"
+
+msgid "Speakers and headphones"
+msgstr "Loa và tai nghe"
+
+msgid "output audio device"
+msgstr "đầu ra thiết bị âm thanh loa"
+
+msgid "input audio recording mute"
+msgstr "đầu vào âm thanh ghi âm tắt tiếng"
+
+msgid "wireless wlan internet connection password"
+msgstr "không dây wifi wlan internet kết nối mật khẩu"
+
+msgid "tunnel private network"
+msgstr "đường hầm mạng riêng vpn"
+
+msgid "battery saver performance fast power plan"
+msgstr "pin tiết kiệm hiệu năng nhanh nguồn điện"
+
+msgid "About this computer"
+msgstr "Giới thiệu về máy tính này"
+
+msgid "version system memory processor information"
+msgstr "phiên bản hệ thống bộ nhớ cpu thông tin cấu hình"
+
+msgid "Your password is needed"
+msgstr "Cần mật khẩu của bạn"
+
+msgid "The password of {name} is needed"
+msgstr "Cần mật khẩu của {name}"
+
+msgid "Asked by {program}"
+msgstr "{program} yêu cầu"
+
+msgid "That was not right. Try again."
+msgstr "Chưa đúng. Hãy thử lại."
+
+msgid "This computer cannot check a password: polkit is not complete."
+msgstr "Máy tính này không thể kiểm tra mật khẩu: polkit chưa được cài đầy đủ."
+
+msgid "Allow"
+msgstr "Cho phép"
+
+msgid "Try again"
+msgstr "Thử lại"
+
+msgid "Time from the internet"
+msgstr "Lấy giờ từ internet"
+
+msgid "Set the time"
+msgstr "Đặt giờ"
+
+msgid "Set"
+msgstr "Đặt"
+
+msgid "Nothing was changed, as it was not allowed."
+msgstr "Không có gì thay đổi vì thao tác không được phép."
+
+msgid "This computer has no program that asks for it"
+msgstr "Máy tính này không có chương trình để hỏi quyền"
+
+msgid "The clock is right"
+msgstr "Đồng hồ chạy đúng"
+
+msgid "Nobody has answered yet"
+msgstr "Chưa nhận được trả lời"
+
+msgid "Year, month, day, hours and minutes"
+msgstr "Năm, tháng, ngày, giờ và phút"
+
+msgid "People"
+msgstr "Người dùng"
+
+msgid "Other people"
+msgstr "Người dùng khác"
+
+msgid "Add a person"
+msgstr "Thêm người dùng"
+
+msgid "Administrator"
+msgstr "Quản trị viên"
+
+msgid "User account"
+msgstr "Tài khoản người dùng"
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Not an administrator"
+msgstr "Không phải quản trị viên"
+
+msgid "May change the computer for everybody"
+msgstr "Có thể thay đổi máy tính cho mọi người"
+
+msgid "Remove {name}?"
+msgstr "Xóa {name}?"
+
+msgid "Files that are removed cannot be brought back"
+msgstr "Không thể khôi phục các tệp đã xóa"
+
+msgid "Remove the files, too"
+msgstr "Xóa cả tệp"
+
+msgid "Keep the files"
+msgstr "Giữ lại tệp"
+
+msgid "Change"
+msgstr "Thay đổi"
+
+msgid "New password"
+msgstr "Mật khẩu mới"
+
+msgid "Once more"
+msgstr "Nhập lại"
+
+msgid "Both are not the same"
+msgstr "Hai mật khẩu không giống nhau"
+
+msgid "Name for the login"
+msgstr "Tên đăng nhập"
+
+msgid "Small letters from a to z, and numbers"
+msgstr "Chữ thường từ a đến z và số"
+
+msgid "Add"
+msgstr "Thêm"
+
+msgid "The accounts cannot be changed here. It needs the accounts service, accountsservice."
+msgstr "Không thể thay đổi tài khoản ở đây. Cần có dịch vụ tài khoản accountsservice."
+
+msgid "Printers"
+msgstr "Máy in"
+
+msgid "Printer"
+msgstr "Máy in"
+
+msgid "Print on"
+msgstr "In bằng"
+
+msgid "Add a printer"
+msgstr "Thêm máy in"
+
+msgid "Waiting to be printed"
+msgstr "Đang chờ in"
+
+msgid "There is nothing to print with. It needs CUPS, and its service has to run."
+msgstr "Không có hệ thống in. Cần có CUPS và dịch vụ của nó phải đang chạy."
+
+msgid "There is no printer. Those in the network come by themselves when they are on."
+msgstr "Không có máy in nào. Máy in trong mạng sẽ tự xuất hiện khi được bật."
+
+msgid "Do not print it"
+msgstr "Hủy in"
+
+msgid "If a program does not ask"
+msgstr "Khi ứng dụng không hỏi"
+
+msgid "Ready"
+msgstr "Sẵn sàng"
+
+msgid "Prints now"
+msgstr "Đang in"
+
+msgid "Stopped"
+msgstr "Đã dừng"
+
+msgid "Go on"
+msgstr "Tiếp tục"
+
+msgid "Address"
+msgstr "Địa chỉ"
+
+msgid "Its name or number in the network, such as 192.168.1.9"
+msgstr "Tên hoặc số của máy trong mạng, ví dụ 192.168.1.9"
+
+msgid "Nothing answers at {address}. The printer may be off, or the address wrong."
+msgstr "Không có phản hồi tại {address}. Có thể máy in đã tắt hoặc địa chỉ sai."
+
+msgid "Privacy and security"
+msgstr "Quyền riêng tư và bảo mật"
+
+msgid "Security"
+msgstr "Bảo mật"
+
+msgid "Firewall"
+msgstr "Tường lửa"
+
+msgid "Last files"
+msgstr "Tệp gần đây"
+
+msgid "Last programs"
+msgstr "Ứng dụng gần đây"
+
+msgid "What the computer remembers"
+msgstr "Những gì máy tính ghi nhớ"
+
+msgid "Those that programs have opened"
+msgstr "Các tệp mà ứng dụng đã mở"
+
+msgid "Those from the start menu"
+msgstr "Các ứng dụng mở từ menu Bắt đầu"
+
+msgid "There is nothing"
+msgstr "Không có gì"
+
+msgid "Forget them"
+msgstr "Xóa hết"
+
+msgid "There is no firewall. Install firewalld or ufw to have one."
+msgstr "Không có tường lửa. Hãy cài firewalld hoặc ufw để dùng."
+
+msgid "Its service has to be started and ended by hand here"
+msgstr "Trên máy này, bạn phải tự bật và tắt dịch vụ tường lửa"
+
+msgid "Others in the network only reach what is allowed"
+msgstr "Thiết bị khác trong mạng chỉ truy cập được những gì được cho phép"
+
+msgid "Others in the network can reach every open program"
+msgstr "Thiết bị khác trong mạng truy cập được mọi chương trình đang mở cổng"
+
+msgid "Others go online through this computer"
+msgstr "Thiết bị khác đang dùng internet qua máy tính này"
+
+msgid "Starting"
+msgstr "Đang khởi động"
+
+msgid "Lets others go online through this computer. Its own Wi-Fi may end meanwhile."
+msgstr "Cho thiết bị khác dùng internet qua máy tính này. Trong lúc đó, Wi-Fi của máy có thể bị ngắt."
+
+msgid "At least 8 signs. Others need it to join."
+msgstr "Ít nhất 8 ký tự. Người khác cần mật khẩu này để kết nối."
+
+msgid "Start"
+msgstr "Bắt đầu"
+
+msgid "Others cannot go online through this computer. It may need dnsmasq."
+msgstr "Thiết bị khác không thể dùng internet qua máy tính này. Có thể cần dnsmasq."
+
+msgid "The hotspot did not start."
+msgstr "Không bật được điểm phát sóng."
+
+msgid "Show a code"
+msgstr "Hiện mã QR"
+
+msgid "Hide the code"
+msgstr "Ẩn mã QR"
+
+msgid "Wi-Fi code"
+msgstr "Mã QR Wi-Fi"
+
+msgid "Point the camera of a phone at it to join. Whoever sees it knows the password."
+msgstr "Hướng camera điện thoại vào mã để kết nối. Ai nhìn thấy mã cũng biết được mật khẩu."
+
+msgid "You are not allowed to see the password."
+msgstr "Bạn không có quyền xem mật khẩu."
+
+msgid "The system does not keep a password for it."
+msgstr "Hệ thống không lưu mật khẩu cho mạng này."
+
+msgid "Programs in the start menu"
+msgstr "Ứng dụng trong menu Bắt đầu"
+
+msgid "hide rename edit command launcher"
+msgstr "ẩn đổi tên sửa lệnh trình khởi chạy"
+
+msgid "Hide in the start menu"
+msgstr "Ẩn trong menu Bắt đầu"
+
+msgid "Show it in the start menu"
+msgstr "Hiện trong menu Bắt đầu"
+
+msgid "Command"
+msgstr "Lệnh"
+
+msgid "Hidden"
+msgstr "Đã ẩn"
+
+msgid "As it was"
+msgstr "Về như cũ"
+
+msgid "Look for a program"
+msgstr "Tìm ứng dụng"
+
+msgid "No program is called like that."
+msgstr "Không có ứng dụng nào có tên này."
+
+msgid "Nothing can start with this command."
+msgstr "Lệnh này không mở được gì."
+
+msgid "Kinds of files"
+msgstr "Loại tệp"
+
+msgid "Look for one, such as png"
+msgstr "Tìm loại tệp, ví dụ png"
+
+msgid "No program opens such files."
+msgstr "Không có ứng dụng nào mở loại tệp này."
+
+msgid "animations motion effects"
+msgstr "hoạt ảnh chuyển động hiệu ứng"
+
+msgid "sticky keys"
+msgstr "phím dính sticky keys"
+
+msgid "virtual desktops"
+msgstr "màn hình ảo desktop ảo"
+
+msgid "resolution refresh rate scale zoom rotate"
+msgstr "độ phân giải tần số quét tỷ lệ thu phóng xoay"
+
+msgid "blue light filter"
+msgstr "lọc ánh sáng xanh"
+
+msgid "scroll direction"
+msgstr "hướng cuộn"
+
+msgid "layout input typing"
+msgstr "bố cục bộ gõ nhập gõ chữ"
+
+msgid "hotkeys"
+msgstr "phím tắt phím nóng"
+
+msgid "autostart"
+msgstr "tự khởi động autostart"
+
+msgid "default apps"
+msgstr "ứng dụng mặc định"
+
+msgid "free space full"
+msgstr "dung lượng trống đầy ổ đĩa"
+
+msgid "open with file types"
+msgstr "mở bằng loại tệp"
+
+msgid "share internet tethering"
+msgstr "chia sẻ internet phát wifi"
+
+msgid "print paper"
+msgstr "in giấy"
+
+msgid "name password login"
+msgstr "tên mật khẩu đăng nhập"
+
+msgid "new user account"
+msgstr "người dùng mới tài khoản"
+
+msgid "security network protection"
+msgstr "bảo mật mạng bảo vệ"
+
+msgid "history recent files clear"
+msgstr "lịch sử tệp gần đây xóa"
+
+msgid "Send"
+msgstr "Gửi"
+
+msgid "Reply"
+msgstr "Trả lời"
+
+msgid "Write an answer"
+msgstr "Viết câu trả lời"
+
+msgid "silent focus messages quiet hours"
+msgstr "im lặng tập trung tin nhắn giờ yên tĩnh"
+
+msgid "Where they pop up"
+msgstr "Nơi hiện thông báo"
+
+msgid "messages popups banners"
+msgstr "tin nhắn cửa sổ bật lên biểu ngữ"
+
+msgid "How long they stay"
+msgstr "Thời gian hiển thị"
+
+msgid "Also over a window that fills the screen"
+msgstr "Cả khi có cửa sổ phủ kín màn hình"
+
+msgid "Programs with notifications"
+msgstr "Ứng dụng có thông báo"
+
+msgid "Every day between two hours"
+msgstr "Hằng ngày trong khoảng giờ đã đặt"
+
+msgid "Below, where lines end"
+msgstr "Dưới cùng bên phải"
+
+msgid "As all others"
+msgstr "Như các ứng dụng khác"
+
+msgid "Without popping up"
+msgstr "Không bật lên"
+
+msgid "Another program shows the notifications now. When it ends, Plumora does."
+msgstr "Hiện có chương trình khác hiển thị thông báo. Khi nó kết thúc, Plumora sẽ đảm nhận."
+
+msgid "Only urgent ones pop up. The others are kept"
+msgstr "Chỉ thông báo khẩn mới bật lên. Các thông báo khác được lưu lại"
+
+msgid "Urgent ones stay until you close them"
+msgstr "Thông báo khẩn vẫn hiện đến khi bạn đóng"
+
+msgid "A program"
+msgstr "Ứng dụng"
+
+msgid " s"
+msgstr " giây"
+
+msgid "What you have copied"
+msgstr "Nội dung đã sao chép"
+
+msgid "How many copied things are kept"
+msgstr "Số mục đã sao chép được lưu"
+
+msgid "Never written to the disk, and without passwords"
+msgstr "Không bao giờ ghi vào ổ đĩa và không lưu mật khẩu"
+
+msgid "clipboard history paste"
+msgstr "bộ nhớ tạm clipboard lịch sử dán"
+
+msgid "Run a command"
+msgstr "Chạy lệnh"
+
+msgid "Type a command"
+msgstr "Nhập lệnh"
+
+msgid "Enter runs it, and Tab runs it in a terminal"
+msgstr "Nhấn Enter để chạy, nhấn Tab để chạy trong terminal"
+
+msgid "Search what you have copied"
+msgstr "Tìm nội dung đã sao chép"
+
+msgid "Enter takes it again, to paste it. Delete forgets it"
+msgstr "Nhấn Enter để sao chép lại rồi dán. Nhấn Delete để xóa"
+
+msgid "Nothing is copied yet"
+msgstr "Chưa sao chép gì"
+
+msgid "There is no such command"
+msgstr "Không có lệnh này"
+
+msgid "{} letters"
+msgstr "{} ký tự"
+
+msgid "A password"
+msgstr "Mật khẩu"
+
+msgid "It is not kept, so that nobody finds it here"
+msgstr "Không được lưu để không ai tìm thấy ở đây"
+
+msgid "Timer: {long}"
+msgstr "Hẹn giờ: {long}"
+
+msgid "Time is up"
+msgstr "Hết giờ"
+
+msgid "Begins now"
+msgstr "Bắt đầu ngay"
+
+msgid "Ends at {time}. Choose it to stop it"
+msgstr "Kết thúc lúc {time}. Chọn để dừng"
+
+msgid "{hours} h"
+msgstr "{hours} giờ"
+
+msgid "{seconds} s"
+msgstr "{seconds} giây"
+
+msgid "Emoji"
+msgstr "Biểu tượng cảm xúc"
+
+msgid "Search emoji"
+msgstr "Tìm biểu tượng cảm xúc"
+
+msgid "Enter copies it, to paste it"
+msgstr "Nhấn Enter để sao chép rồi dán"
+
+msgid "The whole screen, without bars"
+msgstr "Toàn màn hình, không có thanh tác vụ"
+
+msgid "Only the title"
+msgstr "Chỉ tiêu đề"
+
+msgid "Leave it where I put it"
+msgstr "Giữ nguyên chỗ tôi đặt"
+
+msgid "Part of the screen"
+msgstr "Một phần màn hình"
+
+msgid "To another workspace"
+msgstr "Sang vùng làm việc khác"
+
+msgid "To another screen"
+msgstr "Sang màn hình khác"
+
+msgid "Upper half"
+msgstr "Nửa trên"
+
+msgid "Lower half"
+msgstr "Nửa dưới"
+
+msgid "Quarter at the top left"
+msgstr "Góc trên bên trái"
+
+msgid "Quarter at the top right"
+msgstr "Góc trên bên phải"
+
+msgid "Quarter at the bottom left"
+msgstr "Góc dưới bên trái"
+
+msgid "Quarter at the bottom right"
+msgstr "Góc dưới bên phải"
+
+msgid "Window without a name"
+msgstr "Cửa sổ không có tên"
+
+msgid "No windows here"
+msgstr "Không có cửa sổ nào ở đây"
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab hiển thị"
+
+msgid "Pictures of the windows"
+msgstr "Hình thu nhỏ của cửa sổ"
+
+msgid "Names"
+msgstr "Tên"
+
+msgid "Overview"
+msgstr "Tổng quan"
+
+msgid "Sets of programs"
+msgstr "Bộ ứng dụng"
+
+msgid "group of apps open together session"
+msgstr "nhóm ứng dụng mở cùng lúc phiên làm việc"
+
+msgid "Forget this set"
+msgstr "Xóa bộ này"
+
+msgid "Keep these programs as a set"
+msgstr "Lưu các ứng dụng này thành một bộ"
+
+msgid "Name of the set, then Enter"
+msgstr "Nhập tên bộ rồi nhấn Enter"
+
+msgid "Open what belongs together, press Super+Tab and keep it as a set."
+msgstr "Mở các ứng dụng bạn dùng cùng nhau, nhấn Super+Tab rồi lưu thành một bộ."
+
+msgid "This computer cannot check a password now."
+msgstr "Hiện máy tính này không thể kiểm tra mật khẩu."
+
+msgid "Press a key to go on."
+msgstr "Nhấn phím bất kỳ để tiếp tục."
+
+msgid "Caps Lock is on."
+msgstr "Caps Lock đang bật."
+
+msgid "1 new notification"
+msgstr "1 thông báo mới"
+
+msgid "{count} new notifications"
+msgstr "{count} thông báo mới"
+
+msgid "Everything stays open, and nobody sees it without your password."
+msgstr "Mọi thứ vẫn mở và không ai xem được nếu không có mật khẩu của bạn."
+
+msgid "lock screen away"
+msgstr "khóa màn hình vắng mặt"
+
+msgid "The screens are not locked"
+msgstr "Màn hình chưa được khóa"
+
+msgid "Lock the screens after"
+msgstr "Khóa màn hình sau"
+
+msgid "lock screen password away minutes"
+msgstr "khóa màn hình mật khẩu vắng mặt phút"
+
+msgid "Without a password for"
+msgstr "Không cần mật khẩu trong"
+
+msgid "lock screen seconds"
+msgstr "khóa màn hình giây"
+
+msgid "Lock the screens before the computer sleeps"
+msgstr "Khóa màn hình trước khi máy ngủ"
+
+msgid "lock screen password"
+msgstr "khóa màn hình mật khẩu"
+
+msgid "New notifications on locked screens"
+msgstr "Thông báo mới trên màn hình khóa"
+
+msgid "lock screen messages"
+msgstr "màn hình khóa tin nhắn thông báo"
+
+msgid "Screens off after"
+msgstr "Tắt màn hình sau"
+
+msgid "display blank energy minutes"
+msgstr "màn hình tắt năng lượng phút"
+
+msgid "Lock the screens"
+msgstr "Khóa màn hình"
+
+msgid "min"
+msgstr "phút"
+
+msgid "When nobody uses the computer. 0 is never"
+msgstr "Khi không có ai dùng máy tính. 0 là không bao giờ"
+
+msgid "Locked screens"
+msgstr "Màn hình khóa"
+
+msgid "A key is enough so long"
+msgstr "Trong thời gian này, chỉ cần nhấn một phím để mở"
+
+msgid "With their text"
+msgstr "Kèm nội dung"
+
+msgid "How many"
+msgstr "Chỉ số lượng"
+
+msgid "None"
+msgstr "Không hiện"
+
+msgid "Picture of the account"
+msgstr "Ảnh tài khoản"
+
+msgid "photo face avatar"
+msgstr "ảnh khuôn mặt ảnh đại diện avatar"
+
+msgid "This file is no picture."
+msgstr "Tệp này không phải là ảnh."
+
+msgid "Fingerprints"
+msgstr "Vân tay"
+
+msgid "finger touch reader login"
+msgstr "ngón tay vân tay cảm biến đăng nhập"
+
+msgid "usb fido passkey yubikey token unlock"
+msgstr "usb fido passkey yubikey khóa bảo mật mở khóa"
+
+msgid "Right index finger"
+msgstr "Ngón trỏ phải"
+
+msgid "Left index finger"
+msgstr "Ngón trỏ trái"
+
+msgid "Right thumb"
+msgstr "Ngón cái phải"
+
+msgid "Left thumb"
+msgstr "Ngón cái trái"
+
+msgid "Right middle finger"
+msgstr "Ngón giữa phải"
+
+msgid "Left middle finger"
+msgstr "Ngón giữa trái"
+
+msgid "Right ring finger"
+msgstr "Ngón áp út phải"
+
+msgid "Left ring finger"
+msgstr "Ngón áp út trái"
+
+msgid "Right little finger"
+msgstr "Ngón út phải"
+
+msgid "Left little finger"
+msgstr "Ngón út trái"
+
+msgid "That was too short. Once more."
+msgstr "Hơi nhanh quá. Hãy thử lại."
+
+msgid "Lay the finger in the middle, once more."
+msgstr "Đặt ngón tay vào giữa và thử lại."
+
+msgid "Lift the finger, and once more."
+msgstr "Nhấc ngón tay lên rồi thử lại."
+
+msgid "That was not clear. Once more."
+msgstr "Chưa nhận rõ. Hãy thử lại."
+
+msgid "The reader knows this finger already."
+msgstr "Ngón tay này đã được đăng ký."
+
+msgid "The reader has no room for another finger."
+msgstr "Cảm biến không còn chỗ cho ngón tay khác."
+
+msgid "The reader is no longer there."
+msgstr "Không còn thấy cảm biến vân tay."
+
+msgid "The reader could not learn the finger."
+msgstr "Cảm biến không đăng ký được ngón tay này."
+
+msgid "They also open the locked screens and the login, where the system is set up for that."
+msgstr "Vân tay cũng mở khóa màn hình và dùng để đăng nhập nếu hệ thống được thiết lập như vậy."
+
+msgid "Add a finger"
+msgstr "Thêm ngón tay"
+
+msgid "Draw the finger over the reader, again and again"
+msgstr "Vuốt ngón tay qua cảm biến nhiều lần"
+
+msgid "Lay the finger on the reader and lift it, again and again"
+msgstr "Chạm ngón tay vào cảm biến rồi nhấc lên, lặp lại nhiều lần"
+
+msgid "{note} ({seen} of {times})"
+msgstr "{note} ({seen}/{times})"
+
+msgid "Or use your fingerprint."
+msgstr "Hoặc dùng vân tay của bạn."
+
+msgid "That was not the right finger. Try again."
+msgstr "Vân tay không khớp. Hãy thử lại."
+
+msgid "Too many wrong fingers. Only the password is left."
+msgstr "Quá nhiều lần vân tay không khớp. Chỉ còn có thể dùng mật khẩu."
+
+msgid "Sleep after"
+msgstr "Ngủ sau"
+
+msgid "Sleep on battery after"
+msgstr "Khi dùng pin, ngủ sau"
+
+msgid "Hibernate when the battery is nearly empty"
+msgstr "Ngủ đông khi pin sắp hết"
+
+msgid "Sleep when the lid is closed"
+msgstr "Ngủ khi gập máy"
+
+msgid "Power button"
+msgstr "Nút nguồn"
+
+msgid "While it is plugged in"
+msgstr "Khi đang cắm sạc"
+
+msgid "What is open goes to the disk while the computer sleeps"
+msgstr "Những gì đang mở được ghi vào ổ đĩa trong khi máy ngủ"
+
+msgid "Ask what to do"
+msgstr "Hỏi phải làm gì"
+
+msgid "suspend idle energy minutes"
+msgstr "ngủ tạm dừng không dùng năng lượng phút"
+
+msgid "laptop suspend close"
+msgstr "laptop máy tính xách tay ngủ gập máy đóng nắp"
+
+msgid "shut down key off"
+msgstr "tắt máy phím nguồn tắt"
+
+msgid "suspend disk low charge"
+msgstr "ngủ đông ổ đĩa pin yếu"
+
+msgid "The microphones are off"
+msgstr "Micrô đang tắt"
+
+msgid "Microphones off or on"
+msgstr "Tắt hoặc bật micrô"
+
+msgid "Hold it to talk"
+msgstr "Giữ để nói"
+
+# The files on the desktop
+
+msgid "Open the folder of the desktop"
+msgstr "Mở thư mục màn hình nền"
+
+msgid "New folder"
+msgstr "Thư mục mới"
+
+msgid "Sort by"
+msgstr "Sắp xếp theo"
+
+msgid "Kind"
+msgstr "Loại"
+
+msgid "Last change"
+msgstr "Ngày sửa đổi"
+
+msgid "Undo"
+msgstr "Hoàn tác"
+
+msgid "Redo"
+msgstr "Làm lại"
+
+msgid "Move to the trash"
+msgstr "Chuyển vào thùng rác"
+
+msgid "Wallpaper and desktop"
+msgstr "Hình nền và màn hình nền"
+
+msgid "{count} more"
+msgstr "Thêm {count} mục"
+
+msgid "Something else has this name already"
+msgstr "Đã có mục khác mang tên này"
+
+msgid "No file can have this name"
+msgstr "Không thể đặt tên này cho tệp"
+
+msgid "There is something else called “{name}” now"
+msgstr "Hiện có mục khác mang tên “{name}”"
+
+msgid "You may not change “{name}”"
+msgstr "Bạn không có quyền thay đổi “{name}”"
+
+msgid "“{name}” stays as it is: this did not work"
+msgstr "“{name}” vẫn giữ nguyên vì thao tác không thành công"
+
+msgid "“{name}” could not be opened"
+msgstr "Không mở được “{name}”"
+
+msgid "Files on the desktop"
+msgstr "Tệp trên màn hình nền"
+
+msgid "Shows what is in the desktop folder"
+msgstr "Hiện nội dung của thư mục màn hình nền"
+
+msgid "Clock on the desktop"
+msgstr "Đồng hồ trên màn hình nền"
+
+msgid "Large, with the date"
+msgstr "Cỡ lớn, kèm ngày"
+
+msgid "desktop icons folder show hide"
+msgstr "màn hình nền biểu tượng thư mục hiện ẩn"
+
+msgid "time date widget wallpaper"
+msgstr "giờ ngày tiện ích hình nền"
+
+msgid "Clean up by itself"
+msgstr "Tự dọn dẹp"
+
+msgid "Empty the trash of what is older than"
+msgstr "Dọn mục trong thùng rác cũ hơn"
+
+msgid "Put downloads into the trash after"
+msgstr "Chuyển tệp tải về vào thùng rác sau"
+
+msgid "Forget what programs keep to be faster after"
+msgstr "Xóa bộ nhớ đệm của ứng dụng sau"
+
+msgid "It is gone for good then. 0 is never"
+msgstr "Sẽ bị xóa vĩnh viễn. 0 là không bao giờ"
+
+msgid "When nobody has opened them since"
+msgstr "Tính từ lần cuối có người mở"
+
+msgid "They make it again when they need it"
+msgstr "Ứng dụng sẽ tự tạo lại khi cần"
+
+msgid "days"
+msgstr "ngày"
+
+msgid "Looking for what is old …"
+msgstr "Đang tìm mục cũ…"
+
+msgid "Nothing is old now"
+msgstr "Hiện không có mục cũ"
+
+msgid "{count} of them are old now: {size}"
+msgstr "Mục cũ hiện có: {count}, {size}"
+
+msgid "{count} of them could not go"
+msgstr "Không dọn được {count} mục"
+
+msgid "Clean up now"
+msgstr "Dọn dẹp ngay"
+
+msgid "In the trash"
+msgstr "Trong thùng rác"
+
+msgid "Goes into the trash"
+msgstr "Chuyển vào thùng rác"
+
+msgid "clean up delete old bin days"
+msgstr "dọn dẹp xóa cũ thùng rác ngày"
+
+msgid "clean up cache temporary days"
+msgstr "dọn dẹp bộ nhớ đệm cache tạm ngày"
+
+msgid "Task manager"
+msgstr "Trình quản lý tác vụ"
+
+msgid "Disk"
+msgstr "Ổ đĩa"
+
+msgid "{used} of {all}"
+msgstr "{used} trong {all}"
+
+msgid "{in}/s · {out}/s"
+msgstr "{in}/s · {out}/s"
+
+msgid "The desktop"
+msgstr "Môi trường làm việc"
+
+msgid "The system"
+msgstr "Hệ thống"
+
+msgid "{count} processes"
+msgstr "{count} tiến trình"
+
+msgid "Processes"
+msgstr "Tiến trình"
+
+msgid "Find a program"
+msgstr "Tìm ứng dụng"
+
+msgid "End"
+msgstr "Kết thúc"
+
+msgid "End at once"
+msgstr "Buộc kết thúc"
+
+msgid "{name} cannot be ended: {why}"
+msgstr "Không thể kết thúc {name}: {why}"
+
+msgid "{name} does not answer. What is not saved in it is lost"
+msgstr "{name} không phản hồi. Nội dung chưa lưu sẽ bị mất"
+
+msgid "{name} is asked to end …"
+msgstr "Đang yêu cầu {name} kết thúc…"
+
+msgid "{name} is needed here"
+msgstr "{name} cần thiết cho hệ thống này"
+
+msgid "What needs the most now"
+msgstr "Đang dùng nhiều tài nguyên nhất"
+
+msgid "slow busy memory processor programs"
+msgstr "chậm bận bộ nhớ cpu ứng dụng lag"
+
+msgid "{processor} of the processor"
+msgstr "{processor} CPU"
+
+msgid "{size}/s"
+msgstr "{size}/s"
+
+msgid "Font"
+msgstr "Phông chữ"
+
+msgid "letters typeface text"
+msgstr "phông font chữ kiểu chữ văn bản"
+
+msgid "Programs look like the desktop"
+msgstr "Ứng dụng dùng cùng giao diện"
+
+msgid "gtk qt theme style apps"
+msgstr "gtk qt chủ đề giao diện kiểu ứng dụng"
+
+msgid "Those of GTK, Qt and others get the same colors, font and icons"
+msgstr "Ứng dụng GTK, Qt và các loại khác dùng cùng màu, phông chữ và biểu tượng"
+
+msgid "Those of GTK need the program gsettings for it, which is not there"
+msgstr "Ứng dụng GTK cần chương trình gsettings cho việc này, nhưng máy chưa có"
+
+msgid "The look as a file"
+msgstr "Lưu giao diện thành tệp"
+
+msgid "theme save open share export import"
+msgstr "chủ đề giao diện lưu mở chia sẻ xuất nhập"
+
+msgid "To keep it, or to give it to somebody"
+msgstr "Để giữ lại hoặc gửi cho người khác"
+
+msgid "Where the file is"
+msgstr "Vị trí tệp"
+
+msgid "It is saved"
+msgstr "Đã lưu"
+
+msgid "The desktop looks like that now"
+msgstr "Đã áp dụng giao diện này"
+
+msgid "That did not work: {reason}"
+msgstr "Không thực hiện được: {reason}"
+
+msgid "Draw less, for slow computers"
+msgstr "Giảm hiệu ứng cho máy chậm"
+
+msgid "fast performance old light lag effects"
+msgstr "nhanh hiệu năng máy cũ nhẹ giật lag hiệu ứng"
+
+msgid "By itself"
+msgstr "Tự động"
+
+msgid "Panels are not see-through any more"
+msgstr "Các bảng không còn trong suốt"
+
+msgid "This computer is faster like that. The settings can undo it on the page Personalize."
+msgstr "Máy tính này chạy nhanh hơn khi như vậy. Bạn có thể đổi lại trong Cài đặt, ở trang Cá nhân hóa."
+
+msgid "Welcome"
+msgstr "Chào mừng"
+
+msgid "Choose your language. You can change everything here later in the settings."
+msgstr "Hãy chọn ngôn ngữ. Sau này bạn có thể thay đổi mọi thứ ở đây trong phần cài đặt."
+
+msgid "Your keyboard"
+msgstr "Bàn phím"
+
+msgid "Add the languages in which you write."
+msgstr "Thêm các ngôn ngữ bạn dùng để gõ."
+
+msgid "Your network"
+msgstr "Mạng"
+
+msgid "How this computer gets to the internet."
+msgstr "Cách máy tính này kết nối internet."
+
+msgid "Your look"
+msgstr "Giao diện"
+
+msgid "Everything follows at once."
+msgstr "Mọi thứ thay đổi ngay khi bạn chọn."
+
+msgid "That is all"
+msgstr "Vậy là xong"
+
+msgid "A few things that are good to know."
+msgstr "Một vài điều hữu ích nên biết."
+
+msgid "Opens the start menu. Type to find anything"
+msgstr "Mở menu Bắt đầu. Gõ để tìm bất cứ thứ gì"
+
+msgid "Shows all windows and workspaces"
+msgstr "Hiện tất cả cửa sổ và vùng làm việc"
+
+msgid "Goes to the next language of the keyboard"
+msgstr "Chuyển sang ngôn ngữ bàn phím tiếp theo"
+
+msgid "Locks the screens"
+msgstr "Khóa màn hình"
+
+msgid "Opens the control panel: sound, network, light"
+msgstr "Mở trung tâm điều khiển: âm thanh, mạng, độ sáng"
+
+msgid "Your language counts from the next login on."
+msgstr "Ngôn ngữ áp dụng từ lần đăng nhập sau."
+
+msgid "Log out now"
+msgstr "Đăng xuất ngay"
+
+msgid "Next"
+msgstr "Tiếp"
+
+msgid "Begin"
+msgstr "Bắt đầu"
+
+msgid "Skip all"
+msgstr "Bỏ qua tất cả"
+
+msgid "Look"
+msgstr "Giao diện"
+
+msgid "Titles of windows"
+msgstr "Thanh tiêu đề cửa sổ"
+
+msgid "A double click"
+msgstr "Nhấp đúp"
+
+msgid "The middle button"
+msgstr "Nút giữa"
+
+msgid "The right button"
+msgstr "Nút phải"
+
+msgid "The wheel rolls the window up and down"
+msgstr "Lăn bánh xe để cuộn gọn hoặc mở cửa sổ"
+
+msgid "Where the buttons are"
+msgstr "Vị trí các nút"
+
+msgid "A button to minimize"
+msgstr "Nút thu nhỏ"
+
+msgid "A button to maximize"
+msgstr "Nút phóng to"
+
+msgid "As high as the screen"
+msgstr "Cao bằng màn hình"
+
+msgid "Show only the title"
+msgstr "Chỉ hiện tiêu đề"
+
+msgid "Behind the others"
+msgstr "Đưa ra sau các cửa sổ khác"
+
+msgid "Where lines end"
+msgstr "Bên phải"
+
+msgid "Left"
+msgstr "Trái"
+
+msgid "Right"
+msgstr "Phải"
+
+msgid "title bar titlebar maximize shade"
+msgstr "thanh tiêu đề phóng to cuộn gọn"
+
+msgid "title bar titlebar"
+msgstr "thanh tiêu đề titlebar"
+
+msgid "shade title bar"
+msgstr "cuộn gọn thanh tiêu đề"
+
+msgid "title bar left right close"
+msgstr "thanh tiêu đề trái phải đóng"
+
+msgid "title bar buttons minimize maximize"
+msgstr "nút thanh tiêu đề thu nhỏ phóng to"
+
+msgid "New windows open"
+msgstr "Cửa sổ mới mở ở"
+
+msgid "In the middle"
+msgstr "Ở giữa"
+
+msgid "Where there is room"
+msgstr "Nơi còn trống"
+
+msgid "At the pointer"
+msgstr "Tại con trỏ"
+
+msgid "placement position center"
+msgstr "vị trí đặt giữa"
+
+msgid "How many there are"
+msgstr "Số lượng"
+
+msgid "Names of the workspaces"
+msgstr "Tên các vùng làm việc"
+
+msgid "Name of workspace {number}"
+msgstr "Tên của vùng làm việc {number}"
+
+msgid "virtual desktops rename"
+msgstr "màn hình ảo desktop ảo đổi tên"
+
+msgid "Workspaces come and go by themselves"
+msgstr "Tự thêm và bớt vùng làm việc"
+
+msgid "There is always an empty one at the end"
+msgstr "Luôn có một vùng làm việc trống ở cuối"
+
+msgid "virtual desktops dynamic automatic"
+msgstr "màn hình ảo desktop ảo tự động"
+
+msgid "Hold a button and move to scroll"
+msgstr "Giữ nút và di chuyển để cuộn"
+
+msgid "Press it once in place of holding it"
+msgstr "Nhấn một lần thay vì giữ"
+
+msgid "Hide it when nobody moves it"
+msgstr "Ẩn khi không di chuyển"
+
+msgid "More for the touchpad"
+msgstr "Thêm cài đặt bàn di chuột"
+
+msgid "Scroll with"
+msgstr "Cuộn bằng"
+
+msgid "The right button when you press it down"
+msgstr "Nút phải khi nhấn bàn di chuột"
+
+msgid "Two fingers are"
+msgstr "Hai ngón tay là"
+
+msgid "Lift the finger while you drag"
+msgstr "Cho phép nhấc ngón tay khi đang kéo"
+
+msgid "Drag without a tap"
+msgstr "Kéo không cần chạm trước"
+
+msgid "Switch the touchpad off"
+msgstr "Tắt bàn di chuột"
+
+msgid "Swipes with three fingers"
+msgstr "Vuốt bằng ba ngón tay"
+
+msgid "Swipes with four fingers"
+msgstr "Vuốt bằng bốn ngón tay"
+
+msgid "Pen"
+msgstr "Bút"
+
+msgid "Pen: {name}"
+msgstr "Bút: {name}"
+
+msgid "The back button"
+msgstr "Nút lùi"
+
+msgid "The forward button"
+msgstr "Nút tiến"
+
+msgid "Two fingers are the middle button"
+msgstr "Hai ngón tay là nút giữa"
+
+msgid "While there is a mouse"
+msgstr "Khi có chuột"
+
+msgid "As usual"
+msgstr "Mặc định"
+
+msgid "Two fingers"
+msgstr "Hai ngón tay"
+
+msgid "Three fingers"
+msgstr "Ba ngón tay"
+
+msgid "Four fingers"
+msgstr "Bốn ngón tay"
+
+msgid "The corner at the right"
+msgstr "Góc bên phải"
+
+msgid "One finger at the edge"
+msgstr "Một ngón tay ở cạnh"
+
+msgid "For a moment"
+msgstr "Trong chốc lát"
+
+msgid "Until the next tap"
+msgstr "Đến lần chạm tiếp theo"
+
+msgid "Up"
+msgstr "Lên"
+
+msgid "Down"
+msgstr "Xuống"
+
+msgid "These fingers drag, so they do nothing else."
+msgstr "Số ngón tay này dùng để kéo nên không làm việc khác."
+
+msgid "Close the overview"
+msgstr "Đóng tổng quan"
+
+msgid "Windows side by side"
+msgstr "Cửa sổ cạnh nhau"
+
+msgid "All screens"
+msgstr "Tất cả màn hình"
+
+msgid "Writes on"
+msgstr "Viết trên"
+
+msgid "All of it"
+msgstr "Toàn bộ"
+
+msgid "The middle"
+msgstr "Phần giữa"
+
+msgid "Used part of the tablet"
+msgstr "Vùng bảng vẽ được dùng"
+
+msgid "Usual"
+msgstr "Bình thường"
+
+msgid "A light hand"
+msgstr "Tay nhẹ"
+
+msgid "A heavy hand"
+msgstr "Tay mạnh"
+
+msgid "How hard you press"
+msgstr "Lực nhấn bút"
+
+msgid "The tablet lies the other way around"
+msgstr "Bảng vẽ đặt ngược lại"
+
+msgid "{keys} puts the windows of a workspace side by side, and once more in another way."
+msgstr "{keys} xếp các cửa sổ của vùng làm việc cạnh nhau, nhấn lần nữa để đổi kiểu xếp."
+
+msgid "Tap it quickly"
+msgstr "Nhấn nhanh liên tiếp"
+
+msgid "Five taps of Shift switch that on and off"
+msgstr "Nhấn Shift năm lần để bật và tắt"
+
+msgid "How fast the numbers move it"
+msgstr "Tốc độ di chuyển bằng phím số"
+
+msgid "Another width for a window side by side"
+msgstr "Đổi chiều rộng cửa sổ xếp cạnh nhau"
+
+msgid "Let a window go free from the others"
+msgstr "Tách cửa sổ khỏi các cửa sổ khác"
+
+msgid "Show the whole window again"
+msgstr "Hiện lại toàn bộ cửa sổ"
+
+msgid "mouse keys numpad"
+msgstr "phím chuột bàn phím số numpad"
+
+msgid "cursor pointer idle"
+msgstr "con trỏ chuột ẩn không dùng"
+
+msgid "trackball trackpoint wheel"
+msgstr "bi xoay trackball trackpoint bánh xe"
+
+msgid "acceleration touchpad"
+msgstr "gia tốc bàn di chuột touchpad"
+
+msgid "edge scrolling touchpad"
+msgstr "cuộn ở cạnh bàn di chuột touchpad"
+
+msgid "click areas clickfinger touchpad middle"
+msgstr "vùng nhấp nhấp bằng ngón tay bàn di chuột nút giữa"
+
+msgid "drag lock touchpad"
+msgstr "khóa kéo bàn di chuột"
+
+msgid "three finger drag touchpad"
+msgstr "kéo bằng ba ngón tay bàn di chuột"
+
+msgid "disable touchpad external mouse"
+msgstr "tắt bàn di chuột chuột ngoài"
+
+msgid "gestures touchpad"
+msgstr "cử chỉ bàn di chuột touchpad"
+
+msgid "stylus drawing tablet wacom"
+msgstr "bút vẽ bảng vẽ wacom"
+
+msgid "Bars and keys together"
+msgstr "Kết hợp thanh tác vụ và phím tắt"
+
+msgid "Arrangement"
+msgstr "Cách bố trí"
+
+msgid "My own"
+msgstr "Của tôi"
+
+msgid "For arranging windows"
+msgstr "Để sắp xếp cửa sổ"
+
+msgid "One bar at the bottom, and the usual keys"
+msgstr "Một thanh tác vụ ở dưới cùng và các phím tắt thông thường"
+
+msgid "One bar with the programs in its middle"
+msgstr "Một thanh tác vụ có ứng dụng ở giữa"
+
+msgid "A bar at the top, the programs at the bottom"
+msgstr "Một thanh tác vụ ở trên, ứng dụng ở dưới"
+
+msgid "A thin bar at the top, and Super shows all windows"
+msgstr "Một thanh tác vụ mỏng ở trên, phím Super hiện tất cả cửa sổ"
+
+msgid "A thin bar with the workspaces, and keys for arranging windows"
+msgstr "Một thanh tác vụ mỏng có các vùng làm việc và phím tắt sắp xếp cửa sổ"
+
+msgid "Not what you wanted?"
+msgstr "Chưa đúng ý bạn?"
+
+msgid "Back to what it was before"
+msgstr "Trở lại như trước"
+
+msgid "This is what changes"
+msgstr "Những gì sẽ thay đổi"
+
+msgid "Use it"
+msgstr "Sử dụng"
+
+msgid "Buttons of the windows"
+msgstr "Nút của cửa sổ"
+
+msgid "On the other side"
+msgstr "Ở phía bên kia"
+
+msgid "layout arrangement dock top bar preset"
+msgstr "bố cục cách bố trí dock thanh trên mẫu có sẵn"
+
+msgid "No button"
+msgstr "Không có nút"
+
+msgid "When pressed"
+msgstr "Khi nhấn"
+
+msgid "When let go"
+msgstr "Khi thả"
+
+msgid "Phones and other computers"
+msgstr "Điện thoại và máy tính khác"
+
+msgid "They need KDE Connect, here and on the phone."
+msgstr "Cần có KDE Connect trên máy này và trên điện thoại."
+
+msgid "None is near. Open KDE Connect on the phone, in the same network."
+msgstr "Không có thiết bị nào ở gần. Hãy mở KDE Connect trên điện thoại trong cùng mạng."
+
+msgid "Say yes there, if it shows {code}"
+msgstr "Hãy đồng ý trên thiết bị kia nếu nó hiện {code}"
+
+msgid "It wants to join. It has to show {code}"
+msgstr "Thiết bị muốn kết nối. Nó phải hiện {code}"
+
+msgid "Not near"
+msgstr "Không ở gần"
+
+msgid "Let it ring"
+msgstr "Đổ chuông"
+
+msgid "Thunderbolt and USB4"
+msgstr "Thunderbolt và USB4"
+
+msgid "Nothing is connected."
+msgstr "Chưa kết nối thiết bị nào."
+
+msgid "Waits until you allow it"
+msgstr "Đang chờ bạn cho phép"
+
+msgid "Not connected now"
+msgstr "Hiện không kết nối"
+
+msgid "Allow always"
+msgstr "Luôn cho phép"
+
+msgid "Such a device can reach the memory of the computer. Only allow those that you know."
+msgstr "Thiết bị loại này có thể truy cập bộ nhớ của máy tính. Chỉ cho phép thiết bị bạn biết rõ."
+
+msgid "dock cable security devices"
+msgstr "dock cáp bảo mật thiết bị thunderbolt"
+
+msgid "android iphone kde connect mobile ring"
+msgstr "android iphone kde connect điện thoại di động đổ chuông"
+
+# The login screen
+
+msgid "Somebody else"
+msgstr "Người khác"
+
+msgid "Old password"
+msgstr "Mật khẩu cũ"
+
+msgid "New password again"
+msgstr "Nhập lại mật khẩu mới"
+
+msgid "Your password has expired. Choose a new one."
+msgstr "Mật khẩu của bạn đã hết hạn. Hãy chọn mật khẩu mới."
+
+msgid "The new passwords are not the same. Try again."
+msgstr "Hai mật khẩu mới không giống nhau. Hãy thử lại."
+
+msgid "No password is needed. Press Enter to log in."
+msgstr "Không cần mật khẩu. Nhấn Enter để đăng nhập."
+
+msgid "The desktop is starting…"
+msgstr "Đang mở môi trường làm việc…"
+
+msgid "Your password has expired. Log in on a console with Ctrl+Alt+F3 to choose a new one, then come back."
+msgstr "Mật khẩu của bạn đã hết hạn. Hãy nhấn Ctrl+Alt+F3, đăng nhập ở console để chọn mật khẩu mới rồi quay lại."
+
+msgid "This account has expired. Ask whoever looks after this computer."
+msgstr "Tài khoản này đã hết hạn. Hãy hỏi người quản lý máy tính này."
+
+msgid "This account may not log in here now."
+msgstr "Hiện tài khoản này không được đăng nhập ở đây."
+
+msgid "The login service does not answer. Press Enter to try again, or log in on a console with Ctrl+Alt+F3."
+msgstr "Dịch vụ đăng nhập không phản hồi. Nhấn Enter để thử lại hoặc nhấn Ctrl+Alt+F3 để đăng nhập ở console."
+
+msgid "There is no desktop on this computer that could be started."
+msgstr "Máy tính này không có môi trường làm việc nào để mở."
+
+msgid "The desktop could not be started. Choose another one, or try again."
+msgstr "Không mở được môi trường làm việc. Hãy chọn môi trường khác hoặc thử lại."
+
+msgid "This did not work. Press Enter to try again."
+msgstr "Không thực hiện được. Nhấn Enter để thử lại."
+
+msgid "Keyboard on the screen"
+msgstr "Bàn phím trên màn hình"
+
+msgid "Tablet mode"
+msgstr "Chế độ máy tính bảng"
+
+msgid "Fingers"
+msgstr "Cảm ứng"
+
+msgid "In tablet mode"
+msgstr "Ở chế độ máy tính bảng"
+
+msgid "Whenever you write"
+msgstr "Mỗi khi bạn nhập chữ"
+
+msgid "Only when you ask"
+msgstr "Chỉ khi bạn yêu cầu"
+
+msgid "Super + Ctrl + O opens it anywhere"
+msgstr "Nhấn Super + Ctrl + O để mở ở bất cứ đâu"
+
+msgid "Without a keyboard"
+msgstr "Khi không có bàn phím"
+
+msgid "The bar is larger, and keys come on the screen"
+msgstr "Thanh tác vụ lớn hơn và bàn phím hiện trên màn hình"
+
+msgid "virtual keyboard osk touch type fingers"
+msgstr "bàn phím ảo osk cảm ứng gõ ngón tay"
+
+msgid "touch fingers 2-in-1 convertible"
+msgstr "cảm ứng ngón tay 2 trong 1 máy lai"
+
+msgid "Delete backwards"
+msgstr "Xóa lùi"
+
+msgid "New line"
+msgstr "Dòng mới"
+
+msgid "Space"
+msgstr "Dấu cách"
+
+msgid "Letters"
+msgstr "Chữ cái"
+
+msgid "Numbers and signs"
+msgstr "Số và ký hiệu"
+
+msgid "More signs and keys"
+msgstr "Thêm ký hiệu và phím"
+
+msgid "Next language"
+msgstr "Ngôn ngữ tiếp theo"
+
+msgid "Close the keyboard"
+msgstr "Đóng bàn phím"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Alt"
+msgstr "Alt"
+
+msgid "Open the folder"
+msgstr "Mở thư mục"
+
+msgid "Picture of the whole screen, at once"
+msgstr "Chụp ngay toàn màn hình"
+
+msgid "Picture of the window, at once"
+msgstr "Chụp ngay cửa sổ"
+
+msgid "Copy a color from the screen"
+msgstr "Sao chép màu từ màn hình"
+
+msgid "Change the part"
+msgstr "Thay đổi vùng chọn"
+
+msgid "Line"
+msgstr "Đường thẳng"
+
+msgid "Arrow"
+msgstr "Mũi tên"
+
+msgid "Box"
+msgstr "Khung"
+
+msgid "Marker"
+msgstr "Bút đánh dấu"
+
+msgid "Text"
+msgstr "Văn bản"
+
+msgid "Make illegible"
+msgstr "Che nội dung"
+
+msgid "Color of the desktop"
+msgstr "Màu của giao diện"
+
+msgid "Red"
+msgstr "Đỏ"
+
+msgid "Yellow"
+msgstr "Vàng"
+
+msgid "Black"
+msgstr "Đen"
+
+msgid "White"
+msgstr "Trắng"
+
+msgid "Middle"
+msgstr "Vừa"
+
+msgid "Thick"
+msgstr "Dày"
+
+msgid "Thin"
+msgstr "Mảnh"
+
+msgid "Part"
+msgstr "Vùng chọn"
+
+msgid "Window"
+msgstr "Cửa sổ"
+
+msgid "Whole screen"
+msgstr "Toàn màn hình"
+
+msgid "{count} s"
+msgstr "{count} giây"
+
+msgid "In {count} seconds"
+msgstr "Sau {count} giây"
+
+msgid "Done"
+msgstr "Xong"
+
+msgid "{program} wants a color from the screen"
+msgstr "{program} muốn lấy một màu trên màn hình"
+
+msgid "Click the color that you want"
+msgstr "Nhấp vào màu bạn muốn"
+
+msgid "{program} wants a picture of the screen"
+msgstr "{program} muốn chụp màn hình"
+
+msgid "It sees everything that is on it now. It gets only this one picture."
+msgstr "Ứng dụng sẽ thấy mọi thứ đang hiện trên màn hình. Nó chỉ nhận được một ảnh này."
+
+msgid "Screenshots"
+msgstr "Ảnh chụp màn hình"
+
+msgid "Screenshot"
+msgstr "Chụp màn hình"
+
+msgid "Write a text"
+msgstr "Nhập văn bản"
+
+msgid "Click a window"
+msgstr "Nhấp vào một cửa sổ"
+
+msgid "Drag over the part that you want"
+msgstr "Kéo để chọn vùng bạn muốn"
+
+msgid "The color can be pasted"
+msgstr "Có thể dán màu này"
+
+msgid "not saved: {why}"
+msgstr "chưa lưu được: {why}"
+
+msgid "The picture is saved, and can be pasted"
+msgstr "Đã lưu ảnh và có thể dán"
+
+msgid "The picture is saved"
+msgstr "Đã lưu ảnh"
+
+msgid "The picture can be pasted"
+msgstr "Có thể dán ảnh này"
+
+msgid "Pictures of the screen"
+msgstr "Ảnh chụp màn hình"
+
+msgid "Folder for pictures of the screen"
+msgstr "Thư mục ảnh chụp màn hình"
+
+msgid "The pointer is in pictures of the screen"
+msgstr "Có con trỏ trong ảnh chụp màn hình"
+
+msgid "Saved ones can be pasted, too"
+msgstr "Ảnh đã lưu cũng có thể dán"
+
+msgid "In your pictures, or a whole path such as ~/Shots"
+msgstr "Trong thư mục ảnh của bạn hoặc đường dẫn đầy đủ, ví dụ ~/Shots"
+
+msgid "screenshot save print"
+msgstr "chụp màn hình lưu in"
+
+msgid "screenshot cursor"
+msgstr "chụp màn hình con trỏ chuột"
+
+msgid "screenshot clipboard copy"
+msgstr "chụp màn hình bộ nhớ tạm clipboard sao chép"
+
+msgid "Alarm"
+msgstr "Báo thức"
+
+msgid "Alarm at {time}"
+msgstr "Báo thức lúc {time}"
+
+msgid "Alarms"
+msgstr "Báo thức"
+
+msgid "Alarms ring again after"
+msgstr "Báo thức reo lại sau"
+
+msgid "All day"
+msgstr "Cả ngày"
+
+msgid "All days of this event"
+msgstr "Mọi ngày của sự kiện này"
+
+msgid "An alarm rings at its time, and stays until you stop it."
+msgstr "Báo thức reo đúng giờ và kéo dài đến khi bạn tắt."
+
+msgid "And {number} more"
+msgstr "Và {number} mục khác"
+
+msgid "Beeps"
+msgstr "Tiếng bíp"
+
+msgid "Bells"
+msgstr "Tiếng chuông"
+
+msgid "Counts how long you use the screen today. It never leaves this computer"
+msgstr "Đếm thời gian bạn dùng màn hình hôm nay. Dữ liệu không bao giờ rời khỏi máy tính này"
+
+msgid "Event"
+msgstr "Sự kiện"
+
+msgid "Every day"
+msgstr "Hằng ngày"
+
+msgid "Every month"
+msgstr "Hằng tháng"
+
+msgid "Every week"
+msgstr "Hằng tuần"
+
+msgid "Every year"
+msgstr "Hằng năm"
+
+msgid "Five minutes away are a break. 0 is never"
+msgstr "Rời máy năm phút được tính là nghỉ. 0 là không bao giờ"
+
+msgid "Forget this alarm"
+msgstr "Xóa báo thức này"
+
+msgid "From Monday to Friday"
+msgstr "Thứ Hai đến thứ Sáu"
+
+msgid "Hours and minutes, such as 7:30"
+msgstr "Giờ và phút, ví dụ 7:30"
+
+msgid "In its own way"
+msgstr "Tùy chỉnh"
+
+msgid "It has no time"
+msgstr "Chưa có giờ"
+
+msgid "It repeats. What is to be deleted?"
+msgstr "Sự kiện này lặp lại. Bạn muốn xóa gì?"
+
+msgid "Later"
+msgstr "Để sau"
+
+msgid "Morning"
+msgstr "Buổi sáng"
+
+msgid "New alarm"
+msgstr "Báo thức mới"
+
+msgid "New event"
+msgstr "Sự kiện mới"
+
+msgid "Next day"
+msgstr "Ngày sau"
+
+msgid "Next event instead of the date"
+msgstr "Sự kiện tiếp theo thay cho ngày"
+
+msgid "Next event on the bar"
+msgstr "Sự kiện tiếp theo trên thanh tác vụ"
+
+msgid "Nothing is counted. This window manager does not say whether somebody is there."
+msgstr "Không đếm được. Trình quản lý cửa sổ này không cho biết có ai đang dùng máy không."
+
+msgid "Nothing is planned"
+msgstr "Không có lịch nào"
+
+msgid "On these days"
+msgstr "Vào các ngày"
+
+msgid "Once"
+msgstr "Một lần"
+
+msgid "One day before"
+msgstr "Trước một ngày"
+
+msgid "Only this day"
+msgstr "Chỉ ngày này"
+
+msgid "Previous"
+msgstr "Trước"
+
+msgid "Previous day"
+msgstr "Ngày trước"
+
+msgid "Remind of a break after"
+msgstr "Nhắc nghỉ ngơi sau"
+
+msgid "Reminder"
+msgstr "Lời nhắc"
+
+msgid "Repeats"
+msgstr "Lặp lại"
+
+msgid "Rings once, the next time that it is so late"
+msgstr "Reo một lần vào lần tới đến giờ này"
+
+msgid "Screen time"
+msgstr "Thời gian sử dụng màn hình"
+
+msgid "Stop"
+msgstr "Dừng"
+
+msgid "That day at {time}"
+msgstr "Cùng ngày lúc {time}"
+
+msgid "The calendar could not keep this."
+msgstr "Lịch không lưu được mục này."
+
+msgid "The day before at {time}"
+msgstr "Ngày hôm trước lúc {time}"
+
+msgid "The event is deleted."
+msgstr "Đã xóa sự kiện."
+
+msgid "Those of today, from your calendar"
+msgstr "Các sự kiện hôm nay trong lịch của bạn"
+
+msgid "Time"
+msgstr "Giờ"
+
+msgid "Time for a break"
+msgstr "Đến giờ nghỉ rồi"
+
+msgid "Today"
+msgstr "Hôm nay"
+
+msgid "Tomorrow"
+msgstr "Ngày mai"
+
+msgid "What for"
+msgstr "Để làm gì"
+
+msgid "What is planned?"
+msgstr "Bạn có kế hoạch gì?"
+
+msgid "When it begins"
+msgstr "Khi bắt đầu"
+
+msgid "When you choose “Later”"
+msgstr "Khi bạn chọn “Để sau”"
+
+msgid "While you were away"
+msgstr "Khi bạn vắng mặt"
+
+msgid "Without a title"
+msgstr "Không có tiêu đề"
+
+msgid "Without one it rings once"
+msgstr "Nếu không chọn ngày, báo thức chỉ reo một lần"
+
+msgid "You have missed an alarm"
+msgstr "Bạn đã bỏ lỡ một báo thức"
+
+msgid "You have used the computer for {minutes} min. Look at something far away, and walk a little."
+msgstr "Bạn đã dùng máy tính {minutes} phút. Hãy nhìn ra xa và đi lại một chút."
+
+msgid "alarm clock wake up ring morning"
+msgstr "báo thức đồng hồ thức dậy chuông buổi sáng"
+
+msgid "alarm snooze later minutes"
+msgstr "báo thức báo lại để sau phút"
+
+msgid "calendar appointment clock"
+msgstr "lịch cuộc hẹn sự kiện đồng hồ"
+
+msgid "screen time rest eyes health minutes"
+msgstr "thời gian màn hình nghỉ mắt sức khỏe phút"
+
+msgid "usage how long today programs health"
+msgstr "sử dụng bao lâu hôm nay ứng dụng sức khỏe"
+
+msgid "{days} days before"
+msgstr "Trước {days} ngày"
+
+msgid "{day}, {time}"
+msgstr "{day}, {time}"
+
+msgid "{from} – {until}"
+msgstr "{from} – {until}"
+
+msgid "{hours} h before"
+msgstr "Trước {hours} giờ"
+
+msgid "{minutes} min after"
+msgstr "Sau {minutes} phút"
+
+msgid "{minutes} min before"
+msgstr "Trước {minutes} phút"
+
+msgid "{number} planned"
+msgstr "{number} sự kiện"
+
+msgid "Delete"
+msgstr "Xóa"
+
+msgid "No reminder"
+msgstr "Không nhắc"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "One moment …"
+msgstr "Chờ một chút…"
+
+msgid "For a film or a talk. It does not lock, darken or sleep by itself"
+msgstr "Dành cho lúc xem phim hoặc thuyết trình. Máy sẽ không tự khóa, tối đi hay ngủ"
+
+msgid "caffeine presentation film idle sleep"
+msgstr "caffeine thuyết trình phim không dùng ngủ"
+
+msgid "The computer stays awake"
+msgstr "Máy tính luôn thức"
+
+msgid "Write marked text in the other keyboard layout"
+msgstr "Gõ lại văn bản đã chọn theo bố cục bàn phím khác"
+
+msgid "The text stays as it is"
+msgstr "Văn bản được giữ nguyên"
+
+msgid "Mark the text first that was typed with the wrong layout."
+msgstr "Trước tiên hãy chọn văn bản đã gõ sai bố cục bàn phím."
+
+msgid "There is only one keyboard layout. Add another one in the settings."
+msgstr "Chỉ có một bố cục bàn phím. Hãy thêm bố cục khác trong phần cài đặt."
+
+msgid "The marked text cannot be typed with one of your keyboard layouts."
+msgstr "Không thể gõ văn bản đã chọn bằng các bố cục bàn phím của bạn."
+
+msgid "Sounds of the desktop"
+msgstr "Âm thanh giao diện"
+
+msgid "For messages, the charger and another volume"
+msgstr "Cho tin nhắn, bộ sạc và khi đổi âm lượng"
+
+msgid "message notification charger beep"
+msgstr "tin nhắn thông báo bộ sạc tiếng bíp"
+
+msgid "The battery is at {level} %"
+msgstr "Pin còn {level}%"
+
+msgid "Plug the computer in, or save what is open."
+msgstr "Hãy cắm sạc hoặc lưu những gì đang mở."
+
+msgid "Details"
+msgstr "Chi tiết"
+
+msgid "Several programs have ended by themselves"
+msgstr "Nhiều ứng dụng đã đột ngột dừng"
+
+msgid "{name} ends again and again"
+msgstr "{name} liên tục bị dừng"
+
+msgid "It has ended by itself {count} times."
+msgstr "Ứng dụng đã đột ngột dừng {count} lần."
+
+msgid "{name} did not start"
+msgstr "{name} không khởi động được"
+
+msgid "Something that it needs is missing or broken."
+msgstr "Một thành phần cần thiết bị thiếu hoặc bị hỏng."
+
+msgid "{name} has ended by itself"
+msgstr "{name} đã đột ngột dừng"
+
+msgid "What was not saved in it may be lost."
+msgstr "Nội dung chưa lưu có thể đã mất."
+
+msgid "Open again"
+msgstr "Mở lại"
+
+msgid "Problems"
+msgstr "Sự cố"
+
+msgid "Tell when a program ends by itself"
+msgstr "Báo khi ứng dụng đột ngột dừng"
+
+msgid "crash crashes error broken closed report"
+msgstr "sự cố treo văng lỗi hỏng tắt đột ngột báo cáo crash"
+
+msgid "Programs that have ended by themselves"
+msgstr "Ứng dụng đã đột ngột dừng"
+
+msgid "Crashes"
+msgstr "Lần dừng đột ngột"
+
+msgid "What is known of it stays on this computer, and is never sent"
+msgstr "Thông tin về sự cố chỉ nằm trên máy tính này và không bao giờ được gửi đi"
+
+msgid "No program has ended by itself."
+msgstr "Chưa có ứng dụng nào đột ngột dừng."
+
+msgid "Nothing is kept as long as this is off."
+msgstr "Khi tắt mục này, không có gì được lưu lại."
+
+msgid "Forget all of them"
+msgstr "Xóa tất cả"
+
+msgid "{count} times"
+msgstr "{count} lần"
+
+msgid "Forget it"
+msgstr "Xóa"
+
+msgid "Program file"
+msgstr "Tệp chương trình"
+
+msgid "Ended with"
+msgstr "Kết thúc với"
+
+msgid "It ran for"
+msgstr "Đã chạy trong"
+
+msgid "Its memory is kept in"
+msgstr "Bản kết xuất bộ nhớ lưu tại"
+
+msgid "For a report to those who make it"
+msgstr "Để báo cho nhà phát triển"
+
+msgid "Without names of files and without what you have typed"
+msgstr "Không kèm tên tệp và nội dung bạn đã gõ"
+
+msgid "Copied"
+msgstr "Đã sao chép"
+
+msgid "It used memory that is not its own"
+msgstr "Ứng dụng đã dùng vùng bộ nhớ không thuộc về nó"
+
+msgid "It found a mistake in itself and stopped"
+msgstr "Ứng dụng phát hiện lỗi của chính nó và đã dừng"
+
+msgid "It asked for something that the processor cannot do"
+msgstr "Ứng dụng yêu cầu việc mà CPU không làm được"
+
+msgid "It did something that it may not do"
+msgstr "Ứng dụng đã làm việc không được phép"
+
+msgid "Something that it needs is missing or broken"
+msgstr "Một thành phần cần thiết bị thiếu hoặc bị hỏng"
+
+msgid "It has ended with a mistake"
+msgstr "Ứng dụng kết thúc do lỗi"
+
+msgid "A part of the desktop"
+msgstr "Một phần của môi trường làm việc"
+
+msgid "Window after {time}, {processor} of the processor"
+msgstr "Cửa sổ hiện sau {time}, {processor} CPU"
+
+msgid "{processor} of the processor, no window"
+msgstr "{processor} CPU, không có cửa sổ"
+
+msgid "Disk in all"
+msgstr "Tổng ổ đĩa"
+
+msgid "Most memory"
+msgstr "Bộ nhớ cao nhất"
+
+msgid "Processor time"
+msgstr "Thời gian CPU"
+
+msgid "Began with the login, and its window was there after {time}"
+msgstr "Mở khi đăng nhập, cửa sổ hiện sau {time}"
+
+msgid "Began with the login"
+msgstr "Mở khi đăng nhập"
+
+msgid "This computer tells only administrators how much it needs, and nothing of temperatures and fans."
+msgstr "Máy tính này chỉ cho quản trị viên biết mức tiêu thụ điện, và không cung cấp nhiệt độ hay quạt."
+
+msgid "This computer tells nothing of temperatures, fans and watts. A virtual machine mostly does not."
+msgstr "Máy tính này không cung cấp nhiệt độ, quạt và công suất. Máy ảo thường như vậy."
+
+msgid "How much the processor needs is told only to administrators."
+msgstr "Chỉ quản trị viên xem được mức tiêu thụ điện của CPU."
+
+msgid "This computer does not tell how much it needs."
+msgstr "Máy tính này không cho biết mức tiêu thụ điện."
+
+msgid "This computer does not tell how warm it is."
+msgstr "Máy tính này không cho biết nhiệt độ."
+
+msgid "This computer tells of no fan."
+msgstr "Máy tính này không báo có quạt nào."
+
+msgid "Temperatures"
+msgstr "Nhiệt độ"
+
+msgid "Fans"
+msgstr "Quạt"
+
+msgid "Watts"
+msgstr "Công suất"
+
+msgid "Mainboard"
+msgstr "Bo mạch chủ"
+
+msgid "Something else"
+msgstr "Khác"
+
+msgid "too much from {degrees} on"
+msgstr "quá nóng từ {degrees}"
+
+msgid "stands still"
+msgstr "đang đứng yên"
+
+msgid "{count} a minute"
+msgstr "{count} vòng/phút"
+
+msgid "The whole computer"
+msgstr "Toàn bộ máy tính"
+
+msgid "out of the battery"
+msgstr "lấy từ pin"
+
+msgid "is charged with it"
+msgstr "đang sạc vào pin"
+
+msgid "Sensors"
+msgstr "Cảm biến"
+
+msgid "Since login"
+msgstr "Từ khi đăng nhập"
+
+msgid "Added up since {time}. It is forgotten when you log out"
+msgstr "Cộng dồn từ {time}. Số liệu sẽ mất khi bạn đăng xuất"
+
+msgid "Nothing is added up, because the daemon of the desktop is not there."
+msgstr "Không có số liệu cộng dồn vì dịch vụ nền của Plumora không chạy."
+
+msgid "Sets of work"
+msgstr "Bộ công việc"
+
+msgid "Switch to it"
+msgstr "Chuyển sang"
+
+msgid "Only open its programs"
+msgstr "Chỉ mở ứng dụng"
+
+msgid "Switch, or keep what is open now"
+msgstr "Chuyển hoặc lưu những gì đang mở"
+
+msgid "switch activity save session workspace"
+msgstr "chuyển hoạt động lưu phiên vùng làm việc"
+
+msgid "Arrange everything as you need it for your work, and keep it. Later one step brings it back."
+msgstr "Sắp xếp mọi thứ theo cách bạn cần để làm việc rồi lưu lại. Sau này chỉ một bước là có lại tất cả."
+
+msgid "Windows that do not belong to it are closed. You are asked before anything is lost."
+msgstr "Cửa sổ không thuộc bộ này sẽ đóng. Bạn sẽ được hỏi trước nếu có gì sắp mất."
+
+msgid "Only opens {programs}"
+msgstr "Chỉ mở {programs}"
+
+msgid "Keep what is open now"
+msgstr "Lưu những gì đang mở"
+
+msgid "Programs, workspaces, wallpaper and do not disturb"
+msgstr "Ứng dụng, vùng làm việc, hình nền và không làm phiền"
+
+msgid "The programs are kept with their workspaces, the wallpaper, and whether nothing pops up. It takes the place of a set with the same name."
+msgstr "Lưu các ứng dụng cùng vùng làm việc của chúng, hình nền và trạng thái không làm phiền. Bộ trùng tên sẽ bị thay thế."
+
+msgid "Name, such as Work or Photos"
+msgstr "Tên, ví dụ Công việc hoặc Ảnh"
+
+msgid "Keep"
+msgstr "Lưu lại"
+
+msgid "Leave them open"
+msgstr "Để chúng mở"
+
+msgid "Programs with their workspaces, the wallpaper and do not disturb, in one step."
+msgstr "Mở ứng dụng trong vùng làm việc của chúng, hình nền và không làm phiền chỉ trong một bước."
+
+msgid "Choose or keep…"
+msgstr "Chọn hoặc lưu…"
+
+msgid "Keys for a set"
+msgstr "Phím tắt cho bộ"
+
+msgid "1 item"
+msgstr "1 mục"
+
+msgid "A folder cannot go into itself."
+msgstr "Không thể đưa thư mục vào chính nó."
+
+msgid "Always for this kind: {name}"
+msgstr "Luôn dùng cho loại này: {name}"
+
+msgid "Another command"
+msgstr "Lệnh khác"
+
+msgid "As a list"
+msgstr "Dạng danh sách"
+
+msgid "As pictures"
+msgstr "Dạng hình ảnh"
+
+msgid "Begins …"
+msgstr "Đang bắt đầu…"
+
+msgid "Belongs to"
+msgstr "Thuộc về"
+
+msgid "Both folders can come together. What has the same name in them is asked for again."
+msgstr "Có thể gộp hai thư mục. Với các mục trùng tên bên trong, bạn sẽ được hỏi lại."
+
+msgid "Bring together"
+msgstr "Gộp"
+
+msgid "Change it"
+msgstr "Thay đổi"
+
+msgid "Change the commands"
+msgstr "Thay đổi các lệnh"
+
+msgid "Change what is in it"
+msgstr "Thay đổi nội dung"
+
+msgid "Checks the copy of “{name}”"
+msgstr "Đang kiểm tra bản sao của “{name}”"
+
+msgid "Choose everything"
+msgstr "Chọn tất cả"
+
+msgid "Close the tab"
+msgstr "Đóng thẻ"
+
+msgid "Connect to another computer"
+msgstr "Kết nối với máy tính khác"
+
+msgid "Connect …"
+msgstr "Kết nối…"
+
+msgid "Connects …"
+msgstr "Đang kết nối…"
+
+msgid "Copy to the other side"
+msgstr "Sao chép sang bên kia"
+
+msgid "Cut"
+msgstr "Cắt"
+
+msgid "Delete for good"
+msgstr "Xóa vĩnh viễn"
+
+msgid "Drive with {size}"
+msgstr "Ổ đĩa {size}"
+
+msgid "Drives"
+msgstr "Ổ đĩa"
+
+msgid "Empty the trash"
+msgstr "Dọn sạch thùng rác"
+
+msgid "Everything in the trash is deleted for good."
+msgstr "Mọi thứ trong thùng rác sẽ bị xóa vĩnh viễn."
+
+msgid "Files"
+msgstr "Tệp"
+
+msgid "Find in the name"
+msgstr "Tìm trong tên"
+
+msgid "Find in this folder"
+msgstr "Tìm trong thư mục này"
+
+msgid "Folder above"
+msgstr "Thư mục cấp trên"
+
+msgid "For all others as well"
+msgstr "Áp dụng cho tất cả mục còn lại"
+
+msgid "Forward"
+msgstr "Tiến"
+
+msgid "Go into it"
+msgstr "Vào thư mục"
+
+msgid "Group"
+msgstr "Nhóm"
+
+msgid "Hidden files"
+msgstr "Tệp ẩn"
+
+msgid "Home"
+msgstr "Thư mục chính"
+
+msgid "In it"
+msgstr "Bên trong"
+
+msgid "It can only be put back on its own disk."
+msgstr "Chỉ có thể khôi phục vào đúng ổ đĩa của nó."
+
+msgid "It did not work."
+msgstr "Không thực hiện được."
+
+msgid "It is not there any more."
+msgstr "Mục này không còn nữa."
+
+msgid "Keep both"
+msgstr "Giữ cả hai"
+
+msgid "Leads to"
+msgstr "Trỏ đến"
+
+msgid "Leave all out"
+msgstr "Bỏ qua tất cả"
+
+msgid "Leave it"
+msgstr "Để nguyên"
+
+msgid "Leave out"
+msgstr "Bỏ qua"
+
+msgid "Looks for it …"
+msgstr "Đang tìm…"
+
+msgid "More"
+msgstr "Thêm"
+
+msgid "Move to the other side"
+msgstr "Di chuyển sang bên kia"
+
+msgid "New"
+msgstr "Mới"
+
+msgid "New name"
+msgstr "Tên mới"
+
+msgid "New tab"
+msgstr "Thẻ mới"
+
+msgid "New text file"
+msgstr "Tệp văn bản mới"
+
+msgid "No original is lost. It can go on where it ended, or stay as it is."
+msgstr "Không có bản gốc nào bị mất. Bạn có thể tiếp tục từ chỗ dừng hoặc để nguyên như vậy."
+
+msgid "No program could be started for this."
+msgstr "Không mở được ứng dụng nào cho mục này."
+
+msgid "Nobody can bring it back."
+msgstr "Không thể khôi phục lại."
+
+msgid "Nothing was found"
+msgstr "Không tìm thấy gì"
+
+msgid "Number of the first"
+msgstr "Số bắt đầu"
+
+msgid "Open a terminal here"
+msgstr "Mở terminal tại đây"
+
+msgid "Open beside this"
+msgstr "Mở ở bên cạnh"
+
+msgid "Open in a new tab"
+msgstr "Mở trong thẻ mới"
+
+msgid "Open with"
+msgstr "Mở bằng"
+
+msgid "Open with …"
+msgstr "Mở bằng…"
+
+msgid "Other computers"
+msgstr "Máy tính khác"
+
+msgid "Other drives are not seen: UDisks2 is missing or does not run."
+msgstr "Không thấy được các ổ đĩa khác: thiếu UDisks2 hoặc nó không chạy."
+
+msgid "Own commands"
+msgstr "Lệnh của bạn"
+
+msgid "Owner"
+msgstr "Chủ sở hữu"
+
+msgid "Pack"
+msgstr "Nén"
+
+msgid "Paste"
+msgstr "Dán"
+
+msgid "Paused"
+msgstr "Đã tạm dừng"
+
+msgid "Properties"
+msgstr "Thuộc tính"
+
+msgid "Put back"
+msgstr "Khôi phục"
+
+msgid "Put in its place"
+msgstr "Thay bằng"
+
+msgid "Read it"
+msgstr "Đọc"
+
+msgid "Rename all …"
+msgstr "Đổi tên tất cả…"
+
+msgid "Rename {count} files"
+msgstr "Đổi tên {count} tệp"
+
+msgid "Replace"
+msgstr "Thay thế"
+
+msgid "Run it as a program"
+msgstr "Chạy như chương trình"
+
+msgid "See what is in it"
+msgstr "Xem nội dung"
+
+msgid "Something else has this name already."
+msgstr "Đã có mục khác mang tên này."
+
+msgid "Something was interrupted"
+msgstr "Có thao tác bị gián đoạn"
+
+msgid "Take away safely"
+msgstr "Tháo an toàn"
+
+msgid "The commands could not be kept."
+msgstr "Không lưu được các lệnh."
+
+msgid "The drive can be taken away now"
+msgstr "Có thể tháo ổ đĩa ngay bây giờ"
+
+msgid "The other way round"
+msgstr "Thứ tự ngược lại"
+
+msgid "The program for this is not installed."
+msgstr "Chưa cài chương trình cần cho việc này."
+
+msgid "The same with {count} more."
+msgstr "{count} mục khác cũng vậy."
+
+msgid "The trash is empty"
+msgstr "Thùng rác trống"
+
+msgid "This computer"
+msgstr "Máy tính này"
+
+msgid "There already"
+msgstr "Tệp đã có"
+
+msgid "There are only hidden files here"
+msgstr "Ở đây chỉ có tệp ẩn"
+
+msgid "There is no more room on the disk."
+msgstr "Ổ đĩa đã hết chỗ."
+
+msgid "There is nothing to show of this file"
+msgstr "Không có bản xem trước cho tệp này"
+
+msgid "There seems to be too little room on the disk for all of it. Nothing has begun."
+msgstr "Có vẻ ổ đĩa không đủ chỗ cho tất cả. Chưa có gì được thực hiện."
+
+msgid "This disk can only be read."
+msgstr "Ổ đĩa này chỉ cho phép đọc."
+
+msgid "This disk cannot have such a large file."
+msgstr "Ổ đĩa này không chứa được tệp lớn như vậy."
+
+msgid "This disk cannot have such a name."
+msgstr "Ổ đĩa này không cho phép đặt tên như vậy."
+
+msgid "This does not work"
+msgstr "Không thực hiện được"
+
+msgid "This folder cannot be read."
+msgstr "Không đọc được thư mục này."
+
+msgid "This folder is empty"
+msgstr "Thư mục này trống"
+
+msgid "Trash"
+msgstr "Thùng rác"
+
+msgid "Try it all the same"
+msgstr "Vẫn thử"
+
+msgid "Two sides"
+msgstr "Hai bên"
+
+msgid "Two would have the same name"
+msgstr "Sẽ có hai mục trùng tên"
+
+msgid "Type a folder"
+msgstr "Nhập thư mục"
+
+msgid "Type an address such as smb://computer/folder, sftp://computer or davs://computer/folder."
+msgstr "Nhập địa chỉ, ví dụ smb://computer/folder, sftp://computer hoặc davs://computer/folder."
+
+msgid "Unpack here"
+msgstr "Giải nén tại đây"
+
+msgid "What is replaced goes into the trash."
+msgstr "Mục bị thay thế sẽ vào thùng rác."
+
+msgid "Where it is"
+msgstr "Vị trí"
+
+msgid "You may not do this here."
+msgstr "Bạn không có quyền làm việc này ở đây."
+
+msgid "ZIP, for every computer"
+msgstr "ZIP, dùng được trên mọi máy tính"
+
+msgid "tar.xz, small but slow"
+msgstr "tar.xz, nhỏ nhưng chậm"
+
+msgid "tar.zst, small and fast"
+msgstr "tar.zst, nhỏ và nhanh"
+
+msgid "today, {time}"
+msgstr "hôm nay, {time}"
+
+msgid "{count} chosen"
+msgstr "Đã chọn {count}"
+
+msgid "{count} chosen, {size}"
+msgstr "Đã chọn {count}, {size}"
+
+msgid "{count} files and folders"
+msgstr "{count} tệp và thư mục"
+
+msgid "{count} files and folders are deleted for good."
+msgstr "{count} tệp và thư mục sẽ bị xóa vĩnh viễn."
+
+msgid "{count} found so far …"
+msgstr "Đã tìm thấy {count}…"
+
+msgid "{count} h left"
+msgstr "Còn {count} giờ"
+
+msgid "{count} items"
+msgstr "{count} mục"
+
+msgid "{count} min left"
+msgstr "Còn {count} phút"
+
+msgid "{count} s left"
+msgstr "Còn {count} giây"
+
+msgid "{done} of {all}"
+msgstr "{done} trong {all}"
+
+msgid "Files: {files}, folders: {folders}"
+msgstr "Tệp: {files}, thư mục: {folders}"
+
+msgid "{name} stands for the old name, and {number} counts."
+msgstr "{name} là tên cũ, còn {number} là số thứ tự."
+
+msgid "{size} ({count} bytes)"
+msgstr "{size} ({count} byte)"
+
+msgid "{size} free"
+msgstr "Còn trống {size}"
+
+msgid "“{name}”"
+msgstr "“{name}”"
+
+msgid "“{name}” and {count} more were on their way to “{folder}”."
+msgstr "“{name}” và {count} mục khác đang được chuyển đến “{folder}”."
+
+msgid "“{name}” can be taken away now"
+msgstr "Có thể tháo “{name}” ngay bây giờ"
+
+msgid "“{name}” is deleted for good."
+msgstr "“{name}” sẽ bị xóa vĩnh viễn."
+
+msgid "“{name}” is there already"
+msgstr "Đã có “{name}” ở đây"
+
+msgid "“{name}” was on its way to “{folder}”."
+msgstr "“{name}” đang được chuyển đến “{folder}”."
+
+msgid "“{name}”, {size}"
+msgstr "“{name}”, {size}"
+
+msgid "“{name}”: {why}"
+msgstr "“{name}”: {why}"
+
+msgid "“{name}”: {why} The original is where it was."
+msgstr "“{name}”: {why} Bản gốc vẫn ở chỗ cũ."
+
+msgid "“{text}”"
+msgstr "“{text}”"
+
+msgid "Documents"
+msgstr "Tài liệu"
+
+msgid "Downloads"
+msgstr "Tải xuống"
+
+msgid "How folders look"
+msgstr "Cách hiển thị thư mục"
+
+msgid "files folders hidden list sort order preview"
+msgstr "tệp thư mục ẩn danh sách sắp xếp thứ tự xem trước"
+
+msgid "Folder"
+msgstr "Thư mục"
+
+msgid "Camera"
+msgstr "Camera"
+
+msgid "In use now"
+msgstr "Đang được sử dụng"
+
+msgid "What programs may do"
+msgstr "Quyền của ứng dụng"
+
+msgid "Nobody uses it"
+msgstr "Không ứng dụng nào đang dùng"
+
+msgid "A program without a name"
+msgstr "Ứng dụng không có tên"
+
+msgid "Where you are"
+msgstr "Vị trí của bạn"
+
+msgid "Go on without a window"
+msgstr "Tiếp tục chạy khi không có cửa sổ"
+
+msgid "Let it ask again"
+msgstr "Hỏi lại lần sau"
+
+msgid "No program has asked yet. Those of Flatpak ask before they use the camera or see the screen."
+msgstr "Chưa có ứng dụng nào hỏi quyền. Ứng dụng Flatpak sẽ hỏi trước khi dùng camera hoặc xem màn hình."
+
+msgid "This is for programs that run in a box, such as those of Flatpak. Others can use all of it unasked."
+msgstr "Áp dụng cho ứng dụng chạy trong môi trường cách ly, như ứng dụng Flatpak. Các ứng dụng khác có thể dùng tất cả mà không cần hỏi."
+
+msgid "camera microphone webcam spy"
+msgstr "camera micrô webcam theo dõi"
+
+msgid "permission rights camera microphone location flatpak"
+msgstr "quyền truy cập camera micrô vị trí flatpak"
+
+msgid "flatpak running without window"
+msgstr "flatpak chạy nền không có cửa sổ"
+
+msgid "Wi-Fi, mobile networks and Bluetooth off at once"
+msgstr "Tắt Wi-Fi, mạng di động và Bluetooth cùng lúc"
+
+msgid "flight radio off wireless bluetooth"
+msgstr "máy bay sóng tắt không dây bluetooth"
+
+msgid "Turned in the hand"
+msgstr "Góc cầm chuột"
+
+msgid "For a mouse or a trackball that does not lie straight"
+msgstr "Dành cho chuột hoặc bi xoay không đặt thẳng"
+
+msgid "angle degrees trackball"
+msgstr "góc độ bi xoay trackball"
+
+msgid "Exactly as it is set there, with small and large letters"
+msgstr "Nhập đúng như đã đặt trên router, phân biệt chữ hoa và chữ thường"
+
+msgid "Leave it empty if the network has none"
+msgstr "Để trống nếu mạng không có mật khẩu"
+
+msgid "wifi wireless ssid name join"
+msgstr "wifi không dây ssid tên kết nối"
+
+msgid "Screen and sleep"
+msgstr "Màn hình và chế độ ngủ"
+
+msgid "Buttons and lid"
+msgstr "Nút nguồn và nắp máy"
+
+msgid "Speakers"
+msgstr "Loa"
+
+msgid "Colors"
+msgstr "Màu sắc"
+
+msgid "Wallpaper, icons and font"
+msgstr "Hình nền, biểu tượng và phông chữ"
+
+msgid "Place and time on the screen"
+msgstr "Vị trí và thời gian trên màn hình"
+
+msgid "Clock on the bar"
+msgstr "Đồng hồ trên thanh tác vụ"
+
+msgid "Special keys"
+msgstr "Phím đặc biệt"
+
+msgid "While a key is held"
+msgstr "Khi giữ phím"
+
+msgid "Clock and battery"
+msgstr "Đồng hồ và pin"
+
+msgid "Is yours not here?"
+msgstr "Không thấy mục bạn cần?"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "Color profile"
+msgstr "Hồ sơ màu"
+
+msgid "More colors and brighter light in films and games that have it"
+msgstr "Nhiều màu hơn và sáng hơn trong phim và game có hỗ trợ"
+
+msgid "For a screen that was measured. ICC files in {folder} are here"
+msgstr "Dành cho màn hình đã được đo màu. Các tệp ICC trong {folder} sẽ hiện ở đây"
+
+msgid "high dynamic range bright colors"
+msgstr "hdr dải động cao sáng màu sắc"
+
+msgid "icc calibration colors measured"
+msgstr "icc hiệu chỉnh cân màu đo màu"
+
+msgid "No profile"
+msgstr "Không có hồ sơ"
+
+msgid "Search"
+msgstr "Tìm kiếm"
+
+msgid "Nothing here"
+msgstr "Không có gì ở đây"
+
+msgid "Clear text"
+msgstr "Xóa văn bản"
+
+msgid "Decrease"
+msgstr "Giảm"
+
+msgid "Increase"
+msgstr "Tăng"
+
+msgid "Progress"
+msgstr "Tiến độ"
+
+msgid "Select all"
+msgstr "Chọn tất cả"
+
+msgid "Calendars on the internet"
+msgstr "Lịch trên internet"
+
+msgid "caldav nextcloud icloud fastmail account sync events"
+msgstr "caldav nextcloud icloud fastmail tài khoản đồng bộ sự kiện lịch"
+
+msgid "New events come into"
+msgstr "Sự kiện mới được lưu vào"
+
+msgid "Those of Nextcloud, iCloud, Fastmail and others with CalDAV can be here as well. You can read and change them without the internet too."
+msgstr "Lịch của Nextcloud, iCloud, Fastmail và các dịch vụ khác có CalDAV cũng có thể hiện ở đây. Bạn vẫn đọc và thay đổi được khi không có internet."
+
+msgid "Add an account"
+msgstr "Thêm tài khoản"
+
+msgid "Remove the account from this computer"
+msgstr "Xóa tài khoản khỏi máy tính này"
+
+msgid "Open the keyring"
+msgstr "Mở chùm khóa"
+
+msgid "Look now"
+msgstr "Kiểm tra ngay"
+
+msgid "Can only be read"
+msgstr "Chỉ đọc"
+
+msgid "The server is being asked"
+msgstr "Đang hỏi máy chủ"
+
+msgid "The user name or the password is not right"
+msgstr "Tên người dùng hoặc mật khẩu không đúng"
+
+msgid "The keyring with the password is locked"
+msgstr "Chùm khóa chứa mật khẩu đang bị khóa"
+
+msgid "No answer. Changes wait here"
+msgstr "Không có phản hồi. Các thay đổi đang chờ ở đây"
+
+msgid "There is no calendar at this address"
+msgstr "Không có lịch nào ở địa chỉ này"
+
+msgid "You have changed one that can only be read"
+msgstr "Bạn đã thay đổi một sự kiện chỉ đọc"
+
+msgid "This did not work: {why}"
+msgstr "Không thực hiện được: {why}"
+
+msgid "No keyring: the password is asked for again after the next login"
+msgstr "Không có chùm khóa: bạn sẽ được hỏi lại mật khẩu sau lần đăng nhập tới"
+
+msgid "The same on both sides: {day}, {time}"
+msgstr "Giống nhau ở cả hai bên: {day}, {time}"
+
+msgid "Its events stay on the server"
+msgstr "Các sự kiện vẫn còn trên máy chủ"
+
+msgid "Remove the account?"
+msgstr "Xóa tài khoản?"
+
+msgid "Log in"
+msgstr "Đăng nhập"
+
+msgid "Only this computer"
+msgstr "Chỉ trên máy tính này"
+
+msgid "Such as cloud.example.org"
+msgstr "Ví dụ cloud.example.org"
+
+msgid "Make one for apps in your account there"
+msgstr "Hãy tạo mật khẩu ứng dụng trong tài khoản của bạn ở đó"
+
+msgid "Email or user name"
+msgstr "Email hoặc tên người dùng"
+
+msgid "The server is found by itself"
+msgstr "Máy chủ được tìm tự động"
+
+msgid "{name} lets no calendar program in with a password"
+msgstr "{name} không cho ứng dụng lịch đăng nhập bằng mật khẩu"
+
+msgid "Enter the address of the server"
+msgstr "Nhập địa chỉ máy chủ"
+
+msgid "Muharram"
+msgstr "Muharram"
+
+msgid "Safar"
+msgstr "Safar"
+
+msgid "Rabi I"
+msgstr "Rabi I"
+
+msgid "Rabi II"
+msgstr "Rabi II"
+
+msgid "Jumada I"
+msgstr "Jumada I"
+
+msgid "Jumada II"
+msgstr "Jumada II"
+
+msgid "Rajab"
+msgstr "Rajab"
+
+msgid "Shaban"
+msgstr "Shaban"
+
+msgid "Ramadan"
+msgstr "Ramadan"
+
+msgid "Shawwal"
+msgstr "Shawwal"
+
+msgid "Dhu al-Qadah"
+msgstr "Dhu al-Qadah"
+
+msgid "Dhu al-Hijjah"
+msgstr "Dhu al-Hijjah"
+
+msgid "{day} {month} {year} AH"
+msgstr "{day} {month} {year} AH"
+
+msgid "Chinese New Year"
+msgstr "Tết Trung Quốc"
+
+msgid "Day {day} of Chinese month {month}"
+msgstr "Ngày {day} tháng {month} âm lịch Trung Quốc"
+
+msgid "Day {day} of the second Chinese month {month}"
+msgstr "Ngày {day} tháng {month} nhuận âm lịch Trung Quốc"
+
+msgid "wax {day}"
+msgstr "tròn dần {day}"
+
+msgid "wane {day}"
+msgstr "khuyết dần {day}"
+
+msgid "Waxing {day}, month {month}"
+msgstr "Trăng tròn dần ngày {day}, tháng {month}"
+
+msgid "Waning {day}, month {month}"
+msgstr "Trăng khuyết dần ngày {day}, tháng {month}"
+
+msgid "Makha Bucha"
+msgstr "Makha Bucha"
+
+msgid "Visakha Bucha"
+msgstr "Visakha Bucha"
+
+msgid "Asalha Bucha"
+msgstr "Asalha Bucha"
+
+msgid "Buddhist holy day"
+msgstr "Ngày lễ Phật giáo"
+
+msgid "Second calendar"
+msgstr "Lịch thứ hai"
+
+msgid "Calendar of the control panel"
+msgstr "Lịch trong trung tâm điều khiển"
+
+msgid "Chinese lunar"
+msgstr "Âm lịch Trung Quốc"
+
+msgid "Thai lunar, with the holy days"
+msgstr "Âm lịch Thái Lan, kèm ngày lễ Phật giáo"
+
+msgid "Islamic (Umm al-Qura)"
+msgstr "Lịch Hồi giáo (Umm al-Qura)"
+
+msgid "Small, below each day"
+msgstr "Chữ nhỏ dưới mỗi ngày"
+
+msgid "Its days are known until November 2028"
+msgstr "Có dữ liệu ngày đến tháng 11 năm 2028"
+
+msgid "Where the moon has to be seen first, a month can begin later"
+msgstr "Ở nơi phải quan sát trăng trước, tháng có thể bắt đầu muộn hơn"
+
+msgid "lunar moon chinese thai buddhist holy days islamic hijri"
+msgstr "âm lịch mặt trăng trung quốc thái lan phật giáo ngày lễ hồi giáo hijri"
+
+msgid "Add a printer that Windows shares"
+msgstr "Thêm máy in do Windows chia sẻ"
+
+msgid "print paper windows samba smb network shared"
+msgstr "in giấy windows samba smb mạng chia sẻ"
+
+msgid "This needs Samba. Install the package “smbclient” or “samba-client”, and come back."
+msgstr "Cần có Samba. Hãy cài gói “smbclient” hoặc “samba-client” rồi quay lại."
+
+msgid "Computer"
+msgstr "Máy tính"
+
+msgid "The name under which Windows shares it"
+msgstr "Tên mà Windows dùng để chia sẻ máy in"
+
+msgid "Windows asks who prints"
+msgstr "Windows hỏi ai đang in"
+
+msgid "The name and the password are asked for when you print"
+msgstr "Bạn sẽ được hỏi tên và mật khẩu khi in"
+
+msgid "What it understands"
+msgstr "Ngôn ngữ máy in"
+
+msgid "Most office printers know PCL"
+msgstr "Hầu hết máy in văn phòng hỗ trợ PCL"
+
+msgid "Say when it will not last for an event"
+msgstr "Báo khi pin không đủ cho một sự kiện"
+
+msgid "The next one of today in your calendar"
+msgstr "Sự kiện tiếp theo của hôm nay trong lịch của bạn"
+
+msgid "Say when the battery will not last for an event"
+msgstr "Báo khi pin không đủ cho một sự kiện"
+
+msgid "charge calendar meeting warning empty plug"
+msgstr "sạc pin lịch cuộc họp cảnh báo hết pin cắm sạc"
+
+msgid "The battery will not last for “{event}” at {time}"
+msgstr "Pin sẽ không đủ cho “{event}” lúc {time}"
+
+msgid "The battery will be empty before “{event}” ends at {time}"
+msgstr "Pin sẽ hết trước khi “{event}” kết thúc lúc {time}"
+
+msgid "Plug it in now."
+msgstr "Hãy cắm sạc ngay."
+
+msgid "New event: {title}"
+msgstr "Sự kiện mới: {title}"
+
+msgid "Turn on: {name}"
+msgstr "Bật: {name}"
+
+msgid "Turn off: {name}"
+msgstr "Tắt: {name}"
+
+msgid "It is so already"
+msgstr "Hiện đã như vậy"
+
+msgid "This computer has no radio"
+msgstr "Máy tính này không có kết nối không dây"
+
+msgid "Processors…"
+msgstr "CPU được dùng…"
+
+msgid "{name} runs on {count} of {all} processors until it ends"
+msgstr "{name} chạy trên {count} trong {all} CPU cho đến khi kết thúc"
+
+msgid "{name} belongs to somebody else, who alone can choose its processors"
+msgstr "{name} thuộc về người dùng khác, chỉ người đó mới chọn được CPU"
+
+msgid "The processors stay as they are: {why}"
+msgstr "Lựa chọn CPU vẫn giữ nguyên: {why}"
+
+msgid "Processor {number}"
+msgstr "CPU {number}"
+
+msgid "Until the program ends"
+msgstr "Cho đến khi ứng dụng kết thúc"
+
+msgid "All processors"
+msgstr "Tất cả CPU"
+
+msgid "In a window that is wide enough and has only one side."
+msgstr "Khi cửa sổ đủ rộng và chỉ có một bên."
+
+msgid "Preview beside the files"
+msgstr "Xem trước bên cạnh tệp"
+
+msgid "Choose a file to see here what is in it"
+msgstr "Chọn một tệp để xem nội dung ở đây"
+
+msgid "The window has no room for the preview now"
+msgstr "Hiện cửa sổ không đủ chỗ cho phần xem trước"
+
+msgid "The preview comes back when there is only one side"
+msgstr "Phần xem trước sẽ trở lại khi chỉ còn một bên"
+
+msgid "It is on another computer. The space key shows it."
+msgstr "Tệp nằm trên máy tính khác. Nhấn phím cách để xem."
+
+msgid "Stop the video"
+msgstr "Dừng quay"
+
+msgid "Show something else"
+msgstr "Chia sẻ nội dung khác"
+
+msgid "End it"
+msgstr "Kết thúc"
+
+msgid "{program} can use this computer"
+msgstr "{program} có thể điều khiển máy tính này"
+
+msgid "{program} shows {what}"
+msgstr "{program} đang chia sẻ {what}"
+
+msgid "Record a video"
+msgstr "Quay video"
+
+msgid "Choose what is in it. A red sign on the bar ends it."
+msgstr "Chọn nội dung cần quay. Nhấn biểu tượng đỏ trên thanh tác vụ để kết thúc."
+
+msgid "What {program} sees from now on"
+msgstr "Nội dung {program} sẽ thấy từ bây giờ"
+
+msgid "Until then it sees what it has seen so far."
+msgstr "Cho đến lúc đó, ứng dụng vẫn thấy nội dung như trước."
+
+msgid "{program} wants to use this computer"
+msgstr "{program} muốn điều khiển máy tính này"
+
+msgid "It can move the pointer and write, as somebody who sits here. A sign on the bar ends it."
+msgstr "Ứng dụng có thể di chuyển con trỏ và gõ phím như người đang ngồi ở đây. Nhấn biểu tượng trên thanh tác vụ để kết thúc."
+
+msgid "{program} wants to see and use this computer"
+msgstr "{program} muốn xem và điều khiển máy tính này"
+
+msgid "Somebody far away sees the whole screen, and everything that comes onto it. A sign on the bar ends it."
+msgstr "Một người ở xa sẽ thấy toàn bộ màn hình và mọi thứ hiện trên đó. Nhấn biểu tượng trên thanh tác vụ để kết thúc."
+
+msgid "{program} wants to show your screen"
+msgstr "{program} muốn chia sẻ màn hình của bạn"
+
+msgid "Others see what you choose here, and everything that happens there. A sign on the bar ends it."
+msgstr "Người khác sẽ thấy nội dung bạn chọn ở đây và mọi thứ diễn ra trong đó. Nhấn biểu tượng trên thanh tác vụ để kết thúc."
+
+msgid "Show this"
+msgstr "Chia sẻ"
+
+msgid "Record"
+msgstr "Quay"
+
+msgid "It can use what is copied"
+msgstr "Ứng dụng có thể dùng nội dung đã sao chép"
+
+msgid "It can use the mouse and the keyboard"
+msgstr "Ứng dụng có thể dùng chuột và bàn phím"
+
+msgid "Allow it the next time without asking"
+msgstr "Lần sau cho phép mà không cần hỏi"
+
+msgid "With what the computer plays"
+msgstr "Kèm âm thanh máy tính đang phát"
+
+msgid "With the microphone"
+msgstr "Kèm micrô"
+
+msgid "With the pointer"
+msgstr "Kèm con trỏ"
+
+msgid "Whole screens"
+msgstr "Toàn màn hình"
+
+msgid "This needs GStreamer with its good plugins. Install them, and try again."
+msgstr "Cần có GStreamer cùng bộ plugin “good”. Hãy cài đặt rồi thử lại."
+
+msgid "Screen recordings"
+msgstr "Video màn hình"
+
+msgid "Screen recording"
+msgstr "Quay màn hình"
+
+msgid "The video is saved"
+msgstr "Đã lưu video"
+
+msgid "There is no video"
+msgstr "Không có video nào"
+
+msgid "Folder for videos of the screen"
+msgstr "Thư mục video màn hình"
+
+msgid "recording record film save"
+msgstr "quay ghi hình video phim lưu tệp"
+
+msgid "Videos have what the computer plays in them"
+msgstr "Video có âm thanh máy tính phát ra"
+
+msgid "recording record audio"
+msgstr "quay ghi hình âm thanh"
+
+msgid "Videos have the microphone in them"
+msgstr "Video có tiếng từ micrô"
+
+msgid "recording record voice"
+msgstr "quay ghi hình giọng nói"
+
+msgid "The pointer is in videos of the screen"
+msgstr "Có con trỏ trong video màn hình"
+
+msgid "recording record cursor"
+msgstr "quay ghi hình con trỏ"
+
+msgid "Video of the screen: begin and end"
+msgstr "Bắt đầu và kết thúc quay màn hình"
+
+msgid "Videos of the screen"
+msgstr "Video màn hình"
+
+msgid "In your videos, or a whole path such as ~/Films"
+msgstr "Trong thư mục video của bạn hoặc đường dẫn đầy đủ, ví dụ ~/Films"
+
+msgid "You can also choose it for each of them"
+msgstr "Bạn cũng có thể chọn riêng cho từng video"
+
+msgid "It has ended."
+msgstr "Tiến trình đã kết thúc."
+
+msgid "Copy the command line"
+msgstr "Sao chép dòng lệnh"
+
+msgid "Number"
+msgstr "Số"
+
+msgid "Command line"
+msgstr "Dòng lệnh"
+
+msgid "File"
+msgstr "Tệp"
+
+msgid "Started by"
+msgstr "Được mở bởi"
+
+msgid "User"
+msgstr "Người dùng"
+
+msgid "Began"
+msgstr "Bắt đầu lúc"
+
+msgid "State"
+msgstr "Trạng thái"
+
+msgid "Priority"
+msgstr "Mức ưu tiên"
+
+msgid "Threads"
+msgstr "Luồng"
+
+msgid "Time used"
+msgstr "Thời gian CPU"
+
+msgid "Open files"
+msgstr "Tệp đang mở"
+
+msgid "Memory of its own"
+msgstr "Bộ nhớ riêng"
+
+msgid "Shared with others"
+msgstr "Bộ nhớ dùng chung"
+
+msgid "Moved out of the memory"
+msgstr "Bộ nhớ đã hoán đổi"
+
+msgid "Read from the disks"
+msgstr "Đã đọc từ ổ đĩa"
+
+msgid "Written to the disks"
+msgstr "Đã ghi vào ổ đĩa"
+
+msgid "As a tree"
+msgstr "Dạng cây"
+
+msgid "Every {seconds} s"
+msgstr "Mỗi {seconds} giây"
+
+msgid "Part of the memory"
+msgstr "Tỷ lệ bộ nhớ"
+
+msgid "Reads"
+msgstr "Đọc"
+
+msgid "Writes"
+msgstr "Ghi"
+
+msgid "Speed"
+msgstr "Tốc độ"
+
+msgid "Load in 1, 5 and 15 minutes"
+msgstr "Tải trong 1, 5 và 15 phút"
+
+msgid "Switched on for"
+msgstr "Thời gian hoạt động"
+
+msgid "Temperature"
+msgstr "Nhiệt độ"
+
+msgid "Used by programs"
+msgstr "Ứng dụng đang dùng"
+
+msgid "Kept for files, free at once"
+msgstr "Bộ đệm tệp, giải phóng được ngay"
+
+msgid "Free"
+msgstr "Còn trống"
+
+msgid "{size} in {room}"
+msgstr "{size} còn {room}"
+
+msgid "Pressed together"
+msgstr "Đã nén"
+
+msgid "Busy"
+msgstr "Mức sử dụng"
+
+msgid "Disk {name}"
+msgstr "Ổ đĩa {name}"
+
+msgid "How full the disks are"
+msgstr "Mức đầy của ổ đĩa"
+
+msgid "Receives"
+msgstr "Nhận"
+
+msgid "Sends"
+msgstr "Gửi"
+
+msgid "Received in all"
+msgstr "Tổng đã nhận"
+
+msgid "Sent in all"
+msgstr "Tổng đã gửi"
+
+msgid "Can carry"
+msgstr "Tốc độ tối đa"
+
+msgid "Own memory"
+msgstr "Bộ nhớ riêng"
+
+msgid "sleeps"
+msgstr "đang ngủ"
+
+msgid "{name} stays as it is: {why}"
+msgstr "{name} vẫn giữ nguyên: {why}"
+
+msgid "Works"
+msgstr "Đang chạy"
+
+msgid "Waits"
+msgstr "Đang chờ"
+
+msgid "Waits for a disk"
+msgstr "Đang chờ ổ đĩa"
+
+msgid "Higher"
+msgstr "Cao hơn"
+
+msgid "Normal"
+msgstr "Bình thường"
+
+msgid "A bit lower"
+msgstr "Hơi thấp"
+
+msgid "Lower"
+msgstr "Thấp hơn"
+
+msgid "Copy the number"
+msgstr "Sao chép số"
+
+msgid "Let it go on"
+msgstr "Cho chạy tiếp"
+
+msgid "Let it pause"
+msgstr "Tạm dừng"
+
+msgid "It belongs to somebody else"
+msgstr "Tiến trình này thuộc về người khác"
+
+msgid "Only administrators can raise it"
+msgstr "Chỉ quản trị viên mới nâng được mức này"
+
+msgid "The numbers change"
+msgstr "Số liệu đang cập nhật"
+
+msgid "Not now (Space)"
+msgstr "Đang giữ nguyên (phím cách)"
+
+msgid "As a tree (F5)"
+msgstr "Dạng cây (F5)"
+
+msgid "Columns"
+msgstr "Cột"
+
+msgid "As many as there is room for"
+msgstr "Nhiều nhất có thể"
+
+msgid "{days} d {hours} h"
+msgstr "{days} ngày {hours} giờ"
+
+msgid "To another computer"
+msgstr "Sang máy tính khác"
+
+msgid "What you have chosen as a file"
+msgstr "Lưu các lựa chọn của bạn thành tệp"
+
+msgid "move new computer backup export import transfer migrate"
+msgstr "chuyển máy tính mới sao lưu xuất nhập di chuyển"
+
+msgid "Look, keys, bars, sets and all else that you have chosen. Not in it: passwords, accounts, networks, files, and what you have copied or used. The screens and the devices of a computer stay as they are."
+msgstr "Giao diện, phím tắt, thanh tác vụ, các bộ và mọi thứ khác bạn đã chọn. Không gồm: mật khẩu, tài khoản, mạng, tệp và những gì bạn đã sao chép hoặc sử dụng. Màn hình và thiết bị của máy tính vẫn giữ nguyên."
+
+msgid "To go on with them elsewhere"
+msgstr "Để dùng tiếp ở nơi khác"
+
+msgid "It is all here now"
+msgstr "Mọi thứ đã có ở đây"
+
+msgid "It is saved without this: {names}"
+msgstr "Đã lưu, trừ các mục này: {names}"
+
+msgid "It is as it was before"
+msgstr "Đã trở lại như trước"
+
+msgid "Some keys in this file run a command. Take them only if the file is from you."
+msgstr "Một số phím tắt trong tệp này chạy lệnh. Chỉ dùng chúng nếu tệp là của bạn."
+
+msgid "Everything is like that already"
+msgstr "Mọi thứ đã như vậy rồi"
+
+msgid "You can go back afterwards"
+msgstr "Sau đó bạn vẫn có thể trở lại như cũ"
+
+msgid "Also the keys that run a command"
+msgstr "Cả các phím tắt chạy lệnh"
+
+msgid "Each of them"
+msgstr "Hiện từng mục"
+
+msgid "Left out, as it is unknown or not for this computer: {names}"
+msgstr "Đã bỏ qua vì không rõ hoặc không dành cho máy tính này: {names}"
+
+msgid "Join with a code"
+msgstr "Kết nối bằng mã QR"
+
+msgid "wifi wireless qr scan camera picture zbar"
+msgstr "wifi không dây mã qr quét camera ảnh zbar"
+
+msgid "It needs the programs zbarcam and zbarimg of ZBar, which are not there"
+msgstr "Cần có chương trình zbarcam và zbarimg của ZBar, nhưng máy chưa có"
+
+msgid "The camera needs the program zbarcam of ZBar, which is not there"
+msgstr "Camera cần chương trình zbarcam của ZBar, nhưng máy chưa có"
+
+msgid "There is no camera, but a picture of the code will do"
+msgstr "Không có camera, nhưng dùng ảnh chụp mã QR cũng được"
+
+msgid "From a phone that shares its Wi-Fi, a router or a card"
+msgstr "Từ điện thoại đang chia sẻ Wi-Fi, router hoặc tấm thẻ"
+
+msgid "Scan a code"
+msgstr "Quét mã QR"
+
+msgid "From a picture"
+msgstr "Từ ảnh"
+
+msgid "Hold the code before the camera"
+msgstr "Đưa mã QR ra trước camera"
+
+msgid "Near enough to fill half of the picture, and still"
+msgstr "Đủ gần để chiếm nửa khung hình và giữ yên"
+
+msgid "Looking at the picture"
+msgstr "Đang xem ảnh"
+
+msgid "Picture of the code"
+msgstr "Ảnh mã QR"
+
+msgid "With a password, which is in the code. It hides its name"
+msgstr "Có mật khẩu, nằm sẵn trong mã. Mạng này ẩn tên"
+
+msgid "With a password, which is in the code"
+msgstr "Có mật khẩu, nằm sẵn trong mã"
+
+msgid "This code is not for a Wi-Fi network"
+msgstr "Mã này không dành cho mạng Wi-Fi"
+
+msgid "The code is broken: its name or its password cannot be right"
+msgstr "Mã bị hỏng: tên hoặc mật khẩu trong đó không thể đúng"
+
+msgid "This network needs an account, which cannot be in a code"
+msgstr "Mạng này cần tài khoản, mà tài khoản không thể nằm trong mã"
+
+msgid "No code can be seen in it"
+msgstr "Không thấy mã QR nào trong ảnh"
+
+msgid "The camera does not open. Another program may use it"
+msgstr "Không mở được camera. Có thể ứng dụng khác đang dùng"
+
+msgid "The picture cannot be read"
+msgstr "Không đọc được ảnh"
+
+msgid "No code came, so it has stopped"
+msgstr "Đã dừng vì không thấy mã QR nào"
+
+msgid "Read the code"
+msgstr "Đọc mã QR"
+
+msgid "Send to a phone"
+msgstr "Gửi đến điện thoại"
+
+msgid "Get files from a phone"
+msgstr "Nhận tệp từ điện thoại"
+
+msgid "This computer is in no network. Connect it to the Wi-Fi of the phone first."
+msgstr "Máy tính này chưa vào mạng nào. Trước tiên hãy kết nối với Wi-Fi mà điện thoại đang dùng."
+
+msgid "No address could be opened for the phone."
+msgstr "Không mở được địa chỉ cho điện thoại."
+
+msgid "Send files to the computer"
+msgstr "Gửi tệp đến máy tính"
+
+msgid "They come into its folder for downloads."
+msgstr "Tệp sẽ vào thư mục tải xuống của máy tính."
+
+msgid "Files from the computer"
+msgstr "Tệp từ máy tính"
+
+msgid "Tap a button to keep the file."
+msgstr "Chạm vào nút để lưu tệp."
+
+msgid "Download"
+msgstr "Tải xuống"
+
+msgid "Choose files"
+msgstr "Chọn tệp"
+
+msgid "Sent"
+msgstr "Đã gửi"
+
+msgid "Failed"
+msgstr "Không thành công"
+
+msgid "“{name}” did not come through. Try it again."
+msgstr "Chưa nhận được “{name}”. Hãy thử lại."
+
+msgid "{done} of {count} files are on the phone."
+msgstr "Điện thoại đã nhận {done} trong {count} tệp."
+
+msgid "“{name}” is in your downloads."
+msgstr "“{name}” đã nằm trong thư mục tải xuống của bạn."
+
+msgid "{count} files"
+msgstr "{count} tệp"
+
+msgid "The time is over. Nobody has used the address."
+msgstr "Đã hết thời gian. Không ai dùng địa chỉ này."
+
+msgid "This is over. The address no longer works."
+msgstr "Đã kết thúc. Địa chỉ này không còn hoạt động."
+
+msgid "The last files are still on their way. Leave the window open."
+msgstr "Các tệp cuối vẫn đang được gửi. Hãy để cửa sổ mở."
+
+msgid "The code with the address for the phone"
+msgstr "Mã QR chứa địa chỉ cho điện thoại"
+
+msgid "Point the camera of the phone at the code. The phone has to be in the same network."
+msgstr "Hướng camera điện thoại vào mã QR. Điện thoại phải ở trong cùng mạng."
+
+msgid "It is not encrypted: others in this network could read along, so only use it in your own. The address ends with this window, or after ten minutes."
+msgstr "Kết nối không được mã hóa: người khác trong mạng này có thể đọc được, nên chỉ dùng trong mạng của bạn. Địa chỉ hết hiệu lực khi đóng cửa sổ này hoặc sau mười phút."
+
+msgid "If the phone finds nothing, a firewall on this computer may block port {port}, or the Wi-Fi keeps its devices apart."
+msgstr "Nếu điện thoại không mở được, có thể tường lửa trên máy tính này chặn cổng {port} hoặc Wi-Fi không cho các thiết bị thấy nhau."
+
+msgid "Copy the address"
+msgstr "Sao chép địa chỉ"
+
+msgid "Not all of the sound is in it: this computer gave none."
+msgstr "Âm thanh không đầy đủ vì máy tính này không cung cấp âm thanh."
+
+msgid "The whole screen"
+msgstr "Toàn màn hình"
+
+msgid "Screen of the laptop"
+msgstr "Màn hình laptop"
+
+msgid "Screen {number} ({name})"
+msgstr "Màn hình {number} ({name})"
+
+msgid "Quality of videos"
+msgstr "Chất lượng video"
+
+msgid "Size of videos"
+msgstr "Kích thước video"
+
+msgid "Kind of the files with videos"
+msgstr "Loại tệp video"
+
+msgid "Time to get ready for a video"
+msgstr "Thời gian chuẩn bị trước khi quay"
+
+msgid "Small files"
+msgstr "Tệp nhỏ"
+
+msgid "MP4 plays nearly everywhere, and WebM is free of patents"
+msgstr "MP4 phát được hầu như ở mọi nơi, còn WebM không vướng bằng sáng chế"
+
+msgid "The best one"
+msgstr "Tốt nhất"
+
+msgid "At once"
+msgstr "Ngay lập tức"
+
+msgid "Quality"
+msgstr "Chất lượng"
+
+msgid "Kind of the file"
+msgstr "Loại tệp"
+
+msgid "Back to the pictures"
+msgstr "Quay lại chụp ảnh"
+
+msgid "This computer cannot make files of this kind. Choose another one."
+msgstr "Máy tính này không tạo được loại tệp này. Hãy chọn loại khác."
+
+msgid "recording record fps frames smooth"
+msgstr "quay ghi hình fps khung hình mượt"
+
+msgid "recording record bitrate sharp"
+msgstr "quay ghi hình bitrate sắc nét"
+
+msgid "recording record resolution 1080p 720p"
+msgstr "quay ghi hình độ phân giải 1080p 720p"
+
+msgid "recording record mp4 webm format"
+msgstr "quay ghi hình mp4 webm định dạng"
+
+msgid "recording record countdown timer"
+msgstr "quay ghi hình đếm ngược hẹn giờ"
+
+msgid "Frames in a second"
+msgstr "Số khung hình mỗi giây"
+
+msgid "See it larger: Super and + or −"
+msgstr "Xem lớn hơn: Super và + hoặc −"
+
+msgid "Circle"
+msgstr "Hình tròn"
+
+msgid "Light around the pointer"
+msgstr "Làm nổi bật con trỏ"
+
+msgid "Take all marks away"
+msgstr "Xóa mọi nét vẽ"
+
+msgid "Make the tools small"
+msgstr "Thu gọn công cụ"
+
+msgid "End drawing"
+msgstr "Kết thúc vẽ"
+
+msgid "Draw again"
+msgstr "Vẽ tiếp"
+
+msgid "Marks go away by themselves"
+msgstr "Nét vẽ tự biến mất"
+
+msgid "Use the computer, and keep the marks"
+msgstr "Dùng máy tính và giữ lại nét vẽ"
+
+msgid "Show the tools"
+msgstr "Hiện công cụ"
+
+msgid "Draw on the screen: begin and end"
+msgstr "Bắt đầu và kết thúc vẽ trên màn hình"
+
+msgid "Very sharp"
+msgstr "Rất sắc nét"
+
+msgid "{rate} fps · {quality} %"
+msgstr "{rate} fps · {quality}%"
+
+msgid "How videos look"
+msgstr "Hình ảnh của video"
+
+msgid "More are smoother, and need a faster computer"
+msgstr "Nhiều hơn thì mượt hơn, nhưng cần máy tính nhanh hơn"
+
+msgid "More is sharper, and makes larger files"
+msgstr "Cao hơn thì sắc nét hơn, nhưng tệp lớn hơn"
+
+msgid "Of what is on the screen"
+msgstr "So với kích thước trên màn hình"
+
+msgid "Counts down before it begins"
+msgstr "Đếm ngược trước khi bắt đầu"
+
+msgid "Countdown"
+msgstr "Đếm ngược"
+
+msgid "Use these the next time, too"
+msgstr "Lần sau cũng dùng các lựa chọn này"
+
+msgid "Adjust it yourself"
+msgstr "Tự điều chỉnh"
+
+msgid "{number} s"
+msgstr "{number} giây"
+
+msgid "Draw on the screen"
+msgstr "Vẽ trên màn hình"
+
+msgid "Move the sliders"
+msgstr "Di chuyển các thanh trượt"
+
+msgid "Open the closed window again"
+msgstr "Mở lại cửa sổ vừa đóng"
+
+msgid "Open again: {name}"
+msgstr "Mở lại: {name}"
+
+msgid "No window was closed yet"
+msgstr "Chưa đóng cửa sổ nào"
+
+msgid "reopen closed window again undo restore"
+msgstr "mở lại cửa sổ đã đóng hoàn tác khôi phục"
+
+msgid "The computer is slow"
+msgstr "Máy tính chạy chậm"
+
+msgid "There is no internet"
+msgstr "Không có internet"
+
+msgid "There is no sound"
+msgstr "Không có âm thanh"
+
+msgid "The battery empties fast"
+msgstr "Pin hết nhanh"
+
+msgid "Mend it"
+msgstr "Khắc phục"
+
+msgid "Show"
+msgstr "Hiện"
+
+msgid "Everything else has to wait for it"
+msgstr "Mọi thứ khác phải chờ ứng dụng này"
+
+msgid "Many programs together need the whole processor"
+msgstr "Nhiều ứng dụng cùng lúc đang dùng hết CPU"
+
+msgid "{program} needs {part} of the processor"
+msgstr "{program} đang dùng {part} CPU"
+
+msgid "The memory is full: {program} has {size}"
+msgstr "Bộ nhớ đã đầy: {program} đang dùng {size}"
+
+msgid "The computer puts some of it on the disk now, which takes long"
+msgstr "Máy tính đang chuyển một phần bộ nhớ sang ổ đĩa nên mất nhiều thời gian"
+
+msgid "The disk is nearly full: only {size} are free"
+msgstr "Ổ đĩa sắp đầy: chỉ còn trống {size}"
+
+msgid "Programs cannot keep what they need, and can lose what you do"
+msgstr "Ứng dụng không lưu được dữ liệu cần thiết và có thể làm mất công việc của bạn"
+
+msgid "The computer is too hot: {degrees} °C"
+msgstr "Máy tính quá nóng: {degrees} °C"
+
+msgid "It slows down to cool. Keep its openings free, and take the dust out"
+msgstr "Máy chạy chậm lại để hạ nhiệt. Đừng che các khe thoát khí và hãy làm sạch bụi"
+
+msgid "The computer saves energy, and works slower for it"
+msgstr "Máy tính đang tiết kiệm năng lượng nên chạy chậm hơn"
+
+msgid "It is plugged in, so that it does not have to"
+msgstr "Máy đang cắm sạc nên không cần tiết kiệm"
+
+msgid "Plug them in, or connect them with Bluetooth"
+msgstr "Hãy cắm vào hoặc kết nối qua Bluetooth"
+
+msgid "There are no speakers and no headphones"
+msgstr "Không có loa và tai nghe"
+
+msgid "PipeWire or PulseAudio has to run. Logging out and in again starts it"
+msgstr "PipeWire hoặc PulseAudio phải đang chạy. Hãy đăng xuất rồi đăng nhập lại để khởi động"
+
+msgid "The service for the sound does not run"
+msgstr "Dịch vụ âm thanh không chạy"
+
+msgid "No speaker is chosen"
+msgstr "Chưa chọn loa nào"
+
+msgid "{device} could play it"
+msgstr "Có thể phát qua {device}"
+
+msgid "The sound is off"
+msgstr "Âm thanh đang tắt"
+
+msgid "The volume is nearly zero"
+msgstr "Âm lượng gần như bằng không"
+
+msgid "It would come out of {device}"
+msgstr "Âm thanh sẽ phát qua {device}"
+
+msgid "The sound of {name} is off"
+msgstr "Âm thanh của {name} đang tắt"
+
+msgid "{name} plays with nearly no volume"
+msgstr "{name} đang phát với âm lượng gần như bằng không"
+
+msgid "Only this program cannot be heard"
+msgstr "Chỉ riêng ứng dụng này không nghe được"
+
+msgid "What works all the time needs the most energy"
+msgstr "Ứng dụng làm việc liên tục tốn nhiều năng lượng nhất"
+
+msgid "The screen is very bright"
+msgstr "Màn hình rất sáng"
+
+msgid "Half of it is enough in most rooms, and saves a lot"
+msgstr "Trong hầu hết các phòng, một nửa độ sáng là đủ và tiết kiệm được nhiều"
+
+msgid "The computer is as fast as it can be"
+msgstr "Máy tính đang chạy ở tốc độ cao nhất"
+
+msgid "That needs more energy, also when you do little"
+msgstr "Chế độ này tốn nhiều năng lượng hơn, kể cả khi bạn làm việc nhẹ"
+
+msgid "Ask whoever looks after the network, or start the router anew"
+msgstr "Hãy hỏi người quản lý mạng hoặc khởi động lại router"
+
+msgid "NetworkManager has to run for Wi-Fi and the settings of the network"
+msgstr "NetworkManager phải đang chạy để dùng Wi-Fi và cài đặt mạng"
+
+msgid "Nobody looks after the networks"
+msgstr "Không có dịch vụ nào quản lý mạng"
+
+msgid "The computer is just connecting"
+msgstr "Máy tính đang kết nối"
+
+msgid "That can take half a minute"
+msgstr "Việc này có thể mất nửa phút"
+
+msgid "The network wants you to log in on a web page"
+msgstr "Bạn cần đăng nhập mạng trên một trang web"
+
+msgid "That is usual in hotels, trains and cafes"
+msgstr "Điều này thường gặp ở khách sạn, tàu hỏa và quán cà phê"
+
+msgid "The network gives the computer no address"
+msgstr "Mạng không cấp địa chỉ cho máy tính"
+
+msgid "The network has no way to others"
+msgstr "Mạng không có đường ra bên ngoài"
+
+msgid "The router does not answer ({address})"
+msgstr "Router không phản hồi ({address})"
+
+msgid "Start it anew, or go nearer to it"
+msgstr "Hãy khởi động lại router hoặc đến gần hơn"
+
+msgid "Without one no page is found by its name"
+msgstr "Không có máy chủ này thì không tìm được trang web nào theo tên"
+
+msgid "No server for names (DNS) is set"
+msgstr "Chưa đặt máy chủ tên miền (DNS)"
+
+msgid "No page is found by its name. Another server may help, such as that of the router"
+msgstr "Không tìm được trang web nào theo tên. Hãy thử máy chủ khác, chẳng hạn máy chủ của router"
+
+msgid "The server for names (DNS) does not answer: {address}"
+msgstr "Máy chủ tên miền (DNS) không phản hồi: {address}"
+
+msgid "Start the router anew, or ask the company that brings the internet to you"
+msgstr "Hãy khởi động lại router hoặc hỏi nhà cung cấp internet của bạn"
+
+msgid "The network works, but it has no internet itself"
+msgstr "Mạng hoạt động nhưng bản thân nó không có internet"
+
+msgid "It keeps Wi-Fi, mobile networks and Bluetooth off"
+msgstr "Chế độ này tắt Wi-Fi, mạng di động và Bluetooth"
+
+msgid "Airplane mode is on"
+msgstr "Chế độ máy bay đang bật"
+
+msgid "No cable is plugged in, and the computer has no Wi-Fi"
+msgstr "Chưa cắm cáp và máy tính không có Wi-Fi"
+
+msgid "If it should have Wi-Fi, its driver may be missing"
+msgstr "Nếu máy vốn có Wi-Fi thì có thể thiếu trình điều khiển"
+
+msgid "Look for a switch at the side, or a key with an antenna"
+msgstr "Hãy tìm công tắc ở cạnh máy hoặc phím có hình ăng-ten"
+
+msgid "A switch at the computer keeps Wi-Fi off"
+msgstr "Wi-Fi đang bị tắt bằng công tắc trên máy tính"
+
+msgid "No cable is plugged in either"
+msgstr "Cáp mạng cũng chưa được cắm"
+
+msgid "Wi-Fi is off"
+msgstr "Wi-Fi đang tắt"
+
+msgid "Choose a network, and type its password if it wants one"
+msgstr "Hãy chọn một mạng và nhập mật khẩu nếu cần"
+
+msgid "The password for the network was wrong"
+msgstr "Mật khẩu mạng không đúng"
+
+msgid "The network is too far away"
+msgstr "Mạng ở quá xa"
+
+msgid "Go nearer to it"
+msgstr "Hãy đến gần hơn"
+
+msgid "The network has not let the computer in"
+msgstr "Mạng không cho máy tính kết nối"
+
+msgid "No Wi-Fi network can be heard here"
+msgstr "Không tìm thấy mạng Wi-Fi nào ở đây"
+
+msgid "The computer is not connected to any network"
+msgstr "Máy tính chưa kết nối với mạng nào"
+
+msgid "Looking for what is wrong …"
+msgstr "Đang tìm vấn đề…"
+
+msgid "Nothing is wrong: it is fast enough, online, and can be heard."
+msgstr "Không có vấn đề gì: máy đủ nhanh, có internet và có âm thanh."
+
+msgid "End {program}?"
+msgstr "Kết thúc {program}?"
+
+msgid "What is not saved there can be lost"
+msgstr "Nội dung chưa lưu trong đó có thể bị mất"
+
+msgid "slow lag hangs hot fan disk full help wrong"
+msgstr "chậm lag treo nóng quạt ổ đĩa đầy trợ giúp lỗi"
+
+msgid "no internet offline wi-fi network help wrong"
+msgstr "không có internet ngoại tuyến mất mạng wi-fi trợ giúp lỗi"
+
+msgid "no sound silent mute speakers headphones help wrong"
+msgstr "không có tiếng im lặng tắt tiếng loa tai nghe trợ giúp lỗi"
+
+msgid "battery drains charge short help wrong"
+msgstr "pin hết nhanh tụt pin sạc trợ giúp lỗi"
+
+msgid "You are in the network “{name}”"
+msgstr "Bạn đang ở trong mạng “{name}”"
+
+msgid "Put it back"
+msgstr "Trở lại như cũ"
+
+msgid "The sound comes out of {name}"
+msgstr "Âm thanh phát qua {name}"
+
+msgid "The volume is {name}"
+msgstr "Âm lượng là {name}"
+
+msgid "The usual printer is {name}"
+msgstr "Máy in mặc định là {name}"
+
+msgid "The programs of “{name}” open"
+msgstr "Đang mở các ứng dụng của “{name}”"
+
+msgid "Nothing disturbs you"
+msgstr "Đã bật không làm phiền"
+
+msgid "Notifications pop up again"
+msgstr "Thông báo sẽ lại bật lên"
+
+msgid "What changes in your networks"
+msgstr "Những gì thay đổi theo mạng"
+
+msgid "How loud it is there"
+msgstr "Âm lượng khi ở đó"
+
+msgid "Play sound on"
+msgstr "Phát âm thanh qua"
+
+msgid "Print there on"
+msgstr "Máy in dùng ở đó"
+
+msgid "Open a set of programs"
+msgstr "Mở bộ ứng dụng"
+
+msgid "Hide what changes here"
+msgstr "Ẩn những gì thay đổi ở đây"
+
+msgid "What changes here"
+msgstr "Những gì thay đổi ở đây"
+
+msgid "Leave it as it is"
+msgstr "Giữ nguyên"
+
+msgid "The gear of a network that you know sets how loud it is there, and what opens."
+msgstr "Dùng nút bánh răng của mạng đã lưu để đặt âm lượng khi ở đó và ứng dụng sẽ mở."
+
+msgid "Change nothing there"
+msgstr "Không thay đổi gì ở đó"
+
+msgid "office home place wi-fi location profile mute printer automatic"
+msgstr "văn phòng nhà địa điểm wi-fi vị trí hồ sơ tắt tiếng máy in tự động"
+
+msgid "Shelf"
+msgstr "Khay"
+
+msgid "Pull things here, and out again"
+msgstr "Kéo mọi thứ vào đây rồi kéo ra khi cần"
+
+msgid "Files, pictures and texts can wait here for their new place"
+msgstr "Tệp, ảnh và văn bản có thể chờ ở đây trước khi đến chỗ mới"
+
+msgid "Take all"
+msgstr "Lấy tất cả"
+
+msgid "Clear all"
+msgstr "Xóa tất cả"
+
+msgid "Really clear?"
+msgstr "Chắc chắn xóa?"
+
+msgid "Take “{name}” off the shelf"
+msgstr "Bỏ “{name}” khỏi khay"
+
+msgid "Not there any more"
+msgstr "Không còn nữa"
+
+msgid "This could not be saved here"
+msgstr "Không lưu được mục này ở đây"
+
+msgid "There is no room for more"
+msgstr "Không còn chỗ trống"
+
+msgid "This could not be opened"
+msgstr "Không mở được mục này"
+
+msgid "Shelf for files, pictures and texts"
+msgstr "Khay cho tệp, ảnh và văn bản"
+
+msgid "It comes when you pull something to this edge, and with its key"
+msgstr "Hiện khi bạn kéo thứ gì đó đến cạnh này hoặc nhấn phím tắt của khay"
+
+msgid "Only with the key"
+msgstr "Chỉ khi nhấn phím tắt"
+
+msgid "drag and drop tray hold temporary collect"
+msgstr "kéo và thả khay giữ tạm thời gom"
+
+msgid "Quiet while others see the screen"
+msgstr "Yên lặng khi người khác xem màn hình"
+
+msgid "Nothing private pops up while you share the screen or record it"
+msgstr "Không có nội dung riêng tư nào bật lên khi bạn chia sẻ hoặc quay màn hình"
+
+msgid "Record this part"
+msgstr "Quay vùng này"
+
+msgid "Security keys"
+msgstr "Khóa bảo mật"
+
+msgid "Security key {number}"
+msgstr "Khóa bảo mật {number}"
+
+msgid "Add a security key"
+msgstr "Thêm khóa bảo mật"
+
+msgid "PIN of the key, if it has one"
+msgstr "Mã PIN của khóa, nếu có"
+
+msgid "It needs pam_u2f and pamu2fcfg, which are not installed here"
+msgstr "Cần có pam_u2f và pamu2fcfg, nhưng máy chưa cài"
+
+msgid "Touch the key as soon as it blinks"
+msgstr "Chạm vào khóa ngay khi khóa nhấp nháy"
+
+msgid "Plug it in first"
+msgstr "Hãy cắm khóa vào trước"
+
+msgid "Whoever touches one of them while it is plugged in opens the locked screens without the password, so take it with you."
+msgstr "Ai chạm vào khóa đang cắm cũng mở được màn hình khóa mà không cần mật khẩu, vì vậy hãy mang khóa theo bạn."
+
+msgid "Or touch your security key."
+msgstr "Hoặc chạm vào khóa bảo mật của bạn."
+
+msgid "Choose an icon"
+msgstr "Chọn biểu tượng"
+
+msgid "Change the shortcut"
+msgstr "Thay đổi lối tắt"
+
+msgid "New shortcut"
+msgstr "Lối tắt mới"
+
+msgid "There is one like that already."
+msgstr "Đã có lối tắt như vậy."
+
+msgid "Nothing can be written into this folder."
+msgstr "Không thể ghi vào thư mục này."
+
+msgid "It could not be saved."
+msgstr "Không lưu được."
+
+msgid "Program"
+msgstr "Ứng dụng"
+
+msgid "File or folder"
+msgstr "Tệp hoặc thư mục"
+
+msgid "Web page"
+msgstr "Trang web"
+
+msgid "Look for an icon, or write where a picture is"
+msgstr "Tìm biểu tượng hoặc nhập vị trí của ảnh"
+
+msgid "Choose a program from the list."
+msgstr "Chọn một ứng dụng trong danh sách."
+
+msgid "Choose a file or a folder from the list."
+msgstr "Chọn một tệp hoặc thư mục trong danh sách."
+
+msgid "Write the address of the page, such as example.com."
+msgstr "Nhập địa chỉ trang web, ví dụ example.com."
+
+msgid "It needs a name."
+msgstr "Cần có tên."
+
+msgid "There is no folder for the desktop."
+msgstr "Không có thư mục màn hình nền."
+
+msgid "It is on the desktop now."
+msgstr "Đã có trên màn hình nền."
+
+msgid "Not everything came onto the desktop."
+msgstr "Một số mục chưa đưa được ra màn hình nền."
+
+msgid "Put on the desktop"
+msgstr "Đưa ra màn hình nền"
+
+msgid "Remove from the desktop"
+msgstr "Bỏ khỏi màn hình nền"
+
+msgid "Write a name, or where it is"
+msgstr "Nhập tên hoặc vị trí"
+
+msgid "Bar at the bottom"
+msgstr "Thanh tác vụ ở dưới cùng"
+
+msgid "Programs in the middle"
+msgstr "Ứng dụng ở giữa"
+
+msgid "Bar at the top"
+msgstr "Thanh tác vụ ở trên cùng"
+
+msgid "Thin bar at the top"
+msgstr "Thanh tác vụ mỏng ở trên cùng"

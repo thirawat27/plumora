@@ -1,0 +1,5936 @@
+# The texts of Plumora. A file with this name in /usr/local/share/plumora/words adds to these or replaces them.
+# What stands in braces, such as {time}, is filled in by the program and keeps its English name.
+msgid ""
+msgstr ""
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# The bar, its menus and its tips
+
+msgid "Start menu"
+msgstr "Menu Mulai"
+
+msgid "Panel with switches and calendar"
+msgstr "Panel dengan tombol dan kalender"
+
+msgid "All windows"
+msgstr "Semua jendela"
+
+msgid "More icons"
+msgstr "Ikon lainnya"
+
+msgid "Cable"
+msgstr "Kabel"
+
+msgid "Mobile network"
+msgstr "Jaringan seluler"
+
+msgid "No network"
+msgstr "Tidak ada jaringan"
+
+msgid "A web page wants something first"
+msgstr "Halaman web perlu dibuka dulu"
+
+msgid "VPN is on"
+msgstr "VPN aktif"
+
+msgid "Silent"
+msgstr "Senyap"
+
+msgid "UPS"
+msgstr "UPS"
+
+msgid "Charging"
+msgstr "Mengisi daya"
+
+msgid "Full in {hours}:{minutes} h"
+msgstr "Penuh dalam {hours}:{minutes} jam"
+
+msgid "{hours}:{minutes} h left"
+msgstr "Sisa {hours}:{minutes} jam"
+
+msgid "Show the desktop"
+msgstr "Tampilkan desktop"
+
+msgid "Minimized"
+msgstr "Diperkecil"
+
+msgid "New window"
+msgstr "Jendela baru"
+
+msgid "Open with the other graphics card"
+msgstr "Buka dengan kartu grafis lain"
+
+msgid "Keep on the bar"
+msgstr "Sematkan di bilah tugas"
+
+msgid "Remove from the bar"
+msgstr "Lepas dari bilah tugas"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Close the window"
+msgstr "Tutup jendela"
+
+msgid "Copy where it is"
+msgstr "Salin lokasi"
+
+msgid "Open the folder it is in"
+msgstr "Buka folder lokasinya"
+
+msgid "Close all windows"
+msgstr "Tutup semua jendela"
+
+msgid "No open windows"
+msgstr "Tidak ada jendela terbuka"
+
+msgid "Arrange the bar"
+msgstr "Atur bilah tugas"
+
+msgid "Settings of the bar"
+msgstr "Pengaturan bilah tugas"
+
+msgid "Programs in the background"
+msgstr "Aplikasi di latar belakang"
+
+msgid "This program does not answer"
+msgstr "Aplikasi ini tidak merespons"
+
+msgid "There is nothing in this menu"
+msgstr "Tidak ada apa pun di menu ini"
+
+msgid "{program} uses the microphone"
+msgstr "{program} memakai mikrofon"
+
+msgid "{program} uses the camera"
+msgstr "{program} memakai kamera"
+
+msgid "The camera is in use"
+msgstr "Kamera sedang dipakai"
+
+msgid "The microphone is in use"
+msgstr "Mikrofon sedang dipakai"
+
+# Workspaces
+
+msgid "Workspace {number}"
+msgstr "Ruang kerja {number}"
+
+msgid "Workspaces"
+msgstr "Ruang kerja"
+
+msgid "Next workspace"
+msgstr "Ruang kerja berikutnya"
+
+msgid "Previous workspace"
+msgstr "Ruang kerja sebelumnya"
+
+msgid "Add a workspace"
+msgstr "Tambah ruang kerja"
+
+msgid "Remove this workspace"
+msgstr "Hapus ruang kerja ini"
+
+msgid "Rename"
+msgstr "Ganti nama"
+
+msgid "Save"
+msgstr "Simpan"
+
+# The panel
+#. Of a switch
+
+msgid "On"
+msgstr "Aktif"
+
+#. Of a switch
+
+msgid "Off"
+msgstr "Nonaktif"
+
+msgid "Not available"
+msgstr "Tidak tersedia"
+
+msgid "Settings"
+msgstr "Pengaturan"
+
+msgid "Back"
+msgstr "Kembali"
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Dark mode"
+msgstr "Mode gelap"
+
+msgid "Night light"
+msgstr "Cahaya malam"
+
+msgid "Do not disturb"
+msgstr "Jangan ganggu"
+
+msgid "Notifications"
+msgstr "Notifikasi"
+
+msgid "No notifications"
+msgstr "Tidak ada notifikasi"
+
+msgid "Next month"
+msgstr "Bulan berikutnya"
+
+msgid "Previous month"
+msgstr "Bulan sebelumnya"
+
+msgid "Control panel"
+msgstr "Pusat kontrol"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Back to today"
+msgstr "Kembali ke hari ini"
+
+msgid "Open in the settings"
+msgstr "Buka di Pengaturan"
+
+msgid "Settings of the notifications"
+msgstr "Pengaturan notifikasi"
+
+msgid "Close all"
+msgstr "Tutup semua"
+
+msgid "just now"
+msgstr "baru saja"
+
+msgid "{count} min ago"
+msgstr "{count} mnt lalu"
+
+msgid "{count} h ago"
+msgstr "{count} jam lalu"
+
+msgid "{count} d ago"
+msgstr "{count} hari lalu"
+
+msgid "As it is set"
+msgstr "Ikuti pengaturan"
+
+msgid "{count} devices"
+msgstr "{count} perangkat"
+
+msgid "Play"
+msgstr "Putar"
+
+msgid "Pause"
+msgstr "Jeda"
+
+msgid "Play the one before"
+msgstr "Putar sebelumnya"
+
+msgid "Play the next one"
+msgstr "Putar berikutnya"
+
+msgid "Place in what is played"
+msgstr "Posisi pemutaran"
+
+# Networks
+
+msgid "Network"
+msgstr "Jaringan"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Jaringan kabel"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Data seluler"
+
+msgid "Hotspot"
+msgstr "Hotspot"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Perangkat lain memakai internet lewat komputer ini. Selama itu, komputer ini terputus dari jaringan Wi-Fi-nya sendiri."
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Airplane mode"
+msgstr "Mode pesawat"
+
+msgid "Connected"
+msgstr "Terhubung"
+
+msgid "Not connected"
+msgstr "Tidak terhubung"
+
+msgid "Connecting…"
+msgstr "Menghubungkan…"
+
+msgid "Almost there…"
+msgstr "Hampir selesai…"
+
+msgid "Connect"
+msgstr "Hubungkan"
+
+msgid "Disconnect"
+msgstr "Putuskan"
+
+msgid "Forget"
+msgstr "Lupakan"
+
+msgid "Saved"
+msgstr "Tersimpan"
+
+msgid "Hidden network"
+msgstr "Jaringan tersembunyi"
+
+msgid "Name of the network"
+msgstr "Nama jaringan"
+
+msgid "Network details"
+msgstr "Detail jaringan"
+
+msgid "Password"
+msgstr "Kata sandi"
+
+msgid "Show the password"
+msgstr "Tampilkan kata sandi"
+
+msgid "Private key"
+msgstr "Kunci privat"
+
+msgid "Password of the certificate"
+msgstr "Kata sandi sertifikat"
+
+msgid "All networks"
+msgstr "Semua jaringan"
+
+msgid "Search again"
+msgstr "Cari lagi"
+
+msgid "Searching…"
+msgstr "Mencari…"
+
+msgid "No networks nearby"
+msgstr "Tidak ada jaringan di sekitar"
+
+msgid "No internet"
+msgstr "Tidak ada internet"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Komputer ini terhubung, tetapi jaringannya tidak tersambung ke internet."
+
+msgid "No cable"
+msgstr "Tidak ada kabel"
+
+msgid "This computer has no Wi-Fi."
+msgstr "Komputer ini tidak punya Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Wi-Fi dimatikan dengan tombol atau sakelar di komputer."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Jaringan tidak dapat dipilih di sini karena NetworkManager tidak berjalan di komputer ini."
+
+msgid "Open the login page"
+msgstr "Buka halaman masuk"
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Jaringan ini meminta Anda masuk lewat halaman web terlebih dahulu."
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Jaringan ini tidak punya kata sandi. Orang di sekitar mungkin bisa membaca data yang dikirim."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Perlindungan jaringan ini sudah usang dan mudah dibobol. Jaringan ini hanya dapat diatur di detail jaringan."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Jaringan ini memerlukan akun perusahaan atau sekolah. Masukkan akunnya di detail jaringan."
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "VPN ini meminta kata sandi dengan cara yang tidak dapat ditampilkan di sini. Simpan kata sandi di detail jaringan, lalu aktifkan lagi VPN-nya."
+
+msgid "The connection did not work. Try again."
+msgstr "Gagal terhubung. Coba lagi."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Layanan jaringan tidak merespons. Coba lagi sebentar lagi."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Jaringan tidak merespons. Coba mulai ulang router."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Anda tidak diizinkan mengubah ini. Hubungi orang yang mengelola komputer ini."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Jaringan menolak komputer ini. Mungkin kata sandinya salah atau jaringannya terlalu jauh."
+
+msgid "The password has at least 8 characters."
+msgstr "Kata sandi terdiri dari minimal 8 karakter."
+
+msgid "This network is not nearby any more."
+msgstr "Jaringan ini sudah tidak ada di sekitar."
+
+msgid "The password is wrong. Try again."
+msgstr "Kata sandi salah. Coba lagi."
+
+# Sound and brightness
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Mute"
+msgstr "Bisukan"
+
+msgid "Volume of each app"
+msgstr "Volume per aplikasi"
+
+msgid "Play on"
+msgstr "Putar di"
+
+msgid "Listen with"
+msgstr "Rekam dengan"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "The sound system does not answer"
+msgstr "Sistem suara tidak merespons"
+
+msgid "Brightness"
+msgstr "Kecerahan"
+
+msgid "Keyboard light"
+msgstr "Lampu keyboard"
+
+# The battery and power
+
+msgid "Battery"
+msgstr "Baterai"
+
+msgid "Plugged in"
+msgstr "Tersambung ke listrik"
+
+msgid "On battery"
+msgstr "Memakai baterai"
+
+msgid "The battery is almost empty"
+msgstr "Baterai hampir habis"
+
+msgid "Plug the computer in soon."
+msgstr "Segera sambungkan pengisi daya."
+
+msgid "Power"
+msgstr "Daya"
+
+msgid "Saving"
+msgstr "Hemat"
+
+msgid "Balanced"
+msgstr "Seimbang"
+
+msgid "Fast"
+msgstr "Cepat"
+
+msgid "Stay awake"
+msgstr "Tetap menyala"
+
+#. How long the computer stays awake
+
+msgid "Until {time}."
+msgstr "Sampai {time}."
+
+msgid "{minutes} min"
+msgstr "{minutes} mnt"
+
+# Leaving
+
+msgid "Lock"
+msgstr "Kunci"
+
+msgid "Switch person"
+msgstr "Ganti pengguna"
+
+msgid "Log out"
+msgstr "Keluar"
+
+msgid "Sleep"
+msgstr "Tidur"
+
+msgid "Hibernate"
+msgstr "Hibernasi"
+
+msgid "Restart"
+msgstr "Mulai ulang"
+
+msgid "Shut down"
+msgstr "Matikan"
+
+msgid "Log out?"
+msgstr "Keluar?"
+
+msgid "Restart the computer?"
+msgstr "Mulai ulang komputer?"
+
+msgid "Shut the computer down?"
+msgstr "Matikan komputer?"
+
+#. What was asked is done when these seconds are over
+
+msgid "By itself in {seconds} s"
+msgstr "Otomatis dalam {seconds} dtk"
+
+msgid "Stay"
+msgstr "Tetap di sini"
+
+msgid "Do it anyway"
+msgstr "Lanjutkan saja"
+
+msgid "The programs are closing…"
+msgstr "Menutup aplikasi…"
+
+msgid "Something is still working and asks you to wait."
+msgstr "Masih ada yang bekerja dan meminta Anda menunggu."
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Aplikasi ini masih terbuka. Mungkin ada yang belum disimpan."
+
+msgid "Restart into the settings of the firmware"
+msgstr "Mulai ulang ke pengaturan firmware"
+
+msgid "Restart into {system}"
+msgstr "Mulai ulang ke {system}"
+
+msgid "How do you want to leave?"
+msgstr "Mau diakhiri bagaimana?"
+
+msgid "Everything stays open, and hardly any energy is used."
+msgstr "Semuanya tetap terbuka dan hampir tidak memakai daya."
+
+msgid "Everything stays open, and no energy is used. It takes longer to come back."
+msgstr "Semuanya tetap terbuka tanpa memakai daya. Perlu waktu lebih lama untuk kembali."
+
+msgid "Your programs are closed, and somebody else can log in."
+msgstr "Aplikasi Anda ditutup dan orang lain bisa masuk."
+
+msgid "Your programs are closed, and the computer starts anew."
+msgstr "Aplikasi Anda ditutup dan komputer dimulai ulang."
+
+msgid "Your programs are closed, and the computer goes off."
+msgstr "Aplikasi Anda ditutup dan komputer dimatikan."
+
+msgid "suspend standby"
+msgstr "tidur siaga suspend standby"
+
+msgid "suspend to disk"
+msgstr "hibernasi simpan ke disk"
+
+msgid "sign out quit leave"
+msgstr "keluar logout akhiri"
+
+msgid "reboot"
+msgstr "reboot restart nyalakan ulang"
+
+msgid "power off switch off"
+msgstr "matikan shutdown"
+
+msgid "One moment…"
+msgstr "Tunggu sebentar…"
+
+msgid "Not saved?"
+msgstr "Belum disimpan?"
+
+msgid "and {count} more"
+msgstr "dan {count} lainnya"
+
+msgid "The computer does not go to sleep"
+msgstr "Komputer tidak akan tidur"
+
+msgid "You are still logged in"
+msgstr "Anda masih masuk"
+
+msgid "The computer stays on"
+msgstr "Komputer tetap menyala"
+
+msgid "It was not allowed."
+msgstr "Tindakan ini tidak diizinkan."
+
+msgid "This computer cannot do that."
+msgstr "Komputer ini tidak dapat melakukannya."
+
+msgid "The part of the system that does it has not answered as it should."
+msgstr "Bagian sistem yang menanganinya tidak merespons dengan benar."
+
+msgid "Log out or shut down"
+msgstr "Keluar atau matikan"
+
+# The settings
+
+msgid "Personal"
+msgstr "Pribadi"
+
+msgid "Devices"
+msgstr "Perangkat"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Personalize"
+msgstr "Personalisasi"
+
+msgid "Bar"
+msgstr "Bilah tugas"
+
+msgid "Display"
+msgstr "Tampilan"
+
+msgid "Sound"
+msgstr "Suara"
+
+msgid "Date and time"
+msgstr "Tanggal dan waktu"
+
+msgid "About"
+msgstr "Tentang"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Operating system"
+msgstr "Sistem operasi"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Processor"
+msgstr "Prosesor"
+
+msgid "Memory"
+msgstr "Memori"
+
+msgid "Graphics"
+msgstr "Grafis"
+
+msgid "Version"
+msgstr "Versi"
+
+msgid "Edge of the screen"
+msgstr "Tepi layar"
+
+msgid "Hide the bar"
+msgstr "Sembunyikan bilah tugas"
+
+msgid "Size"
+msgstr "Ukuran"
+
+msgid "Titles beside the windows"
+msgstr "Judul di samping jendela"
+
+msgid "Windows of all workspaces"
+msgstr "Jendela dari semua ruang kerja"
+
+msgid "Join the windows of a program"
+msgstr "Gabungkan jendela satu aplikasi"
+
+msgid "Battery in percent"
+msgstr "Persentase baterai"
+
+msgid "Seconds"
+msgstr "Detik"
+
+msgid "Date below the time"
+msgstr "Tanggal di bawah jam"
+
+msgid "Add a bar"
+msgstr "Tambah bilah tugas"
+
+msgid "At the bottom"
+msgstr "Di bawah"
+
+msgid "At the top"
+msgstr "Di atas"
+
+msgid "At the left"
+msgstr "Di kiri"
+
+msgid "At the right"
+msgstr "Di kanan"
+
+msgid "Never"
+msgstr "Tidak pernah"
+
+msgid "While it is not used"
+msgstr "Saat tidak dipakai"
+
+msgid "While a window fills the screen"
+msgstr "Saat ada jendela yang memenuhi layar"
+
+msgid "Bar {number}"
+msgstr "Bilah tugas {number}"
+
+msgid "As long as there is room"
+msgstr "Selama masih muat"
+
+msgid "Always"
+msgstr "Selalu"
+
+msgid "When there is no room"
+msgstr "Saat tidak muat"
+
+msgid "Remove this bar"
+msgstr "Hapus bilah tugas ini"
+
+msgid "Screens"
+msgstr "Layar"
+
+msgid "The brightness of this screen cannot be changed from here."
+msgstr "Kecerahan layar ini tidak dapat diubah dari sini."
+
+msgid "Screen {number}"
+msgstr "Layar {number}"
+
+msgid "Networks nearby"
+msgstr "Jaringan di sekitar"
+
+msgid "Nobody looks after the networks. It needs NetworkManager."
+msgstr "Tidak ada layanan yang mengelola jaringan. NetworkManager diperlukan."
+
+msgid "No network can be heard."
+msgstr "Tidak ada jaringan yang ditemukan."
+
+msgid "Connecting"
+msgstr "Menghubungkan"
+
+msgid "A switch at the computer keeps it off"
+msgstr "Dimatikan oleh sakelar di komputer"
+
+msgid "Forget this network"
+msgstr "Lupakan jaringan ini"
+
+msgid "Used before"
+msgstr "Pernah dipakai"
+
+msgid "Open: everybody can read along"
+msgstr "Terbuka: semua orang bisa ikut membaca"
+
+msgid "Protected by WEP, which is broken"
+msgstr "Dilindungi WEP yang sudah tidak aman"
+
+msgid "Needs an account"
+msgstr "Perlu akun"
+
+msgid "Needs a password"
+msgstr "Perlu kata sandi"
+
+msgid "The password is wrong."
+msgstr "Kata sandi salah."
+
+msgid "The network did not let the computer in. The password may be wrong."
+msgstr "Jaringan menolak komputer ini. Mungkin kata sandinya salah."
+
+msgid "The network gave the computer no address."
+msgstr "Jaringan tidak memberi alamat kepada komputer."
+
+msgid "The network is too far away."
+msgstr "Jaringan terlalu jauh."
+
+msgid "You are not allowed to change the network."
+msgstr "Anda tidak diizinkan mengubah jaringan."
+
+msgid "This network needs more than a password."
+msgstr "Jaringan ini memerlukan lebih dari sekadar kata sandi."
+
+msgid "The network did not connect."
+msgstr "Jaringan tidak terhubung."
+
+msgid "See-through panels"
+msgstr "Panel tembus pandang"
+
+msgid "Wallpaper"
+msgstr "Wallpaper"
+
+msgid "Color of the wallpaper"
+msgstr "Warna wallpaper"
+
+msgid "Picture"
+msgstr "Gambar"
+
+msgid "What is behind shines through, blurred"
+msgstr "Yang di belakangnya tampak samar"
+
+msgid "One color"
+msgstr "Satu warna"
+
+msgid "Own picture"
+msgstr "Gambar sendiri"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Sky by the time of day"
+msgstr "Langit mengikuti waktu"
+
+msgid "There is no such file"
+msgstr "File tidak ada"
+
+msgid "Where the picture is, such as /home/me/sea.jpg"
+msgstr "Lokasi gambar, misalnya /home/me/sea.jpg"
+
+msgid "Use"
+msgstr "Pakai"
+
+msgid "Energy mode"
+msgstr "Mode energi"
+
+msgid "Light of the keyboard"
+msgstr "Lampu keyboard"
+
+msgid "Batteries of other devices"
+msgstr "Baterai perangkat lain"
+
+msgid "Beside its sign on the bar"
+msgstr "Di samping ikonnya di bilah tugas"
+
+msgid "The energy mode cannot be chosen on this computer. It needs power-profiles-daemon."
+msgstr "Mode energi tidak dapat dipilih di komputer ini. power-profiles-daemon diperlukan."
+
+msgid "Device without a name"
+msgstr "Perangkat tanpa nama"
+
+msgid "Save energy"
+msgstr "Hemat energi"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} jam {minutes} mnt"
+
+msgid "{time} left"
+msgstr "Sisa {time}"
+
+msgid "Full in {time}"
+msgstr "Penuh dalam {time}"
+
+msgid "Hear with"
+msgstr "Putar di"
+
+msgid "Sensitivity"
+msgstr "Kepekaan"
+
+msgid "Programs"
+msgstr "Aplikasi"
+
+msgid "Speaker"
+msgstr "Speaker"
+
+msgid "The sound does not answer. It needs PipeWire or PulseAudio."
+msgstr "Sistem suara tidak merespons. PipeWire atau PulseAudio diperlukan."
+
+msgid "There is nothing to play on."
+msgstr "Tidak ada perangkat untuk memutar suara."
+
+msgid "There is no microphone."
+msgstr "Tidak ada mikrofon."
+
+msgid "Listens now: {programs}"
+msgstr "Sedang mendengarkan: {programs}"
+
+msgid "Turn the sound on"
+msgstr "Aktifkan suara"
+
+msgid "Turn the sound off"
+msgstr "Matikan suara"
+
+msgid "Hours"
+msgstr "Format jam"
+
+msgid "Time zone"
+msgstr "Zona waktu"
+
+msgid "12 hours"
+msgstr "12 jam"
+
+msgid "24 hours"
+msgstr "24 jam"
+
+msgid "As in the language"
+msgstr "Sesuai bahasa"
+
+msgid "Back to the usual"
+msgstr "Kembali ke bawaan"
+
+msgid "Find a setting"
+msgstr "Cari pengaturan"
+
+msgid "Nothing found"
+msgstr "Tidak ada yang ditemukan"
+
+# Dates and times
+#. The long date: Monday, 28 December 2026
+
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{weekday}, {day} {month} {year}"
+
+#. A day where there is little room: Mon 28
+
+msgid "{weekday} {day}"
+msgstr "{weekday} {day}"
+
+#. The short date: Mon 28 Dec 2026
+
+msgid "{weekday} {day} {month} {year}"
+msgstr "{weekday}, {day} {month} {year}"
+
+#. Before noon
+
+msgid "{time} AM"
+msgstr "{time} AM"
+
+#. After noon
+
+msgid "{time} PM"
+msgstr "{time} PM"
+
+msgid "Monday"
+msgstr "Senin"
+
+msgid "Tuesday"
+msgstr "Selasa"
+
+msgid "Wednesday"
+msgstr "Rabu"
+
+msgid "Thursday"
+msgstr "Kamis"
+
+msgid "Friday"
+msgstr "Jumat"
+
+msgid "Saturday"
+msgstr "Sabtu"
+
+msgid "Sunday"
+msgstr "Minggu"
+
+msgid "January"
+msgstr "Januari"
+
+msgid "February"
+msgstr "Februari"
+
+msgid "March"
+msgstr "Maret"
+
+msgid "April"
+msgstr "April"
+
+msgid "May"
+msgstr "Mei"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "July"
+msgstr "Juli"
+
+msgid "August"
+msgstr "Agustus"
+
+msgid "September"
+msgstr "September"
+
+msgid "October"
+msgstr "Oktober"
+
+msgid "November"
+msgstr "November"
+
+msgid "December"
+msgstr "Desember"
+
+msgctxt "short"
+msgid "Mon"
+msgstr "Sen"
+
+msgctxt "short"
+msgid "Tue"
+msgstr "Sel"
+
+msgctxt "short"
+msgid "Wed"
+msgstr "Rab"
+
+msgctxt "short"
+msgid "Thu"
+msgstr "Kam"
+
+msgctxt "short"
+msgid "Fri"
+msgstr "Jum"
+
+msgctxt "short"
+msgid "Sat"
+msgstr "Sab"
+
+msgctxt "short"
+msgid "Sun"
+msgstr "Min"
+
+msgctxt "short"
+msgid "Jan"
+msgstr "Jan"
+
+msgctxt "short"
+msgid "Feb"
+msgstr "Feb"
+
+msgctxt "short"
+msgid "Mar"
+msgstr "Mar"
+
+msgctxt "short"
+msgid "Apr"
+msgstr "Apr"
+
+msgctxt "short"
+msgid "May"
+msgstr "Mei"
+
+msgctxt "short"
+msgid "Jun"
+msgstr "Jun"
+
+msgctxt "short"
+msgid "Jul"
+msgstr "Jul"
+
+msgctxt "short"
+msgid "Aug"
+msgstr "Agu"
+
+msgctxt "short"
+msgid "Sep"
+msgstr "Sep"
+
+msgctxt "short"
+msgid "Oct"
+msgstr "Okt"
+
+msgctxt "short"
+msgid "Nov"
+msgstr "Nov"
+
+msgctxt "short"
+msgid "Dec"
+msgstr "Des"
+
+msgid "As before"
+msgstr "Pulihkan"
+
+msgid "Maximize"
+msgstr "Maksimalkan"
+
+msgid "Minimize"
+msgstr "Perkecil"
+
+msgid "Accent color"
+msgstr "Warna aksen"
+
+msgid "Light mode"
+msgstr "Mode terang"
+
+msgid "Purple"
+msgstr "Ungu"
+
+msgid "Blue"
+msgstr "Biru"
+
+msgid "Teal"
+msgstr "Toska"
+
+msgid "Green"
+msgstr "Hijau"
+
+msgid "Orange"
+msgstr "Oranye"
+
+msgid "Pink"
+msgstr "Merah muda"
+
+msgid "Gray"
+msgstr "Abu-abu"
+
+msgid "Windows"
+msgstr "Jendela"
+
+msgid "Mouse and touchpad"
+msgstr "Mouse dan touchpad"
+
+msgid "Keyboard"
+msgstr "Keyboard"
+
+msgid "Usual programs"
+msgstr "Aplikasi bawaan"
+
+msgid "Languages of the keyboard"
+msgstr "Bahasa keyboard"
+
+msgid "Add a language"
+msgstr "Tambah bahasa"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock menjadi"
+
+msgid "How fast a held key repeats"
+msgstr "Kecepatan ulang tombol yang ditahan"
+
+msgid "Wait before it repeats"
+msgstr "Jeda sebelum mengulang"
+
+msgid "Numbers at the right side are on after the login"
+msgstr "Tombol angka di kanan aktif setelah masuk"
+
+msgid "Try it here"
+msgstr "Coba di sini"
+
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Nothing"
+msgstr "Tidak ada"
+
+msgid "Times in a second"
+msgstr "Kali per detik"
+
+msgid "Add one to choose for yourself"
+msgstr "Tambahkan satu untuk memilih sendiri"
+
+msgid "That of the system"
+msgstr "Ikuti sistem"
+
+msgid "Super+Space goes to the next one"
+msgstr "Super+Spasi untuk beralih ke bahasa berikutnya"
+
+msgid "Further up"
+msgstr "Naikkan"
+
+msgid "Remove"
+msgstr "Hapus"
+
+msgid "Mouse"
+msgstr "Mouse"
+
+msgid "Touchpad"
+msgstr "Touchpad"
+
+msgid "Pointer"
+msgstr "Penunjuk"
+
+msgid "Speed of the pointer"
+msgstr "Kecepatan penunjuk"
+
+msgid "How far it scrolls"
+msgstr "Jarak gulir"
+
+msgid "Move the page and not the view"
+msgstr "Gerakkan halaman, bukan tampilan"
+
+msgid "For the left hand"
+msgstr "Untuk tangan kiri"
+
+msgid "Always as fast as the hand"
+msgstr "Selalu secepat gerakan tangan"
+
+msgid "Both buttons are the middle one"
+msgstr "Kedua tombol menjadi tombol tengah"
+
+msgid "Tap to click"
+msgstr "Ketuk untuk klik"
+
+msgid "Tap and drag"
+msgstr "Ketuk dan seret"
+
+msgid "Rest while you type"
+msgstr "Nonaktif saat Anda mengetik"
+
+msgid "Size of the pointer"
+msgstr "Ukuran penunjuk"
+
+msgid "Look of the pointer"
+msgstr "Bentuk penunjuk"
+
+msgid "Good for games"
+msgstr "Cocok untuk bermain game"
+
+msgid "As on a phone"
+msgstr "Seperti di ponsel"
+
+msgid "Changes the buttons with each other"
+msgstr "Menukar fungsi kedua tombol"
+
+msgid "When they are pressed at once"
+msgstr "Saat keduanya ditekan bersamaan"
+
+msgid "Two fingers are the right button"
+msgstr "Dua jari menjadi tombol kanan"
+
+msgid "Open programs follow after a restart"
+msgstr "Aplikasi yang terbuka akan mengikuti setelah dibuka ulang"
+
+msgid "Icons"
+msgstr "Ikon"
+
+msgid "Web"
+msgstr "Web"
+
+msgid "Mail"
+msgstr "Email"
+
+msgid "Files and folders"
+msgstr "File dan folder"
+
+msgid "Texts"
+msgstr "Teks"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Pictures"
+msgstr "Gambar"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Videos"
+msgstr "Video"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Store"
+msgstr "Toko aplikasi"
+
+msgid "No programs are installed that could be chosen."
+msgstr "Tidak ada aplikasi terpasang yang bisa dipilih."
+
+msgid "Room around windows"
+msgstr "Jarak di sekitar jendela"
+
+msgid "Round corners"
+msgstr "Sudut membulat"
+
+msgid "Shadows"
+msgstr "Bayangan"
+
+msgid "Use the window below the pointer"
+msgstr "Pakai jendela di bawah penunjuk"
+
+msgid "Bring it to the front too"
+msgstr "Bawa juga ke depan"
+
+msgid "Corners of the screen"
+msgstr "Sudut layar"
+
+msgid "Where they share the screen"
+msgstr "Saat beberapa jendela berbagi layar"
+
+msgid "Without a click"
+msgstr "Tanpa klik"
+
+msgid "As many as there are after the login"
+msgstr "Jumlahnya setelah masuk"
+
+msgid "Workspace before"
+msgstr "Ruang kerja sebelumnya"
+
+msgid "At the top left"
+msgstr "Di kiri atas"
+
+msgid "At the top right"
+msgstr "Di kanan atas"
+
+msgid "At the bottom left"
+msgstr "Di kiri bawah"
+
+msgid "At the bottom right"
+msgstr "Di kanan bawah"
+
+msgid "Size of the picture"
+msgstr "Resolusi"
+
+msgid "Pictures in a second"
+msgstr "Laju penyegaran"
+
+msgid "How large everything is"
+msgstr "Skala tampilan"
+
+msgid "Turned"
+msgstr "Rotasi"
+
+msgid "Wait for the pictures of games"
+msgstr "Tunggu gambar dari game"
+
+msgid "Smoother, if the screen can do it"
+msgstr "Lebih mulus jika didukung layar"
+
+msgid "Use this screen"
+msgstr "Pakai layar ini"
+
+msgid "Its place among the others"
+msgstr "Posisinya di antara layar lain"
+
+msgid "Can you see everything?"
+msgstr "Apakah semuanya terlihat?"
+
+msgid "Otherwise it goes back in {seconds} seconds"
+msgstr "Jika tidak, tampilan kembali seperti semula dalam {seconds} detik"
+
+msgid "Keep it"
+msgstr "Pertahankan"
+
+msgid "Go back"
+msgstr "Kembalikan"
+
+msgid "Not at all"
+msgstr "Tidak diputar"
+
+msgid "To the left"
+msgstr "Ke kiri"
+
+msgid "Upside down"
+msgstr "Terbalik"
+
+msgid "To the right"
+msgstr "Ke kanan"
+
+msgid "best"
+msgstr "terbaik"
+
+msgid "Further to the left"
+msgstr "Geser ke kiri"
+
+msgid "Further to the right"
+msgstr "Geser ke kanan"
+
+msgid "Shortcuts"
+msgstr "Pintasan keyboard"
+
+msgid "Your own"
+msgstr "Milik Anda"
+
+msgid "Keys for a program"
+msgstr "Pintasan untuk aplikasi"
+
+msgid "Keys for a command"
+msgstr "Pintasan untuk perintah"
+
+msgid "Workspaces and screens"
+msgstr "Ruang kerja dan layar"
+
+msgid "Next window"
+msgstr "Jendela berikutnya"
+
+msgid "Window before"
+msgstr "Jendela sebelumnya"
+
+msgid "Next window of the same program"
+msgstr "Jendela berikutnya dari aplikasi yang sama"
+
+msgid "Menu of the window"
+msgstr "Menu jendela"
+
+msgid "Move with the arrows"
+msgstr "Pindahkan dengan tombol panah"
+
+msgid "Change the size with the arrows"
+msgstr "Ubah ukuran dengan tombol panah"
+
+msgid "Left half"
+msgstr "Setengah kiri"
+
+msgid "Right half"
+msgstr "Setengah kanan"
+
+msgid "Upper half or whole screen"
+msgstr "Setengah atas atau seluruh layar"
+
+msgid "Lower half or smaller"
+msgstr "Setengah bawah atau lebih kecil"
+
+msgid "Keep on top"
+msgstr "Selalu di atas"
+
+msgid "Show on all workspaces"
+msgstr "Tampilkan di semua ruang kerja"
+
+msgid "Arrange the windows by themselves"
+msgstr "Atur jendela otomatis"
+
+msgid "Put windows into tabs"
+msgstr "Gabungkan jendela menjadi tab"
+
+msgid "Put the window aside"
+msgstr "Simpan jendela sementara"
+
+msgid "Show what was put aside"
+msgstr "Tampilkan jendela yang disimpan"
+
+msgid "Workspace to the left"
+msgstr "Ruang kerja di kiri"
+
+msgid "Workspace to the right"
+msgstr "Ruang kerja di kanan"
+
+msgid "Take the window to the left workspace"
+msgstr "Bawa jendela ke ruang kerja kiri"
+
+msgid "Take the window to the right workspace"
+msgstr "Bawa jendela ke ruang kerja kanan"
+
+msgid "New workspace"
+msgstr "Ruang kerja baru"
+
+msgid "Remove the workspace"
+msgstr "Hapus ruang kerja"
+
+msgid "Next screen"
+msgstr "Layar berikutnya"
+
+msgid "Take the window to the next screen"
+msgstr "Bawa jendela ke layar berikutnya"
+
+msgid "Next language of the keyboard"
+msgstr "Bahasa keyboard berikutnya"
+
+msgid "Picture of the screen"
+msgstr "Tangkapan layar"
+
+msgid "{keys} did something else before: {name}"
+msgstr "{keys} sebelumnya dipakai untuk: {name}"
+
+msgid "Take the keys away"
+msgstr "Hapus pintasan"
+
+msgid "Press the keys"
+msgstr "Tekan tombolnya"
+
+msgid "Choose other keys"
+msgstr "Pilih tombol lain"
+
+msgid "Choose keys"
+msgstr "Pilih tombol"
+
+msgid "Programs at the login"
+msgstr "Aplikasi saat masuk"
+
+msgid "Add a program"
+msgstr "Tambah aplikasi"
+
+msgid "Comes with the system"
+msgstr "Bawaan sistem"
+
+msgid "Autostart"
+msgstr "Mulai otomatis"
+
+msgid "Easier to use"
+msgstr "Aksesibilitas"
+
+msgid "More contrast"
+msgstr "Kontras lebih tinggi"
+
+msgid "Nothing moves by itself"
+msgstr "Tanpa animasi"
+
+msgid "Wait before a held key repeats"
+msgstr "Jeda sebelum tombol yang ditahan berulang"
+
+msgid "Lines and letters are easier to see"
+msgstr "Garis dan huruf lebih mudah terlihat"
+
+msgid "Menus and windows open at once"
+msgstr "Menu dan jendela langsung terbuka"
+
+msgid "Longer if your hands need more time"
+msgstr "Lebih lama jika tangan Anda perlu lebih banyak waktu"
+
+msgid "Language and region"
+msgstr "Bahasa dan wilayah"
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "Region"
+msgstr "Wilayah"
+
+msgid "Dates, numbers and money as in"
+msgstr "Format tanggal, angka, dan uang"
+
+msgid "As the language"
+msgstr "Sama dengan bahasa"
+
+msgid "This counts from the next login on. Languages that are missing here have to be installed first."
+msgstr "Berlaku mulai login berikutnya. Bahasa yang tidak ada di sini harus dipasang dulu."
+
+msgid "Storage"
+msgstr "Penyimpanan"
+
+msgid "Disks"
+msgstr "Disk"
+
+msgid "Free space"
+msgstr "Ruang kosong"
+
+msgid "The largest folders of yours"
+msgstr "Folder terbesar Anda"
+
+msgid "Open"
+msgstr "Buka"
+
+msgid "Still counting …"
+msgstr "Masih menghitung…"
+
+msgid "Home folder"
+msgstr "Folder utama"
+
+msgid "{free} of {size} free"
+msgstr "{free} dari {size} kosong"
+
+msgid "Fill the screen or not"
+msgstr "Maksimalkan atau pulihkan jendela"
+
+msgid "Whole screen without bars"
+msgstr "Layar penuh tanpa bilah tugas"
+
+msgid "Put the window away"
+msgstr "Perkecil jendela"
+
+msgid "Show a part of the screen larger"
+msgstr "Perbesar sebagian layar"
+
+msgid "Less large"
+msgstr "Kurangi perbesaran"
+
+msgid "No service looks after Bluetooth. It needs BlueZ."
+msgstr "Tidak ada layanan yang mengelola Bluetooth. BlueZ diperlukan."
+
+msgid "This computer has no Bluetooth."
+msgstr "Komputer ini tidak punya Bluetooth."
+
+msgid "Your devices"
+msgstr "Perangkat Anda"
+
+msgid "Devices nearby"
+msgstr "Perangkat di sekitar"
+
+msgid "Search for devices"
+msgstr "Cari perangkat"
+
+msgid "Stop searching"
+msgstr "Berhenti mencari"
+
+msgid "Headphones"
+msgstr "Headphone"
+
+msgid "Put the device into the mode in which it can be found."
+msgstr "Aktifkan mode penyandingan pada perangkat agar dapat ditemukan."
+
+msgid "Forget this device"
+msgstr "Lupakan perangkat ini"
+
+msgid "Does the device show the number {number}?"
+msgstr "Apakah perangkat menampilkan angka {number}?"
+
+msgid "Type {number} on the device, and then Enter."
+msgstr "Ketik {number} di perangkat, lalu tekan Enter."
+
+msgid "Type the code of the device"
+msgstr "Ketik kode perangkat"
+
+msgid "It is often 0000 or 1234."
+msgstr "Biasanya 0000 atau 1234."
+
+msgid "Yes"
+msgstr "Ya"
+
+msgid "No"
+msgstr "Tidak"
+
+msgid "The device did not agree."
+msgstr "Perangkat tidak menyetujui."
+
+msgid "The device does not answer. It may be off or too far away."
+msgstr "Perangkat tidak merespons. Mungkin mati atau terlalu jauh."
+
+msgid "A switch or the airplane mode keeps Bluetooth off."
+msgstr "Bluetooth dimatikan oleh sakelar atau mode pesawat."
+
+msgid "Bluetooth did not do it."
+msgstr "Bluetooth gagal melakukannya."
+
+msgid "Connected, battery {level}"
+msgstr "Terhubung, baterai {level}"
+
+msgid "Each window keeps its own language"
+msgstr "Bahasa keyboard terpisah per jendela"
+
+msgid "The middle button writes what is marked"
+msgstr "Tombol tengah menempelkan teks yang dipilih"
+
+msgid "Hide it while you type"
+msgstr "Sembunyikan saat Anda mengetik"
+
+msgid "Open windows where they were the last time"
+msgstr "Buka jendela di posisi terakhirnya"
+
+msgid "Games show each picture at once"
+msgstr "Game langsung menampilkan gambar"
+
+msgid "Faster, but the picture can tear"
+msgstr "Lebih cepat, tetapi gambar bisa tampak robek"
+
+msgid "Press Shift, Ctrl and Alt one after the other"
+msgstr "Tekan Shift, Ctrl, dan Alt bergantian"
+
+msgid "Keys count only when they are held"
+msgstr "Tombol hanya dihitung jika ditahan"
+
+msgid "Do not count a key twice"
+msgstr "Abaikan tombol yang tertekan dua kali"
+
+msgid "Move the pointer with the numbers"
+msgstr "Gerakkan penunjuk dengan tombol angka"
+
+msgid "Read the screen aloud"
+msgstr "Bacakan isi layar"
+
+msgid "Super + Ctrl + Enter does it anywhere. It needs the program Orca"
+msgstr "Super + Ctrl + Enter bisa dipakai di mana saja. Program Orca diperlukan"
+
+msgid "screen reader orca speech blind voice narrator"
+msgstr "pembaca layar orca suara tunanetra narator bacakan"
+
+msgid "Magnifier"
+msgstr "Kaca pembesar"
+
+msgid "zoom larger screen lens"
+msgstr "zoom perbesar layar lensa"
+
+msgid "How much larger with each press"
+msgstr "Tingkat perbesaran tiap tekan"
+
+msgid "Super and = or -. Shortcuts has other keys"
+msgstr "Super dan = atau -. Bisa diganti di Pintasan keyboard"
+
+msgid "Only around the pointer"
+msgstr "Hanya di sekitar penunjuk"
+
+msgid "How wide that part is. 0 is the whole screen"
+msgstr "Lebar bagian itu. 0 berarti seluruh layar"
+
+msgid "Soft edges in the larger picture"
+msgstr "Tepi halus saat diperbesar"
+
+msgid "Without it each point is a square"
+msgstr "Tanpa ini, setiap titik tampak kotak"
+
+msgid "The screen is not read aloud"
+msgstr "Isi layar tidak dibacakan"
+
+msgid "The program Orca is missing, or it does not start."
+msgstr "Program Orca tidak ada atau gagal dijalankan."
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Click when the pointer rests"
+msgstr "Klik saat penunjuk diam"
+
+msgid "Seeing"
+msgstr "Penglihatan"
+
+msgid "Keyboard and mouse"
+msgstr "Keyboard dan mouse"
+
+msgid "A tap counts for the next key"
+msgstr "Sekali tekan berlaku untuk tombol berikutnya"
+
+msgid "Against keys that are touched by mistake"
+msgstr "Mencegah tombol yang tersentuh tanpa sengaja"
+
+msgid "For hands that tremble"
+msgstr "Untuk tangan yang gemetar"
+
+msgid "Those at the right side of the keyboard"
+msgstr "Tombol angka di sisi kanan keyboard"
+
+msgid "0 is never"
+msgstr "0 berarti tidak pernah"
+
+msgid "Warmer light for the night"
+msgstr "Cahaya lebih hangat untuk malam hari"
+
+msgid "How warm"
+msgstr "Tingkat kehangatan"
+
+msgid "At night"
+msgstr "Di malam hari"
+
+msgid "From"
+msgstr "Dari"
+
+msgid "Until"
+msgstr "Sampai"
+
+msgid "Less is warmer. Some screens cannot do this"
+msgstr "Makin kecil makin hangat. Sebagian layar tidak mendukung ini"
+
+msgid "Search apps, files and settings"
+msgstr "Cari aplikasi, file, dan pengaturan"
+
+msgid "Favorites"
+msgstr "Favorit"
+
+msgid "All apps"
+msgstr "Semua aplikasi"
+
+msgid "Last used"
+msgstr "Terakhir dipakai"
+
+msgid "Games"
+msgstr "Game"
+
+msgid "Programming"
+msgstr "Pemrograman"
+
+msgid "Office"
+msgstr "Perkantoran"
+
+msgid "Design"
+msgstr "Desain"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Learning"
+msgstr "Pendidikan"
+
+msgid "Tools"
+msgstr "Alat"
+
+msgid "Others"
+msgstr "Lainnya"
+
+msgid "Places"
+msgstr "Lokasi"
+
+msgid "Recent files"
+msgstr "File terbaru"
+
+msgid "Nothing here yet"
+msgstr "Belum ada apa pun di sini"
+
+msgid "Copy"
+msgstr "Salin"
+
+msgid "Add to the favorites"
+msgstr "Tambahkan ke favorit"
+
+msgid "Remove from the favorites"
+msgstr "Hapus dari favorit"
+
+msgid "night light theme colors black"
+msgstr "cahaya malam tema gelap warna hitam"
+
+msgid "Blur behind panels"
+msgstr "Buramkan latar di balik panel"
+
+msgid "transparent glass see through"
+msgstr "transparan kaca tembus pandang"
+
+msgid "background picture desktop image"
+msgstr "latar belakang gambar desktop wallpaper"
+
+msgid "icon theme symbols"
+msgstr "tema ikon simbol"
+
+msgid "Place and size of the bar"
+msgstr "Posisi dan ukuran bilah tugas"
+
+msgid "taskbar dock panel edge hide position"
+msgstr "bilah tugas taskbar dok panel tepi sembunyikan posisi"
+
+msgid "Programs on the bar"
+msgstr "Aplikasi di bilah tugas"
+
+msgid "pinned taskbar dock apps"
+msgstr "sematkan bilah tugas dok aplikasi"
+
+msgid "Titles of windows on the bar"
+msgstr "Judul jendela di bilah tugas"
+
+msgid "names labels taskbar"
+msgstr "nama label bilah tugas"
+
+msgid "Windows of all workspaces on the bar"
+msgstr "Jendela semua ruang kerja di bilah tugas"
+
+msgid "virtual desktops taskbar"
+msgstr "desktop virtual bilah tugas"
+
+msgid "Windows of a program as one button"
+msgstr "Satu tombol untuk semua jendela satu aplikasi"
+
+msgid "group combine taskbar"
+msgstr "grup gabungkan bilah tugas"
+
+msgid "Seconds of the clock"
+msgstr "Detik pada jam"
+
+msgid "time bar"
+msgstr "waktu jam bilah"
+
+msgid "Date on the bar"
+msgstr "Tanggal di bilah tugas"
+
+msgid "day calendar clock"
+msgstr "hari kalender jam"
+
+msgid "charge number bar"
+msgstr "daya persen angka bilah"
+
+msgid "Favorites of the start menu"
+msgstr "Favorit di menu Mulai"
+
+msgid "pinned apps launcher"
+msgstr "aplikasi disematkan peluncur"
+
+msgid "12 or 24 hours"
+msgstr "12 atau 24 jam"
+
+msgid "clock format am pm"
+msgstr "format jam am pm"
+
+msgid "screen light darker brighter"
+msgstr "layar terang gelap redup"
+
+msgid "loud quiet mute audio"
+msgstr "keras pelan bisu audio suara"
+
+msgid "Speakers and headphones"
+msgstr "Speaker dan headphone"
+
+msgid "output audio device"
+msgstr "keluaran output perangkat audio"
+
+msgid "input audio recording mute"
+msgstr "masukan input audio rekam bisukan"
+
+msgid "wireless wlan internet connection password"
+msgstr "nirkabel wifi wlan koneksi internet kata sandi"
+
+msgid "tunnel private network"
+msgstr "terowongan jaringan pribadi"
+
+msgid "battery saver performance fast power plan"
+msgstr "hemat baterai performa cepat daya"
+
+msgid "About this computer"
+msgstr "Tentang komputer ini"
+
+msgid "version system memory processor information"
+msgstr "versi sistem memori prosesor informasi"
+
+msgid "Your password is needed"
+msgstr "Kata sandi Anda diperlukan"
+
+msgid "The password of {name} is needed"
+msgstr "Kata sandi {name} diperlukan"
+
+msgid "Asked by {program}"
+msgstr "Diminta oleh {program}"
+
+msgid "That was not right. Try again."
+msgstr "Kurang tepat. Coba lagi."
+
+msgid "This computer cannot check a password: polkit is not complete."
+msgstr "Komputer ini tidak dapat memeriksa kata sandi: polkit tidak lengkap."
+
+msgid "Allow"
+msgstr "Izinkan"
+
+msgid "Try again"
+msgstr "Coba lagi"
+
+msgid "Time from the internet"
+msgstr "Waktu dari internet"
+
+msgid "Set the time"
+msgstr "Atur waktu"
+
+msgid "Set"
+msgstr "Atur"
+
+msgid "Nothing was changed, as it was not allowed."
+msgstr "Tidak ada yang diubah karena tidak diizinkan."
+
+msgid "This computer has no program that asks for it"
+msgstr "Komputer ini tidak punya program untuk meminta izin"
+
+msgid "The clock is right"
+msgstr "Jam sudah tepat"
+
+msgid "Nobody has answered yet"
+msgstr "Belum ada jawaban"
+
+msgid "Year, month, day, hours and minutes"
+msgstr "Tahun, bulan, tanggal, jam, dan menit"
+
+msgid "People"
+msgstr "Pengguna"
+
+msgid "Other people"
+msgstr "Pengguna lain"
+
+msgid "Add a person"
+msgstr "Tambah pengguna"
+
+msgid "Administrator"
+msgstr "Administrator"
+
+msgid "User account"
+msgstr "Akun pengguna"
+
+msgid "Name"
+msgstr "Nama"
+
+msgid "Not an administrator"
+msgstr "Bukan administrator"
+
+msgid "May change the computer for everybody"
+msgstr "Boleh mengubah komputer untuk semua orang"
+
+msgid "Remove {name}?"
+msgstr "Hapus {name}?"
+
+msgid "Files that are removed cannot be brought back"
+msgstr "File yang dihapus tidak dapat dikembalikan"
+
+msgid "Remove the files, too"
+msgstr "Hapus juga filenya"
+
+msgid "Keep the files"
+msgstr "Simpan filenya"
+
+msgid "Change"
+msgstr "Ubah"
+
+msgid "New password"
+msgstr "Kata sandi baru"
+
+msgid "Once more"
+msgstr "Sekali lagi"
+
+msgid "Both are not the same"
+msgstr "Keduanya tidak sama"
+
+msgid "Name for the login"
+msgstr "Nama untuk masuk"
+
+msgid "Small letters from a to z, and numbers"
+msgstr "Huruf kecil a sampai z, dan angka"
+
+msgid "Add"
+msgstr "Tambah"
+
+msgid "The accounts cannot be changed here. It needs the accounts service, accountsservice."
+msgstr "Akun tidak dapat diubah di sini. Layanan akun accountsservice diperlukan."
+
+msgid "Printers"
+msgstr "Printer"
+
+msgid "Printer"
+msgstr "Printer"
+
+msgid "Print on"
+msgstr "Cetak di"
+
+msgid "Add a printer"
+msgstr "Tambah printer"
+
+msgid "Waiting to be printed"
+msgstr "Menunggu dicetak"
+
+msgid "There is nothing to print with. It needs CUPS, and its service has to run."
+msgstr "Tidak ada sistem pencetakan. CUPS diperlukan dan layanannya harus berjalan."
+
+msgid "There is no printer. Those in the network come by themselves when they are on."
+msgstr "Tidak ada printer. Printer di jaringan muncul otomatis saat dinyalakan."
+
+msgid "Do not print it"
+msgstr "Batalkan cetak"
+
+msgid "If a program does not ask"
+msgstr "Jika aplikasi tidak bertanya"
+
+msgid "Ready"
+msgstr "Siap"
+
+msgid "Prints now"
+msgstr "Sedang mencetak"
+
+msgid "Stopped"
+msgstr "Berhenti"
+
+msgid "Go on"
+msgstr "Lanjutkan"
+
+msgid "Address"
+msgstr "Alamat"
+
+msgid "Its name or number in the network, such as 192.168.1.9"
+msgstr "Nama atau nomornya di jaringan, misalnya 192.168.1.9"
+
+msgid "Nothing answers at {address}. The printer may be off, or the address wrong."
+msgstr "Tidak ada jawaban di {address}. Mungkin printer mati atau alamatnya salah."
+
+msgid "Privacy and security"
+msgstr "Privasi dan keamanan"
+
+msgid "Security"
+msgstr "Keamanan"
+
+msgid "Firewall"
+msgstr "Firewall"
+
+msgid "Last files"
+msgstr "File terbaru"
+
+msgid "Last programs"
+msgstr "Aplikasi terbaru"
+
+msgid "What the computer remembers"
+msgstr "Yang diingat komputer"
+
+msgid "Those that programs have opened"
+msgstr "File yang dibuka aplikasi"
+
+msgid "Those from the start menu"
+msgstr "Aplikasi yang dibuka dari menu Mulai"
+
+msgid "There is nothing"
+msgstr "Tidak ada apa-apa"
+
+msgid "Forget them"
+msgstr "Hapus riwayat"
+
+msgid "There is no firewall. Install firewalld or ufw to have one."
+msgstr "Tidak ada firewall. Pasang firewalld atau ufw untuk memakainya."
+
+msgid "Its service has to be started and ended by hand here"
+msgstr "Di komputer ini, layanannya harus dijalankan dan dihentikan secara manual"
+
+msgid "Others in the network only reach what is allowed"
+msgstr "Perangkat lain di jaringan hanya bisa mengakses yang diizinkan"
+
+msgid "Others in the network can reach every open program"
+msgstr "Perangkat lain di jaringan bisa mengakses setiap program yang terbuka"
+
+msgid "Others go online through this computer"
+msgstr "Perangkat lain memakai internet lewat komputer ini"
+
+msgid "Starting"
+msgstr "Memulai"
+
+msgid "Lets others go online through this computer. Its own Wi-Fi may end meanwhile."
+msgstr "Perangkat lain bisa memakai internet lewat komputer ini. Selama itu, Wi-Fi komputer ini mungkin terputus."
+
+msgid "At least 8 signs. Others need it to join."
+msgstr "Minimal 8 karakter. Orang lain memerlukannya untuk bergabung."
+
+msgid "Start"
+msgstr "Mulai"
+
+msgid "Others cannot go online through this computer. It may need dnsmasq."
+msgstr "Perangkat lain tidak bisa memakai internet lewat komputer ini. Mungkin dnsmasq diperlukan."
+
+msgid "The hotspot did not start."
+msgstr "Hotspot gagal dimulai."
+
+msgid "Show a code"
+msgstr "Tampilkan kode QR"
+
+msgid "Hide the code"
+msgstr "Sembunyikan kode QR"
+
+msgid "Wi-Fi code"
+msgstr "Kode QR Wi-Fi"
+
+msgid "Point the camera of a phone at it to join. Whoever sees it knows the password."
+msgstr "Arahkan kamera ponsel ke kode ini untuk bergabung. Siapa pun yang melihatnya akan tahu kata sandinya."
+
+msgid "You are not allowed to see the password."
+msgstr "Anda tidak diizinkan melihat kata sandi."
+
+msgid "The system does not keep a password for it."
+msgstr "Sistem tidak menyimpan kata sandi untuk jaringan ini."
+
+msgid "Programs in the start menu"
+msgstr "Aplikasi di menu Mulai"
+
+msgid "hide rename edit command launcher"
+msgstr "sembunyikan ganti nama ubah perintah peluncur"
+
+msgid "Hide in the start menu"
+msgstr "Sembunyikan di menu Mulai"
+
+msgid "Show it in the start menu"
+msgstr "Tampilkan di menu Mulai"
+
+msgid "Command"
+msgstr "Perintah"
+
+msgid "Hidden"
+msgstr "Tersembunyi"
+
+msgid "As it was"
+msgstr "Kembali seperti semula"
+
+msgid "Look for a program"
+msgstr "Cari aplikasi"
+
+msgid "No program is called like that."
+msgstr "Tidak ada aplikasi dengan nama itu."
+
+msgid "Nothing can start with this command."
+msgstr "Tidak ada yang bisa dijalankan dengan perintah ini."
+
+msgid "Kinds of files"
+msgstr "Jenis file"
+
+msgid "Look for one, such as png"
+msgstr "Cari jenis file, misalnya png"
+
+msgid "No program opens such files."
+msgstr "Tidak ada aplikasi yang membuka file seperti ini."
+
+msgid "animations motion effects"
+msgstr "animasi gerakan efek"
+
+msgid "sticky keys"
+msgstr "tombol lekat sticky keys"
+
+msgid "virtual desktops"
+msgstr "desktop virtual"
+
+msgid "resolution refresh rate scale zoom rotate"
+msgstr "resolusi laju penyegaran skala zoom putar"
+
+msgid "blue light filter"
+msgstr "filter cahaya biru"
+
+msgid "scroll direction"
+msgstr "arah gulir"
+
+msgid "layout input typing"
+msgstr "tata letak masukan mengetik"
+
+msgid "hotkeys"
+msgstr "tombol pintas hotkey"
+
+msgid "autostart"
+msgstr "mulai otomatis autostart"
+
+msgid "default apps"
+msgstr "aplikasi bawaan default"
+
+msgid "free space full"
+msgstr "ruang kosong penuh"
+
+msgid "open with file types"
+msgstr "buka dengan jenis file"
+
+msgid "share internet tethering"
+msgstr "berbagi internet tethering"
+
+msgid "print paper"
+msgstr "cetak kertas"
+
+msgid "name password login"
+msgstr "nama kata sandi login masuk"
+
+msgid "new user account"
+msgstr "akun pengguna baru"
+
+msgid "security network protection"
+msgstr "keamanan jaringan perlindungan"
+
+msgid "history recent files clear"
+msgstr "riwayat file terbaru hapus"
+
+msgid "Send"
+msgstr "Kirim"
+
+msgid "Reply"
+msgstr "Balas"
+
+msgid "Write an answer"
+msgstr "Tulis balasan"
+
+msgid "silent focus messages quiet hours"
+msgstr "senyap fokus pesan jam tenang"
+
+msgid "Where they pop up"
+msgstr "Posisi kemunculan"
+
+msgid "messages popups banners"
+msgstr "pesan popup spanduk"
+
+msgid "How long they stay"
+msgstr "Lama ditampilkan"
+
+msgid "Also over a window that fills the screen"
+msgstr "Juga di atas jendela yang memenuhi layar"
+
+msgid "Programs with notifications"
+msgstr "Aplikasi dengan notifikasi"
+
+msgid "Every day between two hours"
+msgstr "Setiap hari di antara dua waktu"
+
+msgid "Below, where lines end"
+msgstr "Di kanan bawah"
+
+msgid "As all others"
+msgstr "Sama seperti yang lain"
+
+msgid "Without popping up"
+msgstr "Tanpa muncul di layar"
+
+msgid "Another program shows the notifications now. When it ends, Plumora does."
+msgstr "Saat ini program lain menampilkan notifikasi. Setelah program itu berakhir, Plumora yang menampilkannya."
+
+msgid "Only urgent ones pop up. The others are kept"
+msgstr "Hanya yang mendesak yang muncul di layar. Yang lain disimpan"
+
+msgid "Urgent ones stay until you close them"
+msgstr "Yang mendesak tetap tampil sampai Anda menutupnya"
+
+msgid "A program"
+msgstr "Aplikasi"
+
+msgid " s"
+msgstr " dtk"
+
+msgid "What you have copied"
+msgstr "Yang telah Anda salin"
+
+msgid "How many copied things are kept"
+msgstr "Jumlah salinan yang disimpan"
+
+msgid "Never written to the disk, and without passwords"
+msgstr "Tidak pernah ditulis ke disk, dan tanpa kata sandi"
+
+msgid "clipboard history paste"
+msgstr "papan klip clipboard riwayat tempel"
+
+msgid "Run a command"
+msgstr "Jalankan perintah"
+
+msgid "Type a command"
+msgstr "Ketik perintah"
+
+msgid "Enter runs it, and Tab runs it in a terminal"
+msgstr "Enter menjalankannya, Tab menjalankannya di terminal"
+
+msgid "Search what you have copied"
+msgstr "Cari yang telah Anda salin"
+
+msgid "Enter takes it again, to paste it. Delete forgets it"
+msgstr "Enter menyalinnya lagi untuk ditempel. Delete menghapusnya"
+
+msgid "Nothing is copied yet"
+msgstr "Belum ada yang disalin"
+
+msgid "There is no such command"
+msgstr "Perintah itu tidak ada"
+
+msgid "{} letters"
+msgstr "{} huruf"
+
+msgid "A password"
+msgstr "Kata sandi"
+
+msgid "It is not kept, so that nobody finds it here"
+msgstr "Tidak disimpan agar tidak ada yang menemukannya di sini"
+
+msgid "Timer: {long}"
+msgstr "Timer: {long}"
+
+msgid "Time is up"
+msgstr "Waktu habis"
+
+msgid "Begins now"
+msgstr "Mulai sekarang"
+
+msgid "Ends at {time}. Choose it to stop it"
+msgstr "Berakhir pukul {time}. Pilih untuk menghentikannya"
+
+msgid "{hours} h"
+msgstr "{hours} jam"
+
+msgid "{seconds} s"
+msgstr "{seconds} dtk"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "Search emoji"
+msgstr "Cari emoji"
+
+msgid "Enter copies it, to paste it"
+msgstr "Enter menyalinnya untuk ditempel"
+
+msgid "The whole screen, without bars"
+msgstr "Layar penuh tanpa bilah tugas"
+
+msgid "Only the title"
+msgstr "Hanya judul"
+
+msgid "Leave it where I put it"
+msgstr "Biarkan di tempat saya meletakkannya"
+
+msgid "Part of the screen"
+msgstr "Sebagian layar"
+
+msgid "To another workspace"
+msgstr "Ke ruang kerja lain"
+
+msgid "To another screen"
+msgstr "Ke layar lain"
+
+msgid "Upper half"
+msgstr "Setengah atas"
+
+msgid "Lower half"
+msgstr "Setengah bawah"
+
+msgid "Quarter at the top left"
+msgstr "Seperempat kiri atas"
+
+msgid "Quarter at the top right"
+msgstr "Seperempat kanan atas"
+
+msgid "Quarter at the bottom left"
+msgstr "Seperempat kiri bawah"
+
+msgid "Quarter at the bottom right"
+msgstr "Seperempat kanan bawah"
+
+msgid "Window without a name"
+msgstr "Jendela tanpa nama"
+
+msgid "No windows here"
+msgstr "Tidak ada jendela di sini"
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab menampilkan"
+
+msgid "Pictures of the windows"
+msgstr "Gambar jendela"
+
+msgid "Names"
+msgstr "Nama"
+
+msgid "Overview"
+msgstr "Ikhtisar"
+
+msgid "Sets of programs"
+msgstr "Kumpulan aplikasi"
+
+msgid "group of apps open together session"
+msgstr "grup aplikasi buka bersama sesi"
+
+msgid "Forget this set"
+msgstr "Hapus kumpulan ini"
+
+msgid "Keep these programs as a set"
+msgstr "Simpan aplikasi ini sebagai kumpulan"
+
+msgid "Name of the set, then Enter"
+msgstr "Ketik nama kumpulan, lalu tekan Enter"
+
+msgid "Open what belongs together, press Super+Tab and keep it as a set."
+msgstr "Buka aplikasi yang dipakai bersama, tekan Super+Tab, lalu simpan sebagai kumpulan."
+
+msgid "This computer cannot check a password now."
+msgstr "Komputer ini sedang tidak dapat memeriksa kata sandi."
+
+msgid "Press a key to go on."
+msgstr "Tekan sembarang tombol untuk melanjutkan."
+
+msgid "Caps Lock is on."
+msgstr "Caps Lock aktif."
+
+msgid "1 new notification"
+msgstr "1 notifikasi baru"
+
+msgid "{count} new notifications"
+msgstr "{count} notifikasi baru"
+
+msgid "Everything stays open, and nobody sees it without your password."
+msgstr "Semuanya tetap terbuka, dan tidak ada yang bisa melihatnya tanpa kata sandi Anda."
+
+msgid "lock screen away"
+msgstr "kunci layar pergi"
+
+msgid "The screens are not locked"
+msgstr "Layar tidak terkunci"
+
+msgid "Lock the screens after"
+msgstr "Kunci layar setelah"
+
+msgid "lock screen password away minutes"
+msgstr "kunci layar kata sandi pergi menit"
+
+msgid "Without a password for"
+msgstr "Tanpa kata sandi selama"
+
+msgid "lock screen seconds"
+msgstr "kunci layar detik"
+
+msgid "Lock the screens before the computer sleeps"
+msgstr "Kunci layar sebelum komputer tidur"
+
+msgid "lock screen password"
+msgstr "kunci layar kata sandi"
+
+msgid "New notifications on locked screens"
+msgstr "Notifikasi baru di layar kunci"
+
+msgid "lock screen messages"
+msgstr "layar kunci pesan"
+
+msgid "Screens off after"
+msgstr "Matikan layar setelah"
+
+msgid "display blank energy minutes"
+msgstr "layar mati energi menit"
+
+msgid "Lock the screens"
+msgstr "Kunci layar"
+
+msgid "min"
+msgstr "mnt"
+
+msgid "When nobody uses the computer. 0 is never"
+msgstr "Saat tidak ada yang memakai komputer. 0 berarti tidak pernah"
+
+msgid "Locked screens"
+msgstr "Layar kunci"
+
+msgid "A key is enough so long"
+msgstr "Selama ini, cukup tekan satu tombol untuk membuka"
+
+msgid "With their text"
+msgstr "Dengan isinya"
+
+msgid "How many"
+msgstr "Jumlahnya saja"
+
+msgid "None"
+msgstr "Jangan tampilkan"
+
+msgid "Picture of the account"
+msgstr "Gambar akun"
+
+msgid "photo face avatar"
+msgstr "foto wajah avatar profil"
+
+msgid "This file is no picture."
+msgstr "File ini bukan gambar."
+
+msgid "Fingerprints"
+msgstr "Sidik jari"
+
+msgid "finger touch reader login"
+msgstr "jari sentuh pemindai login"
+
+msgid "usb fido passkey yubikey token unlock"
+msgstr "usb fido passkey yubikey token buka kunci"
+
+msgid "Right index finger"
+msgstr "Telunjuk kanan"
+
+msgid "Left index finger"
+msgstr "Telunjuk kiri"
+
+msgid "Right thumb"
+msgstr "Jempol kanan"
+
+msgid "Left thumb"
+msgstr "Jempol kiri"
+
+msgid "Right middle finger"
+msgstr "Jari tengah kanan"
+
+msgid "Left middle finger"
+msgstr "Jari tengah kiri"
+
+msgid "Right ring finger"
+msgstr "Jari manis kanan"
+
+msgid "Left ring finger"
+msgstr "Jari manis kiri"
+
+msgid "Right little finger"
+msgstr "Kelingking kanan"
+
+msgid "Left little finger"
+msgstr "Kelingking kiri"
+
+msgid "That was too short. Once more."
+msgstr "Terlalu singkat. Sekali lagi."
+
+msgid "Lay the finger in the middle, once more."
+msgstr "Letakkan jari di tengah, sekali lagi."
+
+msgid "Lift the finger, and once more."
+msgstr "Angkat jari, lalu sekali lagi."
+
+msgid "That was not clear. Once more."
+msgstr "Kurang jelas. Sekali lagi."
+
+msgid "The reader knows this finger already."
+msgstr "Jari ini sudah terdaftar."
+
+msgid "The reader has no room for another finger."
+msgstr "Pemindai tidak punya ruang untuk jari lain."
+
+msgid "The reader is no longer there."
+msgstr "Pemindai sidik jari sudah tidak ada."
+
+msgid "The reader could not learn the finger."
+msgstr "Pemindai gagal mendaftarkan jari ini."
+
+msgid "They also open the locked screens and the login, where the system is set up for that."
+msgstr "Sidik jari juga membuka layar kunci dan dipakai untuk masuk, jika sistem diatur untuk itu."
+
+msgid "Add a finger"
+msgstr "Tambah jari"
+
+msgid "Draw the finger over the reader, again and again"
+msgstr "Geser jari di atas pemindai berulang kali"
+
+msgid "Lay the finger on the reader and lift it, again and again"
+msgstr "Letakkan jari di pemindai lalu angkat, berulang kali"
+
+msgid "{note} ({seen} of {times})"
+msgstr "{note} ({seen} dari {times})"
+
+msgid "Or use your fingerprint."
+msgstr "Atau pakai sidik jari Anda."
+
+msgid "That was not the right finger. Try again."
+msgstr "Sidik jari tidak cocok. Coba lagi."
+
+msgid "Too many wrong fingers. Only the password is left."
+msgstr "Terlalu banyak sidik jari yang salah. Sekarang hanya bisa dengan kata sandi."
+
+msgid "Sleep after"
+msgstr "Tidur setelah"
+
+msgid "Sleep on battery after"
+msgstr "Saat memakai baterai, tidur setelah"
+
+msgid "Hibernate when the battery is nearly empty"
+msgstr "Hibernasi saat baterai hampir habis"
+
+msgid "Sleep when the lid is closed"
+msgstr "Tidur saat laptop ditutup"
+
+msgid "Power button"
+msgstr "Tombol daya"
+
+msgid "While it is plugged in"
+msgstr "Selama tersambung ke listrik"
+
+msgid "What is open goes to the disk while the computer sleeps"
+msgstr "Yang sedang terbuka disimpan ke disk selama komputer tidur"
+
+msgid "Ask what to do"
+msgstr "Tanyakan tindakan"
+
+msgid "suspend idle energy minutes"
+msgstr "tidur siaga diam energi menit"
+
+msgid "laptop suspend close"
+msgstr "laptop tidur tutup layar"
+
+msgid "shut down key off"
+msgstr "matikan tombol daya"
+
+msgid "suspend disk low charge"
+msgstr "tidur disk baterai lemah"
+
+msgid "The microphones are off"
+msgstr "Mikrofon mati"
+
+msgid "Microphones off or on"
+msgstr "Matikan atau nyalakan mikrofon"
+
+msgid "Hold it to talk"
+msgstr "Tahan untuk berbicara"
+
+# The files on the desktop
+
+msgid "Open the folder of the desktop"
+msgstr "Buka folder desktop"
+
+msgid "New folder"
+msgstr "Folder baru"
+
+msgid "Sort by"
+msgstr "Urutkan menurut"
+
+msgid "Kind"
+msgstr "Jenis"
+
+msgid "Last change"
+msgstr "Terakhir diubah"
+
+msgid "Undo"
+msgstr "Urungkan"
+
+msgid "Redo"
+msgstr "Ulangi"
+
+msgid "Move to the trash"
+msgstr "Pindahkan ke sampah"
+
+msgid "Wallpaper and desktop"
+msgstr "Wallpaper dan desktop"
+
+msgid "{count} more"
+msgstr "{count} lagi"
+
+msgid "Something else has this name already"
+msgstr "Nama ini sudah dipakai"
+
+msgid "No file can have this name"
+msgstr "File tidak bisa diberi nama ini"
+
+msgid "There is something else called “{name}” now"
+msgstr "Sekarang ada yang lain bernama “{name}”"
+
+msgid "You may not change “{name}”"
+msgstr "Anda tidak diizinkan mengubah “{name}”"
+
+msgid "“{name}” stays as it is: this did not work"
+msgstr "“{name}” tetap seperti semula karena tindakan gagal"
+
+msgid "“{name}” could not be opened"
+msgstr "“{name}” tidak dapat dibuka"
+
+msgid "Files on the desktop"
+msgstr "File di desktop"
+
+msgid "Shows what is in the desktop folder"
+msgstr "Menampilkan isi folder desktop"
+
+msgid "Clock on the desktop"
+msgstr "Jam di desktop"
+
+msgid "Large, with the date"
+msgstr "Besar, dengan tanggal"
+
+msgid "desktop icons folder show hide"
+msgstr "ikon desktop folder tampilkan sembunyikan"
+
+msgid "time date widget wallpaper"
+msgstr "waktu tanggal widget wallpaper"
+
+msgid "Clean up by itself"
+msgstr "Bersihkan otomatis"
+
+msgid "Empty the trash of what is older than"
+msgstr "Kosongkan isi sampah yang lebih lama dari"
+
+msgid "Put downloads into the trash after"
+msgstr "Pindahkan unduhan ke sampah setelah"
+
+msgid "Forget what programs keep to be faster after"
+msgstr "Hapus cache aplikasi setelah"
+
+msgid "It is gone for good then. 0 is never"
+msgstr "Setelah itu hilang selamanya. 0 berarti tidak pernah"
+
+msgid "When nobody has opened them since"
+msgstr "Jika tidak dibuka siapa pun selama itu"
+
+msgid "They make it again when they need it"
+msgstr "Aplikasi membuatnya lagi saat diperlukan"
+
+msgid "days"
+msgstr "hari"
+
+msgid "Looking for what is old …"
+msgstr "Mencari yang sudah lama…"
+
+msgid "Nothing is old now"
+msgstr "Saat ini tidak ada yang lama"
+
+msgid "{count} of them are old now: {size}"
+msgstr "File lama saat ini: {count}, {size}"
+
+msgid "{count} of them could not go"
+msgstr "{count} tidak dapat dibersihkan"
+
+msgid "Clean up now"
+msgstr "Bersihkan sekarang"
+
+msgid "In the trash"
+msgstr "Ada di sampah"
+
+msgid "Goes into the trash"
+msgstr "Pindah ke sampah"
+
+msgid "clean up delete old bin days"
+msgstr "bersihkan hapus lama sampah hari"
+
+msgid "clean up cache temporary days"
+msgstr "bersihkan cache sementara hari"
+
+msgid "Task manager"
+msgstr "Pengelola tugas"
+
+msgid "Disk"
+msgstr "Disk"
+
+msgid "{used} of {all}"
+msgstr "{used} dari {all}"
+
+msgid "{in}/s · {out}/s"
+msgstr "{in}/s · {out}/s"
+
+msgid "The desktop"
+msgstr "Desktop"
+
+msgid "The system"
+msgstr "Sistem"
+
+msgid "{count} processes"
+msgstr "{count} proses"
+
+msgid "Processes"
+msgstr "Proses"
+
+msgid "Find a program"
+msgstr "Cari aplikasi"
+
+msgid "End"
+msgstr "Akhiri"
+
+msgid "End at once"
+msgstr "Akhiri paksa"
+
+msgid "{name} cannot be ended: {why}"
+msgstr "{name} tidak dapat diakhiri: {why}"
+
+msgid "{name} does not answer. What is not saved in it is lost"
+msgstr "{name} tidak merespons. Yang belum disimpan di dalamnya akan hilang"
+
+msgid "{name} is asked to end …"
+msgstr "{name} diminta berakhir…"
+
+msgid "{name} is needed here"
+msgstr "{name} diperlukan di sini"
+
+msgid "What needs the most now"
+msgstr "Pemakai terbesar saat ini"
+
+msgid "slow busy memory processor programs"
+msgstr "lambat sibuk memori prosesor aplikasi"
+
+msgid "{processor} of the processor"
+msgstr "{processor} prosesor"
+
+msgid "{size}/s"
+msgstr "{size}/s"
+
+msgid "Font"
+msgstr "Font"
+
+msgid "letters typeface text"
+msgstr "huruf jenis huruf teks"
+
+msgid "Programs look like the desktop"
+msgstr "Samakan tampilan aplikasi"
+
+msgid "gtk qt theme style apps"
+msgstr "gtk qt tema gaya aplikasi"
+
+msgid "Those of GTK, Qt and others get the same colors, font and icons"
+msgstr "Aplikasi GTK, Qt, dan lainnya mendapat warna, font, dan ikon yang sama"
+
+msgid "Those of GTK need the program gsettings for it, which is not there"
+msgstr "Untuk aplikasi GTK diperlukan program gsettings, yang belum terpasang"
+
+msgid "The look as a file"
+msgstr "Simpan tampilan sebagai file"
+
+msgid "theme save open share export import"
+msgstr "tema simpan buka bagikan ekspor impor"
+
+msgid "To keep it, or to give it to somebody"
+msgstr "Untuk disimpan atau diberikan kepada orang lain"
+
+msgid "Where the file is"
+msgstr "Lokasi file"
+
+msgid "It is saved"
+msgstr "Tersimpan"
+
+msgid "The desktop looks like that now"
+msgstr "Desktop sekarang tampil seperti itu"
+
+msgid "That did not work: {reason}"
+msgstr "Gagal: {reason}"
+
+msgid "Draw less, for slow computers"
+msgstr "Kurangi efek untuk komputer lambat"
+
+msgid "fast performance old light lag effects"
+msgstr "cepat performa lama ringan lag efek"
+
+msgid "By itself"
+msgstr "Otomatis"
+
+msgid "Panels are not see-through any more"
+msgstr "Panel tidak lagi tembus pandang"
+
+msgid "This computer is faster like that. The settings can undo it on the page Personalize."
+msgstr "Komputer ini lebih cepat dengan cara ini. Anda bisa mengembalikannya di Pengaturan, halaman Personalisasi."
+
+msgid "Welcome"
+msgstr "Selamat datang"
+
+msgid "Choose your language. You can change everything here later in the settings."
+msgstr "Pilih bahasa Anda. Semua yang ada di sini bisa diubah nanti di Pengaturan."
+
+msgid "Your keyboard"
+msgstr "Keyboard Anda"
+
+msgid "Add the languages in which you write."
+msgstr "Tambahkan bahasa yang Anda pakai untuk menulis."
+
+msgid "Your network"
+msgstr "Jaringan Anda"
+
+msgid "How this computer gets to the internet."
+msgstr "Cara komputer ini tersambung ke internet."
+
+msgid "Your look"
+msgstr "Tampilan Anda"
+
+msgid "Everything follows at once."
+msgstr "Semuanya langsung berubah."
+
+msgid "That is all"
+msgstr "Selesai"
+
+msgid "A few things that are good to know."
+msgstr "Beberapa hal yang perlu Anda ketahui."
+
+msgid "Opens the start menu. Type to find anything"
+msgstr "Membuka menu Mulai. Ketik untuk mencari apa saja"
+
+msgid "Shows all windows and workspaces"
+msgstr "Menampilkan semua jendela dan ruang kerja"
+
+msgid "Goes to the next language of the keyboard"
+msgstr "Beralih ke bahasa keyboard berikutnya"
+
+msgid "Locks the screens"
+msgstr "Mengunci layar"
+
+msgid "Opens the control panel: sound, network, light"
+msgstr "Membuka pusat kontrol: suara, jaringan, kecerahan"
+
+msgid "Your language counts from the next login on."
+msgstr "Bahasa Anda berlaku mulai login berikutnya."
+
+msgid "Log out now"
+msgstr "Keluar sekarang"
+
+msgid "Next"
+msgstr "Berikutnya"
+
+msgid "Begin"
+msgstr "Mulai"
+
+msgid "Skip all"
+msgstr "Lewati semua"
+
+msgid "Look"
+msgstr "Tampilan"
+
+msgid "Titles of windows"
+msgstr "Bilah judul jendela"
+
+msgid "A double click"
+msgstr "Klik ganda"
+
+msgid "The middle button"
+msgstr "Tombol tengah"
+
+msgid "The right button"
+msgstr "Tombol kanan"
+
+msgid "The wheel rolls the window up and down"
+msgstr "Gulir roda untuk melipat atau membuka jendela"
+
+msgid "Where the buttons are"
+msgstr "Posisi tombol"
+
+msgid "A button to minimize"
+msgstr "Tombol perkecil"
+
+msgid "A button to maximize"
+msgstr "Tombol maksimalkan"
+
+msgid "As high as the screen"
+msgstr "Setinggi layar"
+
+msgid "Show only the title"
+msgstr "Tampilkan judulnya saja"
+
+msgid "Behind the others"
+msgstr "Ke belakang jendela lain"
+
+msgid "Where lines end"
+msgstr "Di kanan"
+
+msgid "Left"
+msgstr "Kiri"
+
+msgid "Right"
+msgstr "Kanan"
+
+msgid "title bar titlebar maximize shade"
+msgstr "bilah judul maksimalkan lipat"
+
+msgid "title bar titlebar"
+msgstr "bilah judul titlebar"
+
+msgid "shade title bar"
+msgstr "lipat bilah judul"
+
+msgid "title bar left right close"
+msgstr "bilah judul kiri kanan tutup"
+
+msgid "title bar buttons minimize maximize"
+msgstr "tombol bilah judul perkecil maksimalkan"
+
+msgid "New windows open"
+msgstr "Jendela baru terbuka"
+
+msgid "In the middle"
+msgstr "Di tengah"
+
+msgid "Where there is room"
+msgstr "Di tempat yang kosong"
+
+msgid "At the pointer"
+msgstr "Di dekat penunjuk"
+
+msgid "placement position center"
+msgstr "penempatan posisi tengah"
+
+msgid "How many there are"
+msgstr "Jumlah"
+
+msgid "Names of the workspaces"
+msgstr "Nama ruang kerja"
+
+msgid "Name of workspace {number}"
+msgstr "Nama ruang kerja {number}"
+
+msgid "virtual desktops rename"
+msgstr "desktop virtual ganti nama"
+
+msgid "Workspaces come and go by themselves"
+msgstr "Tambah dan hapus ruang kerja otomatis"
+
+msgid "There is always an empty one at the end"
+msgstr "Selalu ada satu yang kosong di akhir"
+
+msgid "virtual desktops dynamic automatic"
+msgstr "desktop virtual dinamis otomatis"
+
+msgid "Hold a button and move to scroll"
+msgstr "Tahan tombol dan gerakkan untuk menggulir"
+
+msgid "Press it once in place of holding it"
+msgstr "Tekan sekali, tidak perlu ditahan"
+
+msgid "Hide it when nobody moves it"
+msgstr "Sembunyikan saat tidak digerakkan"
+
+msgid "More for the touchpad"
+msgstr "Pengaturan touchpad lainnya"
+
+msgid "Scroll with"
+msgstr "Gulir dengan"
+
+msgid "The right button when you press it down"
+msgstr "Klik kanan saat menekan touchpad"
+
+msgid "Two fingers are"
+msgstr "Dua jari menjadi"
+
+msgid "Lift the finger while you drag"
+msgstr "Jari boleh diangkat saat menyeret"
+
+msgid "Drag without a tap"
+msgstr "Seret tanpa mengetuk"
+
+msgid "Switch the touchpad off"
+msgstr "Matikan touchpad"
+
+msgid "Swipes with three fingers"
+msgstr "Usap dengan tiga jari"
+
+msgid "Swipes with four fingers"
+msgstr "Usap dengan empat jari"
+
+msgid "Pen"
+msgstr "Pena"
+
+msgid "Pen: {name}"
+msgstr "Pena: {name}"
+
+msgid "The back button"
+msgstr "Tombol mundur"
+
+msgid "The forward button"
+msgstr "Tombol maju"
+
+msgid "Two fingers are the middle button"
+msgstr "Dua jari menjadi tombol tengah"
+
+msgid "While there is a mouse"
+msgstr "Selama ada mouse"
+
+msgid "As usual"
+msgstr "Seperti biasa"
+
+msgid "Two fingers"
+msgstr "Dua jari"
+
+msgid "Three fingers"
+msgstr "Tiga jari"
+
+msgid "Four fingers"
+msgstr "Empat jari"
+
+msgid "The corner at the right"
+msgstr "Sudut kanan"
+
+msgid "One finger at the edge"
+msgstr "Satu jari di tepi"
+
+msgid "For a moment"
+msgstr "Sesaat"
+
+msgid "Until the next tap"
+msgstr "Sampai ketukan berikutnya"
+
+msgid "Up"
+msgstr "Atas"
+
+msgid "Down"
+msgstr "Bawah"
+
+msgid "These fingers drag, so they do nothing else."
+msgstr "Jumlah jari ini dipakai untuk menyeret, jadi tidak melakukan hal lain."
+
+msgid "Close the overview"
+msgstr "Tutup ikhtisar"
+
+msgid "Windows side by side"
+msgstr "Jendela berdampingan"
+
+msgid "All screens"
+msgstr "Semua layar"
+
+msgid "Writes on"
+msgstr "Menulis di"
+
+msgid "All of it"
+msgstr "Semuanya"
+
+msgid "The middle"
+msgstr "Bagian tengah"
+
+msgid "Used part of the tablet"
+msgstr "Area tablet yang dipakai"
+
+msgid "Usual"
+msgstr "Biasa"
+
+msgid "A light hand"
+msgstr "Tekanan ringan"
+
+msgid "A heavy hand"
+msgstr "Tekanan kuat"
+
+msgid "How hard you press"
+msgstr "Kekuatan tekanan pena"
+
+msgid "The tablet lies the other way around"
+msgstr "Tablet diletakkan terbalik"
+
+msgid "{keys} puts the windows of a workspace side by side, and once more in another way."
+msgstr "{keys} menata jendela di ruang kerja secara berdampingan, tekan lagi untuk susunan lain."
+
+msgid "Tap it quickly"
+msgstr "Tekan dengan cepat"
+
+msgid "Five taps of Shift switch that on and off"
+msgstr "Tekan Shift lima kali untuk mengaktifkan dan menonaktifkannya"
+
+msgid "How fast the numbers move it"
+msgstr "Kecepatan gerak dengan tombol angka"
+
+msgid "Another width for a window side by side"
+msgstr "Ubah lebar jendela yang berdampingan"
+
+msgid "Let a window go free from the others"
+msgstr "Lepaskan jendela dari susunan"
+
+msgid "Show the whole window again"
+msgstr "Tampilkan lagi seluruh jendela"
+
+msgid "mouse keys numpad"
+msgstr "tombol mouse numpad keypad angka"
+
+msgid "cursor pointer idle"
+msgstr "kursor penunjuk diam"
+
+msgid "trackball trackpoint wheel"
+msgstr "trackball trackpoint roda"
+
+msgid "acceleration touchpad"
+msgstr "akselerasi touchpad"
+
+msgid "edge scrolling touchpad"
+msgstr "gulir tepi touchpad"
+
+msgid "click areas clickfinger touchpad middle"
+msgstr "area klik clickfinger touchpad tengah"
+
+msgid "drag lock touchpad"
+msgstr "kunci seret touchpad"
+
+msgid "three finger drag touchpad"
+msgstr "seret tiga jari touchpad"
+
+msgid "disable touchpad external mouse"
+msgstr "nonaktifkan touchpad mouse eksternal"
+
+msgid "gestures touchpad"
+msgstr "gestur gerakan touchpad"
+
+msgid "stylus drawing tablet wacom"
+msgstr "stylus pena gambar tablet wacom"
+
+msgid "Bars and keys together"
+msgstr "Paket bilah tugas dan pintasan"
+
+msgid "Arrangement"
+msgstr "Susunan"
+
+msgid "My own"
+msgstr "Milik saya"
+
+msgid "For arranging windows"
+msgstr "Untuk menata jendela"
+
+msgid "One bar at the bottom, and the usual keys"
+msgstr "Satu bilah tugas di bawah dan pintasan biasa"
+
+msgid "One bar with the programs in its middle"
+msgstr "Satu bilah tugas dengan aplikasi di tengahnya"
+
+msgid "A bar at the top, the programs at the bottom"
+msgstr "Bilah tugas di atas, aplikasi di bawah"
+
+msgid "A thin bar at the top, and Super shows all windows"
+msgstr "Bilah tugas tipis di atas, dan Super menampilkan semua jendela"
+
+msgid "A thin bar with the workspaces, and keys for arranging windows"
+msgstr "Bilah tugas tipis dengan ruang kerja, dan pintasan untuk menata jendela"
+
+msgid "Not what you wanted?"
+msgstr "Bukan yang Anda inginkan?"
+
+msgid "Back to what it was before"
+msgstr "Kembali seperti sebelumnya"
+
+msgid "This is what changes"
+msgstr "Ini yang berubah"
+
+msgid "Use it"
+msgstr "Pakai"
+
+msgid "Buttons of the windows"
+msgstr "Tombol jendela"
+
+msgid "On the other side"
+msgstr "Di sisi lain"
+
+msgid "layout arrangement dock top bar preset"
+msgstr "tata letak susunan dok bilah atas preset"
+
+msgid "No button"
+msgstr "Tanpa tombol"
+
+msgid "When pressed"
+msgstr "Saat ditekan"
+
+msgid "When let go"
+msgstr "Saat dilepas"
+
+msgid "Phones and other computers"
+msgstr "Ponsel dan komputer lain"
+
+msgid "They need KDE Connect, here and on the phone."
+msgstr "KDE Connect diperlukan di sini dan di ponsel."
+
+msgid "None is near. Open KDE Connect on the phone, in the same network."
+msgstr "Tidak ada perangkat di sekitar. Buka KDE Connect di ponsel, pada jaringan yang sama."
+
+msgid "Say yes there, if it shows {code}"
+msgstr "Setujui di sana jika tertulis {code}"
+
+msgid "It wants to join. It has to show {code}"
+msgstr "Perangkat ini ingin terhubung. Layarnya harus menampilkan {code}"
+
+msgid "Not near"
+msgstr "Tidak di sekitar"
+
+msgid "Let it ring"
+msgstr "Bunyikan"
+
+msgid "Thunderbolt and USB4"
+msgstr "Thunderbolt dan USB4"
+
+msgid "Nothing is connected."
+msgstr "Tidak ada yang terhubung."
+
+msgid "Waits until you allow it"
+msgstr "Menunggu izin Anda"
+
+msgid "Not connected now"
+msgstr "Sedang tidak terhubung"
+
+msgid "Allow always"
+msgstr "Selalu izinkan"
+
+msgid "Such a device can reach the memory of the computer. Only allow those that you know."
+msgstr "Perangkat seperti ini dapat mengakses memori komputer. Izinkan hanya yang Anda kenal."
+
+msgid "dock cable security devices"
+msgstr "dok kabel keamanan perangkat thunderbolt"
+
+msgid "android iphone kde connect mobile ring"
+msgstr "android iphone kde connect ponsel hp dering"
+
+# The login screen
+
+msgid "Somebody else"
+msgstr "Pengguna lain"
+
+msgid "Old password"
+msgstr "Kata sandi lama"
+
+msgid "New password again"
+msgstr "Ulangi kata sandi baru"
+
+msgid "Your password has expired. Choose a new one."
+msgstr "Kata sandi Anda sudah kedaluwarsa. Pilih yang baru."
+
+msgid "The new passwords are not the same. Try again."
+msgstr "Kata sandi baru tidak sama. Coba lagi."
+
+msgid "No password is needed. Press Enter to log in."
+msgstr "Tidak perlu kata sandi. Tekan Enter untuk masuk."
+
+msgid "The desktop is starting…"
+msgstr "Desktop sedang dimulai…"
+
+msgid "Your password has expired. Log in on a console with Ctrl+Alt+F3 to choose a new one, then come back."
+msgstr "Kata sandi Anda sudah kedaluwarsa. Masuk lewat konsol dengan Ctrl+Alt+F3 untuk memilih yang baru, lalu kembali ke sini."
+
+msgid "This account has expired. Ask whoever looks after this computer."
+msgstr "Akun ini sudah kedaluwarsa. Hubungi orang yang mengelola komputer ini."
+
+msgid "This account may not log in here now."
+msgstr "Akun ini sedang tidak boleh masuk di sini."
+
+msgid "The login service does not answer. Press Enter to try again, or log in on a console with Ctrl+Alt+F3."
+msgstr "Layanan login tidak merespons. Tekan Enter untuk mencoba lagi, atau masuk lewat konsol dengan Ctrl+Alt+F3."
+
+msgid "There is no desktop on this computer that could be started."
+msgstr "Tidak ada desktop di komputer ini yang bisa dimulai."
+
+msgid "The desktop could not be started. Choose another one, or try again."
+msgstr "Desktop gagal dimulai. Pilih yang lain atau coba lagi."
+
+msgid "This did not work. Press Enter to try again."
+msgstr "Gagal. Tekan Enter untuk mencoba lagi."
+
+msgid "Keyboard on the screen"
+msgstr "Keyboard di layar"
+
+msgid "Tablet mode"
+msgstr "Mode tablet"
+
+msgid "Fingers"
+msgstr "Sentuhan"
+
+msgid "In tablet mode"
+msgstr "Dalam mode tablet"
+
+msgid "Whenever you write"
+msgstr "Setiap kali Anda menulis"
+
+msgid "Only when you ask"
+msgstr "Hanya saat Anda minta"
+
+msgid "Super + Ctrl + O opens it anywhere"
+msgstr "Super + Ctrl + O membukanya di mana saja"
+
+msgid "Without a keyboard"
+msgstr "Tanpa keyboard"
+
+msgid "The bar is larger, and keys come on the screen"
+msgstr "Bilah tugas lebih besar, dan keyboard muncul di layar"
+
+msgid "virtual keyboard osk touch type fingers"
+msgstr "keyboard virtual osk sentuh ketik jari"
+
+msgid "touch fingers 2-in-1 convertible"
+msgstr "sentuh jari 2-in-1 konvertibel"
+
+msgid "Delete backwards"
+msgstr "Hapus mundur"
+
+msgid "New line"
+msgstr "Baris baru"
+
+msgid "Space"
+msgstr "Spasi"
+
+msgid "Letters"
+msgstr "Huruf"
+
+msgid "Numbers and signs"
+msgstr "Angka dan simbol"
+
+msgid "More signs and keys"
+msgstr "Simbol dan tombol lain"
+
+msgid "Next language"
+msgstr "Bahasa berikutnya"
+
+msgid "Close the keyboard"
+msgstr "Tutup keyboard"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Alt"
+msgstr "Alt"
+
+msgid "Open the folder"
+msgstr "Buka folder"
+
+msgid "Picture of the whole screen, at once"
+msgstr "Langsung tangkap seluruh layar"
+
+msgid "Picture of the window, at once"
+msgstr "Langsung tangkap jendela"
+
+msgid "Copy a color from the screen"
+msgstr "Salin warna dari layar"
+
+msgid "Change the part"
+msgstr "Ubah bagian"
+
+msgid "Line"
+msgstr "Garis"
+
+msgid "Arrow"
+msgstr "Panah"
+
+msgid "Box"
+msgstr "Kotak"
+
+msgid "Marker"
+msgstr "Stabilo"
+
+msgid "Text"
+msgstr "Teks"
+
+msgid "Make illegible"
+msgstr "Samarkan"
+
+msgid "Color of the desktop"
+msgstr "Warna desktop"
+
+msgid "Red"
+msgstr "Merah"
+
+msgid "Yellow"
+msgstr "Kuning"
+
+msgid "Black"
+msgstr "Hitam"
+
+msgid "White"
+msgstr "Putih"
+
+msgid "Middle"
+msgstr "Sedang"
+
+msgid "Thick"
+msgstr "Tebal"
+
+msgid "Thin"
+msgstr "Tipis"
+
+msgid "Part"
+msgstr "Bagian"
+
+msgid "Window"
+msgstr "Jendela"
+
+msgid "Whole screen"
+msgstr "Seluruh layar"
+
+msgid "{count} s"
+msgstr "{count} dtk"
+
+msgid "In {count} seconds"
+msgstr "Dalam {count} detik"
+
+msgid "Done"
+msgstr "Selesai"
+
+msgid "{program} wants a color from the screen"
+msgstr "{program} meminta warna dari layar"
+
+msgid "Click the color that you want"
+msgstr "Klik warna yang Anda inginkan"
+
+msgid "{program} wants a picture of the screen"
+msgstr "{program} meminta tangkapan layar"
+
+msgid "It sees everything that is on it now. It gets only this one picture."
+msgstr "Aplikasi ini akan melihat semua yang ada di layar saat ini. Hanya satu gambar ini yang diberikan."
+
+msgid "Screenshots"
+msgstr "Tangkapan layar"
+
+msgid "Screenshot"
+msgstr "Tangkapan layar"
+
+msgid "Write a text"
+msgstr "Tulis teks"
+
+msgid "Click a window"
+msgstr "Klik sebuah jendela"
+
+msgid "Drag over the part that you want"
+msgstr "Seret pada bagian yang Anda inginkan"
+
+msgid "The color can be pasted"
+msgstr "Warna bisa ditempel"
+
+msgid "not saved: {why}"
+msgstr "tidak tersimpan: {why}"
+
+msgid "The picture is saved, and can be pasted"
+msgstr "Gambar tersimpan dan bisa ditempel"
+
+msgid "The picture is saved"
+msgstr "Gambar tersimpan"
+
+msgid "The picture can be pasted"
+msgstr "Gambar bisa ditempel"
+
+msgid "Pictures of the screen"
+msgstr "Tangkapan layar"
+
+msgid "Folder for pictures of the screen"
+msgstr "Folder tangkapan layar"
+
+msgid "The pointer is in pictures of the screen"
+msgstr "Penunjuk ikut dalam tangkapan layar"
+
+msgid "Saved ones can be pasted, too"
+msgstr "Yang tersimpan juga bisa ditempel"
+
+msgid "In your pictures, or a whole path such as ~/Shots"
+msgstr "Di folder gambar Anda, atau jalur lengkap seperti ~/Shots"
+
+msgid "screenshot save print"
+msgstr "tangkapan layar screenshot simpan cetak"
+
+msgid "screenshot cursor"
+msgstr "tangkapan layar screenshot kursor"
+
+msgid "screenshot clipboard copy"
+msgstr "tangkapan layar screenshot papan klip salin"
+
+msgid "Alarm"
+msgstr "Alarm"
+
+msgid "Alarm at {time}"
+msgstr "Alarm pukul {time}"
+
+msgid "Alarms"
+msgstr "Alarm"
+
+msgid "Alarms ring again after"
+msgstr "Alarm berbunyi lagi setelah"
+
+msgid "All day"
+msgstr "Sepanjang hari"
+
+msgid "All days of this event"
+msgstr "Semua hari acara ini"
+
+msgid "An alarm rings at its time, and stays until you stop it."
+msgstr "Alarm berbunyi pada waktunya dan terus berbunyi sampai Anda hentikan."
+
+msgid "And {number} more"
+msgstr "Dan {number} lagi"
+
+msgid "Beeps"
+msgstr "Bunyi bip"
+
+msgid "Bells"
+msgstr "Lonceng"
+
+msgid "Counts how long you use the screen today. It never leaves this computer"
+msgstr "Menghitung berapa lama Anda memakai layar hari ini. Datanya tidak pernah keluar dari komputer ini"
+
+msgid "Event"
+msgstr "Acara"
+
+msgid "Every day"
+msgstr "Setiap hari"
+
+msgid "Every month"
+msgstr "Setiap bulan"
+
+msgid "Every week"
+msgstr "Setiap minggu"
+
+msgid "Every year"
+msgstr "Setiap tahun"
+
+msgid "Five minutes away are a break. 0 is never"
+msgstr "Pergi lima menit dihitung istirahat. 0 berarti tidak pernah"
+
+msgid "Forget this alarm"
+msgstr "Hapus alarm ini"
+
+msgid "From Monday to Friday"
+msgstr "Dari Senin sampai Jumat"
+
+msgid "Hours and minutes, such as 7:30"
+msgstr "Jam dan menit, misalnya 7:30"
+
+msgid "In its own way"
+msgstr "Khusus"
+
+msgid "It has no time"
+msgstr "Belum ada waktunya"
+
+msgid "It repeats. What is to be deleted?"
+msgstr "Acara ini berulang. Apa yang ingin dihapus?"
+
+msgid "Later"
+msgstr "Nanti"
+
+msgid "Morning"
+msgstr "Pagi"
+
+msgid "New alarm"
+msgstr "Alarm baru"
+
+msgid "New event"
+msgstr "Acara baru"
+
+msgid "Next day"
+msgstr "Hari berikutnya"
+
+msgid "Next event instead of the date"
+msgstr "Acara berikutnya menggantikan tanggal"
+
+msgid "Next event on the bar"
+msgstr "Acara berikutnya di bilah tugas"
+
+msgid "Nothing is counted. This window manager does not say whether somebody is there."
+msgstr "Tidak ada yang dihitung. Pengelola jendela ini tidak memberi tahu apakah ada orang di depan komputer."
+
+msgid "Nothing is planned"
+msgstr "Tidak ada rencana"
+
+msgid "On these days"
+msgstr "Pada hari"
+
+msgid "Once"
+msgstr "Sekali"
+
+msgid "One day before"
+msgstr "Sehari sebelumnya"
+
+msgid "Only this day"
+msgstr "Hanya tanggal ini"
+
+msgid "Previous"
+msgstr "Sebelumnya"
+
+msgid "Previous day"
+msgstr "Hari sebelumnya"
+
+msgid "Remind of a break after"
+msgstr "Ingatkan istirahat setelah"
+
+msgid "Reminder"
+msgstr "Pengingat"
+
+msgid "Repeats"
+msgstr "Berulang"
+
+msgid "Rings once, the next time that it is so late"
+msgstr "Berbunyi sekali, saat waktu itu tiba berikutnya"
+
+msgid "Screen time"
+msgstr "Waktu layar"
+
+msgid "Stop"
+msgstr "Hentikan"
+
+msgid "That day at {time}"
+msgstr "Hari itu pukul {time}"
+
+msgid "The calendar could not keep this."
+msgstr "Kalender tidak dapat menyimpannya."
+
+msgid "The day before at {time}"
+msgstr "Sehari sebelumnya pukul {time}"
+
+msgid "The event is deleted."
+msgstr "Acara dihapus."
+
+msgid "Those of today, from your calendar"
+msgstr "Acara hari ini dari kalender Anda"
+
+msgid "Time"
+msgstr "Waktu"
+
+msgid "Time for a break"
+msgstr "Waktunya istirahat"
+
+msgid "Today"
+msgstr "Hari ini"
+
+msgid "Tomorrow"
+msgstr "Besok"
+
+msgid "What for"
+msgstr "Untuk apa"
+
+msgid "What is planned?"
+msgstr "Apa rencananya?"
+
+msgid "When it begins"
+msgstr "Saat dimulai"
+
+msgid "When you choose “Later”"
+msgstr "Saat Anda memilih “Nanti”"
+
+msgid "While you were away"
+msgstr "Selama Anda pergi"
+
+msgid "Without a title"
+msgstr "Tanpa judul"
+
+msgid "Without one it rings once"
+msgstr "Tanpa pilihan hari, alarm berbunyi sekali"
+
+msgid "You have missed an alarm"
+msgstr "Anda melewatkan alarm"
+
+msgid "You have used the computer for {minutes} min. Look at something far away, and walk a little."
+msgstr "Anda sudah memakai komputer selama {minutes} mnt. Pandanglah sesuatu yang jauh dan berjalanlah sebentar."
+
+msgid "alarm clock wake up ring morning"
+msgstr "alarm jam bangun dering pagi"
+
+msgid "alarm snooze later minutes"
+msgstr "alarm tunda nanti menit"
+
+msgid "calendar appointment clock"
+msgstr "kalender janji temu jam"
+
+msgid "screen time rest eyes health minutes"
+msgstr "waktu layar istirahat mata kesehatan menit"
+
+msgid "usage how long today programs health"
+msgstr "pemakaian berapa lama hari ini aplikasi kesehatan"
+
+msgid "{days} days before"
+msgstr "{days} hari sebelumnya"
+
+msgid "{day}, {time}"
+msgstr "{day}, {time}"
+
+msgid "{from} – {until}"
+msgstr "{from} – {until}"
+
+msgid "{hours} h before"
+msgstr "{hours} jam sebelumnya"
+
+msgid "{minutes} min after"
+msgstr "{minutes} mnt setelahnya"
+
+msgid "{minutes} min before"
+msgstr "{minutes} mnt sebelumnya"
+
+msgid "{number} planned"
+msgstr "{number} acara"
+
+msgid "Delete"
+msgstr "Hapus"
+
+msgid "No reminder"
+msgstr "Tanpa pengingat"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "One moment …"
+msgstr "Tunggu sebentar…"
+
+msgid "For a film or a talk. It does not lock, darken or sleep by itself"
+msgstr "Untuk menonton film atau presentasi. Komputer tidak terkunci, meredup, atau tidur sendiri"
+
+msgid "caffeine presentation film idle sleep"
+msgstr "kafein caffeine presentasi film diam tidur"
+
+msgid "The computer stays awake"
+msgstr "Komputer tetap menyala"
+
+msgid "Write marked text in the other keyboard layout"
+msgstr "Tulis ulang teks terpilih dengan tata letak keyboard lain"
+
+msgid "The text stays as it is"
+msgstr "Teks tetap seperti semula"
+
+msgid "Mark the text first that was typed with the wrong layout."
+msgstr "Pilih dulu teks yang diketik dengan tata letak yang salah."
+
+msgid "There is only one keyboard layout. Add another one in the settings."
+msgstr "Hanya ada satu tata letak keyboard. Tambahkan yang lain di Pengaturan."
+
+msgid "The marked text cannot be typed with one of your keyboard layouts."
+msgstr "Teks terpilih tidak bisa diketik dengan tata letak keyboard Anda."
+
+msgid "Sounds of the desktop"
+msgstr "Suara desktop"
+
+msgid "For messages, the charger and another volume"
+msgstr "Untuk pesan, pengisi daya, dan perubahan volume"
+
+msgid "message notification charger beep"
+msgstr "pesan notifikasi pengisi daya bip"
+
+msgid "The battery is at {level} %"
+msgstr "Baterai tersisa {level}%"
+
+msgid "Plug the computer in, or save what is open."
+msgstr "Sambungkan pengisi daya, atau simpan yang sedang terbuka."
+
+msgid "Details"
+msgstr "Detail"
+
+msgid "Several programs have ended by themselves"
+msgstr "Beberapa aplikasi berhenti sendiri"
+
+msgid "{name} ends again and again"
+msgstr "{name} terus-menerus berhenti"
+
+msgid "It has ended by itself {count} times."
+msgstr "Aplikasi ini sudah {count} kali berhenti sendiri."
+
+msgid "{name} did not start"
+msgstr "{name} gagal dimulai"
+
+msgid "Something that it needs is missing or broken."
+msgstr "Ada yang diperlukan tetapi tidak ada atau rusak."
+
+msgid "{name} has ended by itself"
+msgstr "{name} berhenti sendiri"
+
+msgid "What was not saved in it may be lost."
+msgstr "Yang belum disimpan mungkin hilang."
+
+msgid "Open again"
+msgstr "Buka lagi"
+
+msgid "Problems"
+msgstr "Masalah"
+
+msgid "Tell when a program ends by itself"
+msgstr "Beri tahu jika aplikasi berhenti sendiri"
+
+msgid "crash crashes error broken closed report"
+msgstr "crash kerusakan kesalahan error rusak tertutup laporan"
+
+msgid "Programs that have ended by themselves"
+msgstr "Aplikasi yang berhenti sendiri"
+
+msgid "Crashes"
+msgstr "Aplikasi berhenti"
+
+msgid "What is known of it stays on this computer, and is never sent"
+msgstr "Yang diketahui tentang ini tetap di komputer ini dan tidak pernah dikirim"
+
+msgid "No program has ended by itself."
+msgstr "Tidak ada aplikasi yang berhenti sendiri."
+
+msgid "Nothing is kept as long as this is off."
+msgstr "Tidak ada yang disimpan selama ini nonaktif."
+
+msgid "Forget all of them"
+msgstr "Hapus semuanya"
+
+msgid "{count} times"
+msgstr "{count} kali"
+
+msgid "Forget it"
+msgstr "Hapus"
+
+msgid "Program file"
+msgstr "File program"
+
+msgid "Ended with"
+msgstr "Berakhir dengan"
+
+msgid "It ran for"
+msgstr "Berjalan selama"
+
+msgid "Its memory is kept in"
+msgstr "Isi memorinya disimpan di"
+
+msgid "For a report to those who make it"
+msgstr "Untuk laporan kepada pembuatnya"
+
+msgid "Without names of files and without what you have typed"
+msgstr "Tanpa nama file dan tanpa yang Anda ketik"
+
+msgid "Copied"
+msgstr "Tersalin"
+
+msgid "It used memory that is not its own"
+msgstr "Aplikasi memakai memori yang bukan miliknya"
+
+msgid "It found a mistake in itself and stopped"
+msgstr "Aplikasi menemukan kesalahan pada dirinya lalu berhenti"
+
+msgid "It asked for something that the processor cannot do"
+msgstr "Aplikasi meminta sesuatu yang tidak bisa dilakukan prosesor"
+
+msgid "It did something that it may not do"
+msgstr "Aplikasi melakukan sesuatu yang tidak diizinkan"
+
+msgid "Something that it needs is missing or broken"
+msgstr "Ada yang diperlukan tetapi tidak ada atau rusak"
+
+msgid "It has ended with a mistake"
+msgstr "Aplikasi berakhir dengan kesalahan"
+
+msgid "A part of the desktop"
+msgstr "Bagian dari desktop"
+
+msgid "Window after {time}, {processor} of the processor"
+msgstr "Jendela muncul setelah {time}, {processor} prosesor"
+
+msgid "{processor} of the processor, no window"
+msgstr "{processor} prosesor, tanpa jendela"
+
+msgid "Disk in all"
+msgstr "Total disk"
+
+msgid "Most memory"
+msgstr "Memori tertinggi"
+
+msgid "Processor time"
+msgstr "Waktu prosesor"
+
+msgid "Began with the login, and its window was there after {time}"
+msgstr "Dimulai saat masuk, jendelanya muncul setelah {time}"
+
+msgid "Began with the login"
+msgstr "Dimulai saat masuk"
+
+msgid "This computer tells only administrators how much it needs, and nothing of temperatures and fans."
+msgstr "Komputer ini hanya memberi tahu administrator berapa daya yang dipakai, dan tidak memberi data suhu dan kipas."
+
+msgid "This computer tells nothing of temperatures, fans and watts. A virtual machine mostly does not."
+msgstr "Komputer ini tidak memberi data suhu, kipas, dan daya. Mesin virtual biasanya memang begitu."
+
+msgid "How much the processor needs is told only to administrators."
+msgstr "Daya yang dipakai prosesor hanya diberitahukan kepada administrator."
+
+msgid "This computer does not tell how much it needs."
+msgstr "Komputer ini tidak memberi tahu berapa daya yang dipakai."
+
+msgid "This computer does not tell how warm it is."
+msgstr "Komputer ini tidak memberi tahu suhunya."
+
+msgid "This computer tells of no fan."
+msgstr "Komputer ini tidak melaporkan adanya kipas."
+
+msgid "Temperatures"
+msgstr "Suhu"
+
+msgid "Fans"
+msgstr "Kipas"
+
+msgid "Watts"
+msgstr "Daya listrik"
+
+msgid "Mainboard"
+msgstr "Papan induk"
+
+msgid "Something else"
+msgstr "Lainnya"
+
+msgid "too much from {degrees} on"
+msgstr "terlalu panas mulai {degrees}"
+
+msgid "stands still"
+msgstr "tidak berputar"
+
+msgid "{count} a minute"
+msgstr "{count} per menit"
+
+msgid "The whole computer"
+msgstr "Seluruh komputer"
+
+msgid "out of the battery"
+msgstr "diambil dari baterai"
+
+msgid "is charged with it"
+msgstr "untuk mengisi baterai"
+
+msgid "Sensors"
+msgstr "Sensor"
+
+msgid "Since login"
+msgstr "Sejak masuk"
+
+msgid "Added up since {time}. It is forgotten when you log out"
+msgstr "Dijumlahkan sejak {time}. Hilang saat Anda keluar"
+
+msgid "Nothing is added up, because the daemon of the desktop is not there."
+msgstr "Tidak ada yang dijumlahkan karena daemon desktop tidak berjalan."
+
+msgid "Sets of work"
+msgstr "Kumpulan kerja"
+
+msgid "Switch to it"
+msgstr "Beralih ke kumpulan ini"
+
+msgid "Only open its programs"
+msgstr "Buka aplikasinya saja"
+
+msgid "Switch, or keep what is open now"
+msgstr "Beralih, atau simpan yang sedang terbuka"
+
+msgid "switch activity save session workspace"
+msgstr "beralih aktivitas simpan sesi ruang kerja"
+
+msgid "Arrange everything as you need it for your work, and keep it. Later one step brings it back."
+msgstr "Tata semuanya sesuai kebutuhan kerja Anda, lalu simpan. Nanti cukup satu langkah untuk memunculkannya lagi."
+
+msgid "Windows that do not belong to it are closed. You are asked before anything is lost."
+msgstr "Jendela yang bukan bagiannya akan ditutup. Anda ditanya dulu sebelum ada yang hilang."
+
+msgid "Only opens {programs}"
+msgstr "Hanya membuka {programs}"
+
+msgid "Keep what is open now"
+msgstr "Simpan yang sedang terbuka"
+
+msgid "Programs, workspaces, wallpaper and do not disturb"
+msgstr "Aplikasi, ruang kerja, wallpaper, dan jangan ganggu"
+
+msgid "The programs are kept with their workspaces, the wallpaper, and whether nothing pops up. It takes the place of a set with the same name."
+msgstr "Yang disimpan: aplikasi beserta ruang kerjanya, wallpaper, dan status jangan ganggu. Kumpulan dengan nama yang sama akan diganti."
+
+msgid "Name, such as Work or Photos"
+msgstr "Nama, misalnya Kerja atau Foto"
+
+msgid "Keep"
+msgstr "Simpan"
+
+msgid "Leave them open"
+msgstr "Biarkan terbuka"
+
+msgid "Programs with their workspaces, the wallpaper and do not disturb, in one step."
+msgstr "Aplikasi beserta ruang kerjanya, wallpaper, dan jangan ganggu, dalam satu langkah."
+
+msgid "Choose or keep…"
+msgstr "Pilih atau simpan…"
+
+msgid "Keys for a set"
+msgstr "Pintasan untuk kumpulan"
+
+msgid "1 item"
+msgstr "1 item"
+
+msgid "A folder cannot go into itself."
+msgstr "Folder tidak bisa dimasukkan ke dalam dirinya sendiri."
+
+msgid "Always for this kind: {name}"
+msgstr "Selalu untuk jenis ini: {name}"
+
+msgid "Another command"
+msgstr "Perintah lain"
+
+msgid "As a list"
+msgstr "Sebagai daftar"
+
+msgid "As pictures"
+msgstr "Sebagai gambar"
+
+msgid "Begins …"
+msgstr "Memulai…"
+
+msgid "Belongs to"
+msgstr "Milik"
+
+msgid "Both folders can come together. What has the same name in them is asked for again."
+msgstr "Kedua folder bisa digabungkan. Untuk isi yang namanya sama, Anda akan ditanya lagi."
+
+msgid "Bring together"
+msgstr "Gabungkan"
+
+msgid "Change it"
+msgstr "Ubah"
+
+msgid "Change the commands"
+msgstr "Ubah perintah"
+
+msgid "Change what is in it"
+msgstr "Ubah isinya"
+
+msgid "Checks the copy of “{name}”"
+msgstr "Memeriksa salinan “{name}”"
+
+msgid "Choose everything"
+msgstr "Pilih semua"
+
+msgid "Close the tab"
+msgstr "Tutup tab"
+
+msgid "Connect to another computer"
+msgstr "Hubungkan ke komputer lain"
+
+msgid "Connect …"
+msgstr "Hubungkan…"
+
+msgid "Connects …"
+msgstr "Menghubungkan…"
+
+msgid "Copy to the other side"
+msgstr "Salin ke sisi lain"
+
+msgid "Cut"
+msgstr "Potong"
+
+msgid "Delete for good"
+msgstr "Hapus permanen"
+
+msgid "Drive with {size}"
+msgstr "Drive {size}"
+
+msgid "Drives"
+msgstr "Drive"
+
+msgid "Empty the trash"
+msgstr "Kosongkan sampah"
+
+msgid "Everything in the trash is deleted for good."
+msgstr "Semua isi sampah akan dihapus permanen."
+
+msgid "Files"
+msgstr "File"
+
+msgid "Find in the name"
+msgstr "Cari dalam nama"
+
+msgid "Find in this folder"
+msgstr "Cari di folder ini"
+
+msgid "Folder above"
+msgstr "Folder di atasnya"
+
+msgid "For all others as well"
+msgstr "Untuk semua yang lain juga"
+
+msgid "Forward"
+msgstr "Maju"
+
+msgid "Go into it"
+msgstr "Masuk ke folder"
+
+msgid "Group"
+msgstr "Grup"
+
+msgid "Hidden files"
+msgstr "File tersembunyi"
+
+msgid "Home"
+msgstr "Folder utama"
+
+msgid "In it"
+msgstr "Isi"
+
+msgid "It can only be put back on its own disk."
+msgstr "Hanya bisa dikembalikan ke disk asalnya."
+
+msgid "It did not work."
+msgstr "Gagal."
+
+msgid "It is not there any more."
+msgstr "Sudah tidak ada di sana."
+
+msgid "Keep both"
+msgstr "Simpan keduanya"
+
+msgid "Leads to"
+msgstr "Mengarah ke"
+
+msgid "Leave all out"
+msgstr "Lewati semua"
+
+msgid "Leave it"
+msgstr "Biarkan"
+
+msgid "Leave out"
+msgstr "Lewati"
+
+msgid "Looks for it …"
+msgstr "Mencari…"
+
+msgid "More"
+msgstr "Lainnya"
+
+msgid "Move to the other side"
+msgstr "Pindahkan ke sisi lain"
+
+msgid "New"
+msgstr "Baru"
+
+msgid "New name"
+msgstr "Nama baru"
+
+msgid "New tab"
+msgstr "Tab baru"
+
+msgid "New text file"
+msgstr "File teks baru"
+
+msgid "No original is lost. It can go on where it ended, or stay as it is."
+msgstr "Tidak ada file asli yang hilang. Anda bisa melanjutkan dari titik berhenti atau membiarkannya."
+
+msgid "No program could be started for this."
+msgstr "Tidak ada aplikasi yang bisa dijalankan untuk ini."
+
+msgid "Nobody can bring it back."
+msgstr "Tidak bisa dikembalikan lagi."
+
+msgid "Nothing was found"
+msgstr "Tidak ada yang ditemukan"
+
+msgid "Number of the first"
+msgstr "Nomor awal"
+
+msgid "Open a terminal here"
+msgstr "Buka terminal di sini"
+
+msgid "Open beside this"
+msgstr "Buka di sampingnya"
+
+msgid "Open in a new tab"
+msgstr "Buka di tab baru"
+
+msgid "Open with"
+msgstr "Buka dengan"
+
+msgid "Open with …"
+msgstr "Buka dengan…"
+
+msgid "Other computers"
+msgstr "Komputer lain"
+
+msgid "Other drives are not seen: UDisks2 is missing or does not run."
+msgstr "Drive lain tidak terlihat: UDisks2 tidak ada atau tidak berjalan."
+
+msgid "Own commands"
+msgstr "Perintah sendiri"
+
+msgid "Owner"
+msgstr "Pemilik"
+
+msgid "Pack"
+msgstr "Kompres"
+
+msgid "Paste"
+msgstr "Tempel"
+
+msgid "Paused"
+msgstr "Dijeda"
+
+msgid "Properties"
+msgstr "Properti"
+
+msgid "Put back"
+msgstr "Kembalikan"
+
+msgid "Put in its place"
+msgstr "Ganti dengan"
+
+msgid "Read it"
+msgstr "Baca"
+
+msgid "Rename all …"
+msgstr "Ganti semua nama…"
+
+msgid "Rename {count} files"
+msgstr "Ganti nama {count} file"
+
+msgid "Replace"
+msgstr "Ganti"
+
+msgid "Run it as a program"
+msgstr "Jalankan sebagai program"
+
+msgid "See what is in it"
+msgstr "Lihat isinya"
+
+msgid "Something else has this name already."
+msgstr "Nama ini sudah dipakai."
+
+msgid "Something was interrupted"
+msgstr "Ada yang terputus"
+
+msgid "Take away safely"
+msgstr "Lepas dengan aman"
+
+msgid "The commands could not be kept."
+msgstr "Perintah tidak dapat disimpan."
+
+msgid "The drive can be taken away now"
+msgstr "Drive sudah bisa dilepas"
+
+msgid "The other way round"
+msgstr "Urutan terbalik"
+
+msgid "The program for this is not installed."
+msgstr "Program untuk ini belum terpasang."
+
+msgid "The same with {count} more."
+msgstr "Begitu juga dengan {count} lainnya."
+
+msgid "The trash is empty"
+msgstr "Sampah kosong"
+
+msgid "This computer"
+msgstr "Komputer ini"
+
+msgid "There already"
+msgstr "Yang sudah ada"
+
+msgid "There are only hidden files here"
+msgstr "Hanya ada file tersembunyi di sini"
+
+msgid "There is no more room on the disk."
+msgstr "Ruang di disk sudah habis."
+
+msgid "There is nothing to show of this file"
+msgstr "Tidak ada yang bisa ditampilkan dari file ini"
+
+msgid "There seems to be too little room on the disk for all of it. Nothing has begun."
+msgstr "Ruang di disk tampaknya tidak cukup untuk semuanya. Belum ada yang dimulai."
+
+msgid "This disk can only be read."
+msgstr "Disk ini hanya bisa dibaca."
+
+msgid "This disk cannot have such a large file."
+msgstr "Disk ini tidak bisa menyimpan file sebesar itu."
+
+msgid "This disk cannot have such a name."
+msgstr "Disk ini tidak mendukung nama seperti itu."
+
+msgid "This does not work"
+msgstr "Ini tidak bisa dilakukan"
+
+msgid "This folder cannot be read."
+msgstr "Folder ini tidak bisa dibaca."
+
+msgid "This folder is empty"
+msgstr "Folder ini kosong"
+
+msgid "Trash"
+msgstr "Sampah"
+
+msgid "Try it all the same"
+msgstr "Tetap coba"
+
+msgid "Two sides"
+msgstr "Dua sisi"
+
+msgid "Two would have the same name"
+msgstr "Akan ada dua dengan nama yang sama"
+
+msgid "Type a folder"
+msgstr "Ketik folder"
+
+msgid "Type an address such as smb://computer/folder, sftp://computer or davs://computer/folder."
+msgstr "Ketik alamat, misalnya smb://computer/folder, sftp://computer, atau davs://computer/folder."
+
+msgid "Unpack here"
+msgstr "Ekstrak di sini"
+
+msgid "What is replaced goes into the trash."
+msgstr "Yang diganti akan masuk ke sampah."
+
+msgid "Where it is"
+msgstr "Lokasi"
+
+msgid "You may not do this here."
+msgstr "Anda tidak diizinkan melakukan ini di sini."
+
+msgid "ZIP, for every computer"
+msgstr "ZIP, untuk semua komputer"
+
+msgid "tar.xz, small but slow"
+msgstr "tar.xz, kecil tetapi lambat"
+
+msgid "tar.zst, small and fast"
+msgstr "tar.zst, kecil dan cepat"
+
+msgid "today, {time}"
+msgstr "hari ini, {time}"
+
+msgid "{count} chosen"
+msgstr "{count} dipilih"
+
+msgid "{count} chosen, {size}"
+msgstr "{count} dipilih, {size}"
+
+msgid "{count} files and folders"
+msgstr "{count} file dan folder"
+
+msgid "{count} files and folders are deleted for good."
+msgstr "{count} file dan folder akan dihapus permanen."
+
+msgid "{count} found so far …"
+msgstr "{count} ditemukan sejauh ini…"
+
+msgid "{count} h left"
+msgstr "Sisa {count} jam"
+
+msgid "{count} items"
+msgstr "{count} item"
+
+msgid "{count} min left"
+msgstr "Sisa {count} mnt"
+
+msgid "{count} s left"
+msgstr "Sisa {count} dtk"
+
+msgid "{done} of {all}"
+msgstr "{done} dari {all}"
+
+msgid "Files: {files}, folders: {folders}"
+msgstr "File: {files}, folder: {folders}"
+
+msgid "{name} stands for the old name, and {number} counts."
+msgstr "{name} adalah nama lama, dan {number} adalah nomor urut."
+
+msgid "{size} ({count} bytes)"
+msgstr "{size} ({count} byte)"
+
+msgid "{size} free"
+msgstr "{size} kosong"
+
+msgid "“{name}”"
+msgstr "“{name}”"
+
+msgid "“{name}” and {count} more were on their way to “{folder}”."
+msgstr "“{name}” dan {count} lainnya sedang dalam proses ke “{folder}”."
+
+msgid "“{name}” can be taken away now"
+msgstr "“{name}” sudah bisa dilepas"
+
+msgid "“{name}” is deleted for good."
+msgstr "“{name}” akan dihapus permanen."
+
+msgid "“{name}” is there already"
+msgstr "“{name}” sudah ada di sana"
+
+msgid "“{name}” was on its way to “{folder}”."
+msgstr "“{name}” sedang dalam proses ke “{folder}”."
+
+msgid "“{name}”, {size}"
+msgstr "“{name}”, {size}"
+
+msgid "“{name}”: {why}"
+msgstr "“{name}”: {why}"
+
+msgid "“{name}”: {why} The original is where it was."
+msgstr "“{name}”: {why} File aslinya masih di tempat semula."
+
+msgid "“{text}”"
+msgstr "“{text}”"
+
+msgid "Documents"
+msgstr "Dokumen"
+
+msgid "Downloads"
+msgstr "Unduhan"
+
+msgid "How folders look"
+msgstr "Tampilan folder"
+
+msgid "files folders hidden list sort order preview"
+msgstr "file folder tersembunyi daftar urutan pratinjau"
+
+msgid "Folder"
+msgstr "Folder"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "In use now"
+msgstr "Sedang dipakai"
+
+msgid "What programs may do"
+msgstr "Izin aplikasi"
+
+msgid "Nobody uses it"
+msgstr "Tidak ada yang memakai"
+
+msgid "A program without a name"
+msgstr "Aplikasi tanpa nama"
+
+msgid "Where you are"
+msgstr "Lokasi Anda"
+
+msgid "Go on without a window"
+msgstr "Tetap berjalan tanpa jendela"
+
+msgid "Let it ask again"
+msgstr "Tanyakan lagi nanti"
+
+msgid "No program has asked yet. Those of Flatpak ask before they use the camera or see the screen."
+msgstr "Belum ada aplikasi yang meminta izin. Aplikasi Flatpak meminta izin sebelum memakai kamera atau melihat layar."
+
+msgid "This is for programs that run in a box, such as those of Flatpak. Others can use all of it unasked."
+msgstr "Ini untuk aplikasi yang berjalan terisolasi, seperti aplikasi Flatpak. Aplikasi lain bisa memakai semuanya tanpa bertanya."
+
+msgid "camera microphone webcam spy"
+msgstr "kamera mikrofon webcam mata-mata"
+
+msgid "permission rights camera microphone location flatpak"
+msgstr "izin hak kamera mikrofon lokasi flatpak"
+
+msgid "flatpak running without window"
+msgstr "flatpak berjalan latar belakang tanpa jendela"
+
+msgid "Wi-Fi, mobile networks and Bluetooth off at once"
+msgstr "Wi-Fi, jaringan seluler, dan Bluetooth mati sekaligus"
+
+msgid "flight radio off wireless bluetooth"
+msgstr "pesawat radio mati nirkabel bluetooth"
+
+msgid "Turned in the hand"
+msgstr "Sudut genggaman"
+
+msgid "For a mouse or a trackball that does not lie straight"
+msgstr "Untuk mouse atau trackball yang tidak diletakkan lurus"
+
+msgid "angle degrees trackball"
+msgstr "sudut derajat trackball"
+
+msgid "Exactly as it is set there, with small and large letters"
+msgstr "Persis seperti yang diatur di sana, termasuk huruf besar dan kecilnya"
+
+msgid "Leave it empty if the network has none"
+msgstr "Kosongkan jika jaringan tidak punya kata sandi"
+
+msgid "wifi wireless ssid name join"
+msgstr "wifi nirkabel ssid nama bergabung"
+
+msgid "Screen and sleep"
+msgstr "Layar dan tidur"
+
+msgid "Buttons and lid"
+msgstr "Tombol dan penutup laptop"
+
+msgid "Speakers"
+msgstr "Speaker"
+
+msgid "Colors"
+msgstr "Warna"
+
+msgid "Wallpaper, icons and font"
+msgstr "Wallpaper, ikon, dan font"
+
+msgid "Place and time on the screen"
+msgstr "Posisi dan lama di layar"
+
+msgid "Clock on the bar"
+msgstr "Jam di bilah tugas"
+
+msgid "Special keys"
+msgstr "Tombol khusus"
+
+msgid "While a key is held"
+msgstr "Selama tombol ditahan"
+
+msgid "Clock and battery"
+msgstr "Jam dan baterai"
+
+msgid "Is yours not here?"
+msgstr "Tidak menemukan milik Anda?"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "Color profile"
+msgstr "Profil warna"
+
+msgid "More colors and brighter light in films and games that have it"
+msgstr "Warna lebih kaya dan lebih cerah di film dan game yang mendukung"
+
+msgid "For a screen that was measured. ICC files in {folder} are here"
+msgstr "Untuk layar yang sudah dikalibrasi. File ICC di {folder} muncul di sini"
+
+msgid "high dynamic range bright colors"
+msgstr "hdr rentang dinamis tinggi cerah warna"
+
+msgid "icc calibration colors measured"
+msgstr "icc kalibrasi warna ukur"
+
+msgid "No profile"
+msgstr "Tanpa profil"
+
+msgid "Search"
+msgstr "Cari"
+
+msgid "Nothing here"
+msgstr "Tidak ada apa pun di sini"
+
+msgid "Clear text"
+msgstr "Hapus teks"
+
+msgid "Decrease"
+msgstr "Kurangi"
+
+msgid "Increase"
+msgstr "Tambah"
+
+msgid "Progress"
+msgstr "Kemajuan"
+
+msgid "Select all"
+msgstr "Pilih semua"
+
+msgid "Calendars on the internet"
+msgstr "Kalender di internet"
+
+msgid "caldav nextcloud icloud fastmail account sync events"
+msgstr "caldav nextcloud icloud fastmail akun sinkronisasi acara kalender"
+
+msgid "New events come into"
+msgstr "Acara baru masuk ke"
+
+msgid "Those of Nextcloud, iCloud, Fastmail and others with CalDAV can be here as well. You can read and change them without the internet too."
+msgstr "Kalender Nextcloud, iCloud, Fastmail, dan layanan lain dengan CalDAV juga bisa tampil di sini. Anda tetap bisa membaca dan mengubahnya tanpa internet."
+
+msgid "Add an account"
+msgstr "Tambah akun"
+
+msgid "Remove the account from this computer"
+msgstr "Hapus akun dari komputer ini"
+
+msgid "Open the keyring"
+msgstr "Buka ring kunci"
+
+msgid "Look now"
+msgstr "Periksa sekarang"
+
+msgid "Can only be read"
+msgstr "Hanya bisa dibaca"
+
+msgid "The server is being asked"
+msgstr "Menghubungi server"
+
+msgid "The user name or the password is not right"
+msgstr "Nama pengguna atau kata sandi salah"
+
+msgid "The keyring with the password is locked"
+msgstr "Ring kunci yang berisi kata sandi terkunci"
+
+msgid "No answer. Changes wait here"
+msgstr "Tidak ada jawaban. Perubahan menunggu di sini"
+
+msgid "There is no calendar at this address"
+msgstr "Tidak ada kalender di alamat ini"
+
+msgid "You have changed one that can only be read"
+msgstr "Anda mengubah acara yang hanya bisa dibaca"
+
+msgid "This did not work: {why}"
+msgstr "Gagal: {why}"
+
+msgid "No keyring: the password is asked for again after the next login"
+msgstr "Tidak ada ring kunci: kata sandi akan diminta lagi setelah login berikutnya"
+
+msgid "The same on both sides: {day}, {time}"
+msgstr "Sama di kedua sisi: {day}, {time}"
+
+msgid "Its events stay on the server"
+msgstr "Acaranya tetap ada di server"
+
+msgid "Remove the account?"
+msgstr "Hapus akun?"
+
+msgid "Log in"
+msgstr "Masuk"
+
+msgid "Only this computer"
+msgstr "Hanya di komputer ini"
+
+msgid "Such as cloud.example.org"
+msgstr "Misalnya cloud.example.org"
+
+msgid "Make one for apps in your account there"
+msgstr "Buat kata sandi aplikasi di akun Anda di sana"
+
+msgid "Email or user name"
+msgstr "Email atau nama pengguna"
+
+msgid "The server is found by itself"
+msgstr "Server ditemukan secara otomatis"
+
+msgid "{name} lets no calendar program in with a password"
+msgstr "{name} tidak mengizinkan aplikasi kalender masuk dengan kata sandi"
+
+msgid "Enter the address of the server"
+msgstr "Masukkan alamat server"
+
+msgid "Muharram"
+msgstr "Muharam"
+
+msgid "Safar"
+msgstr "Safar"
+
+msgid "Rabi I"
+msgstr "Rabiulawal"
+
+msgid "Rabi II"
+msgstr "Rabiulakhir"
+
+msgid "Jumada I"
+msgstr "Jumadilawal"
+
+msgid "Jumada II"
+msgstr "Jumadilakhir"
+
+msgid "Rajab"
+msgstr "Rajab"
+
+msgid "Shaban"
+msgstr "Syakban"
+
+msgid "Ramadan"
+msgstr "Ramadan"
+
+msgid "Shawwal"
+msgstr "Syawal"
+
+msgid "Dhu al-Qadah"
+msgstr "Zulkaidah"
+
+msgid "Dhu al-Hijjah"
+msgstr "Zulhijah"
+
+msgid "{day} {month} {year} AH"
+msgstr "{day} {month} {year} H"
+
+msgid "Chinese New Year"
+msgstr "Tahun Baru Imlek"
+
+msgid "Day {day} of Chinese month {month}"
+msgstr "Hari ke-{day} bulan ke-{month} Imlek"
+
+msgid "Day {day} of the second Chinese month {month}"
+msgstr "Hari ke-{day} bulan kabisat ke-{month} Imlek"
+
+msgid "wax {day}"
+msgstr "terang {day}"
+
+msgid "wane {day}"
+msgstr "gelap {day}"
+
+msgid "Waxing {day}, month {month}"
+msgstr "Bulan terang {day}, bulan ke-{month}"
+
+msgid "Waning {day}, month {month}"
+msgstr "Bulan gelap {day}, bulan ke-{month}"
+
+msgid "Makha Bucha"
+msgstr "Makha Bucha"
+
+msgid "Visakha Bucha"
+msgstr "Visakha Bucha"
+
+msgid "Asalha Bucha"
+msgstr "Asalha Bucha"
+
+msgid "Buddhist holy day"
+msgstr "Hari suci Buddha"
+
+msgid "Second calendar"
+msgstr "Kalender kedua"
+
+msgid "Calendar of the control panel"
+msgstr "Kalender di pusat kontrol"
+
+msgid "Chinese lunar"
+msgstr "Imlek"
+
+msgid "Thai lunar, with the holy days"
+msgstr "Lunar Thailand, dengan hari suci"
+
+msgid "Islamic (Umm al-Qura)"
+msgstr "Hijriah (Umm al-Qura)"
+
+msgid "Small, below each day"
+msgstr "Kecil, di bawah setiap tanggal"
+
+msgid "Its days are known until November 2028"
+msgstr "Tanggalnya tersedia sampai November 2028"
+
+msgid "Where the moon has to be seen first, a month can begin later"
+msgstr "Di tempat yang harus melihat hilal dahulu, awal bulan bisa lebih lambat"
+
+msgid "lunar moon chinese thai buddhist holy days islamic hijri"
+msgstr "lunar bulan imlek tionghoa thailand buddha hari suci islam hijriah"
+
+msgid "Add a printer that Windows shares"
+msgstr "Tambah printer yang dibagikan Windows"
+
+msgid "print paper windows samba smb network shared"
+msgstr "cetak kertas windows samba smb jaringan berbagi"
+
+msgid "This needs Samba. Install the package “smbclient” or “samba-client”, and come back."
+msgstr "Samba diperlukan. Pasang paket “smbclient” atau “samba-client”, lalu kembali ke sini."
+
+msgid "Computer"
+msgstr "Komputer"
+
+msgid "The name under which Windows shares it"
+msgstr "Nama berbagi printer di Windows"
+
+msgid "Windows asks who prints"
+msgstr "Windows menanyakan siapa yang mencetak"
+
+msgid "The name and the password are asked for when you print"
+msgstr "Nama dan kata sandi diminta saat Anda mencetak"
+
+msgid "What it understands"
+msgstr "Bahasa printer"
+
+msgid "Most office printers know PCL"
+msgstr "Kebanyakan printer kantor mendukung PCL"
+
+msgid "Say when it will not last for an event"
+msgstr "Beri tahu jika tidak cukup untuk sebuah acara"
+
+msgid "The next one of today in your calendar"
+msgstr "Acara hari ini berikutnya di kalender Anda"
+
+msgid "Say when the battery will not last for an event"
+msgstr "Beri tahu jika baterai tidak cukup untuk sebuah acara"
+
+msgid "charge calendar meeting warning empty plug"
+msgstr "isi daya kalender rapat peringatan habis colokan"
+
+msgid "The battery will not last for “{event}” at {time}"
+msgstr "Baterai tidak akan cukup untuk “{event}” pukul {time}"
+
+msgid "The battery will be empty before “{event}” ends at {time}"
+msgstr "Baterai akan habis sebelum “{event}” berakhir pukul {time}"
+
+msgid "Plug it in now."
+msgstr "Sambungkan pengisi daya sekarang."
+
+msgid "New event: {title}"
+msgstr "Acara baru: {title}"
+
+msgid "Turn on: {name}"
+msgstr "Aktifkan: {name}"
+
+msgid "Turn off: {name}"
+msgstr "Nonaktifkan: {name}"
+
+msgid "It is so already"
+msgstr "Sudah seperti itu"
+
+msgid "This computer has no radio"
+msgstr "Komputer ini tidak punya perangkat nirkabel"
+
+msgid "Processors…"
+msgstr "Prosesor…"
+
+msgid "{name} runs on {count} of {all} processors until it ends"
+msgstr "{name} berjalan di {count} dari {all} prosesor sampai berakhir"
+
+msgid "{name} belongs to somebody else, who alone can choose its processors"
+msgstr "{name} milik orang lain, dan hanya orang itu yang bisa memilih prosesornya"
+
+msgid "The processors stay as they are: {why}"
+msgstr "Pilihan prosesor tetap seperti semula: {why}"
+
+msgid "Processor {number}"
+msgstr "Prosesor {number}"
+
+msgid "Until the program ends"
+msgstr "Sampai aplikasi berakhir"
+
+msgid "All processors"
+msgstr "Semua prosesor"
+
+msgid "In a window that is wide enough and has only one side."
+msgstr "Di jendela yang cukup lebar dan hanya punya satu sisi."
+
+msgid "Preview beside the files"
+msgstr "Pratinjau di samping file"
+
+msgid "Choose a file to see here what is in it"
+msgstr "Pilih file untuk melihat isinya di sini"
+
+msgid "The window has no room for the preview now"
+msgstr "Jendela sedang tidak punya ruang untuk pratinjau"
+
+msgid "The preview comes back when there is only one side"
+msgstr "Pratinjau muncul lagi saat hanya ada satu sisi"
+
+msgid "It is on another computer. The space key shows it."
+msgstr "File ini ada di komputer lain. Tekan spasi untuk menampilkannya."
+
+msgid "Stop the video"
+msgstr "Hentikan video"
+
+msgid "Show something else"
+msgstr "Bagikan yang lain"
+
+msgid "End it"
+msgstr "Akhiri"
+
+msgid "{program} can use this computer"
+msgstr "{program} bisa memakai komputer ini"
+
+msgid "{program} shows {what}"
+msgstr "{program} menampilkan {what}"
+
+msgid "Record a video"
+msgstr "Rekam video"
+
+msgid "Choose what is in it. A red sign on the bar ends it."
+msgstr "Pilih apa yang direkam. Ikon merah di bilah tugas mengakhirinya."
+
+msgid "What {program} sees from now on"
+msgstr "Yang dilihat {program} mulai sekarang"
+
+msgid "Until then it sees what it has seen so far."
+msgstr "Sampai saat itu, aplikasi melihat yang sudah ditampilkan selama ini."
+
+msgid "{program} wants to use this computer"
+msgstr "{program} ingin memakai komputer ini"
+
+msgid "It can move the pointer and write, as somebody who sits here. A sign on the bar ends it."
+msgstr "Aplikasi bisa menggerakkan penunjuk dan mengetik, seperti orang yang duduk di sini. Ikon di bilah tugas mengakhirinya."
+
+msgid "{program} wants to see and use this computer"
+msgstr "{program} ingin melihat dan memakai komputer ini"
+
+msgid "Somebody far away sees the whole screen, and everything that comes onto it. A sign on the bar ends it."
+msgstr "Orang di tempat jauh akan melihat seluruh layar dan semua yang muncul di sana. Ikon di bilah tugas mengakhirinya."
+
+msgid "{program} wants to show your screen"
+msgstr "{program} ingin menampilkan layar Anda"
+
+msgid "Others see what you choose here, and everything that happens there. A sign on the bar ends it."
+msgstr "Orang lain akan melihat yang Anda pilih di sini dan semua yang terjadi di sana. Ikon di bilah tugas mengakhirinya."
+
+msgid "Show this"
+msgstr "Tampilkan ini"
+
+msgid "Record"
+msgstr "Rekam"
+
+msgid "It can use what is copied"
+msgstr "Bisa memakai yang disalin"
+
+msgid "It can use the mouse and the keyboard"
+msgstr "Bisa memakai mouse dan keyboard"
+
+msgid "Allow it the next time without asking"
+msgstr "Lain kali izinkan tanpa bertanya"
+
+msgid "With what the computer plays"
+msgstr "Dengan suara dari komputer"
+
+msgid "With the microphone"
+msgstr "Dengan mikrofon"
+
+msgid "With the pointer"
+msgstr "Dengan penunjuk"
+
+msgid "Whole screens"
+msgstr "Seluruh layar"
+
+msgid "This needs GStreamer with its good plugins. Install them, and try again."
+msgstr "GStreamer beserta plugin “good” diperlukan. Pasang keduanya, lalu coba lagi."
+
+msgid "Screen recordings"
+msgstr "Rekaman layar"
+
+msgid "Screen recording"
+msgstr "Rekam layar"
+
+msgid "The video is saved"
+msgstr "Video tersimpan"
+
+msgid "There is no video"
+msgstr "Tidak ada video"
+
+msgid "Folder for videos of the screen"
+msgstr "Folder rekaman layar"
+
+msgid "recording record film save"
+msgstr "rekaman rekam film simpan video"
+
+msgid "Videos have what the computer plays in them"
+msgstr "Video menyertakan suara dari komputer"
+
+msgid "recording record audio"
+msgstr "rekaman rekam audio suara"
+
+msgid "Videos have the microphone in them"
+msgstr "Video menyertakan suara mikrofon"
+
+msgid "recording record voice"
+msgstr "rekaman rekam suara bicara"
+
+msgid "The pointer is in videos of the screen"
+msgstr "Penunjuk ikut dalam rekaman layar"
+
+msgid "recording record cursor"
+msgstr "rekaman rekam kursor"
+
+msgid "Video of the screen: begin and end"
+msgstr "Rekam layar: mulai dan akhiri"
+
+msgid "Videos of the screen"
+msgstr "Rekaman layar"
+
+msgid "In your videos, or a whole path such as ~/Films"
+msgstr "Di folder video Anda, atau jalur lengkap seperti ~/Films"
+
+msgid "You can also choose it for each of them"
+msgstr "Anda juga bisa memilihnya untuk setiap video"
+
+msgid "It has ended."
+msgstr "Sudah berakhir."
+
+msgid "Copy the command line"
+msgstr "Salin baris perintah"
+
+msgid "Number"
+msgstr "Nomor"
+
+msgid "Command line"
+msgstr "Baris perintah"
+
+msgid "File"
+msgstr "File"
+
+msgid "Started by"
+msgstr "Dijalankan oleh"
+
+msgid "User"
+msgstr "Pengguna"
+
+msgid "Began"
+msgstr "Dimulai"
+
+msgid "State"
+msgstr "Status"
+
+msgid "Priority"
+msgstr "Prioritas"
+
+msgid "Threads"
+msgstr "Thread"
+
+msgid "Time used"
+msgstr "Waktu prosesor"
+
+msgid "Open files"
+msgstr "File terbuka"
+
+msgid "Memory of its own"
+msgstr "Memori sendiri"
+
+msgid "Shared with others"
+msgstr "Dibagi dengan yang lain"
+
+msgid "Moved out of the memory"
+msgstr "Memori ter-swap"
+
+msgid "Read from the disks"
+msgstr "Dibaca dari disk"
+
+msgid "Written to the disks"
+msgstr "Ditulis ke disk"
+
+msgid "As a tree"
+msgstr "Sebagai pohon"
+
+msgid "Every {seconds} s"
+msgstr "Setiap {seconds} dtk"
+
+msgid "Part of the memory"
+msgstr "Porsi memori"
+
+msgid "Reads"
+msgstr "Baca"
+
+msgid "Writes"
+msgstr "Tulis"
+
+msgid "Speed"
+msgstr "Kecepatan"
+
+msgid "Load in 1, 5 and 15 minutes"
+msgstr "Beban dalam 1, 5, dan 15 menit"
+
+msgid "Switched on for"
+msgstr "Menyala selama"
+
+msgid "Temperature"
+msgstr "Suhu"
+
+msgid "Used by programs"
+msgstr "Dipakai aplikasi"
+
+msgid "Kept for files, free at once"
+msgstr "Cache file, bisa langsung dikosongkan"
+
+msgid "Free"
+msgstr "Kosong"
+
+msgid "{size} in {room}"
+msgstr "{size} menjadi {room}"
+
+msgid "Pressed together"
+msgstr "Terkompresi"
+
+msgid "Busy"
+msgstr "Pemakaian"
+
+msgid "Disk {name}"
+msgstr "Disk {name}"
+
+msgid "How full the disks are"
+msgstr "Seberapa penuh disk"
+
+msgid "Receives"
+msgstr "Menerima"
+
+msgid "Sends"
+msgstr "Mengirim"
+
+msgid "Received in all"
+msgstr "Total diterima"
+
+msgid "Sent in all"
+msgstr "Total dikirim"
+
+msgid "Can carry"
+msgstr "Kecepatan maksimum"
+
+msgid "Own memory"
+msgstr "Memori sendiri"
+
+msgid "sleeps"
+msgstr "tidur"
+
+msgid "{name} stays as it is: {why}"
+msgstr "{name} tetap seperti semula: {why}"
+
+msgid "Works"
+msgstr "Bekerja"
+
+msgid "Waits"
+msgstr "Menunggu"
+
+msgid "Waits for a disk"
+msgstr "Menunggu disk"
+
+msgid "Higher"
+msgstr "Lebih tinggi"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "A bit lower"
+msgstr "Sedikit lebih rendah"
+
+msgid "Lower"
+msgstr "Lebih rendah"
+
+msgid "Copy the number"
+msgstr "Salin nomornya"
+
+msgid "Let it go on"
+msgstr "Lanjutkan"
+
+msgid "Let it pause"
+msgstr "Jeda"
+
+msgid "It belongs to somebody else"
+msgstr "Ini milik orang lain"
+
+msgid "Only administrators can raise it"
+msgstr "Hanya administrator yang bisa menaikkannya"
+
+msgid "The numbers change"
+msgstr "Angka terus diperbarui"
+
+msgid "Not now (Space)"
+msgstr "Sedang ditahan (Spasi)"
+
+msgid "As a tree (F5)"
+msgstr "Sebagai pohon (F5)"
+
+msgid "Columns"
+msgstr "Kolom"
+
+msgid "As many as there is room for"
+msgstr "Sebanyak yang muat"
+
+msgid "{days} d {hours} h"
+msgstr "{days} hari {hours} jam"
+
+msgid "To another computer"
+msgstr "Ke komputer lain"
+
+msgid "What you have chosen as a file"
+msgstr "Simpan pilihan Anda sebagai file"
+
+msgid "move new computer backup export import transfer migrate"
+msgstr "pindah komputer baru cadangan ekspor impor transfer migrasi"
+
+msgid "Look, keys, bars, sets and all else that you have chosen. Not in it: passwords, accounts, networks, files, and what you have copied or used. The screens and the devices of a computer stay as they are."
+msgstr "Tampilan, pintasan, bilah tugas, kumpulan, dan semua pilihan Anda lainnya. Tidak termasuk: kata sandi, akun, jaringan, file, serta yang telah Anda salin atau pakai. Pengaturan layar dan perangkat komputer tidak berubah."
+
+msgid "To go on with them elsewhere"
+msgstr "Untuk melanjutkannya di tempat lain"
+
+msgid "It is all here now"
+msgstr "Semuanya sudah ada di sini"
+
+msgid "It is saved without this: {names}"
+msgstr "Tersimpan tanpa ini: {names}"
+
+msgid "It is as it was before"
+msgstr "Sudah kembali seperti sebelumnya"
+
+msgid "Some keys in this file run a command. Take them only if the file is from you."
+msgstr "Sebagian pintasan dalam file ini menjalankan perintah. Ambil hanya jika file ini dari Anda sendiri."
+
+msgid "Everything is like that already"
+msgstr "Semuanya sudah seperti itu"
+
+msgid "You can go back afterwards"
+msgstr "Anda bisa mengembalikannya setelah ini"
+
+msgid "Also the keys that run a command"
+msgstr "Juga pintasan yang menjalankan perintah"
+
+msgid "Each of them"
+msgstr "Tampilkan satu per satu"
+
+msgid "Left out, as it is unknown or not for this computer: {names}"
+msgstr "Dilewati karena tidak dikenal atau bukan untuk komputer ini: {names}"
+
+msgid "Join with a code"
+msgstr "Bergabung dengan kode QR"
+
+msgid "wifi wireless qr scan camera picture zbar"
+msgstr "wifi nirkabel qr pindai kamera gambar zbar"
+
+msgid "It needs the programs zbarcam and zbarimg of ZBar, which are not there"
+msgstr "Program zbarcam dan zbarimg dari ZBar diperlukan, tetapi belum terpasang"
+
+msgid "The camera needs the program zbarcam of ZBar, which is not there"
+msgstr "Kamera memerlukan program zbarcam dari ZBar, yang belum terpasang"
+
+msgid "There is no camera, but a picture of the code will do"
+msgstr "Tidak ada kamera, tetapi gambar kode QR juga bisa"
+
+msgid "From a phone that shares its Wi-Fi, a router or a card"
+msgstr "Dari ponsel yang berbagi Wi-Fi, router, atau kartu"
+
+msgid "Scan a code"
+msgstr "Pindai kode QR"
+
+msgid "From a picture"
+msgstr "Dari gambar"
+
+msgid "Hold the code before the camera"
+msgstr "Arahkan kode QR ke kamera"
+
+msgid "Near enough to fill half of the picture, and still"
+msgstr "Cukup dekat hingga memenuhi setengah gambar, dan jangan digerakkan"
+
+msgid "Looking at the picture"
+msgstr "Memeriksa gambar"
+
+msgid "Picture of the code"
+msgstr "Gambar kode QR"
+
+msgid "With a password, which is in the code. It hides its name"
+msgstr "Dengan kata sandi yang sudah ada di kode. Nama jaringannya disembunyikan"
+
+msgid "With a password, which is in the code"
+msgstr "Dengan kata sandi yang sudah ada di kode"
+
+msgid "This code is not for a Wi-Fi network"
+msgstr "Kode ini bukan untuk jaringan Wi-Fi"
+
+msgid "The code is broken: its name or its password cannot be right"
+msgstr "Kodenya rusak: nama atau kata sandinya tidak mungkin benar"
+
+msgid "This network needs an account, which cannot be in a code"
+msgstr "Jaringan ini memerlukan akun, yang tidak bisa dimuat dalam kode"
+
+msgid "No code can be seen in it"
+msgstr "Tidak ada kode QR yang terlihat di gambar"
+
+msgid "The camera does not open. Another program may use it"
+msgstr "Kamera tidak bisa dibuka. Mungkin sedang dipakai aplikasi lain"
+
+msgid "The picture cannot be read"
+msgstr "Gambar tidak bisa dibaca"
+
+msgid "No code came, so it has stopped"
+msgstr "Dihentikan karena tidak ada kode QR yang terlihat"
+
+msgid "Read the code"
+msgstr "Baca kode QR"
+
+msgid "Send to a phone"
+msgstr "Kirim ke ponsel"
+
+msgid "Get files from a phone"
+msgstr "Terima file dari ponsel"
+
+msgid "This computer is in no network. Connect it to the Wi-Fi of the phone first."
+msgstr "Komputer ini tidak terhubung ke jaringan. Hubungkan dulu ke Wi-Fi yang dipakai ponsel."
+
+msgid "No address could be opened for the phone."
+msgstr "Alamat untuk ponsel tidak dapat dibuka."
+
+msgid "Send files to the computer"
+msgstr "Kirim file ke komputer"
+
+msgid "They come into its folder for downloads."
+msgstr "File akan masuk ke folder unduhan di komputer."
+
+msgid "Files from the computer"
+msgstr "File dari komputer"
+
+msgid "Tap a button to keep the file."
+msgstr "Ketuk tombol untuk menyimpan file."
+
+msgid "Download"
+msgstr "Unduh"
+
+msgid "Choose files"
+msgstr "Pilih file"
+
+msgid "Sent"
+msgstr "Terkirim"
+
+msgid "Failed"
+msgstr "Gagal"
+
+msgid "“{name}” did not come through. Try it again."
+msgstr "“{name}” tidak sampai. Coba lagi."
+
+msgid "{done} of {count} files are on the phone."
+msgstr "{done} dari {count} file sudah ada di ponsel."
+
+msgid "“{name}” is in your downloads."
+msgstr "“{name}” ada di folder unduhan Anda."
+
+msgid "{count} files"
+msgstr "{count} file"
+
+msgid "The time is over. Nobody has used the address."
+msgstr "Waktunya habis. Tidak ada yang memakai alamat ini."
+
+msgid "This is over. The address no longer works."
+msgstr "Sudah berakhir. Alamat ini tidak berlaku lagi."
+
+msgid "The last files are still on their way. Leave the window open."
+msgstr "File terakhir masih dikirim. Biarkan jendela ini terbuka."
+
+msgid "The code with the address for the phone"
+msgstr "Kode QR berisi alamat untuk ponsel"
+
+msgid "Point the camera of the phone at the code. The phone has to be in the same network."
+msgstr "Arahkan kamera ponsel ke kode QR. Ponsel harus berada di jaringan yang sama."
+
+msgid "It is not encrypted: others in this network could read along, so only use it in your own. The address ends with this window, or after ten minutes."
+msgstr "Koneksi ini tidak dienkripsi: orang lain di jaringan ini bisa ikut membaca, jadi pakai hanya di jaringan Anda sendiri. Alamat berakhir saat jendela ini ditutup atau setelah sepuluh menit."
+
+msgid "If the phone finds nothing, a firewall on this computer may block port {port}, or the Wi-Fi keeps its devices apart."
+msgstr "Jika ponsel tidak menemukan apa pun, mungkin firewall di komputer ini memblokir port {port}, atau Wi-Fi memisahkan perangkat-perangkatnya."
+
+msgid "Copy the address"
+msgstr "Salin alamat"
+
+msgid "Not all of the sound is in it: this computer gave none."
+msgstr "Suaranya tidak lengkap: komputer ini tidak memberikan suara."
+
+msgid "The whole screen"
+msgstr "Seluruh layar"
+
+msgid "Screen of the laptop"
+msgstr "Layar laptop"
+
+msgid "Screen {number} ({name})"
+msgstr "Layar {number} ({name})"
+
+msgid "Quality of videos"
+msgstr "Kualitas video"
+
+msgid "Size of videos"
+msgstr "Ukuran video"
+
+msgid "Kind of the files with videos"
+msgstr "Jenis file video"
+
+msgid "Time to get ready for a video"
+msgstr "Waktu bersiap sebelum merekam"
+
+msgid "Small files"
+msgstr "File kecil"
+
+msgid "MP4 plays nearly everywhere, and WebM is free of patents"
+msgstr "MP4 bisa diputar hampir di mana saja, dan WebM bebas paten"
+
+msgid "The best one"
+msgstr "Terbaik"
+
+msgid "At once"
+msgstr "Langsung"
+
+msgid "Quality"
+msgstr "Kualitas"
+
+msgid "Kind of the file"
+msgstr "Jenis file"
+
+msgid "Back to the pictures"
+msgstr "Kembali ke tangkapan layar"
+
+msgid "This computer cannot make files of this kind. Choose another one."
+msgstr "Komputer ini tidak bisa membuat file jenis ini. Pilih yang lain."
+
+msgid "recording record fps frames smooth"
+msgstr "rekaman rekam fps bingkai mulus"
+
+msgid "recording record bitrate sharp"
+msgstr "rekaman rekam bitrate tajam"
+
+msgid "recording record resolution 1080p 720p"
+msgstr "rekaman rekam resolusi 1080p 720p"
+
+msgid "recording record mp4 webm format"
+msgstr "rekaman rekam mp4 webm format"
+
+msgid "recording record countdown timer"
+msgstr "rekaman rekam hitung mundur timer"
+
+msgid "Frames in a second"
+msgstr "Bingkai per detik"
+
+msgid "See it larger: Super and + or −"
+msgstr "Perbesar: Super dan + atau −"
+
+msgid "Circle"
+msgstr "Lingkaran"
+
+msgid "Light around the pointer"
+msgstr "Cahaya di sekitar penunjuk"
+
+msgid "Take all marks away"
+msgstr "Hapus semua coretan"
+
+msgid "Make the tools small"
+msgstr "Kecilkan alat"
+
+msgid "End drawing"
+msgstr "Akhiri menggambar"
+
+msgid "Draw again"
+msgstr "Gambar lagi"
+
+msgid "Marks go away by themselves"
+msgstr "Coretan hilang sendiri"
+
+msgid "Use the computer, and keep the marks"
+msgstr "Pakai komputer, dan pertahankan coretan"
+
+msgid "Show the tools"
+msgstr "Tampilkan alat"
+
+msgid "Draw on the screen: begin and end"
+msgstr "Gambar di layar: mulai dan akhiri"
+
+msgid "Very sharp"
+msgstr "Sangat tajam"
+
+msgid "{rate} fps · {quality} %"
+msgstr "{rate} fps · {quality}%"
+
+msgid "How videos look"
+msgstr "Tampilan video"
+
+msgid "More are smoother, and need a faster computer"
+msgstr "Makin banyak makin mulus, tetapi perlu komputer yang lebih cepat"
+
+msgid "More is sharper, and makes larger files"
+msgstr "Makin tinggi makin tajam, tetapi filenya lebih besar"
+
+msgid "Of what is on the screen"
+msgstr "Dibandingkan dengan ukuran di layar"
+
+msgid "Counts down before it begins"
+msgstr "Menghitung mundur sebelum dimulai"
+
+msgid "Countdown"
+msgstr "Hitung mundur"
+
+msgid "Use these the next time, too"
+msgstr "Pakai pilihan ini lain kali juga"
+
+msgid "Adjust it yourself"
+msgstr "Atur sendiri"
+
+msgid "{number} s"
+msgstr "{number} dtk"
+
+msgid "Draw on the screen"
+msgstr "Gambar di layar"
+
+msgid "Move the sliders"
+msgstr "Geser penggesernya"
+
+msgid "Open the closed window again"
+msgstr "Buka lagi jendela yang ditutup"
+
+msgid "Open again: {name}"
+msgstr "Buka lagi: {name}"
+
+msgid "No window was closed yet"
+msgstr "Belum ada jendela yang ditutup"
+
+msgid "reopen closed window again undo restore"
+msgstr "buka lagi jendela ditutup urungkan pulihkan"
+
+msgid "The computer is slow"
+msgstr "Komputer lambat"
+
+msgid "There is no internet"
+msgstr "Tidak ada internet"
+
+msgid "There is no sound"
+msgstr "Tidak ada suara"
+
+msgid "The battery empties fast"
+msgstr "Baterai cepat habis"
+
+msgid "Mend it"
+msgstr "Perbaiki"
+
+msgid "Show"
+msgstr "Tampilkan"
+
+msgid "Everything else has to wait for it"
+msgstr "Semua yang lain harus menunggunya"
+
+msgid "Many programs together need the whole processor"
+msgstr "Banyak aplikasi bersama-sama memakai seluruh prosesor"
+
+msgid "{program} needs {part} of the processor"
+msgstr "{program} memakai {part} prosesor"
+
+msgid "The memory is full: {program} has {size}"
+msgstr "Memori penuh: {program} memakai {size}"
+
+msgid "The computer puts some of it on the disk now, which takes long"
+msgstr "Komputer sedang memindahkan sebagian isinya ke disk, dan ini perlu waktu lama"
+
+msgid "The disk is nearly full: only {size} are free"
+msgstr "Disk hampir penuh: hanya tersisa {size}"
+
+msgid "Programs cannot keep what they need, and can lose what you do"
+msgstr "Aplikasi tidak bisa menyimpan yang diperlukan, dan pekerjaan Anda bisa hilang"
+
+msgid "The computer is too hot: {degrees} °C"
+msgstr "Komputer terlalu panas: {degrees} °C"
+
+msgid "It slows down to cool. Keep its openings free, and take the dust out"
+msgstr "Komputer melambat agar dingin. Jangan tutupi ventilasinya, dan bersihkan debunya"
+
+msgid "The computer saves energy, and works slower for it"
+msgstr "Komputer sedang menghemat energi sehingga bekerja lebih lambat"
+
+msgid "It is plugged in, so that it does not have to"
+msgstr "Komputer tersambung ke listrik, jadi tidak perlu menghemat"
+
+msgid "Plug them in, or connect them with Bluetooth"
+msgstr "Colokkan, atau hubungkan dengan Bluetooth"
+
+msgid "There are no speakers and no headphones"
+msgstr "Tidak ada speaker dan headphone"
+
+msgid "PipeWire or PulseAudio has to run. Logging out and in again starts it"
+msgstr "PipeWire atau PulseAudio harus berjalan. Keluar lalu masuk lagi untuk memulainya"
+
+msgid "The service for the sound does not run"
+msgstr "Layanan suara tidak berjalan"
+
+msgid "No speaker is chosen"
+msgstr "Belum ada speaker yang dipilih"
+
+msgid "{device} could play it"
+msgstr "{device} bisa memutarnya"
+
+msgid "The sound is off"
+msgstr "Suara dimatikan"
+
+msgid "The volume is nearly zero"
+msgstr "Volume hampir nol"
+
+msgid "It would come out of {device}"
+msgstr "Suaranya akan keluar dari {device}"
+
+msgid "The sound of {name} is off"
+msgstr "Suara {name} dimatikan"
+
+msgid "{name} plays with nearly no volume"
+msgstr "{name} diputar dengan volume hampir nol"
+
+msgid "Only this program cannot be heard"
+msgstr "Hanya aplikasi ini yang tidak terdengar"
+
+msgid "What works all the time needs the most energy"
+msgstr "Yang terus bekerja memakai energi paling banyak"
+
+msgid "The screen is very bright"
+msgstr "Layar sangat terang"
+
+msgid "Half of it is enough in most rooms, and saves a lot"
+msgstr "Setengahnya cukup di kebanyakan ruangan, dan jauh lebih hemat"
+
+msgid "The computer is as fast as it can be"
+msgstr "Komputer bekerja secepat mungkin"
+
+msgid "That needs more energy, also when you do little"
+msgstr "Ini memakai lebih banyak energi, bahkan saat pekerjaan Anda ringan"
+
+msgid "Ask whoever looks after the network, or start the router anew"
+msgstr "Hubungi pengelola jaringan, atau mulai ulang router"
+
+msgid "NetworkManager has to run for Wi-Fi and the settings of the network"
+msgstr "NetworkManager harus berjalan agar Wi-Fi dan pengaturan jaringan berfungsi"
+
+msgid "Nobody looks after the networks"
+msgstr "Tidak ada layanan yang mengelola jaringan"
+
+msgid "The computer is just connecting"
+msgstr "Komputer sedang menghubungkan"
+
+msgid "That can take half a minute"
+msgstr "Ini bisa memakan waktu setengah menit"
+
+msgid "The network wants you to log in on a web page"
+msgstr "Jaringan meminta Anda masuk lewat halaman web"
+
+msgid "That is usual in hotels, trains and cafes"
+msgstr "Ini biasa di hotel, kereta, dan kafe"
+
+msgid "The network gives the computer no address"
+msgstr "Jaringan tidak memberi alamat kepada komputer"
+
+msgid "The network has no way to others"
+msgstr "Jaringan tidak punya jalur ke luar"
+
+msgid "The router does not answer ({address})"
+msgstr "Router tidak merespons ({address})"
+
+msgid "Start it anew, or go nearer to it"
+msgstr "Mulai ulang router, atau mendekatlah ke router"
+
+msgid "Without one no page is found by its name"
+msgstr "Tanpa server ini, tidak ada halaman yang bisa ditemukan lewat namanya"
+
+msgid "No server for names (DNS) is set"
+msgstr "Server nama (DNS) belum diatur"
+
+msgid "No page is found by its name. Another server may help, such as that of the router"
+msgstr "Tidak ada halaman yang bisa ditemukan lewat namanya. Server lain mungkin membantu, misalnya milik router"
+
+msgid "The server for names (DNS) does not answer: {address}"
+msgstr "Server nama (DNS) tidak merespons: {address}"
+
+msgid "Start the router anew, or ask the company that brings the internet to you"
+msgstr "Mulai ulang router, atau hubungi penyedia internet Anda"
+
+msgid "The network works, but it has no internet itself"
+msgstr "Jaringan berfungsi, tetapi jaringan itu sendiri tidak punya internet"
+
+msgid "It keeps Wi-Fi, mobile networks and Bluetooth off"
+msgstr "Mode ini mematikan Wi-Fi, jaringan seluler, dan Bluetooth"
+
+msgid "Airplane mode is on"
+msgstr "Mode pesawat aktif"
+
+msgid "No cable is plugged in, and the computer has no Wi-Fi"
+msgstr "Tidak ada kabel yang terpasang, dan komputer tidak punya Wi-Fi"
+
+msgid "If it should have Wi-Fi, its driver may be missing"
+msgstr "Jika seharusnya ada Wi-Fi, mungkin driver-nya tidak ada"
+
+msgid "Look for a switch at the side, or a key with an antenna"
+msgstr "Cari sakelar di samping, atau tombol bergambar antena"
+
+msgid "A switch at the computer keeps Wi-Fi off"
+msgstr "Wi-Fi dimatikan oleh sakelar di komputer"
+
+msgid "No cable is plugged in either"
+msgstr "Kabel juga tidak terpasang"
+
+msgid "Wi-Fi is off"
+msgstr "Wi-Fi mati"
+
+msgid "Choose a network, and type its password if it wants one"
+msgstr "Pilih jaringan, lalu ketik kata sandinya jika diminta"
+
+msgid "The password for the network was wrong"
+msgstr "Kata sandi jaringan salah"
+
+msgid "The network is too far away"
+msgstr "Jaringan terlalu jauh"
+
+msgid "Go nearer to it"
+msgstr "Mendekatlah"
+
+msgid "The network has not let the computer in"
+msgstr "Jaringan menolak komputer ini"
+
+msgid "No Wi-Fi network can be heard here"
+msgstr "Tidak ada jaringan Wi-Fi yang ditemukan di sini"
+
+msgid "The computer is not connected to any network"
+msgstr "Komputer tidak terhubung ke jaringan apa pun"
+
+msgid "Looking for what is wrong …"
+msgstr "Mencari apa yang salah…"
+
+msgid "Nothing is wrong: it is fast enough, online, and can be heard."
+msgstr "Tidak ada masalah: komputer cukup cepat, tersambung ke internet, dan suaranya terdengar."
+
+msgid "End {program}?"
+msgstr "Akhiri {program}?"
+
+msgid "What is not saved there can be lost"
+msgstr "Yang belum disimpan di sana bisa hilang"
+
+msgid "slow lag hangs hot fan disk full help wrong"
+msgstr "lambat lag macet panas kipas disk penuh bantuan masalah"
+
+msgid "no internet offline wi-fi network help wrong"
+msgstr "tidak ada internet offline wi-fi jaringan bantuan masalah"
+
+msgid "no sound silent mute speakers headphones help wrong"
+msgstr "tidak ada suara senyap bisu speaker headphone bantuan masalah"
+
+msgid "battery drains charge short help wrong"
+msgstr "baterai boros cepat habis isi daya bantuan masalah"
+
+msgid "You are in the network “{name}”"
+msgstr "Anda terhubung ke jaringan “{name}”"
+
+msgid "Put it back"
+msgstr "Kembalikan"
+
+msgid "The sound comes out of {name}"
+msgstr "Suara keluar dari {name}"
+
+msgid "The volume is {name}"
+msgstr "Volumenya {name}"
+
+msgid "The usual printer is {name}"
+msgstr "Printer bawaannya {name}"
+
+msgid "The programs of “{name}” open"
+msgstr "Aplikasi dari “{name}” dibuka"
+
+msgid "Nothing disturbs you"
+msgstr "Jangan ganggu diaktifkan"
+
+msgid "Notifications pop up again"
+msgstr "Notifikasi muncul lagi di layar"
+
+msgid "What changes in your networks"
+msgstr "Yang berubah di tiap jaringan"
+
+msgid "How loud it is there"
+msgstr "Volume di sana"
+
+msgid "Play sound on"
+msgstr "Putar suara di"
+
+msgid "Print there on"
+msgstr "Cetak di sana dengan"
+
+msgid "Open a set of programs"
+msgstr "Buka kumpulan aplikasi"
+
+msgid "Hide what changes here"
+msgstr "Sembunyikan yang berubah di sini"
+
+msgid "What changes here"
+msgstr "Yang berubah di sini"
+
+msgid "Leave it as it is"
+msgstr "Biarkan seperti semula"
+
+msgid "The gear of a network that you know sets how loud it is there, and what opens."
+msgstr "Lewat ikon roda gigi pada jaringan yang dikenal, atur volume di sana dan aplikasi yang dibuka."
+
+msgid "Change nothing there"
+msgstr "Jangan ubah apa pun di sana"
+
+msgid "office home place wi-fi location profile mute printer automatic"
+msgstr "kantor rumah tempat wi-fi lokasi profil bisukan printer otomatis"
+
+msgid "Shelf"
+msgstr "Rak"
+
+msgid "Pull things here, and out again"
+msgstr "Seret ke sini, lalu seret keluar lagi"
+
+msgid "Files, pictures and texts can wait here for their new place"
+msgstr "File, gambar, dan teks bisa menunggu di sini sampai dipindahkan ke tempat barunya"
+
+msgid "Take all"
+msgstr "Ambil semua"
+
+msgid "Clear all"
+msgstr "Kosongkan"
+
+msgid "Really clear?"
+msgstr "Yakin dikosongkan?"
+
+msgid "Take “{name}” off the shelf"
+msgstr "Keluarkan “{name}” dari rak"
+
+msgid "Not there any more"
+msgstr "Sudah tidak ada"
+
+msgid "This could not be saved here"
+msgstr "Ini tidak dapat disimpan di sini"
+
+msgid "There is no room for more"
+msgstr "Tidak ada ruang lagi"
+
+msgid "This could not be opened"
+msgstr "Ini tidak dapat dibuka"
+
+msgid "Shelf for files, pictures and texts"
+msgstr "Rak untuk file, gambar, dan teks"
+
+msgid "It comes when you pull something to this edge, and with its key"
+msgstr "Muncul saat Anda menyeret sesuatu ke tepi ini, atau dengan pintasannya"
+
+msgid "Only with the key"
+msgstr "Hanya dengan pintasan"
+
+msgid "drag and drop tray hold temporary collect"
+msgstr "seret dan lepas baki tampung sementara kumpulkan"
+
+msgid "Quiet while others see the screen"
+msgstr "Tenang saat orang lain melihat layar"
+
+msgid "Nothing private pops up while you share the screen or record it"
+msgstr "Tidak ada hal pribadi yang muncul saat Anda berbagi atau merekam layar"
+
+msgid "Record this part"
+msgstr "Rekam bagian ini"
+
+msgid "Security keys"
+msgstr "Kunci keamanan"
+
+msgid "Security key {number}"
+msgstr "Kunci keamanan {number}"
+
+msgid "Add a security key"
+msgstr "Tambah kunci keamanan"
+
+msgid "PIN of the key, if it has one"
+msgstr "PIN kunci, jika ada"
+
+msgid "It needs pam_u2f and pamu2fcfg, which are not installed here"
+msgstr "pam_u2f dan pamu2fcfg diperlukan, tetapi belum terpasang di sini"
+
+msgid "Touch the key as soon as it blinks"
+msgstr "Sentuh kunci begitu berkedip"
+
+msgid "Plug it in first"
+msgstr "Colokkan kuncinya dulu"
+
+msgid "Whoever touches one of them while it is plugged in opens the locked screens without the password, so take it with you."
+msgstr "Siapa pun yang menyentuh kunci saat tercolok bisa membuka layar kunci tanpa kata sandi, jadi bawalah kunci itu bersama Anda."
+
+msgid "Or touch your security key."
+msgstr "Atau sentuh kunci keamanan Anda."
+
+msgid "Choose an icon"
+msgstr "Pilih ikon"
+
+msgid "Change the shortcut"
+msgstr "Ubah pintasan"
+
+msgid "New shortcut"
+msgstr "Pintasan baru"
+
+msgid "There is one like that already."
+msgstr "Pintasan seperti itu sudah ada."
+
+msgid "Nothing can be written into this folder."
+msgstr "Tidak bisa menulis ke folder ini."
+
+msgid "It could not be saved."
+msgstr "Gagal disimpan."
+
+msgid "Program"
+msgstr "Aplikasi"
+
+msgid "File or folder"
+msgstr "File atau folder"
+
+msgid "Web page"
+msgstr "Halaman web"
+
+msgid "Look for an icon, or write where a picture is"
+msgstr "Cari ikon, atau tulis lokasi gambar"
+
+msgid "Choose a program from the list."
+msgstr "Pilih aplikasi dari daftar."
+
+msgid "Choose a file or a folder from the list."
+msgstr "Pilih file atau folder dari daftar."
+
+msgid "Write the address of the page, such as example.com."
+msgstr "Tulis alamat halaman, misalnya example.com."
+
+msgid "It needs a name."
+msgstr "Namanya harus diisi."
+
+msgid "There is no folder for the desktop."
+msgstr "Folder desktop tidak ada."
+
+msgid "It is on the desktop now."
+msgstr "Sudah ada di desktop."
+
+msgid "Not everything came onto the desktop."
+msgstr "Tidak semuanya masuk ke desktop."
+
+msgid "Put on the desktop"
+msgstr "Taruh di desktop"
+
+msgid "Remove from the desktop"
+msgstr "Hapus dari desktop"
+
+msgid "Write a name, or where it is"
+msgstr "Tulis nama atau lokasinya"
+
+msgid "Bar at the bottom"
+msgstr "Bilah tugas di bawah"
+
+msgid "Programs in the middle"
+msgstr "Aplikasi di tengah"
+
+msgid "Bar at the top"
+msgstr "Bilah tugas di atas"
+
+msgid "Thin bar at the top"
+msgstr "Bilah tugas tipis di atas"
