@@ -9,7 +9,7 @@ use plumora_busy::{Look, Watch};
 use plumora_look::link::{Act, Spent, State, Topic};
 use plumora_look::surface::OwnWindow;
 use plumora_look::words::{at, now, to_say};
-use plumora_look::{Buttons, Desktop, Program, around, follow_arrows, layout, spot, told_text};
+use plumora_look::{Buttons, Desktop, Program, around, follow_arrows, layout, spot, told_text, turn};
 
 use crate::ending::Ending;
 use crate::gauges::{self, Gauges};
@@ -102,7 +102,9 @@ impl Program for Tasks {
         if self.tab == SENSORS {
             let sensed = self.look.as_ref().and_then(|(_, look)| look.sensed.as_ref());
             let name = ui.name("sensors");
-            ui.at(name, part(start, end, top + 6.0, whole.max.y), |ui| sensors::show(ui, sensed, by, desktop));
+            turn(ui, "tab", self.tab, |ui| {
+                ui.at(name, part(start, end, top + 6.0, whole.max.y), |ui| sensors::show(ui, sensed, by, desktop))
+            });
             return;
         }
         let head = part(start, end, top, top + list::high_of_head());
@@ -114,8 +116,9 @@ impl Program for Tasks {
         let foot = whole.max.y - if self.tab == SUMS { NOTE } else { FOOT };
         let rows = self.rows(desktop);
         let name = ui.name(("list", self.tab));
-        let clicked =
-            ui.at(name, part(start, end, top, foot), |ui| list::show(ui, &rows, self.chosen.as_ref(), desktop));
+        let clicked = turn(ui, "tab", self.tab, |ui| {
+            ui.at(name, part(start, end, top, foot), |ui| list::show(ui, &rows, self.chosen.as_ref(), desktop))
+        });
         if let Some(key) = clicked.inner {
             self.chosen = Some(key);
         }
