@@ -2,27 +2,24 @@
 
 use alovira::{Icon, ResponseExt, TextField, Ui, Widgets};
 use plumora_look::hours;
-use plumora_look::link::{Account, AccountAct, AccountStand, Accounts, Act, Secret};
+use plumora_look::link::{Account, AccountAct, AccountStand, Accounts, Act, Provider, Secret};
 use plumora_look::words::{self, to_say};
 
 use crate::account::New;
 use crate::here::Here;
-use crate::rows::{card, one_of, one_of_said, press, row, toggle};
+use crate::rows::{card, one_of_said, press, row, toggle};
 
 pub const TITLE: &str = to_say("Calendars on the internet");
 pub const NEW_ONES: &str = to_say("New events come into");
-const KIND: &str = to_say("Service");
 const ADDRESS: &str = to_say("Address");
-const NAME: &str = to_say("User name");
+const EMAIL: &str = to_say("Email or user name");
+const SUCH_AS: &str = to_say("Such as cloud.example.org");
 const PASSWORD: &str = to_say("Password");
 const ABOUT: &str = to_say(
     "Those of Nextcloud, iCloud, Fastmail and others with CalDAV can be here as well. \
      You can read and change them without the internet too.",
 );
 const FIELD: f32 = 260.0;
-/// What they are called, and where they are. The first one is wherever somebody has it.
-const KINDS: [(&str, &str); 3] =
-    [("Nextcloud", ""), ("iCloud", "https://caldav.icloud.com"), ("Fastmail", "https://caldav.fastmail.com")];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let Some(accounts) = here.computer.accounts.clone() else { return };
@@ -55,7 +52,10 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
 
 fn one(ui: &mut Ui, here: &mut Here, account: &Account) {
     let host = account.address.split("://").last().unwrap_or_default().split('/').next().unwrap_or_default();
-    let (title, note) = (format!("{} · {host}", account.name), note(here, account));
+    // The domain of an email address says nothing new.
+    let is_said = account.name.contains('@') && account.name.ends_with(host);
+    let title = if is_said { account.name.clone() } else { format!("{} · {host}", account.name) };
+    let note = note(here, account);
     row(ui, here, &title, &note, |ui, here| {
         let tip = here.say("Remove the account from this computer");
         if ui.icon_button(Icon::Trash).tooltip(ui, &tip).clicked {
@@ -85,6 +85,9 @@ fn one(ui: &mut Ui, here: &mut Here, account: &Account) {
     }
     if account.stand == AccountStand::Password {
         password(ui, here, account);
+    }
+    if account.stand == AccountStand::NoCalendars {
+        address(ui, here, account);
     }
     for calendar in &account.calendars {
         let note = if calendar.can_write { String::new() } else { here.say("Can only be read") };
@@ -155,6 +158,26 @@ fn password(ui: &mut Ui, here: &mut Here, account: &Account) {
     }
 }
 
+/// Nobody has found the server, or there is no calendar on it.
+fn address(ui: &mut Ui, here: &mut Here, account: &Account) {
+    let mut typed = match here.computer.account_address.take() {
+        Some((id, typed)) if id == account.id => typed,
+        _ => String::new(),
+    };
+    let (name, note) = (here.say(ADDRESS), here.say(SUCH_AS));
+    row(ui, here, &name, &note, |ui, here| {
+        let field = ui.add(TextField::new(name.as_str(), &mut typed).width(FIELD));
+        let is_sent = ui.prominent_button(&*here.say("Connect")).clicked || field.submitted(ui);
+        if is_sent && !typed.trim().is_empty() {
+            let address = std::mem::take(&mut typed);
+            here.act(Act::Account(AccountAct::Address { id: account.id.clone(), address }));
+        }
+    });
+    if !typed.is_empty() {
+        here.computer.account_address = Some((account.id.clone(), typed));
+    }
+}
+
 fn new_ones(ui: &mut Ui, here: &mut Here, accounts: &Accounts) {
     let far = accounts.all.iter().flat_map(|one| &one.calendars).filter(|one| one.is_used && one.can_write);
     let (folders, names): (Vec<_>, Vec<_>) = [(String::new(), here.say("Only this computer"))]
@@ -173,37 +196,49 @@ fn new_ones(ui: &mut Ui, here: &mut Here, accounts: &Accounts) {
 fn form(ui: &mut Ui, here: &mut Here) {
     let Some(mut new) = here.computer.new_account.take() else { return };
     let (mut is_open, mut is_sent) = (true, false);
-    let name = here.say(KIND);
-    row(ui, here, &name, "", |ui, here| {
-        let names = [to_say("Nextcloud or another"), KINDS[1].0, KINDS[2].0];
-        one_of(ui, here, &name, &mut new.kind, &names);
+    let provider = Provider::of(&new.name);
+    let note = match provider {
+        Some(Provider::Known(name, _)) => name.to_string(),
+        Some(Provider::Closed(name)) => {
+            here.fill("{name} lets no calendar program in with a password", &[("name", name)])
+        }
+        Some(Provider::Own) if !new.has_address => here.say("The server is found by itself"),
+        _ => String::new(),
+    };
+    let name = here.say(EMAIL);
+    row(ui, here, &name, &note, |ui, _| {
+        is_sent |= ui.add(TextField::new(name.as_str(), &mut new.name).width(FIELD)).submitted(ui);
     });
-    if new.kind == 0 {
-        let (name, note) = (here.say(ADDRESS), here.say("Such as cloud.example.org"));
+    let name = here.say(PASSWORD);
+    let note = match provider {
+        Some(Provider::Known(..)) => here.say("Make one for apps in your account there"),
+        _ => String::new(),
+    };
+    row(ui, here, &name, &note, |ui, _| {
+        is_sent |= ui.add(TextField::new(name.as_str(), &mut new.password).password().width(FIELD)).submitted(ui);
+    });
+    if new.has_address {
+        let (name, note) = (here.say(ADDRESS), here.say(SUCH_AS));
         row(ui, here, &name, &note, |ui, _| {
             is_sent |= ui.add(TextField::new(name.as_str(), &mut new.address).width(FIELD)).submitted(ui);
         });
     }
-    let name = here.say(NAME);
-    row(ui, here, &name, "", |ui, _| {
-        is_sent |= ui.add(TextField::new(name.as_str(), &mut new.name).width(FIELD)).submitted(ui);
-    });
-    let name = here.say(PASSWORD);
-    let note = if new.kind == 0 { "" } else { to_say("Make one for apps in your account there") };
-    let note = if note.is_empty() { String::new() } else { here.say(note) };
-    row(ui, here, &name, &note, |ui, _| {
-        is_sent |= ui.add(TextField::new(name.as_str(), &mut new.password).password().width(FIELD)).submitted(ui);
-    });
-    let is_whole =
-        !(new.name.trim().is_empty() || new.password.is_empty() || new.kind == 0 && new.address.trim().is_empty());
+    let is_written = !(new.name.trim().is_empty() || new.password.is_empty());
+    let is_found = matches!(provider, Some(Provider::Known(..) | Provider::Own));
+    let is_whole = is_written && if new.has_address { !new.address.trim().is_empty() } else { is_found };
+    // Who has a name of another kind has to say where the server is.
+    new.has_address |= is_sent && is_written && provider.is_none();
     row(ui, here, "", "", |ui, here| {
         if ui.button(&*here.say("Cancel")).clicked {
             is_open = false;
         }
+        if !new.has_address && ui.button(&*here.say("Enter the address of the server")).clicked {
+            new.has_address = true;
+        }
         ui.enabled(is_whole, |ui| is_sent |= ui.prominent_button(&*here.say("Log in")).clicked);
     });
     if is_sent && is_whole {
-        let address = if new.kind == 0 { new.address.clone() } else { KINDS[new.kind].1.to_string() };
+        let address = if new.has_address { new.address.trim().to_string() } else { String::new() };
         let (name, password) = (new.name.trim().to_string(), Secret(std::mem::take(&mut new.password)));
         here.act(Act::Account(AccountAct::Add { address, name, password }));
         is_open = false;

@@ -4581,12 +4581,6 @@ msgstr "ปฏิทิน นัด ซิงก์ บัญชี ออน�
 msgid "New events come into"
 msgstr "เก็บนัดใหม่ไว้ที่"
 
-msgid "Service"
-msgstr "บริการ"
-
-msgid "User name"
-msgstr "ชื่อผู้ใช้"
-
 msgid "Those of Nextcloud, iCloud, Fastmail and others with CalDAV can be here as well. You can read and change them without the internet too."
 msgstr "ใช้ปฏิทินของ Nextcloud, iCloud, Fastmail และที่อื่นที่มี CalDAV ได้ที่นี่ เปิดดูและแก้ได้แม้ไม่มีอินเทอร์เน็ต"
 
@@ -4644,11 +4638,20 @@ msgstr "เข้าสู่ระบบ"
 msgid "Only this computer"
 msgstr "เครื่องนี้เท่านั้น"
 
-msgid "Nextcloud or another"
-msgstr "Nextcloud หรือที่อื่น"
-
 msgid "Such as cloud.example.org"
 msgstr "เช่น cloud.example.org"
 
 msgid "Make one for apps in your account there"
 msgstr "สร้างรหัสสำหรับแอปในบัญชีของคุณที่นั่น"
+
+msgid "Email or user name"
+msgstr "อีเมลหรือชื่อผู้ใช้"
+
+msgid "The server is found by itself"
+msgstr "ระบบหาเซิร์ฟเวอร์ให้เอง"
+
+msgid "{name} lets no calendar program in with a password"
+msgstr "{name} ไม่ให้ต่อปฏิทินด้วยรหัสผ่าน"
+
+msgid "Enter the address of the server"
+msgstr "ใส่ที่อยู่เซิร์ฟเวอร์เอง"

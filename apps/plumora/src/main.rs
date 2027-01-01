@@ -75,8 +75,9 @@ plumora <command>
   calendar                 shows the next events
   calendar open <file>     puts the events of an .ics file into the calendar
   calendar accounts        shows the calendars on servers, and how it goes with them
+  calendar add <email>     adds those of this account. The password is read from the input, or a window asks for it
   calendar add <address> <name>
-                           adds those of a server with CalDAV. The password is read from the input, or a window asks for it
+                           adds those of a server with CalDAV that is not found by an email address
   calendar remove <number> takes the calendars of this account away from here. On the server they stay
   calendar sync            looks at once whether a server has something new
   page ask <title> [text]  asks yes or no in a window, and ends with 0 or 1. For scripts
@@ -190,6 +191,7 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["calendar"] => calendar::list(&mut out, json)?,
         ["calendar", "open", file] => calendar::open(file)?,
         ["calendar", "accounts"] => accounts::list(&mut out, json)?,
+        ["calendar", "add", email] => accounts::add("", email)?,
         ["calendar", "add", address, name] => accounts::add(address, name)?,
         ["calendar", "remove", number] => accounts::remove(number)?,
         ["calendar", "sync"] => accounts::act(AccountAct::Now)?,

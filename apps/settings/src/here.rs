@@ -106,6 +106,7 @@ pub struct Computer {
     pub leaving_account: Option<String>,
     /// What somebody types for this one.
     pub account_password: Option<(String, String)>,
+    pub account_address: Option<(String, String)>,
     /// How long the screen was used today, if that is counted.
     pub usage: Option<Usage>,
     /// The programs that have ended by themselves, and the number of the one whose details are shown.

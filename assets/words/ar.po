@@ -4581,12 +4581,6 @@ msgstr "تقويم حساب مزامنة مواعيد caldav nextcloud icloud fa
 msgid "New events come into"
 msgstr "المواعيد الجديدة تُحفظ في"
 
-msgid "Service"
-msgstr "الخدمة"
-
-msgid "User name"
-msgstr "اسم المستخدم"
-
 msgid "Those of Nextcloud, iCloud, Fastmail and others with CalDAV can be here as well. You can read and change them without the internet too."
 msgstr "يمكن أن تكون هنا أيضًا تقاويم Nextcloud وiCloud وFastmail وغيرها مما يدعم CalDAV. ويمكنك قراءتها وتغييرها دون إنترنت أيضًا."
 
@@ -4644,11 +4638,20 @@ msgstr "تسجيل الدخول"
 msgid "Only this computer"
 msgstr "هذا الحاسوب فقط"
 
-msgid "Nextcloud or another"
-msgstr "Nextcloud أو غيره"
-
 msgid "Such as cloud.example.org"
 msgstr "مثل cloud.example.org"
 
 msgid "Make one for apps in your account there"
 msgstr "أنشئ كلمة مرور للتطبيقات في حسابك هناك"
+
+msgid "Email or user name"
+msgstr "البريد الإلكتروني أو اسم المستخدم"
+
+msgid "The server is found by itself"
+msgstr "يُعثر على الخادم تلقائيًا"
+
+msgid "{name} lets no calendar program in with a password"
+msgstr "{name} لا يسمح بالتقويم بكلمة مرور"
+
+msgid "Enter the address of the server"
+msgstr "إدخال عنوان الخادم"
