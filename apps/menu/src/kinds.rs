@@ -6,7 +6,7 @@ use plumora_look::words::to_say;
 
 use crate::sets::WORK;
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum Part {
     #[default]
     Favorites,

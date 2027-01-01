@@ -10,7 +10,7 @@ use plumora_look::corner::{bars, free, place};
 use plumora_look::link::{Act, State, Timer, Ways};
 use plumora_look::settings::{self, SIMPLE, Simple};
 use plumora_look::surface::{Depth, Edges, Keys, Layer, Look, ScreenId, Side, Window};
-use plumora_look::{Answer, Desktop, Field, Menu, Popup, Program, open_settings, panel};
+use plumora_look::{Answer, Desktop, Field, Menu, Popup, Program, open_settings, panel, turn};
 
 use crate::act::{Does, act, choose, items};
 use crate::disk::{self, Disk};
@@ -364,7 +364,9 @@ impl Open {
         }
         let marked = self.marked.filter(|_| !self.is_beside && self.foot.is_none());
         let page = (marked, &mut self.rolled);
-        let pressed = view::show_page(ui, sheet, (&grid, form), (&entries, &headings), page, desktop);
+        let pressed = turn(ui, "page", (is_search, self.part), |ui| {
+            view::show_page(ui, sheet, (&grid, form), (&entries, &headings), page, desktop)
+        });
         if entries.is_empty() && !self.files.as_ref().is_some_and(Files::looks) {
             let words = &desktop.words;
             let text = if is_search { words.say("Nothing found") } else { words.say("Nothing here yet") };
