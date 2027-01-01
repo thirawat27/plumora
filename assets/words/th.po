@@ -5131,3 +5131,48 @@ msgstr "ไม่ต้องเปลี่ยนอะไรที่นั่
 
 msgid "office home place wi-fi location profile mute printer automatic"
 msgstr "ที่ทำงาน บ้าน สถานที่ ไวไฟ โปรไฟล์ ปิดเสียง เครื่องพิมพ์ อัตโนมัติ"
+
+msgid "Shelf"
+msgstr "ชั้นพักของ"
+
+msgid "Pull things here, and out again"
+msgstr "ลากของมาวางที่นี่ แล้วลากออกไปใช้"
+
+msgid "Files, pictures and texts can wait here for their new place"
+msgstr "ไฟล์ รูปภาพ และข้อความรอที่ใหม่ได้ที่นี่"
+
+msgid "Take all"
+msgstr "ลากออกทั้งหมด"
+
+msgid "Clear all"
+msgstr "ล้างทั้งหมด"
+
+msgid "Really clear?"
+msgstr "ล้างจริงหรือ"
+
+msgid "Take “{name}” off the shelf"
+msgstr "เอา “{name}” ออกจากชั้นพักของ"
+
+msgid "Not there any more"
+msgstr "ไม่อยู่ที่เดิมแล้ว"
+
+msgid "This could not be saved here"
+msgstr "บันทึกไว้ที่นี่ไม่ได้"
+
+msgid "There is no room for more"
+msgstr "ไม่มีที่ว่างเหลือแล้ว"
+
+msgid "This could not be opened"
+msgstr "เปิดไม่ได้"
+
+msgid "Shelf for files, pictures and texts"
+msgstr "ชั้นพักไฟล์ รูปภาพ และข้อความ"
+
+msgid "It comes when you pull something to this edge, and with its key"
+msgstr "ปรากฏเมื่อลากของไปที่ขอบนี้ หรือกดปุ่มลัด"
+
+msgid "Only with the key"
+msgstr "เฉพาะเมื่อกดปุ่มลัด"
+
+msgid "drag and drop tray hold temporary collect"
+msgstr "ลากวาง ถาด พัก ชั่วคราว รวบรวม"

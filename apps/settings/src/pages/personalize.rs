@@ -3,14 +3,16 @@
 use alovira::access::{AccessNode, Role};
 use alovira::{Color, Motion, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::settings::{
-    ACCENT, BARS, BLUR, DARK, DESKTOP_CLOCK, DESKTOP_ICONS, FONT, GUESTS, ICONS, SIMPLE, WALLPAPER,
+    ACCENT, BARS, BLUR, DARK, DESKTOP_CLOCK, DESKTOP_ICONS, FONT, GUESTS, ICONS, SHELF_EDGE, SIMPLE, WALLPAPER,
 };
 use plumora_look::words::to_say;
 use plumora_look::{accent_colors, button, layout};
 
 use crate::command::is_there;
 use crate::here::Here;
-use crate::rows::{BETWEEN, card, choice, colors, file as file_row, ground, one_of, one_of_names, row, switch, theme};
+use crate::rows::{
+    BETWEEN, card, choice, colors, file as file_row, ground, noted_choice, one_of, one_of_names, row, switch, theme,
+};
 use crate::{looks, small};
 
 const LIGHT_NAME: &str = to_say("Light mode");
@@ -26,6 +28,7 @@ const GUESTS_NAME: &str = to_say("Programs look like the desktop");
 const FILE_NAME: &str = to_say("Picture");
 const DESKTOP_NAME: &str = to_say("Files on the desktop");
 const CLOCK_NAME: &str = to_say("Clock on the desktop");
+const SHELF_NAME: &str = to_say("Shelf for files, pictures and texts");
 
 pub const FINDS: &[&str] = &[
     LIGHT_NAME,
@@ -42,6 +45,7 @@ pub const FINDS: &[&str] = &[
     looks::NAME,
     DESKTOP_NAME,
     CLOCK_NAME,
+    SHELF_NAME,
 ];
 
 const COLORS: [&str; 6] = ["#6A57D5", "#2F6FE4", "#0E8A8A", "#2A8C4A", "#C4377A", "#4A4C57"];
@@ -72,6 +76,9 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     card(ui, here, |ui, here| {
         switch(ui, here, DESKTOP_NAME, to_say("Shows what is in the desktop folder"), &DESKTOP_ICONS);
         switch(ui, here, CLOCK_NAME, to_say("Large, with the date"), &DESKTOP_CLOCK);
+        let note = to_say("It comes when you pull something to this edge, and with its key");
+        let names = [to_say("Left"), to_say("Right"), to_say("Only with the key")];
+        noted_choice(ui, here, SHELF_NAME, note, &SHELF_EDGE, &names);
     });
     card(ui, here, looks::draw);
 }

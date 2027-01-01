@@ -36,6 +36,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `look.programs` | `true` | Programs of GTK, Qt and others get the colors, the font and the icons of the desktop, see [below](#programs-of-others) |
 | `desktop.icons` | `true` | Shows the files of the desktop folder on the wallpaper, see [below](#icons-on-the-desktop) |
 | `desktop.clock` | `false` | Shows a large clock with the date on the wallpaper |
+| `shelf.edge` | `"left"` | At which edge of the screens the [shelf](#the-shelf) comes when you pull something there, or `"right"`. With `"never"` only its key opens it, at the right edge |
 | `clipboard.most` | `25` | How many of the things that you have copied are kept, up to 100. With `0` it is none, and what you copy goes with the program from which it is |
 | `shot.folder` | `"Screenshots"` | Where pictures of the screen are kept: a folder in the one for your pictures, or a whole path. The usual one is called as your language says it |
 | `shot.pointer` | `false` | The pointer is in pictures of the screen |
@@ -210,6 +211,7 @@ Some keys ask the desktop itself for something. These are the usual ones, and `n
 | `alt+f2` | `ask run` | A field for a command. Enter runs it, and Tab runs it in a terminal |
 | none | `ask sets` | The sets of work, to switch to one or to keep a new one. `ask sets Work` switches to this one |
 | `super+v` | `ask clips` | What you have copied, to paste it again |
+| `super+shift+s` | `ask shelf` | The shelf for files, pictures and texts on their way, see [below](#the-shelf) |
 | `super+.` | `ask emoji` | Emoji by their names in English, Thai and Arabic. Enter copies one |
 | `ctrl+shift+escape` | `run plumora tasks` | The task manager |
 | `print` | `run plumora shot` | A picture of the screen: choose a part or a window, and draw on it |
@@ -448,6 +450,34 @@ for a menu. These keys work after a click on the desktop:
 
 Nothing is ever put over another file, and nothing is deleted for good. Files go to the trash that all programs share, on the
 same disk as the file. The places of the icons are no setting: they are in `~/.local/state/plumora/desktop-icons`.
+
+## The shelf
+
+The shelf is a small panel at the edge of the screen where files, pictures and texts wait for their new place. Pull something
+to the middle of the edge that `shelf.edge` names, and the panel comes: let go over it. Later pull it out again into any
+program, or onto the desktop, which gets a copy. `Super`+`Shift`+`S` and `plumora shelf` open and close it as well.
+
+Files stay where they are, and the shelf only knows their places. Whoever takes them from there gets a copy, so nothing leaves
+its folder because it was on the shelf. Texts and pictures out of a program are saved in `~/.local/state/plumora/shelf`, which
+only you can read, until you take them off the shelf. There is room for 200 things.
+
+A single text comes out as a text, so it can be let go in a field where one writes, or on the desktop, but not in a folder of
+the file manager. Pulled together with something else, it comes out as a file.
+
+Choose several with `Ctrl` or `Shift` and pull them together, or pull "Take all". These keys work while the shelf has the
+keyboard, as after its own key or a click on it:
+
+| Keys | What they do |
+| --- | --- |
+| Arrows, `Home`, `End` | Go to another thing, with `Shift` to choose all on the way |
+| `Enter` | Opens what is chosen |
+| `Delete` | Takes it off the shelf. The file itself stays |
+| `Ctrl`+`A`, `Ctrl`+`C`, `Ctrl`+`V` | Chooses all, copies what is chosen, puts copied files there |
+| `Escape` | Closes the shelf |
+
+No program learns that something is pulled over another one. So a strip of one point that nobody sees lies at that edge, from a
+fifth of its height to four fifths, and a click exactly on it reaches no window. Whoever needs that point chooses `"never"`.
+The strip is not there over a window that fills the whole screen.
 
 ## Bars
 

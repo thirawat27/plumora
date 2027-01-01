@@ -5131,3 +5131,48 @@ msgstr "لا تغيّر شيئًا هناك"
 
 msgid "office home place wi-fi location profile mute printer automatic"
 msgstr "مكتب منزل مكان واي فاي موقع كتم طابعة تلقائي"
+
+msgid "Shelf"
+msgstr "الرف"
+
+msgid "Pull things here, and out again"
+msgstr "اسحب الأشياء إلى هنا ثم أخرجها"
+
+msgid "Files, pictures and texts can wait here for their new place"
+msgstr "يمكن للملفات والصور والنصوص أن تنتظر هنا مكانها الجديد"
+
+msgid "Take all"
+msgstr "أخذ الكل"
+
+msgid "Clear all"
+msgstr "مسح الكل"
+
+msgid "Really clear?"
+msgstr "هل تمسح فعلًا؟"
+
+msgid "Take “{name}” off the shelf"
+msgstr "إزالة «{name}» من الرف"
+
+msgid "Not there any more"
+msgstr "لم يعد موجودًا"
+
+msgid "This could not be saved here"
+msgstr "تعذر حفظ هذا هنا"
+
+msgid "There is no room for more"
+msgstr "لا مكان للمزيد"
+
+msgid "This could not be opened"
+msgstr "تعذر فتح هذا"
+
+msgid "Shelf for files, pictures and texts"
+msgstr "رف للملفات والصور والنصوص"
+
+msgid "It comes when you pull something to this edge, and with its key"
+msgstr "يظهر عند سحب شيء إلى هذه الحافة، وبمفتاحه"
+
+msgid "Only with the key"
+msgstr "بالمفتاح فقط"
+
+msgid "drag and drop tray hold temporary collect"
+msgstr "سحب وإفلات درج مؤقت جمع"

@@ -74,6 +74,7 @@ the settings. `plumora welcome` opens the window again.
 | Super+Shift+T | Opens the window again that you have closed by mistake |
 | Super+V | What you have copied |
 | Super+. | Emoji and signs |
+| Super+Shift+S | The shelf: files, pictures and texts wait there for their new place |
 | Print | A picture of the screen |
 | Super+L | Locks the screen |
 | Super+Equal, Super+Minus | The magnifier |
