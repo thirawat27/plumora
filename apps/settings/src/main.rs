@@ -17,6 +17,7 @@ mod invite;
 mod keeper;
 mod keys;
 mod looks;
+mod moving;
 mod pages;
 mod pens;
 mod people;

@@ -6,6 +6,7 @@ use alovira::Ui;
 use plumora_look::words::to_say;
 
 use crate::here::Here;
+use crate::pages::moving;
 use crate::rows::{card, fact};
 
 const DESKTOP: &str = to_say("Desktop");
@@ -15,7 +16,8 @@ const PROCESSOR: &str = to_say("Processor");
 const MEMORY: &str = to_say("Memory");
 const GRAPHICS: &str = to_say("Graphics");
 
-pub const FINDS: &[&str] = &[DESKTOP, SYSTEM, KERNEL, PROCESSOR, MEMORY, GRAPHICS, to_say("Version")];
+pub const FINDS: &[&str] =
+    &[DESKTOP, SYSTEM, KERNEL, PROCESSOR, MEMORY, GRAPHICS, to_say("Version"), moving::FILE, moving::HEADING];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let facts = here.computer.about.get_or_insert_with(look).clone();
@@ -25,6 +27,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
             fact(ui, here, &name, &value);
         }
     });
+    moving::draw(ui, here);
 }
 
 /// What the computer does not tell is left away.

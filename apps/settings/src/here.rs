@@ -18,6 +18,7 @@ use crate::edited::Entries;
 use crate::fingers::{Fingers, Learning};
 use crate::firewall::Firewall;
 use crate::invite::Invite;
+use crate::moving::Moving;
 use crate::people::{Form, Person};
 use crate::phones::Phone;
 use crate::printers::Printers;
@@ -141,6 +142,8 @@ pub struct Computer {
     pub languages: Option<Vec<(String, String)>>,
     /// The one before somebody has chosen another in the welcome.
     pub language_before: Option<String>,
+    /// The file with all settings that somebody writes or opens.
+    pub moving: Option<Moving>,
     pub about: Option<Vec<(&'static str, String)>>,
 }
 

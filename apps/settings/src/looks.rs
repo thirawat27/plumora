@@ -1,7 +1,6 @@
 //! The look of the desktop as one file: written there, or taken from there.
 
 use std::fs;
-use std::path::PathBuf;
 
 use alovira::{TextField, Ui, Widgets};
 use plumora_base::write_whole;
@@ -10,6 +9,7 @@ use plumora_look::settings::{Settings, pack, unpack};
 use plumora_look::words::to_say;
 
 use crate::here::Here;
+use crate::moving::place_of;
 use crate::rows::row;
 
 pub const NAME: &str = to_say("The look as a file");
@@ -43,10 +43,6 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         }
     });
     ui.ctx.set(id, path);
-}
-
-fn place_of(path: &str) -> PathBuf {
-    path.strip_prefix("~/").map_or_else(|| PathBuf::from(path), |rest| home().join(rest))
 }
 
 fn save(path: &str) -> Result<(), String> {

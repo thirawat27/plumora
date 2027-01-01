@@ -18,6 +18,7 @@ mod invite;
 pub mod keyboard;
 pub mod language;
 mod mouse;
+pub mod moving;
 pub mod network;
 mod notices;
 mod pens;

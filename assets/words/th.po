@@ -4837,3 +4837,45 @@ msgstr "มีผลจนกว่าจะปิดโปรแกรม"
 
 msgid "All processors"
 msgstr "ทุกหน่วยประมวลผล"
+
+msgid "To another computer"
+msgstr "ไปเครื่องอื่น"
+
+msgid "What you have chosen as a file"
+msgstr "สิ่งที่คุณเลือกไว้เป็นไฟล์เดียว"
+
+msgid "move new computer backup export import transfer migrate"
+msgstr "ย้าย เครื่องใหม่ สำรอง ส่งออก นำเข้า โอน"
+
+msgid "Look, keys, bars, sets and all else that you have chosen. Not in it: passwords, accounts, networks, files, and what you have copied or used. The screens and the devices of a computer stay as they are."
+msgstr "มีหน้าตา คีย์ลัด แถบ ชุดงาน และทุกอย่างที่คุณเลือกไว้ ไม่มีรหัสผ่าน บัญชี เครือข่าย ไฟล์ สิ่งที่คัดลอก และประวัติการใช้ จอและอุปกรณ์ของแต่ละเครื่องคงเดิม"
+
+msgid "To go on with them elsewhere"
+msgstr "เพื่อใช้ต่อในเครื่องอื่น"
+
+msgid "It is all here now"
+msgstr "มาครบแล้ว"
+
+msgid "It is saved without this: {names}"
+msgstr "บันทึกแล้ว ยกเว้น {names}"
+
+msgid "It is as it was before"
+msgstr "กลับเป็นเหมือนเดิมแล้ว"
+
+msgid "Some keys in this file run a command. Take them only if the file is from you."
+msgstr "บางคีย์ลัดในไฟล์นี้สั่งรันคำสั่ง นำเข้าเฉพาะเมื่อเป็นไฟล์ของคุณเอง"
+
+msgid "Everything is like that already"
+msgstr "ทุกอย่างเป็นแบบนี้อยู่แล้ว"
+
+msgid "You can go back afterwards"
+msgstr "ย้อนกลับได้ภายหลัง"
+
+msgid "Also the keys that run a command"
+msgstr "รวมคีย์ลัดที่สั่งรันคำสั่ง"
+
+msgid "Each of them"
+msgstr "แต่ละรายการ"
+
+msgid "Left out, as it is unknown or not for this computer: {names}"
+msgstr "ข้ามไป เพราะไม่รู้จักหรือไม่ใช่ของเครื่องนี้: {names}"

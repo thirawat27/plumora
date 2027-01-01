@@ -4837,3 +4837,45 @@ msgstr "حتى ينتهي البرنامج"
 
 msgid "All processors"
 msgstr "كل المعالجات"
+
+msgid "To another computer"
+msgstr "إلى حاسوب آخر"
+
+msgid "What you have chosen as a file"
+msgstr "ما اخترته في ملف واحد"
+
+msgid "move new computer backup export import transfer migrate"
+msgstr "نقل حاسوب جديد نسخة احتياطية تصدير استيراد"
+
+msgid "Look, keys, bars, sets and all else that you have chosen. Not in it: passwords, accounts, networks, files, and what you have copied or used. The screens and the devices of a computer stay as they are."
+msgstr "فيه المظهر والمفاتيح والأشرطة والمجموعات وكل ما اخترته. وليس فيه كلمات المرور ولا الحسابات ولا الشبكات ولا الملفات ولا ما نسخته أو استعملته. وتبقى شاشات الحاسوب وأجهزته كما هي."
+
+msgid "To go on with them elsewhere"
+msgstr "لتتابع بها في مكان آخر"
+
+msgid "It is all here now"
+msgstr "صار كل شيء هنا الآن"
+
+msgid "It is saved without this: {names}"
+msgstr "حُفظ من دون هذا: {names}"
+
+msgid "It is as it was before"
+msgstr "عاد كما كان من قبل"
+
+msgid "Some keys in this file run a command. Take them only if the file is from you."
+msgstr "بعض المفاتيح في هذا الملف تشغّل أمرًا. خذها فقط إن كان الملف منك."
+
+msgid "Everything is like that already"
+msgstr "كل شيء كذلك بالفعل"
+
+msgid "You can go back afterwards"
+msgstr "يمكنك الرجوع بعد ذلك"
+
+msgid "Also the keys that run a command"
+msgstr "والمفاتيح التي تشغّل أمرًا أيضًا"
+
+msgid "Each of them"
+msgstr "كلّ منها"
+
+msgid "Left out, as it is unknown or not for this computer: {names}"
+msgstr "تُرك لأنه غير معروف أو ليس لهذا الحاسوب: {names}"
