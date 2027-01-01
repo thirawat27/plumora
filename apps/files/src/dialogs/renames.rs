@@ -1,9 +1,9 @@
 //! Gives many files other names at once, and shows before how they will be called.
 
 use alovira::input::Key;
-use alovira::{Icon, Scroll, TextField, TextStyle, Ui, vec2};
+use alovira::{Icon, TextField, TextStyle, Ui, vec2};
 use plumora_deeds::{Change, Wrong};
-use plumora_look::{Desktop, around, ground, told_text};
+use plumora_look::{Desktop, around, ground, rolls, told_text};
 
 use crate::ground::{choices, frame};
 use crate::lay::Lay;
@@ -58,9 +58,10 @@ impl Files {
         let list = list.top(list.area.height() - crate::ground::LOW);
         ground(ui, list.area);
         let id = ui.name("changes");
-        ui.at(id, list.area.shrink(6.0), |ui| {
+        let (area, scroll) = rolls(list.area.shrink(10.0), 10.0);
+        ui.at(id, area, |ui| {
             ui.spacing = 0.0;
-            Scroll::vertical().id("changes").show_rows(ui, ROW, all.len(), |ui, seen| {
+            scroll.id("changes").show_rows(ui, ROW, all.len(), |ui, seen| {
                 for change in &all[seen] {
                     let row = Lay::new(ui.allocate(vec2(ui.available_width(), ROW)), whole.is_mirrored);
                     show(ui, row, change, desktop);

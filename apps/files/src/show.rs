@@ -7,7 +7,9 @@ use plumora_files::parts;
 use plumora_look::files::{FOLDER, of_file};
 use plumora_look::settings::FileOrder as Order;
 use plumora_look::words::Words;
-use plumora_look::{Desktop, Icon, Seen, button, hours, layout, shortened, show_icon, told, told_choice, told_text};
+use plumora_look::{
+    Desktop, Icon, Seen, button, hours, layout, rolls, shortened, show_icon, told, told_choice, told_text,
+};
 
 use crate::entry::{Entry, Place};
 use crate::hands::REACH;
@@ -24,6 +26,8 @@ const HEAD: f32 = 28.0;
 const CELL: (f32, f32) = (116.0, 124.0);
 const ICON: f32 = 60.0;
 const PAD: f32 = 12.0;
+/// Free at the sides of the list.
+const BESIDE: f32 = 10.0;
 /// How wide the numbers of a list are: the size, and the last change.
 const SIZE: f32 = 84.0;
 const TIME: f32 = 148.0;
@@ -43,14 +47,14 @@ impl Files {
         }
         if self.view.is_list {
             let head = lay.top(HEAD);
-            self.head(ui, head.with(head.part(4.0, head.wide() - 4.0)), number, desktop);
+            self.head(ui, head.with(head.part(BESIDE, head.wide() - BESIDE)), number, desktop);
             lay = lay.below(HEAD);
         }
         let name = ui.name(("content", number));
-        let area = lay.part(4.0, lay.wide() - 4.0);
+        let (area, scroll) = rolls(lay.part(BESIDE, lay.wide() - BESIDE), BESIDE);
         ui.at(name, area, |ui| {
             ui.spacing = 0.0;
-            self.files(ui, lay.with(area), spare, desktop);
+            self.files(ui, lay.with(area), spare, &scroll, desktop);
         });
     }
 
@@ -105,16 +109,16 @@ impl Files {
         }
     }
 
-    fn files(&mut self, ui: &mut Ui, lay: Lay, (tab, side): (usize, usize), desktop: &mut Desktop) {
+    fn files(&mut self, ui: &mut Ui, lay: Lay, (tab, side): (usize, usize), scroll: &Scroll, desktop: &mut Desktop) {
         let area = ui.area();
         let id = ui.name("ground");
         let response = ui.interact(id, area, ui.ctx.drag_sense());
         let pane = &mut self.tabs[tab].sides[side];
         let is_list = self.view.is_list;
-        let columns = if is_list { 1 } else { ((area.width() / CELL.0) as usize).max(1) };
+        let columns = if is_list { 1 } else { (((area.width() - 2.0 * BESIDE) / CELL.0) as usize).max(1) };
         let high = if is_list { ROW } else { CELL.1 };
         pane.columns = columns;
-        let scroll = || Scroll::vertical().id("files");
+        let scroll = || scroll.clone().id("files");
         if std::mem::take(&mut pane.goes_up) {
             scroll().scroll_to(ui, vec2(0.0, 0.0));
         }

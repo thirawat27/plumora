@@ -1,9 +1,9 @@
 //! The own commands, to add and to change them.
 
 use alovira::input::Key;
-use alovira::{Icon, Rect, Scroll, TextField, Ui, vec2};
+use alovira::{Icon, Rect, TextField, Ui, vec2};
 use plumora_base::complain;
-use plumora_look::{Desktop, around};
+use plumora_look::{Desktop, around, rolls};
 
 use crate::commands::{Own, save};
 use crate::ground::{LOW, choices, frame, say};
@@ -31,9 +31,10 @@ impl Files {
         let list = list.top(list.area.height() - LOW);
         let (mut gone, fields, all) = (None, &mut it.fields, &mut it.all);
         let id = ui.name("own");
-        ui.at(id, list.area, |ui| {
+        let (area, scroll) = rolls(list.area, 14.0);
+        ui.at(id, area, |ui| {
             ui.spacing = 0.0;
-            Scroll::vertical().id("own").show(ui, |ui| {
+            scroll.id("own").show(ui, |ui| {
                 for (at, own) in all.iter_mut().enumerate() {
                     let row = Lay::new(ui.allocate(vec2(ui.available_width(), ROW)), whole.is_mirrored);
                     let names = [(0.0, 170.0), (180.0, row.wide() - 46.0)];

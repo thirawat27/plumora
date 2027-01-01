@@ -2,8 +2,10 @@
 
 use std::path::Path;
 
-use alovira::{Icon as Sign, Rect, Scroll, TextStyle, Ui, Weight, vec2};
-use plumora_look::{Desktop, Icon, Picture, button, ground, layout, picture, show_icon, told, told_heading, told_text};
+use alovira::{Icon as Sign, Rect, TextStyle, Ui, Weight, vec2};
+use plumora_look::{
+    Desktop, Icon, Picture, button, ground, layout, picture, rolls, show_icon, told, told_heading, told_text,
+};
 
 use crate::does::Does;
 use crate::drives::{Distant, Drive};
@@ -49,9 +51,11 @@ impl Files {
         let all = Rect::from_min_max(all.min, vec2(all.max.x, all.max.y - INSET));
         ground(ui, all);
         let inner = lay.with(all.shrink(4.0));
-        ui.at(name, inner.area, |ui| {
+        let (area, scroll) =
+            rolls(Rect::from_center_size(inner.area.center(), inner.area.size() - vec2(6.0, 0.0)), 7.0);
+        ui.at(name, area, |ui| {
             ui.spacing = 0.0;
-            Scroll::vertical().id("places").show(ui, |ui| self.all_places(ui, lay.is_mirrored, desktop));
+            scroll.id("places").show(ui, |ui| self.all_places(ui, lay.is_mirrored, desktop));
         });
     }
 

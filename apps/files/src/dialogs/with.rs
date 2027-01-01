@@ -1,10 +1,10 @@
 //! Opens files with another program than the usual one.
 
 use alovira::input::Key;
-use alovira::{Rect, Scroll, TextStyle, Ui, vec2};
+use alovira::{Rect, TextStyle, Ui, vec2};
 use plumora_base::complain;
 use plumora_look::programs::choose_kind;
-use plumora_look::{Desktop, button, ground, show_icon, told_choice};
+use plumora_look::{Desktop, button, ground, rolls, show_icon, told_choice};
 
 use crate::ground::{LOW, check, choices, frame};
 use crate::lay::Lay;
@@ -33,9 +33,10 @@ impl Files {
         let list = list.top(list.area.height() - LOW - 36.0);
         ground(ui, list.area);
         let (name, mut opens) = (ui.name("programs"), None);
-        ui.at(name, list.area.shrink(5.0), |ui| {
+        let (area, scroll) = rolls(list.area.shrink(10.0), 10.0);
+        ui.at(name, area, |ui| {
             ui.spacing = 0.0;
-            let scroll = || Scroll::vertical().id("programs");
+            let scroll = || scroll.clone().id("programs");
             if up || down {
                 let (now, top) = (scroll().offset(ui).y, at as f32 * ROW);
                 let seen = top.min(now.max(top + ROW - ui.area().height())).max(0.0);

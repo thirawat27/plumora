@@ -1,9 +1,9 @@
 //! A look at a file without opening it: a picture, the beginning of a text, or what is in a folder.
 
 use alovira::input::Key;
-use alovira::{Icon as Sign, Rect, Scroll, TextStyle, Ui, rect, vec2};
+use alovira::{Icon as Sign, Rect, TextStyle, Ui, rect, vec2};
 use plumora_look::files::{FOLDER, of_file};
-use plumora_look::{Desktop, Icon, Seen, ground, layout, show_icon, told_text};
+use plumora_look::{Desktop, Icon, Seen, ground, layout, rolls, show_icon, told_text};
 
 use crate::ground::frame;
 use crate::lay::Lay;
@@ -55,9 +55,10 @@ impl Files {
             Some(Inside::Text(text)) => {
                 ground(ui, room.area);
                 let id = ui.name(("text", &it.entry.path));
-                ui.at(id, room.area.shrink(12.0), |ui| {
+                let (area, scroll) = rolls(room.area.shrink(12.0), 12.0);
+                ui.at(id, area, |ui| {
                     ui.spacing = 0.0;
-                    Scroll::vertical().id("text").show(ui, |ui| {
+                    scroll.id("text").show(ui, |ui| {
                         // All letters are equally wide, as in programs for it.
                         let style = TextStyle::new(13.0).monospace();
                         let wide = ui.available_width();
@@ -77,9 +78,10 @@ impl Files {
             Some(Inside::Folder(all)) => {
                 ground(ui, room.area);
                 let id = ui.name(("folder", &it.entry.path));
-                ui.at(id, room.area.shrink(8.0), |ui| {
+                let (area, scroll) = rolls(room.area.shrink(10.0), 10.0);
+                ui.at(id, area, |ui| {
                     ui.spacing = 0.0;
-                    Scroll::vertical().id("folder").show_rows(ui, ROW, all.len(), |ui, seen| {
+                    scroll.id("folder").show_rows(ui, ROW, all.len(), |ui, seen| {
                         for entry in &all[seen] {
                             let row = Lay::new(ui.allocate(vec2(ui.available_width(), ROW)), whole.is_mirrored);
                             let drawing = if entry.is_folder { FOLDER } else { of_file(entry.name.as_ref()) };
