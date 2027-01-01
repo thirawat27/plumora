@@ -55,11 +55,17 @@ pub trait Web {
 /// The real one, as one person.
 pub struct Client {
     agent: Agent,
-    who: String,
+    /// Nothing for somebody who does not say who they are.
+    who: Option<String>,
 }
 
 impl Client {
     pub fn new(name: &str, password: &str) -> Self {
+        let who = format!("Basic {}", BASE64_STANDARD.encode(format!("{name}:{password}")));
+        Self { who: Some(who), ..Self::nobody() }
+    }
+
+    pub fn nobody() -> Self {
         // The other one is much larger, and needs more to be built with. Every server still knows what this one does.
         #[expect(deprecated)]
         let provider = Arc::new(rustls::crypto::ring::default_provider());
@@ -78,12 +84,14 @@ impl Client {
             .max_redirects(0)
             .user_agent("Plumora")
             .build();
-        let who = format!("Basic {}", BASE64_STANDARD.encode(format!("{name}:{password}")));
-        Self { agent: agent.into(), who }
+        Self { agent: agent.into(), who: None }
     }
 
     fn once(&self, ask: &Ask, at: &Address) -> Result<(Answer, String), Trouble> {
-        let mut request = Request::builder().method(ask.what).uri(at.whole()).header("Authorization", &self.who);
+        let mut request = Request::builder().method(ask.what).uri(at.whole());
+        if let Some(who) = &self.who {
+            request = request.header("Authorization", who);
+        }
         for (name, word) in ask.heads {
             request = request.header(*name, *word);
         }

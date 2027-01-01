@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use plumora_base::{complain, forget, write_whole};
-use plumora_link::{Account, AccountAct, AccountStand, Accounts, FarCalendar, Secret, State};
+use plumora_link::{Account, AccountAct, AccountStand, Accounts, FarCalendar, Provider, Secret, State, domain};
 use serde::{Deserialize, Serialize};
 
 use crate::address::Address;
@@ -28,6 +28,8 @@ struct One {
     id: String,
     address: String,
     name: String,
+    /// Only the domain is known, and the server has to be looked for.
+    is_sought: bool,
     synced: Option<i64>,
     calendars: Vec<Kept>,
     #[serde(skip)]
@@ -104,6 +106,13 @@ impl Book {
                     self.sync_one(at, password);
                 }
             }
+            AccountAct::Address { id, address } => {
+                let Some(at) = self.place_of(&id) else { return };
+                let Ok(address) = Address::typed(&address) else { return };
+                (self.pages.all[at].address, self.pages.all[at].is_sought) = (address.whole(), false);
+                self.keep();
+                self.sync_at(at);
+            }
             AccountAct::Use { id, folder, is } => {
                 let Some(at) = self.place_of(&id) else { return };
                 let Some(one) = self.pages.all[at].calendars.iter_mut().find(|one| one.folder == folder) else {
@@ -155,12 +164,18 @@ impl Book {
     }
 
     fn add(&mut self, address: &str, name: &str, password: Secret) {
-        let Ok(address) = Address::typed(address).map(|address| address.whole()) else { return };
+        let is_by_name = address.is_empty();
+        let (address, is_sought) = match Provider::of(name) {
+            _ if !address.is_empty() => (address.to_string(), false),
+            Some(Provider::Known(_, address)) => (address.to_string(), false),
+            _ => (domain(name).unwrap_or_default(), true),
+        };
+        let Ok(address) = Address::typed(&address).map(|address| address.whole()) else { return };
         // The same one with another password.
-        let known = self.pages.all.iter().position(|one| one.address == address && one.name == name);
+        let known = self.pages.all.iter().position(|one| (is_by_name || one.address == address) && one.name == name);
         let at = known.unwrap_or_else(|| {
             let id = format!("{:016x}", print(format!("{address} {name}").as_bytes()));
-            self.pages.all.push(One { id, address, name: name.into(), ..One::default() });
+            self.pages.all.push(One { id, address, is_sought, name: name.into(), ..One::default() });
             self.pages.all.len() - 1
         });
         if at >= MOST {
@@ -229,6 +244,13 @@ impl Book {
     fn sync_with(&mut self, at: usize, web: &dyn Web) -> AccountStand {
         let folders = self.folders();
         let one = &mut self.pages.all[at];
+        if one.is_sought {
+            let host = one.address.trim_start_matches("https://").trim_end_matches('/');
+            match dav::look_for(host, |ask| Client::nobody().ask(ask)) {
+                Ok(address) => (one.address, one.is_sought) = (address.whole(), false),
+                Err(why) => return stand(why),
+            }
+        }
         if let Err(why) = find(web, one, folders, &self.folder) {
             return stand(why);
         }

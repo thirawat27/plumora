@@ -56,22 +56,14 @@ pub enum AccountStand {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum AccountAct {
-    Add {
-        address: String,
-        name: String,
-        password: Secret,
-    },
+    /// Without an address the name is an email address, and the server is found by it.
+    Add { address: String, name: String, password: Secret },
     /// Another one for this account. Without one the keyring is asked, and may ask for its own.
-    Password {
-        id: String,
-        password: Option<Secret>,
-    },
+    Password { id: String, password: Option<Secret> },
     /// Whether this calendar is here as well.
-    Use {
-        id: String,
-        folder: String,
-        is: bool,
-    },
+    Use { id: String, folder: String, is: bool },
+    /// Where the server is, if it was not found.
+    Address { id: String, address: String },
     /// What is on the server stays there.
     Remove(String),
     /// New events come into the calendar with this folder.

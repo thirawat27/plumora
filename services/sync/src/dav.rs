@@ -1,5 +1,7 @@
 //! What CalDAV asks for: whose calendars there are, and what is in them.
 
+use std::thread;
+
 use crate::address::Address;
 use crate::web::{Answer, Ask, Trouble, Web};
 use crate::xml::{self, CAL, DAV, Node, SERVER};
@@ -93,6 +95,32 @@ pub fn calendars(web: &dyn Web, typed: &Address) -> Result<Vec<There>, Trouble> 
         }
     }
     Err(last)
+}
+
+/// The usual names of a server next to an email address, the likeliest first.
+const PLACES: [&str; 6] = ["", "caldav.", "dav.", "cloud.", "nextcloud.", "calendar."];
+
+/// Where the calendars for this domain are. Who asks says nothing of themselves: no password goes to a server that
+/// may be something else.
+pub fn look_for(domain: &str, ask: impl Fn(&Ask) -> Result<Answer, Trouble> + Sync) -> Result<Address, Trouble> {
+    let body = properties("<d:current-user-principal/>");
+    let heads = [("Content-Type", "application/xml; charset=utf-8"), ("Depth", "0")];
+    let look = |place: &&str| {
+        let root = Address::typed(&format!("{place}{domain}")).map_err(Trouble::Other)?;
+        let known = Address { path: "/.well-known/caldav".into(), ..root.clone() };
+        match ask(&Ask { what: "PROPFIND", at: &known, heads: &heads, body: body.as_bytes() }) {
+            Ok(Answer { code: 207, .. }) | Err(Trouble::Password) => Ok(root),
+            Err(Trouble::Away) => Err(Trouble::Away),
+            _ => Err(Trouble::NoCalendars),
+        }
+    };
+    let found: Vec<_> = thread::scope(|scope| {
+        let all: Vec<_> = PLACES.iter().map(|place| scope.spawn(move || look(place))).collect();
+        all.into_iter().map(|one| one.join().unwrap_or(Err(Trouble::NoCalendars))).collect()
+    });
+    // Without the internet nobody answers at all.
+    let why = if found.iter().all(|one| *one == Err(Trouble::Away)) { Trouble::Away } else { Trouble::NoCalendars };
+    found.into_iter().find_map(Result::ok).ok_or(why)
 }
 
 /// Where the calendars of somebody are. It can be this place itself.

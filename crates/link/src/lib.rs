@@ -13,6 +13,7 @@ mod network;
 mod notices;
 mod place;
 mod power;
+mod providers;
 mod session;
 mod shots;
 mod signs;
@@ -39,6 +40,7 @@ pub use network::{
 pub use notices::{Button, Notice, NoticeAct, NoticeStand, Reply, Sender, Weight};
 pub use place::{own_session, session_socket, socket};
 pub use power::{Battery, Flow, Kind, Light, Plan, Power, PowerAct, Thing};
+pub use providers::{Provider, domain};
 pub use session::{Asker, ShotAsked, ask_session, ask_shot, hear_session};
 pub use shots::{ShotDone, ShotTo, ShotWanted, ShotWhat};
 pub use signs::{Badge, Drawn, Line, Mark, Pixels, Sign, SignAct, SignMenu};

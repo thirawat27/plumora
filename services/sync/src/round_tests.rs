@@ -6,7 +6,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use crate::address::Address;
-use crate::dav::calendars;
+use crate::dav::{calendars, look_for};
 use crate::round::{Kept, sync};
 use crate::web::{Answer, Ask, Trouble, Web};
 
@@ -116,6 +116,20 @@ impl Web for Server {
             _ => code(404),
         }
     }
+}
+
+#[test]
+fn the_server_of_an_email_address_is_found() {
+    let answer = |code| Ok(Answer { code, ..Answer::default() });
+    let found = look_for("example.org", |ask| match ask.at.host.as_str() {
+        "https://example.org" => answer(200),
+        "https://dav.example.org" => answer(404),
+        "https://cloud.example.org" => Err(Trouble::Password),
+        _ => Err(Trouble::Away),
+    });
+    assert_eq!(found.unwrap().whole(), "https://cloud.example.org/");
+    assert_eq!(look_for("example.org", |_| Err(Trouble::Away)), Err(Trouble::Away));
+    assert_eq!(look_for("example.org", |_| answer(200)), Err(Trouble::NoCalendars));
 }
 
 struct Trial {
