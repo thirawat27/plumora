@@ -12,14 +12,15 @@ use plumora_base::complain;
 use plumora_look::link::{Act, WorkAct};
 use plumora_look::settings::{PROGRAM_SETS, ProgramSet, QUIET, WALLPAPER, Work};
 use plumora_look::surface::{Keys, Layer, Look, ScreenId, Window, WindowId, Wish};
-use plumora_look::{Desktop, Field, panel};
+use plumora_look::{Desktop, Field, edged};
 
 use self::place::Placing;
 use crate::leave::{Does, MOMENT, question, stay};
 use crate::leave_view::{CORNERS, Sheet};
-use crate::leaving::{DIM, area, go, over_all};
+use crate::leaving::{area, go, over_all};
 use crate::sets::{begin, put};
 use crate::used::Used;
+use crate::veil::Veil;
 
 pub const NAME: &str = "plumora-work";
 /// Of the name of a set.
@@ -37,8 +38,9 @@ struct Open {
     screen: Option<ScreenId>,
     stage: Stage,
     marked: usize,
-    /// Of the panel, as it was drawn the last time.
+    /// Of the edged, as it was drawn the last time.
     high: f32,
+    veil: Veil,
 }
 
 enum Stage {
@@ -96,7 +98,7 @@ impl Works {
     fn show(&mut self, stage: Stage, desktop: &Desktop) {
         let screen = desktop.used_screen().or(desktop.screens.first()).map(|screen| screen.id);
         let screen = self.open.as_ref().and_then(|open| open.screen).or(screen);
-        self.open = Some(Open { screen, stage, marked: 0, high: 0.0 });
+        self.open = Some(Open { screen, stage, marked: 0, high: 0.0, veil: Veil::default() });
     }
 
     fn switch(&mut self, name: &str, desktop: &mut Desktop) {
@@ -160,7 +162,9 @@ impl Works {
 
     pub fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
         let all = ui.area();
-        ui.painter().fill(all, 0.0, DIM);
+        if let Some(open) = &mut self.open {
+            open.veil.draw(ui, layer.screen, desktop);
+        }
         let Some(open) = &mut self.open else { return Look::default() };
         let now = Instant::now();
         let is_choosing = matches!(open.stage, Stage::Choose);
@@ -267,7 +271,7 @@ impl Open {
                 }
             }
         }
-        panel(ui, place, CORNERS);
+        edged(ui, place, CORNERS);
         let mut sheet = Sheet::new(ui, desktop, place);
         let wanted = match &mut self.stage {
             Stage::Choose => {

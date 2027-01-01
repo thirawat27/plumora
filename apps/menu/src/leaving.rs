@@ -15,7 +15,6 @@ use crate::leave_view::{self as view, CORNERS, Sheet};
 use crate::veil::Veil;
 
 pub const NAME: &str = "plumora-leave";
-pub const DIM: alovira::Color = alovira::Color::rgba(0.0, 0.0, 0.0, 0.45);
 
 #[derive(Default)]
 pub struct Leaving {
