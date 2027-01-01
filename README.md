@@ -80,6 +80,8 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
 - **Words in the wrong layout** are mended with Super+Ctrl+Space, such as Thai that was typed with the English keys.
 - **The command** [`plumora`](docs/command.md) for scripts and keys, with windows in which a script asks something.
 - **Icons, cursors and wallpapers** of one kind, light and dark.
+- **Shortcuts on the desktop** for programs, files, folders and web pages: put them there from the start menu, make your own,
+  change their names and icons. Files can be pulled onto the desktop and into folders on it, and cut, copied and pasted there.
 - **A file manager** with tabs, two sides, the trash, archives and a look at a file with Space or beside the others. What you do can be undone,
   a copy that was cut off goes on where it was, and no old file is replaced without a question.
 - **English, Thai and Arabic.**

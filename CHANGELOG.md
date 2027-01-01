@@ -9,6 +9,7 @@ Some of what is new in it:
 - Videos of the screen, of a part, a window or a whole screen. Draw on the screen meanwhile, or for a talk.
 - Programs can show the screen to others and use the computer from far away through the portal, once you allow it. A sign on the
   bar ends it, and no private notification pops up until then.
+- Shortcuts on the desktop for programs, files, folders and web pages, which you add, change and remove there.
 - A shelf for files, pictures and texts on their way.
 - Files to a phone and from it with a code, and Wi-Fi with a code.
 - One file that takes all settings to another computer.
