@@ -64,7 +64,7 @@ pub struct View {
     shows_windows: bool,
     /// The one that has the keys, and the part of it.
     used: usize,
-    /// The screen that has the keyboard. It changes only between two drags, as both layers are made anew for it.
+    /// The screen that has the keyboard. It changes only between two drags.
     keyed: usize,
     part: Option<Area>,
     stand: Stand,
