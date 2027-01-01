@@ -46,7 +46,7 @@ impl Ending {
 
 /// Those that have started the others. They end them in order, and a browser that loses one of its parts instead would
 /// think that it had crashed.
-fn heads<'a>(all: &[&'a Process]) -> Vec<&'a Process> {
+pub fn heads<'a>(all: &[&'a Process]) -> Vec<&'a Process> {
     let numbers: HashSet<u32> = all.iter().map(|process| process.id).collect();
     all.iter().filter(|process| !numbers.contains(&process.parent)).copied().collect()
 }

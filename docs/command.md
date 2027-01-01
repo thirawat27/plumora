@@ -195,6 +195,32 @@ All processes of a program count together, and so do those of the desktop and th
 an object in each line, with `name`, `id`, `processor` in percent of the whole computer, `memory`, `read` and `written` in
 bytes, and `processes`.
 
+The task manager is simple until somebody asks for more:
+
+- **Computer** has a card for the processor with all its cores, for the memory, and for each disk, network and graphics card.
+  What the computer does not tell is not there.
+- **Processes** can stand as a tree, each below the one that has started it. A wide window has more columns, and a click with
+  the other button on their names chooses them.
+- A click with the other button on a program or process opens its menu: everything that is known of it, its priority, its
+  processors, a copy of its command line, and to let it pause, go on or end. A double click opens the details.
+- The button beside the title says how often the numbers change, from twice a second to every five seconds, or not at all.
+
+The window remembers the tree, the columns and how often it looks in `~/.local/state/plumora/tasks`. Only administrators can
+give something a higher priority, unless the system allows it, and often not even the normal one again after a lower one.
+
+| Keys in the task manager | What they do |
+| --- | --- |
+| Arrows, Page Up, Page Down, Home, End | Through the list |
+| Enter | Details |
+| `/`, Ctrl+F, F3 | Find something |
+| F5 | As a tree, or as a list |
+| Left and right, `-` and `+` | Fold and unfold in the tree |
+| F9 | Pause or end what is chosen |
+| F10 | Its whole menu |
+| Delete | End it |
+| Ctrl+C | Copy its command line |
+| Space | The numbers rest, or change again |
+
 "Processors…" in the task manager says on which processors the chosen program may run, for instance to keep some of them free.
 That holds for all of its processes and for those that it starts later, until the program ends, and no file keeps it. Nobody can
 choose that for the processes of somebody else.

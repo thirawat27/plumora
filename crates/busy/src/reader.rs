@@ -30,6 +30,8 @@ pub struct Reader {
     place: PathBuf,
     system: PathBuf,
     page: u64,
+    /// Whether it also asks each process what it moves to and from the disks.
+    pub with_disks: bool,
     before: Option<(Instant, Counted, Known)>,
 }
 
@@ -47,7 +49,7 @@ impl Default for Reader {
 
 impl Reader {
     fn of(place: PathBuf, system: PathBuf) -> Self {
-        Self { place, system, page: rustix::param::page_size() as u64, before: None }
+        Self { place, system, page: rustix::param::page_size() as u64, with_disks: true, before: None }
     }
 
     /// The first time it only knows how much memory is used.
@@ -81,7 +83,7 @@ impl Reader {
     fn processes(&self) -> impl Iterator<Item = Process> {
         let number = |entry: fs::DirEntry| entry.file_name().to_str()?.parse().ok();
         let numbers = fs::read_dir(&self.place).into_iter().flatten().flatten().filter_map(number);
-        numbers.filter_map(|id: u32| process::read(&self.place.join(id.to_string()), id, self.page))
+        numbers.filter_map(|id: u32| process::read(&self.place.join(id.to_string()), id, (self.page, self.with_disks)))
     }
 
     fn count(&self) -> Counted {
