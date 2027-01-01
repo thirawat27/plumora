@@ -120,7 +120,8 @@ impl Sheet {
         let (plan, fit) = match style {
             Switcher::Pictures => {
                 let most = (vec2(260.0, 146.0 + HEAD + 3.0 * INNER), HEAD + 3.0 * INNER);
-                (plan(free, count, most, BETWEEN), count)
+                // A row is read more easily than a column, and a screen is wide.
+                (plan(free, count, most, BETWEEN).in_rows(free, count, BETWEEN), count)
             }
             Switcher::Icons => {
                 let plan = plan(free, count, (vec2(92.0, 92.0), 0.0), BETWEEN);
@@ -210,6 +211,12 @@ mod tests {
     fn icons_stand_beside_each_other() {
         let sheet = |count| Sheet::new(rect(0.0, 0.0, 1366.0, 768.0), Switcher::Icons, count, false);
         assert_eq!((sheet(4).plan.columns, sheet(20).plan.columns), (4, 13));
+    }
+
+    #[test]
+    fn pictures_stand_beside_each_other_first() {
+        let columns = |count| Sheet::new(rect(0.0, 0.0, 1366.0, 768.0), Switcher::Pictures, count, false).plan.columns;
+        assert_eq!((columns(2), columns(3), columns(7)), (2, 3, 4));
     }
 
     #[test]
