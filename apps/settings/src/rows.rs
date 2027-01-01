@@ -197,7 +197,9 @@ pub fn one_of(ui: &mut Ui, here: &Here, name: &str, place: &mut usize, names: &[
     const MOST: usize = 4;
     const HIGH: f32 = 32.0;
     const PADDING: f32 = 14.0;
-    const GAP: f32 = 6.0;
+    const GAP: f32 = 2.0;
+    /// Around all of them, which are one thing.
+    const AROUND: f32 = 3.0;
     let names: Vec<String> = names.iter().map(|name| here.say(name)).collect();
     let style = TextStyle::new(13.5).weight(Weight::Medium).max_lines(1);
     let texts: Vec<_> = names.iter().map(|name| layout(ui, name, &style, None)).collect();
@@ -206,7 +208,10 @@ pub fn one_of(ui: &mut Ui, here: &Here, name: &str, place: &mut usize, names: &[
     if names.len() > MOST || all > 0.85 * ui.available_width() {
         return one_of_said(ui, name, place, &names);
     }
-    let whole = ui.allocate(vec2(all, HIGH));
+    let track = ui.allocate(vec2(all + 2.0 * AROUND, HIGH + 2.0 * AROUND));
+    let ground = ui.surface.fill().fade(0.75);
+    ui.painter().fill(track, CORNERS, ground);
+    let whole = track.shrink(AROUND);
     let mut left = if here.is_mirrored { whole.max.x } else { whole.min.x };
     let before = *place;
     for (number, text) in texts.iter().enumerate() {
@@ -215,8 +220,6 @@ pub fn one_of(ui: &mut Ui, here: &Here, name: &str, place: &mut usize, names: &[
         let area = rect(left, whole.min.y, wide, HIGH);
         left += if here.is_mirrored { -GAP } else { wide + GAP };
         let is_chosen = number == before;
-        let ground = ui.surface.fill().fade(0.75);
-        ui.painter().fill(area, CORNERS - 2.0, ground);
         let response = button(ui, (name, number), area, false);
         let part = ui.ctx.animate(response.id.with("part"), f32::from(u8::from(is_chosen)), Motion::SMOOTH);
         let accent = ui.ctx.theme.accent.fade(part);
