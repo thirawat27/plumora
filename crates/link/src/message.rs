@@ -16,7 +16,7 @@ use crate::signs::{Badge, Sign, SignAct, SignMenu};
 use crate::sound::{Sound, SoundAct};
 use crate::spent::Spent;
 use crate::timers::{Timer, TimerAct};
-use crate::trace::Frame;
+use crate::trace::{Frame, ScreenTimes};
 use crate::work::WorkAct;
 
 pub const VERSION: u32 = 2;
@@ -86,6 +86,8 @@ pub enum Act {
     Screen(u32),
     /// Tells whoever follows the frames about this one.
     Frame(Frame),
+    /// The same about what the window manager does.
+    Times(Vec<ScreenTimes>),
     /// Shows this page of the settings if they are open, and fails if they are not.
     Page(String),
     /// Brings the window of this program to the front.
@@ -192,6 +194,7 @@ pub enum State {
     Traced(bool),
     /// Only this one: nobody keeps those before.
     Frame(Frame),
+    Times(Vec<ScreenTimes>),
     Page(String),
     Raise(String),
     /// On which screen the start menu is open. The name is empty where nobody knows it.
@@ -241,7 +244,7 @@ impl State {
             Self::Usage(_) => Topic::Usage,
             Self::Screen(_) => Topic::Screen,
             Self::Traced(_) => Topic::Traced,
-            Self::Frame(_) => Topic::Frames,
+            Self::Frame(_) | Self::Times(_) => Topic::Frames,
             Self::Page(_) => Topic::Page,
             Self::Raise(_) => Topic::Raise,
             Self::Menu(_) => Topic::Menu,

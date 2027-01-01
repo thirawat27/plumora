@@ -6,7 +6,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use plumora_base::complain;
-use plumora_link::{Act, Follower, Frame, NoticeAct, State, Topic};
+use plumora_link::{Act, Follower, Frame, NoticeAct, ScreenTimes, State, Topic};
 use plumora_programs::Folders;
 use plumora_settings::{BARS, Bar, HOURS, ICONS, SIMPLE, Settings, Simple};
 use plumora_surface::{
@@ -54,6 +54,8 @@ pub struct Desktop {
     /// What the daemon hears together with a word that lets a window come to the front.
     passed: Vec<Passed>,
     is_traced: bool,
+    /// When the window manager is asked again how long its pictures take.
+    asks: Option<Instant>,
     /// The windows that somebody sees small now, with the size in pixels.
     watched: Vec<(WindowId, (u32, u32))>,
     is_other_watched: bool,
@@ -74,6 +76,8 @@ type Passed = Box<dyn FnOnce(Option<String>) -> Act>;
 
 /// Between two pictures of a window. Seen small, nobody misses more of them.
 const REST: Duration = Duration::from_millis(80);
+/// Often enough for somebody who watches it.
+const ASKS: Duration = Duration::from_secs(1);
 
 /// What the window manager has to hear after a picture is drawn.
 enum Asked {
@@ -125,6 +129,7 @@ impl Desktop {
             wishes: Vec::new(),
             passed: Vec::new(),
             is_traced: false,
+            asks: None,
             watched: Vec::new(),
             is_other_watched: false,
             pictures: HashMap::new(),
@@ -154,7 +159,7 @@ impl Desktop {
     /// When `take` should be called although there is nothing to read.
     pub fn due(&self) -> Option<Instant> {
         let pictures = self.pictures.values().filter_map(|taken| taken.again);
-        self.follower.as_ref().and_then(Follower::due).into_iter().chain(pictures).min()
+        self.follower.as_ref().and_then(Follower::due).into_iter().chain(pictures).chain(self.asks).min()
     }
 
     /// What has changed since the last time, and whether something is to be drawn again. The settings and the programs are
@@ -279,6 +284,28 @@ impl Desktop {
     /// Whether somebody wants to know how long each picture takes.
     pub fn is_traced(&self) -> bool {
         self.is_traced
+    }
+
+    /// While they do, the window manager is asked too, once in a while.
+    pub(crate) fn ask_for_times(&mut self, client: &Client) {
+        let now = Instant::now();
+        if !self.is_traced {
+            self.asks = None;
+        } else if self.asks.is_none_or(|asks| asks <= now) {
+            self.asks = Some(now + ASKS);
+            client.ask_for_times();
+        }
+    }
+
+    pub(crate) fn tell_times(&mut self, all: &[plumora_surface::ScreenTimes]) {
+        let told = |it: &plumora_surface::ScreenTimes| ScreenTimes {
+            screen: it.screen.clone(),
+            room: it.room,
+            mean: it.mean,
+            longest: it.longest,
+            late: it.late,
+        };
+        self.act(Act::Times(all.iter().map(told).collect()));
     }
 
     /// Tells them about one. The name of the program is not needed.

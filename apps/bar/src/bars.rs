@@ -130,6 +130,10 @@ impl Program for Bars {
         true
     }
 
+    fn asks_for_times(&self) -> bool {
+        true
+    }
+
     fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
         if layer.name == keys::NAME {
             return self.signs.typing.draw(ui, desktop);

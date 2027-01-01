@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 use std::io::Write;
 use std::time::{Duration, Instant};
 
-use plumora_link::{Frame, State, Topic};
+use plumora_link::{Frame, ScreenTimes, State, Topic};
 use serde_json::json;
 
 use crate::daemon::talk;
@@ -22,17 +22,37 @@ pub fn show(out: &mut impl Write, seconds: &str, json: bool) -> Result<(), Failu
     let mut talk = talk()?;
     talk.follow(&[Topic::Frames])?;
     let end = Instant::now() + Duration::from_secs(seconds);
-    let mut parts = BTreeMap::new();
+    let (mut parts, mut screens) = (BTreeMap::new(), Vec::new());
     while let Some(state) = talk.state_until(end)? {
-        let State::Frame(frame) = state else { continue };
-        if json {
-            writeln!(out, "{}", json!(frame))?;
-            out.flush()?;
-        } else {
-            parts.entry((frame.program.clone(), frame.part.clone())).or_insert_with(Part::default).add(frame);
+        match state {
+            State::Frame(frame) if json => writeln!(out, "{}", json!(frame))?,
+            State::Times(all) if json => all.iter().try_for_each(|it| writeln!(out, "{}", json!(it)))?,
+            State::Frame(frame) => {
+                parts.entry((frame.program.clone(), frame.part.clone())).or_insert_with(Part::default).add(frame);
+            }
+            // They are of the last pictures, and so the last ones count.
+            State::Times(all) => screens = all,
+            _ => {}
         }
+        out.flush()?;
     }
-    if json { Ok(()) } else { tell(out, &parts) }
+    if json {
+        return Ok(());
+    }
+    tell(out, &parts)?;
+    tell_screens(out, &screens)
+}
+
+fn tell_screens(out: &mut impl Write, all: &[ScreenTimes]) -> Result<(), Failure> {
+    for it in all {
+        let [mean, longest, room] = [it.mean, it.longest, it.room].map(|time| millis(time.into()));
+        writeln!(
+            out,
+            "screen {}, in ms: usual {mean}, slowest {longest}, and {room} until the next picture. Late: {}",
+            it.screen, it.late
+        )?;
+    }
+    Ok(())
 }
 
 #[derive(Default)]
@@ -81,9 +101,18 @@ fn tell(out: &mut impl Write, parts: &BTreeMap<(String, String), Part>) -> Resul
 mod tests {
     use std::collections::BTreeMap;
 
-    use plumora_link::Frame;
+    use plumora_link::{Frame, ScreenTimes};
 
-    use super::{Part, tell};
+    use super::{Part, tell, tell_screens};
+
+    #[test]
+    fn a_screen_says_how_long_its_pictures_take() {
+        let times = ScreenTimes { screen: "DP-1".into(), room: 6944, mean: 1187, longest: 3018, late: 2 };
+        let mut out = Vec::new();
+        assert!(tell_screens(&mut out, &[times]).is_ok());
+        let said = String::from_utf8(out).unwrap();
+        assert_eq!(said, "screen DP-1, in ms: usual 1.1, slowest 3.0, and 6.9 until the next picture. Late: 2\n");
+    }
 
     #[test]
     fn the_slowest_picture_says_what_took_so_long() {

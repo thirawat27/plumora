@@ -74,6 +74,12 @@ pub trait Program {
         false
     }
 
+    /// Whether it asks the window manager how long its pictures take while somebody wants to know that. One program is
+    /// enough, and it has to follow the windows.
+    fn asks_for_times(&self) -> bool {
+        false
+    }
+
     /// A window or a workspace has come, has changed or has gone, also while nothing is on the screen.
     fn see_windows(&mut self, _: &mut Desktop) {}
 

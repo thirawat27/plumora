@@ -295,6 +295,10 @@ fn run() -> Result<(), String> {
             let _ = heard(&State::Frame(frame));
             Ok(())
         }
+        Act::Times(times) => {
+            let _ = heard(&State::Times(times));
+            Ok(())
+        }
         Act::Menu(screen) => {
             own.tell(State::Menu(screen));
             Ok(())

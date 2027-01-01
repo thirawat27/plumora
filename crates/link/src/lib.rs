@@ -44,6 +44,6 @@ pub use sound::{Device, Level, Player, Sound, SoundAct, Source};
 pub use spent::{Begun, Spender, Spending, Spent};
 pub use talk::Talk;
 pub use timers::{Timer, TimerAct};
-pub use trace::Frame;
+pub use trace::{Frame, ScreenTimes};
 pub use wire::{Lines, line};
 pub use work::WorkAct;

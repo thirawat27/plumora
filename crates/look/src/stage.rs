@@ -74,6 +74,9 @@ pub fn run_on(client: &mut Client, program: &mut impl Program) -> Result<(), Str
         }
         stage.desktop.follow(program.topics());
         stage.desktop.tell(client);
+        if program.asks_for_times() {
+            stage.desktop.ask_for_times(client);
+        }
         let due = stage.all.iter().filter(|shown| !shown.waits).filter_map(|shown| shown.due);
         let due = due.chain(stage.desktop.due()).chain(rests(client, &stage.desktop, program)).min();
         follow(&mut stage.readers, stage.desktop.settings.get(&READER), &mut stage.all);
@@ -176,6 +179,7 @@ impl Stage {
                 program.see_windows(&mut self.desktop);
                 self.make_stale();
             }
+            Event::Times => self.desktop.tell_times(client.times()),
             Event::Blur => self.make_stale(),
             Event::Locked => program.locked(),
             Event::Refused => {}

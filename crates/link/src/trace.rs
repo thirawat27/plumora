@@ -20,6 +20,18 @@ pub struct Frame {
     pub seen: u32,
 }
 
+/// What the window manager needs for the last pictures of a screen, in microseconds.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ScreenTimes {
+    pub screen: String,
+    /// From one picture to the next.
+    pub room: u32,
+    pub mean: u32,
+    pub longest: u32,
+    /// How many took longer than that.
+    pub late: u32,
+}
+
 impl Frame {
     /// What the program itself needs, in the order in which it happens.
     pub const fn work(&self) -> [(&'static str, u32); 3] {
