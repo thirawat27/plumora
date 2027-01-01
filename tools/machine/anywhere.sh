@@ -14,7 +14,8 @@ step() { echo "$PRETTY_NAME: $*"; }
 
 # The drivers and the few things that every computer with a desktop has, by the names that they have here.
 { case $ID in
-debian | devuan | linuxmint)
+# The picture of Linux Mint says that it is the Ubuntu below it.
+debian | devuan | linuxmint | ubuntu)
     export DEBIAN_FRONTEND=noninteractive
     apt-get -qq update && apt-get -qq -y --no-install-recommends install dbus fonts-noto-core libegl1 libgbm1 \
         libgles2 libudev1 libvulkan1 mesa-vulkan-drivers procps xkb-data xwayland xz-utils ;;
