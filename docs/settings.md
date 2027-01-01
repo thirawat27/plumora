@@ -486,6 +486,17 @@ for a menu. These keys work after a click on the desktop:
 | `Ctrl`+`Shift`+`N` | Makes a new folder |
 | `Ctrl`+`Z`, `Ctrl`+`Shift`+`Z` | Takes the last thing back, and does it again |
 
+**Shortcuts** open something that lies elsewhere. There are four ways to one:
+
+- Right-click an empty place and choose **New shortcut**: to a program, a file or folder, or a web page.
+- Right-click a program in the start menu and choose **Put on the desktop**. The same place takes it away again.
+- Right-click something in the file manager and choose **Put on the desktop**.
+- `plumora shortcut` in a terminal.
+
+Right-click one and choose **Change the shortcut** for another name, another icon, or what it opens. Shortcuts to programs and
+pages are `.desktop` files and those to files and folders are links, so other desktops know them too. Removing one never
+touches what it leads to.
+
 Nothing is ever put over another file, and nothing is deleted for good. Files go to the trash that all programs share, on the
 same disk as the file. The places of the icons are no setting: they are in `~/.local/state/plumora/desktop-icons`.
 
