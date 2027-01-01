@@ -8,7 +8,7 @@ publish = false
 
 [dependencies]
 plumora-programs.workspace = true
-rustix = { workspace = true, features = ["param", "process", "thread"] }
+rustix = { workspace = true, features = ["fs", "param", "process", "thread"] }
 
 [lints]
 workspace = true
