@@ -4908,6 +4908,9 @@ msgstr "عرض هذا"
 msgid "Record"
 msgstr "تسجيل"
 
+msgid "It can use what is copied"
+msgstr "يمكنه استخدام ما يُنسخ"
+
 msgid "It can use the mouse and the keyboard"
 msgstr "يمكنه استخدام الفأرة ولوحة المفاتيح"
 

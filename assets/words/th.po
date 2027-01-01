@@ -4908,6 +4908,9 @@ msgstr "แสดงสิ่งนี้"
 msgid "Record"
 msgstr "อัดหน้าจอ"
 
+msgid "It can use what is copied"
+msgstr "ใช้สิ่งที่คัดลอกร่วมกันได้"
+
 msgid "It can use the mouse and the keyboard"
 msgstr "ใช้เมาส์และแป้นพิมพ์ได้"
 

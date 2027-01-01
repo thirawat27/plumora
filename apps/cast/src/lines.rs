@@ -17,6 +17,7 @@ const TEXT: TextStyle = TextStyle::new(14.0).max_lines(1);
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Line {
     Uses,
+    Clipboard,
     Remembers,
     Sound,
     Microphone,
@@ -42,6 +43,7 @@ impl Line {
 fn about(line: Line, has_more: bool) -> (Icon, &'static str) {
     match line {
         Line::Uses => (icons::MOUSE, to_say("It can use the mouse and the keyboard")),
+        Line::Clipboard => (icons::CLIPBOARD, to_say("It can use what is copied")),
         Line::Remembers => (icons::CHECK, to_say("Allow it the next time without asking")),
         Line::Sound => (icons::SPEAKER, to_say("With what the computer plays")),
         Line::Microphone => (icons::MICROPHONE, to_say("With the microphone")),
@@ -94,9 +96,11 @@ pub fn show(
         Line::Uses => {
             let mut is = chosen.uses.any();
             if switch(ui, at, name, &mut is) {
-                chosen.uses = if is { uses } else { Uses::default() };
+                let clipboard = chosen.uses.clipboard;
+                chosen.uses = Uses { clipboard, ..if is { uses } else { Uses::default() } };
             }
         }
+        Line::Clipboard => drop(switch(ui, at, name, &mut chosen.uses.clipboard)),
         Line::Remembers => drop(switch(ui, at, name, &mut chosen.remembers)),
         Line::Sound => drop(switch(ui, at, name, &mut chosen.sound)),
         Line::Microphone => drop(switch(ui, at, name, &mut chosen.microphone)),
