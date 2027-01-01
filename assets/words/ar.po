@@ -5351,3 +5351,81 @@ msgstr "شاشة الحاسوب المحمول"
 
 msgid "Screen {number} ({name})"
 msgstr "الشاشة {number} ({name})"
+
+msgid "Quality of videos"
+msgstr "جودة الفيديوهات"
+
+msgid "Size of videos"
+msgstr "حجم الفيديوهات"
+
+msgid "Kind of the files with videos"
+msgstr "نوع ملفات الفيديو"
+
+msgid "Time to get ready for a video"
+msgstr "وقت الاستعداد قبل الفيديو"
+
+msgid "60 is smoother, and needs a faster computer"
+msgstr "60 أكثر سلاسة، وتحتاج حاسوبًا أسرع"
+
+msgid "Best"
+msgstr "الأفضل"
+
+msgid "Small files"
+msgstr "ملفات صغيرة"
+
+msgid "As on the screen"
+msgstr "كما على الشاشة"
+
+msgid "MP4 plays nearly everywhere, and WebM is free of patents"
+msgstr "يعمل MP4 في كل مكان تقريبًا، وWebM خالٍ من براءات الاختراع"
+
+msgid "The best one"
+msgstr "الأنسب"
+
+msgid "At once"
+msgstr "فورًا"
+
+msgid "3 seconds"
+msgstr "3 ثوانٍ"
+
+msgid "5 seconds"
+msgstr "5 ثوانٍ"
+
+msgid "10 seconds"
+msgstr "10 ثوانٍ"
+
+msgid "Quality"
+msgstr "الجودة"
+
+msgid "Kind of the file"
+msgstr "نوع الملف"
+
+msgid "Begins"
+msgstr "يبدأ"
+
+msgid "Back to the pictures"
+msgstr "العودة إلى الصور"
+
+msgid "More choices"
+msgstr "خيارات أكثر"
+
+msgid "This computer cannot make files of this kind. Choose another one."
+msgstr "لا يستطيع هذا الحاسوب إنشاء ملفات من هذا النوع. اختر نوعًا آخر."
+
+msgid "recording record fps frames smooth"
+msgstr "تسجيل إطارات سلاسة fps"
+
+msgid "recording record bitrate sharp"
+msgstr "تسجيل وضوح"
+
+msgid "recording record resolution 1080p 720p"
+msgstr "تسجيل دقة 1080p 720p"
+
+msgid "recording record mp4 webm format"
+msgstr "تسجيل صيغة mp4 webm"
+
+msgid "recording record countdown timer"
+msgstr "تسجيل عد تنازلي"
+
+msgid "Frames in a second"
+msgstr "إطارات في الثانية"

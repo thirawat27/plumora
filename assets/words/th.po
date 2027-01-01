@@ -5351,3 +5351,81 @@ msgstr "จอของโน้ตบุ๊ก"
 
 msgid "Screen {number} ({name})"
 msgstr "จอ {number} ({name})"
+
+msgid "Quality of videos"
+msgstr "คุณภาพวิดีโอ"
+
+msgid "Size of videos"
+msgstr "ขนาดวิดีโอ"
+
+msgid "Kind of the files with videos"
+msgstr "ชนิดไฟล์วิดีโอ"
+
+msgid "Time to get ready for a video"
+msgstr "เวลาเตรียมตัวก่อนอัด"
+
+msgid "60 is smoother, and needs a faster computer"
+msgstr "60 ลื่นกว่า แต่ต้องใช้เครื่องที่เร็วกว่า"
+
+msgid "Best"
+msgstr "ดีที่สุด"
+
+msgid "Small files"
+msgstr "ไฟล์เล็ก"
+
+msgid "As on the screen"
+msgstr "เท่าบนจอ"
+
+msgid "MP4 plays nearly everywhere, and WebM is free of patents"
+msgstr "MP4 เปิดได้แทบทุกที่ ส่วน WebM ไม่ติดสิทธิบัตร"
+
+msgid "The best one"
+msgstr "แบบที่เหมาะที่สุด"
+
+msgid "At once"
+msgstr "ทันที"
+
+msgid "3 seconds"
+msgstr "3 วินาที"
+
+msgid "5 seconds"
+msgstr "5 วินาที"
+
+msgid "10 seconds"
+msgstr "10 วินาที"
+
+msgid "Quality"
+msgstr "คุณภาพ"
+
+msgid "Kind of the file"
+msgstr "ชนิดไฟล์"
+
+msgid "Begins"
+msgstr "เริ่มอัด"
+
+msgid "Back to the pictures"
+msgstr "กลับไปเลือกภาพ"
+
+msgid "More choices"
+msgstr "ตัวเลือกเพิ่มเติม"
+
+msgid "This computer cannot make files of this kind. Choose another one."
+msgstr "เครื่องนี้สร้างไฟล์ชนิดนี้ไม่ได้ เลือกชนิดอื่น"
+
+msgid "recording record fps frames smooth"
+msgstr "อัด อัดหน้าจอ เฟรมเรต ลื่น fps"
+
+msgid "recording record bitrate sharp"
+msgstr "อัด อัดหน้าจอ คมชัด บิตเรต"
+
+msgid "recording record resolution 1080p 720p"
+msgstr "อัด อัดหน้าจอ ความละเอียด 1080p 720p"
+
+msgid "recording record mp4 webm format"
+msgstr "อัด อัดหน้าจอ mp4 webm นามสกุล"
+
+msgid "recording record countdown timer"
+msgstr "อัด อัดหน้าจอ นับถอยหลัง"
+
+msgid "Frames in a second"
+msgstr "เฟรมต่อวินาที"

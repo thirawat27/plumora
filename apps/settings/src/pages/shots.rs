@@ -2,13 +2,13 @@
 
 use alovira::{Icon, ResponseExt, TextField, Ui, Widgets};
 use plumora_look::settings::{
-    Kind, SHOT_COPY, SHOT_FOLDER, SHOT_POINTER, Setting, Text, VIDEO_FOLDER, VIDEO_MICROPHONE, VIDEO_POINTER,
-    VIDEO_SOUND,
+    Kind, SHOT_COPY, SHOT_FOLDER, SHOT_POINTER, Setting, Text, VIDEO_AFTER, VIDEO_FILES, VIDEO_FOLDER,
+    VIDEO_MICROPHONE, VIDEO_POINTER, VIDEO_QUALITY, VIDEO_RATE, VIDEO_SIZE, VIDEO_SOUND,
 };
 use plumora_look::words::to_say;
 
 use crate::here::Here;
-use crate::rows::{card, row, switch};
+use crate::rows::{card, choice, noted_choice, row, switch};
 
 const SHOTS: &str = to_say("Pictures of the screen");
 pub const FOLDER: &str = to_say("Folder for pictures of the screen");
@@ -18,6 +18,11 @@ const VIDEOS: &str = to_say("Videos of the screen");
 pub const VIDEOS_FOLDER: &str = to_say("Folder for videos of the screen");
 pub const SOUND: &str = to_say("Videos have what the computer plays in them");
 pub const MICROPHONE: &str = to_say("Videos have the microphone in them");
+pub const RATE: &str = to_say("Frames in a second");
+pub const QUALITY: &str = to_say("Quality of videos");
+pub const SIZE: &str = to_say("Size of videos");
+pub const FILES: &str = to_say("Kind of the files with videos");
+pub const AFTER: &str = to_say("Time to get ready for a video");
 pub const IN_VIDEOS: &str = to_say("The pointer is in videos of the screen");
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
@@ -37,6 +42,15 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         switch(ui, here, SOUND, to_say("You can also choose it for each of them"), &VIDEO_SOUND);
         switch(ui, here, MICROPHONE, "", &VIDEO_MICROPHONE);
         switch(ui, here, IN_VIDEOS, "", &VIDEO_POINTER);
+        let note = to_say("60 is smoother, and needs a faster computer");
+        noted_choice(ui, here, RATE, note, &VIDEO_RATE, &["30", "60", "24", "15"]);
+        let qualities = [to_say("Usual"), to_say("Best"), to_say("Small files")];
+        choice(ui, here, QUALITY, &VIDEO_QUALITY, &qualities);
+        choice(ui, here, SIZE, &VIDEO_SIZE, &[to_say("As on the screen"), "1440p", "1080p", "720p"]);
+        let note = to_say("MP4 plays nearly everywhere, and WebM is free of patents");
+        noted_choice(ui, here, FILES, note, &VIDEO_FILES, &[to_say("The best one"), "MP4", "WebM"]);
+        let times = [to_say("At once"), to_say("3 seconds"), to_say("5 seconds"), to_say("10 seconds")];
+        choice(ui, here, AFTER, &VIDEO_AFTER, &times);
     });
 }
 

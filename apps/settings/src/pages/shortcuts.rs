@@ -44,6 +44,11 @@ pub const FINDS: &[&str] = &[
     shots::SOUND,
     shots::MICROPHONE,
     shots::IN_VIDEOS,
+    shots::RATE,
+    shots::QUALITY,
+    shots::SIZE,
+    shots::FILES,
+    shots::AFTER,
 ];
 
 /// How the command of Plumora starts a program, whatever its file says.

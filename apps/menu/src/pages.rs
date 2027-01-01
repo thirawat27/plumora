@@ -51,7 +51,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 165] = [
+pub const THINGS: [Thing; 170] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -297,6 +297,21 @@ pub const THINGS: [Thing; 165] = [
         "shortcuts",
         to_say("The pointer is in videos of the screen"),
         to_say("recording record cursor"),
+    ),
+    thing("video.rate", "shortcuts", to_say("Frames in a second"), to_say("recording record fps frames smooth")),
+    thing("video.quality", "shortcuts", to_say("Quality of videos"), to_say("recording record bitrate sharp")),
+    thing("video.size", "shortcuts", to_say("Size of videos"), to_say("recording record resolution 1080p 720p")),
+    thing(
+        "video.files",
+        "shortcuts",
+        to_say("Kind of the files with videos"),
+        to_say("recording record mp4 webm format"),
+    ),
+    thing(
+        "video.after",
+        "shortcuts",
+        to_say("Time to get ready for a video"),
+        to_say("recording record countdown timer"),
     ),
     thing("language.desktop", "language", to_say("Language"), ""),
     thing("language.formats", "language", to_say("Dates, numbers and money as in"), ""),

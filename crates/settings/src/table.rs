@@ -237,7 +237,7 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 154] = [
+pub static ALL: [&dyn Named; 159] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -255,6 +255,11 @@ pub static ALL: [&dyn Named; 154] = [
     &VIDEO_SOUND,
     &VIDEO_MICROPHONE,
     &VIDEO_POINTER,
+    &VIDEO_RATE,
+    &VIDEO_QUALITY,
+    &VIDEO_SIZE,
+    &VIDEO_FILES,
+    &VIDEO_AFTER,
     &WALLPAPER,
     &ICONS,
     &FONT,
