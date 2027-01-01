@@ -250,10 +250,12 @@ fn a_time_is_read_as_it_is_said() {
         }
     }
     let others = [("9", 9, 0), ("7.30", 7, 30), (" 12:15am", 0, 15), ("๑๙:๓๐ น.", 19, 30), ("٧:٣٠ م", 19, 30)];
+    let others = others.into_iter().chain([("上午 9:30", 9, 30), ("오후 12:05", 12, 5), ("9:30 CH", 21, 30)]);
     for (text, hour, minute) in others {
         assert_eq!(read_time(text), Some(time(hour, minute, 0, 0)), "{text}");
     }
-    for wrong in ["", "x", "24:00", "9:60", "13 pm", "9:30 tea", ":", "9:-3"] {
+    for wrong in ["", "x", "24:00", "9:60", "13 pm", "9:30 tea", "tea 9:30", "午後 9:30 pm", "下午 13:00", ":", "9:-3"]
+    {
         assert_eq!(read_time(wrong), None, "{wrong}");
     }
 }

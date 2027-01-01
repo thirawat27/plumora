@@ -115,15 +115,26 @@ pub fn read_time(text: &str) -> Option<Time> {
     // Beside numbers that are read from the right there can be signs that nobody sees.
     let is_seen = |sign: &char| !matches!(sign, '\u{200e}' | '\u{200f}' | '\u{2066}'..='\u{2069}');
     let text: String = text.chars().filter(is_seen).map(plain_digit).collect::<String>().trim().to_lowercase();
+    // Some languages say it in front of the time: 午後 9:30.
+    let begin = text.find(|sign: char| sign.is_ascii_digit())?;
+    let (before, text) = (text[..begin].trim(), &text[begin..]);
     let end = text.find(|sign: char| !sign.is_ascii_digit() && !matches!(sign, ':' | '.')).unwrap_or(text.len());
-    let (time, half) = (text[..end].trim_end_matches('.'), text[end..].trim());
+    let (time, after) = (text[..end].trim_end_matches('.'), text[end..].trim());
+    let half = match (before, after) {
+        (half, "") | ("", half) => half,
+        _ => return None,
+    };
     let (hour, minute) = time.split_once([':', '.']).unwrap_or((time, "0"));
     let (hour, minute): (i8, i8) = (hour.parse().ok()?, minute.parse().ok()?);
     let is_twelve = (1..=12).contains(&hour);
     let hour = match half {
         "" | "น." | "น" => hour,
-        "am" | "a.m." | "ص" if is_twelve => hour % 12,
-        "pm" | "p.m." | "م" if is_twelve => hour % 12 + 12,
+        "am" | "a.m." | "a. m." | "ص" | "上午" | "午前" | "오전" | "sa" | "पूर्वाह्न" if is_twelve => {
+            hour % 12
+        }
+        "pm" | "p.m." | "p. m." | "م" | "下午" | "午後" | "오후" | "ch" | "अपराह्न" if is_twelve => {
+            hour % 12 + 12
+        }
         _ => return None,
     };
     Time::new(hour, minute, 0, 0).ok()
