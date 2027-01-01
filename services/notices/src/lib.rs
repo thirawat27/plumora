@@ -50,6 +50,11 @@ impl Notices {
         let _ = self.events.send(Event::Ways);
     }
 
+    /// Whether others see the screen, or a video of it is made.
+    pub fn set_shown(&self, is_shown: bool) {
+        let _ = self.events.send(Event::Shown(is_shown));
+    }
+
     /// Hears what somebody does with those of [`ring`](Self::ring): the tag, and the button. Without a button somebody has
     /// closed it.
     pub fn on_answer(&self, hear: impl Fn(String, Option<String>) + Send + 'static) {

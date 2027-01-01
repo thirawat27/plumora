@@ -21,4 +21,6 @@ pub enum Event {
     TakeBack(String),
     /// Somebody has chosen something else in the settings.
     Ways,
+    /// Others begin to see the screen, or do not see it any more.
+    Shown(bool),
 }

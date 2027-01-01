@@ -20,6 +20,8 @@ pub struct Ways {
     pub is_quiet: bool,
     /// The same every day, from the first of these hours until the second.
     pub hours: Option<(u8, u8)>,
+    /// Also as long as others see the screen.
+    pub while_shown: bool,
     /// How long one is on the screen, in seconds.
     pub seconds: u32,
     /// By the names of the programs.
@@ -28,7 +30,7 @@ pub struct Ways {
 
 impl Default for Ways {
     fn default() -> Self {
-        Self { is_quiet: false, hours: None, seconds: 6, programs: Vec::new() }
+        Self { is_quiet: false, hours: None, while_shown: true, seconds: 6, programs: Vec::new() }
     }
 }
 

@@ -5,7 +5,7 @@ use std::io::{self, Write};
 use std::net::Shutdown;
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::sync::mpsc::{Receiver, SyncSender, sync_channel};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError};
 use std::thread;
 
 use plumora_base::complain;
@@ -15,7 +15,7 @@ use plumora_link::{Act, Ask, Cast, Lines, State, Told, Topic, VERSION, line};
 const MOST: usize = 256;
 
 #[derive(Default)]
-pub struct Hub(Mutex<Inside>);
+pub struct Hub(Mutex<Inside>, OnceLock<Box<dyn Fn(bool) + Send + Sync>>);
 
 #[derive(Default)]
 struct Inside {
@@ -43,6 +43,12 @@ impl Listener {
 }
 
 impl Hub {
+    /// Hears whether anything is shown to others.
+    pub fn on_casts(&self, hear: impl Fn(bool) + Send + Sync + 'static) {
+        // There is only one who wants to know it.
+        let _ = self.1.set(Box::new(hear));
+    }
+
     fn inside(&self) -> MutexGuard<'_, Inside> {
         self.0.lock().unwrap_or_else(PoisonError::into_inner)
     }
@@ -164,7 +170,10 @@ impl Hub {
 
     /// What is shown to others ends with whoever shows it, also when that one crashes.
     fn look_for_casts(&self) {
-        let all = self.inside().casts.values().cloned().collect();
+        let all: Vec<Cast> = self.inside().casts.values().cloned().collect();
+        if let Some(hear) = self.1.get() {
+            hear(!all.is_empty());
+        }
         self.tell(State::Casts(all));
     }
 

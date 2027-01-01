@@ -76,6 +76,8 @@ pub struct Board {
     all: Vec<Entry>,
     ways: Ways,
     hour: u8,
+    /// Others see the screen.
+    is_shown: bool,
     /// Somebody looks at those on the screen, so none of them goes.
     is_held: bool,
     /// The number of the last one, and the last turn.
@@ -340,6 +342,13 @@ impl Board {
         }
     }
 
+    /// Whether others see the screen, or a video of it is made.
+    pub fn set_shown(&mut self, is_shown: bool) {
+        if std::mem::replace(&mut self.is_shown, is_shown) != is_shown {
+            self.fall_quiet();
+        }
+    }
+
     /// Whoever wants to be left alone does not have to wait until those on the screen have gone.
     fn fall_quiet(&mut self) {
         // Whether it is quiet is told, too.
@@ -355,7 +364,7 @@ impl Board {
     }
 
     pub fn is_quiet(&self) -> bool {
-        self.ways.is_quiet_at(self.hour)
+        self.ways.is_quiet_at(self.hour) || self.ways.while_shown && self.is_shown
     }
 
     pub fn popups(&self) -> Vec<Notice> {

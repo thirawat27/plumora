@@ -173,6 +173,21 @@ fn who_wants_to_be_left_alone_is() {
 }
 
 #[test]
+fn nothing_private_is_seen_by_others() {
+    let (mut board, now) = (Board::default(), Instant::now());
+    for (while_shown, left) in [(true, 0), (false, 1)] {
+        board.set_ways(Ways { while_shown, ..Ways::default() });
+        board.set_shown(false);
+        board.come(came("private"), 0, now, 0);
+        board.look(now);
+        assert_eq!(board.popups().len(), 1);
+        board.set_shown(true);
+        assert_eq!((board.popups().len(), board.list().len()), (left, 1));
+        board.close_all();
+    }
+}
+
+#[test]
 fn each_program_has_its_way() {
     let (mut board, now) = (Board::default(), Instant::now());
     let mut show = |way, is_quiet| {

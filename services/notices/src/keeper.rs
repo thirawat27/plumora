@@ -109,6 +109,7 @@ impl Keeper<'_> {
                 Ok(Event::Ring) => self.ring(),
                 Ok(Event::TakeBack(tag)) => self.board.close(self.tags.number(&tag), Why::Program),
                 Ok(Event::Ways) => self.follow_ways(),
+                Ok(Event::Shown(is)) => self.board.set_shown(is),
                 Err(RecvTimeoutError::Timeout) => {}
             }
         }
