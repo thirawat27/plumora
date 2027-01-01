@@ -36,15 +36,21 @@ pub struct Can {
 /// Of icons that are chosen.
 pub fn of_icons(words: &Words, can: Can) -> Vec<Item<Does>> {
     let one = |text, does| Item::choice(words.say(text), does);
-    let change = can.change.then(|| one(to_say("Change the shortcut"), Does::Change));
-    let first = [
+    let mut all = vec![
         one(to_say("Open"), Does::Open),
         one(to_say("Open the folder it is in"), Does::OpenFolder),
         Item::Line,
         one(to_say("Copy"), Does::Copy),
-        only_if(one(to_say("Rename"), Does::Rename), can.rename),
     ];
-    first.into_iter().chain(change).chain([Item::Line, one(to_say("Move to the trash"), Does::Trash)]).collect()
+    // The name of a program is changed with the rest of its shortcut.
+    if can.rename || !can.change {
+        all.push(only_if(one(to_say("Rename"), Does::Rename), can.rename));
+    }
+    if can.change {
+        all.push(one(to_say("Change the shortcut"), Does::Change));
+    }
+    all.extend([Item::Line, one(to_say("Move to the trash"), Does::Trash)]);
+    all
 }
 
 /// What there is beside the icons.
