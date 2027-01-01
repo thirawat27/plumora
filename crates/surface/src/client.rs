@@ -3,7 +3,7 @@
 use std::os::fd::{AsFd, BorrowedFd};
 use std::os::unix::net::UnixStream;
 use std::path::PathBuf;
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use plumora_base::Area;
 use wayland_client::globals::{GlobalList, registry_queue_init};
@@ -39,6 +39,9 @@ use crate::touch::Touch;
 use crate::waiting::wait;
 use crate::windows::{Choosing, Window, WindowId, Windows, Wish};
 use crate::writer::Writer;
+
+/// Nobody notices a picture that takes longer as the one of now.
+const GLANCE: Duration = Duration::from_millis(300);
 
 #[derive(Debug)]
 pub struct Client {
@@ -179,7 +182,18 @@ impl Client {
         self.queue.roundtrip(&mut self.state)?;
         let screens = &self.state.screens;
         let outputs: Vec<_> = screens.known().filter_map(|it| Some((it.id, screens.output(it.id)?))).collect();
-        shots::shoot(&self.connection, &self.offered, &outputs, with_pointer)
+        let wanted = ((u32::MAX, u32::MAX), shots::PATIENCE);
+        shots::shoot(&self.connection, &self.offered, &outputs, with_pointer, wanted)
+    }
+
+    /// The same of one screen, for somebody who waits for it: only so many times smaller, and nothing if that takes long.
+    pub fn glance(&mut self, screen: ScreenId, smaller: u32) -> Option<WindowPicture> {
+        let known = self.state.screens.known().find(|it| it.id == screen)?;
+        let size = known.size.map(|(width, height)| (width / smaller, height / smaller))?;
+        let outputs = [(screen, self.state.screens.output(screen)?)];
+        let wanted = (size, GLANCE);
+        let shots = shots::shoot(&self.connection, &self.offered, &outputs, false, wanted);
+        shots.ok()?.pop().map(|shot| shot.picture)
     }
 
     /// One screen after the other, and there from the first to the last.

@@ -27,7 +27,7 @@ use crate::screens::ScreenId;
 use crate::waiting::wait;
 
 /// A screen that is off gives none.
-const PATIENCE: Duration = Duration::from_secs(4);
+pub(crate) const PATIENCE: Duration = Duration::from_secs(4);
 
 /// How a screen looks now.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -68,12 +68,13 @@ impl Drop for Shot {
     }
 }
 
-/// The screens have to be known. It goes past everything else that the window manager tells meanwhile.
+/// Smaller ones come where not more than `shown` is needed. The screens have to be known. It goes past everything else that the window manager tells meanwhile.
 pub(crate) fn shoot(
     connection: &Connection,
     list: &GlobalList,
     outputs: &[(ScreenId, &WlOutput)],
     with_pointer: bool,
+    (shown, patience): ((u32, u32), Duration),
 ) -> Result<Vec<ScreenPicture>, Error> {
     let mut queue = connection.new_event_queue::<Shots>();
     let handle = queue.handle();
@@ -89,13 +90,13 @@ pub(crate) fn shoot(
         let (size, format, memory, frame) = ((0, 0), None, None, None);
         shots.all.push(Shot { session, size, format, memory, frame, turn: Transform::Normal, end: End::Waits });
     }
-    let until = Instant::now() + PATIENCE;
+    let until = Instant::now() + patience;
     while shots.all.iter().any(|shot| shot.end == End::Waits) && Instant::now() < until {
         wait(connection, &mut queue, &mut shots, |shots| &mut shots.events, Some(until), &[])?;
     }
     let pictures = shots.all.iter().zip(outputs).filter(|(shot, _)| shot.end == End::Ready);
     let pictures = pictures.filter_map(|(shot, (screen, _))| {
-        let picture = shot.memory.as_ref()?.read((u32::MAX, u32::MAX)).ok()?;
+        let picture = shot.memory.as_ref()?.read(shown).ok()?;
         Some(ScreenPicture { screen: *screen, picture: upright(picture, shot.turn) })
     });
     let pictures: Vec<_> = pictures.collect();

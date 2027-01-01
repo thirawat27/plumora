@@ -7,6 +7,7 @@ use std::time::Duration;
 use alovira::{ImageId, Motion, Ui};
 use plumora_base::complain;
 use plumora_settings::{DARK, Settings, WALLPAPER};
+use plumora_surface::WindowPicture;
 
 use crate::light::Light;
 use crate::paper::{NEXT, Paper, Pixels, ground, pixels};
@@ -21,6 +22,9 @@ const SMALLER: u32 = 4;
 /// So many times smaller is one that is soft, and so many dots around each go into it.
 const SOFT: u32 = 6;
 const AROUND: usize = 5;
+/// A picture of the windows is less soft, so that everybody still knows them.
+pub(crate) const WINDOWS_SMALLER: u32 = 4;
+const AROUND_WINDOWS: usize = 2;
 
 /// A picture with its size, and how light it is.
 type Comes = ((u32, u32), Pixels, Light);
@@ -140,7 +144,7 @@ fn begin(paper: Paper, size: (u32, u32), is_soft: bool) -> Receiver<Comes> {
                 return;
             };
             if is_soft {
-                soften(&mut pixels, size);
+                soften(&mut pixels, size, AROUND);
             }
             // Nobody waits for it any more when another one is wanted.
             let light = Light::of(&pixels, size);
@@ -152,26 +156,31 @@ fn begin(paper: Paper, size: (u32, u32), is_soft: bool) -> Receiver<Comes> {
     comes
 }
 
+/// What is on a screen, as through frosted glass.
+pub(crate) fn blur(picture: &mut WindowPicture) {
+    soften(&mut picture.pixels, picture.size, AROUND_WINDOWS);
+}
+
 /// Each dot becomes what is around it, twice in both directions, so that no edge stays.
-fn soften(pixels: &mut Pixels, (width, height): (u32, u32)) {
+fn soften(pixels: &mut Pixels, (width, height): (u32, u32), around: usize) {
     let (width, height) = (width as usize, height as usize);
     for _ in 0..2 {
         for y in 0..height {
-            soften_line(pixels, y * width, 1, width);
+            soften_line(pixels, (y * width, 1), width, around);
         }
         for x in 0..width {
-            soften_line(pixels, x, width, height);
+            soften_line(pixels, (x, width), height, around);
         }
     }
 }
 
 /// The line of dots that begins at `from`, where the next one is `step` dots away.
-fn soften_line(pixels: &mut Pixels, from: usize, step: usize, long: usize) {
+fn soften_line(pixels: &mut Pixels, (from, step): (usize, usize), long: usize, around: usize) {
     let line: Vec<[u8; 4]> =
         (0..long).map(|at| std::array::from_fn(|part| pixels[(from + at * step) * 4 + part])).collect();
     // What lies beyond an end is like the end.
     let dot = |at: isize| line[at.clamp(0, long as isize - 1) as usize].map(u32::from);
-    let far = AROUND as isize;
+    let far = around as isize;
     let mut sum = [0_u32; 4];
     for at in -far..=far {
         std::iter::zip(&mut sum, dot(at)).for_each(|(sum, part)| *sum += part);
@@ -179,7 +188,7 @@ fn soften_line(pixels: &mut Pixels, from: usize, step: usize, long: usize) {
     for at in 0..long {
         let place = (from + at * step) * 4;
         for (part, sum) in sum.iter().enumerate() {
-            pixels[place + part] = (sum / (2 * AROUND as u32 + 1)) as u8;
+            pixels[place + part] = (sum / (2 * around as u32 + 1)) as u8;
         }
         let (gone, comes) = (dot(at as isize - far), dot(at as isize + far + 1));
         for (part, sum) in sum.iter_mut().enumerate() {
@@ -190,7 +199,7 @@ fn soften_line(pixels: &mut Pixels, from: usize, step: usize, long: usize) {
 
 #[cfg(test)]
 mod tests {
-    use super::soften;
+    use super::{AROUND, soften};
 
     #[test]
     fn a_soft_picture_has_no_edges_and_the_same_colors() {
@@ -198,12 +207,12 @@ mod tests {
         let is_white = |at: usize| at % width < width / 2;
         let mut pixels: Vec<u8> =
             (0..width * height).flat_map(|at| if is_white(at) { [255; 4] } else { [0, 0, 0, 255] }).collect();
-        soften(&mut pixels, (width as u32, height as u32));
+        soften(&mut pixels, (width as u32, height as u32), AROUND);
         let row: Vec<u8> = pixels[..width * 4].iter().step_by(4).copied().collect();
         assert!((row[0], row[width - 1]) == (255, 0) && row.is_sorted_by(|one, next| one >= next));
         assert!(row.windows(2).all(|two| two[0] - two[1] < 40), "{row:?}");
         assert!(pixels.iter().skip(3).step_by(4).all(|opacity| *opacity == 255));
         // One dot is a screen too.
-        soften(&mut vec![9; 4], (1, 1));
+        soften(&mut vec![9; 4], (1, 1), AROUND);
     }
 }

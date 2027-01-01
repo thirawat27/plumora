@@ -1,13 +1,11 @@
 //! The windows from which somebody chooses while Alt is held. The window manager has the keys, and says which one is
 //! chosen.
 
-use std::cell::RefCell;
-use std::rc::Rc;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use alovira::text::TextLayout;
-use alovira::{Corners, Id, Rect, TextStyle, Ui, Weight, rect, vec2};
+use alovira::{Color, Corners, Id, ImageId, Motion, Rect, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::settings::{SWITCHER, Switcher};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Window, WindowId, Wish};
 use plumora_look::words::to_say;
@@ -15,7 +13,6 @@ use plumora_look::{Desktop, button, edged, layout, mark, show_icon, show_window,
 
 use super::plan::{Plan, plan};
 use super::write_centered;
-use crate::veil::Veil;
 
 pub const NAME: &str = "plumora-switcher";
 
@@ -27,6 +24,8 @@ const TITLE: TextStyle = TextStyle::new(13.5).max_lines(1);
 const CHOSEN: TextStyle = TITLE.weight(Weight::Bold);
 /// So much is seen of the others, so that the eye goes to the chosen one.
 const OTHERS: f32 = 0.6;
+/// Above what is open, which is seen as through frosted glass.
+const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.25);
 const CORNERS: f32 = 18.0;
 /// Between the panel and what is in it, and between that and the edges of the screen.
 const PADDING: f32 = 12.0;
@@ -64,7 +63,12 @@ pub fn draw(ui: &mut Ui, screen: ScreenId, desktop: &mut Desktop) -> Look {
     let Some(choosing) = desktop.choosing.clone() else { return nothing };
     // The layer is a new one each time, and so is what it remembers.
     let id = Id::new("since when somebody chooses");
-    let since = ui.ctx.get::<Option<Instant>>(id).unwrap_or_else(Instant::now);
+    let before = ui.ctx.get::<Option<Instant>>(id);
+    if before.is_none() {
+        // While nothing of this is on the screen.
+        desktop.ask_for_glance(screen);
+    }
+    let since = before.unwrap_or_else(Instant::now);
     ui.ctx.set(id, Some(since));
     if let Some(rest) = WAIT.checked_sub(since.elapsed()).filter(|rest| !rest.is_zero()) {
         ui.ctx.request_repaint_after(rest);
@@ -75,11 +79,7 @@ pub fn draw(ui: &mut Ui, screen: ScreenId, desktop: &mut Desktop) -> Look {
     let Some(chosen) = windows.iter().position(|window| window.id == choosing.chosen) else { return nothing };
     let style = desktop.settings.get(&SWITCHER);
     let sheet = Sheet::new(ui.area(), style, windows.len(), desktop.words.is_from_right());
-    // Nothing but the panel is to be looked at.
-    let id = Id::new("what lies behind the windows to choose from");
-    let veil = ui.ctx.get::<Rc<RefCell<Veil>>>(id);
-    ui.ctx.set(id, veil.clone());
-    veil.borrow_mut().draw(ui, screen, desktop);
+    behind(ui, desktop);
     edged(ui, sheet.panel, CORNERS);
     let scale = ui.ctx.pixels_per_point();
     let shown = sheet.picture(sheet.place(0)).size() * scale;
@@ -210,6 +210,22 @@ fn show_one(ui: &mut Ui, sheet: &Sheet, place: Rect, (window, is_chosen): (&Wind
         show_window(ui, sheet.picture(place), (window.id, &window.program), 56.0, desktop);
     }
     clicked
+}
+
+/// Everything stays where it is, but nothing except the panel is to be looked at.
+fn behind(ui: &mut Ui, desktop: &mut Desktop) {
+    let id = Id::new("what lies behind the windows to choose from");
+    if let Some(seen) = desktop.glance() {
+        let image = ui.ctx.add_image(seen.size.0, seen.size.1, seen.pixels);
+        ui.ctx.set(id, image);
+    }
+    let all = ui.area();
+    let there = ui.name("behind");
+    let there = ui.ctx.animate(there, 1.0, Motion::SMOOTH);
+    if let Some(image) = ui.ctx.get::<Option<ImageId>>(id) {
+        ui.faded(there, |ui| ui.painter().image(all, 0.0, image));
+    }
+    ui.painter().fill(all, 0.0, DIM.fade(there));
 }
 
 fn along(row: Rect, from: f32, wide: f32, is_mirrored: bool) -> f32 {

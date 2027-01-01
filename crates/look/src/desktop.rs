@@ -14,6 +14,7 @@ use plumora_surface::{
 };
 use plumora_words::{Hours, Language, Words};
 
+use crate::backdrop::{WINDOWS_SMALLER, blur};
 use crate::installed::{Programs, tell_crashes};
 
 /// Whether somebody wants twelve hours or 24. If nobody has chosen, the language says it.
@@ -56,6 +57,7 @@ pub struct Desktop {
     is_traced: bool,
     /// When the window manager is asked again how long its pictures take.
     asks: Option<Instant>,
+    glance: Option<WindowPicture>,
     /// The windows that somebody sees small now, with the size in pixels.
     watched: Vec<(WindowId, (u32, u32))>,
     is_other_watched: bool,
@@ -88,6 +90,7 @@ enum Asked {
     Board(Option<Arc<Board>>),
     Press(Stroke, bool),
     Writing(bool),
+    Glance(ScreenId),
 }
 
 impl Desktop {
@@ -130,6 +133,7 @@ impl Desktop {
             passed: Vec::new(),
             is_traced: false,
             asks: None,
+            glance: None,
             watched: Vec::new(),
             is_other_watched: false,
             pictures: HashMap::new(),
@@ -277,8 +281,23 @@ impl Desktop {
                 }
                 Asked::Press(stroke, down) => client.press(stroke, down),
                 Asked::Writing(is) => client.follow_writing(is),
+                Asked::Glance(screen) => {
+                    self.glance = client.glance(screen, WINDOWS_SMALLER);
+                    self.glance.iter_mut().for_each(blur);
+                }
             }
         }
+    }
+
+    /// Looks at what is on this screen, right after this picture. The next one finds it in [`glance`](Self::glance).
+    pub fn ask_for_glance(&mut self, screen: ScreenId) {
+        self.glance = None;
+        self.wishes.push(Asked::Glance(screen));
+    }
+
+    /// The windows on a screen as through frosted glass, once. Nothing where nobody may have a picture of it.
+    pub fn glance(&mut self) -> Option<WindowPicture> {
+        self.glance.take()
     }
 
     /// Whether somebody wants to know how long each picture takes.
