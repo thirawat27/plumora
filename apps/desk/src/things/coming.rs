@@ -9,10 +9,10 @@ use plumora_look::link::Happening;
 use super::card::{Card, HEAD, NAME, NOTE, PAD};
 
 const DAY: TextStyle = TextStyle::new(12.0).weight(Weight::Semibold).max_lines(1);
-const DAY_HIGH: f32 = 20.0;
-const ROW: f32 = 38.0;
+const DAY_HIGH: f32 = 18.0;
+const ROW: f32 = 36.0;
 /// Between two days.
-const GAP: f32 = 4.0;
+const GAP: f32 = 3.0;
 
 /// The days with their events, as many as there is room for. What has begun before is there today.
 fn days(coming: &[Happening], today: Date, room: f32) -> Vec<(Date, Vec<&Happening>)> {
@@ -37,7 +37,7 @@ fn days(coming: &[Happening], today: Date, room: f32) -> Vec<(Date, Vec<&Happeni
 pub fn show(ui: &mut Ui, card: &Card, coming: &[Happening], today: Date) {
     let area = card.area;
     card.head(ui, icons::CALENDAR_CLOCK, &card.say("Next events"));
-    let room = card.place(area, PAD, HEAD - 2.0, area.width() - 2.0 * PAD, area.height() - HEAD - 0.5 * PAD);
+    let room = card.place(area, PAD, HEAD - 4.0, area.width() - 2.0 * PAD, area.height() - HEAD - 2.0);
     if coming.is_empty() {
         return card.nothing(ui, room, icons::CALENDAR_CHECK, &card.say("Nothing is planned"));
     }
@@ -54,10 +54,10 @@ pub fn show(ui: &mut Ui, card: &Card, coming: &[Happening], today: Date) {
             let time = words.span(it.is.from, it.is.until, it.is.is_whole, hours);
             let about = if it.place.is_empty() { time } else { format!("{time} · {}", it.place) };
             let title = if it.is.title.is_empty() { card.say("Without a title") } else { it.is.title.clone() };
-            ui.painter().fill(card.place(place, 0.0, 4.0, 3.5, ROW - 8.0), Corners::Capsule, accent);
+            ui.painter().fill(card.place(place, 0.0, 3.0, 3.5, ROW - 6.0), Corners::Capsule, accent);
             let wide = place.width() - 13.0;
-            card.text(ui, card.place(place, 13.0, 1.0, wide, 19.0), &title, &NAME, ink);
-            card.text(ui, card.place(place, 13.0, 19.0, wide, 17.0), &about, &NOTE, quiet);
+            card.text(ui, card.place(place, 13.0, 0.0, wide, 19.0), &title, &NAME, ink);
+            card.text(ui, card.place(place, 13.0, 18.0, wide, 17.0), &about, &NOTE, quiet);
             let id = ui.name((day, number));
             ui.describe(|| AccessNode::new(id, Role::ListItem, place, title.as_str()).value(about.clone()));
             top += ROW;

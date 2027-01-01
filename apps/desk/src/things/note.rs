@@ -11,6 +11,7 @@ use super::notes::{LONGEST, Note};
 const HEAD: f32 = 32.0;
 /// What a field has over, below and beside its text.
 const INSIDE: (f32, f32) = (14.0, 11.0);
+const LINE: f32 = 3.0;
 const TITLE: TextStyle = TextStyle::new(12.5).weight(Weight::Semibold).max_lines(1);
 
 /// The paper, in light and in dark surroundings.
@@ -32,7 +33,8 @@ pub fn show(ui: &mut Ui, card: &Card, note: &mut Note, begins: bool) -> Did {
     // Whole lines only, and the head takes what is left.
     let rows = ((area.height() - HEAD - 2.0 * INSIDE.1 + 6.0) / row).floor().max(2.0);
     let high = rows * row + 2.0 * INSIDE.1;
-    let field = card.place(area, 0.0, area.height() - high, area.width(), high);
+    // The line at its lower edge is not for paper.
+    let field = card.place(area, 0.0, area.height() - high + LINE, area.width(), high);
     let head = Rect::from_min_max(area.min, alovira::vec2(area.max.x, field.min.y + 6.0));
     let (title, color) = match note {
         _ if note.is_strange => (to_say("This note cannot be read"), CALLS),
