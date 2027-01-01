@@ -6,7 +6,7 @@ use std::time::Instant;
 use alovira::Ui;
 use plumora_look::link::{Act, NoticeAct, State, Topic, WorkAct};
 use plumora_look::surface::{Layer, Look, MenuWanted};
-use plumora_look::{Desktop, Mender, Popup, Program};
+use plumora_look::{Desktop, Mender, Popup, Program, rise};
 
 use crate::entries::Goes;
 use crate::launcher::{Launcher, rest};
@@ -175,10 +175,10 @@ impl Program for Menus {
             return self.works.draw(layer, ui, desktop);
         }
         if layer.name == quick::NAME {
-            return self.quick.draw(ui, desktop);
+            return rise(ui, |ui| self.quick.draw(ui, desktop));
         }
         if layer.name == window_menu::NAME {
-            return self.window_menu.draw(ui, desktop);
+            return rise(ui, |ui| self.window_menu.draw(ui, desktop));
         }
         if layer.name == overview::NAME {
             let look = self.overview.draw(layer, ui, desktop);
@@ -190,7 +190,7 @@ impl Program for Menus {
         if layer.name == switcher::NAME {
             return switcher::draw(ui, layer.screen, desktop);
         }
-        let look = self.launcher.draw(layer, ui, desktop);
+        let look = rise(ui, |ui| self.launcher.draw(layer, ui, desktop));
         match self.launcher.goes() {
             Some(Goes::Leave(marked)) => self.leaving.show(marked, Some(layer.screen), desktop),
             Some(Goes::Work(does)) => self.work(does, desktop),

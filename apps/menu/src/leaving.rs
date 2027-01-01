@@ -8,7 +8,7 @@ use plumora_look::link::{
     Act, CrashAct, Leave, LeaveAct, NotLeft, SessionAct, State, Ways, WhyNot, ask_session, own_session,
 };
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Wish};
-use plumora_look::{Desktop, edged};
+use plumora_look::{Desktop, edged, rise};
 
 use crate::leave::{Does, Stage, Step, choices, way};
 use crate::leave_view::{self as view, CORNERS, Sheet};
@@ -147,10 +147,14 @@ impl Leaving {
     }
 
     pub fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
-        let all = ui.area();
         if let Some(open) = &mut self.open {
             open.veil.draw(ui, layer.screen, desktop);
         }
+        rise(ui, |ui| self.draw_panel(layer, ui, desktop))
+    }
+
+    fn draw_panel(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
+        let all = ui.area();
         if layer.keys == Keys::Never {
             if ui.ctx.input.pressed && self.open.as_ref().is_some_and(|open| open.stage == Stage::Choose) {
                 self.close();

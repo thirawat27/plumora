@@ -9,7 +9,7 @@ use alovira::{Color, Corners, Id, ImageId, Motion, Rect, TextStyle, Ui, Weight, 
 use plumora_look::settings::{SWITCHER, Switcher};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Window, WindowId, Wish};
 use plumora_look::words::to_say;
-use plumora_look::{Desktop, button, edged, layout, mark, show_icon, show_window, told_choice};
+use plumora_look::{Desktop, arrives, button, edged, layout, mark, rise, show_icon, show_window, told_choice};
 
 use super::plan::{Plan, plan};
 use super::write_centered;
@@ -80,22 +80,33 @@ pub fn draw(ui: &mut Ui, screen: ScreenId, desktop: &mut Desktop) -> Look {
     let style = desktop.settings.get(&SWITCHER);
     let sheet = Sheet::new(ui.area(), style, windows.len(), desktop.words.is_from_right());
     behind(ui, desktop);
+    rise(ui, |ui| panel(ui, &sheet, (&windows, chosen), desktop))
+}
+
+fn panel(ui: &mut Ui, sheet: &Sheet, (windows, chosen): (&[Window], usize), desktop: &mut Desktop) -> Look {
     edged(ui, sheet.panel, CORNERS);
     let scale = ui.ctx.pixels_per_point();
     let shown = sheet.picture(sheet.place(0)).size() * scale;
     let shown = (shown.x.ceil() as u32, shown.y.ceil() as u32);
-    let pictures = if style == Switcher::Pictures { windows.as_slice() } else { &[] };
+    let pictures = if sheet.style == Switcher::Pictures { windows } else { &[] };
     desktop.watch(pictures.iter().map(|window| (window.id, shown)).collect());
     let mut wanted = None;
     let first = sheet.first(chosen);
+    // It goes from one window to the next.
+    let chosen_id = ui.name("chosen");
+    let goes = ui.ctx.animate_rect(chosen_id, sheet.place(chosen - first), Motion::SNAP);
+    mark(ui, goes);
+    let accent = ui.ctx.theme.accent;
+    ui.painter().stroke(goes, Corners::Round(12.0), 3.0, accent);
     for (number, window) in windows.iter().enumerate().skip(first).take(sheet.fit) {
         let (place, is_chosen) = (sheet.place(number - first), number == chosen);
-        let seen = if is_chosen { 1.0 } else { OTHERS };
-        if ui.faded(seen, |ui| show_one(ui, &sheet, place, (window, is_chosen), desktop)) {
+        let id = Id::new(("seen", window.id));
+        let seen = ui.ctx.animate(id, if is_chosen { 1.0 } else { OTHERS }, Motion::SNAP);
+        if ui.faded(seen, |ui| show_one(ui, sheet, place, (window, is_chosen), desktop)) {
             wanted = Some(window.id);
         }
     }
-    if style == Switcher::Icons {
+    if sheet.style == Switcher::Icons {
         let name = title(&windows[chosen], desktop);
         let room = rect(sheet.room.min.x, sheet.room.max.y, sheet.room.width(), FOOT);
         let ink = ui.surface.text();
@@ -180,11 +191,6 @@ fn show_one(ui: &mut Ui, sheet: &Sheet, place: Rect, (window, is_chosen): (&Wind
     let response = button(ui, ("choose", window.id.0), place, false);
     told_choice(ui, &response, place, &title(window, desktop), is_chosen);
     let clicked = response.clicked;
-    if is_chosen {
-        mark(ui, place);
-        let accent = ui.ctx.theme.accent;
-        ui.painter().stroke(place, Corners::Round(12.0), 3.0, accent);
-    }
     let icon = |ui: &mut Ui, place: Rect| {
         let pixels = (place.width() * ui.ctx.pixels_per_point()).round() as u32;
         show_icon(ui, place, &desktop.programs.icon_of_window(&window.program, pixels));
@@ -220,8 +226,7 @@ fn behind(ui: &mut Ui, desktop: &mut Desktop) {
         ui.ctx.set(id, image);
     }
     let all = ui.area();
-    let there = ui.name("behind");
-    let there = ui.ctx.animate(there, 1.0, Motion::SMOOTH);
+    let there = arrives(ui, "behind");
     if let Some(image) = ui.ctx.get::<Option<ImageId>>(id) {
         ui.faded(there, |ui| ui.painter().image(all, 0.0, image));
     }

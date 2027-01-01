@@ -10,6 +10,7 @@ use plumora_settings::{ACCENT, BARS, BLUR, CONTRAST, DARK, FONT, READER, SIMPLE,
 use plumora_surface::{Area, Button, Client, Deed, Event, Key, KeyEvent, LayerId, Look, PointerEvent};
 
 use crate::access::{Listener, Readers, Seen};
+use crate::arrival::rise;
 use crate::asked::{do_asked, follow_popup, id_of};
 use crate::desktop::Desktop;
 use crate::graphics::Graphics;
@@ -387,7 +388,7 @@ impl Stage {
                     let begin = begin.map(|_| Instant::now());
                     look.set(match &shown.of {
                         Of::Layer(layer) => program.draw(layer, ui, &mut self.desktop),
-                        Of::Popup(_) => program.draw_popup(ui, &mut self.desktop),
+                        Of::Popup(_) => rise(ui, |ui| program.draw_popup(ui, &mut self.desktop)),
                         Of::Window(_) => {
                             let title = Title::new(&self.desktop.settings, &self.desktop.words, fills);
                             let is_middle = std::mem::take(&mut shown.middle);

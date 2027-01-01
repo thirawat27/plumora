@@ -8,7 +8,7 @@ use alovira::text::TextAlign;
 use alovira::{Button, Color, Rect, ResponseExt, TextField, TextStyle, Ui, Weight, icons, rect, vec2};
 use plumora_base::{Bell, Heard, User, complain};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId};
-use plumora_look::{Desktop, Program, button, layout, panel, told_choice, told_text};
+use plumora_look::{Desktop, Program, arrives, button, layout, panel, rise, told_choice, told_text};
 
 use crate::asked::{Asked, Next, Stand};
 use crate::helper;
@@ -151,8 +151,15 @@ impl Program for Asking {
     }
 
     fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
+        let (all, there) = (ui.area(), arrives(ui, "dim"));
+        ui.painter().fill(all, 0.0, DIM.fade(there));
+        rise(ui, |ui| self.draw_panel(layer, ui, desktop))
+    }
+}
+
+impl Asking {
+    fn draw_panel(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
         let all = ui.area();
-        ui.painter().fill(all, 0.0, DIM);
         let Some(asked) = self.asked.as_mut().filter(|_| layer.keys == Keys::Always) else { return Look::default() };
         let does = ui.ctx.input.take_key(Key::Escape).then_some(Does::Cancel);
         let wide = WIDE.min(all.width() - 16.0);

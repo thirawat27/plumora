@@ -12,7 +12,7 @@ use plumora_base::complain;
 use plumora_look::link::{Act, WorkAct};
 use plumora_look::settings::{PROGRAM_SETS, ProgramSet, QUIET, WALLPAPER, Work};
 use plumora_look::surface::{Keys, Layer, Look, ScreenId, Window, WindowId, Wish};
-use plumora_look::{Desktop, Field, edged};
+use plumora_look::{Desktop, Field, edged, rise};
 
 use self::place::Placing;
 use crate::leave::{Does, MOMENT, question, stay};
@@ -161,10 +161,14 @@ impl Works {
     }
 
     pub fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
-        let all = ui.area();
         if let Some(open) = &mut self.open {
             open.veil.draw(ui, layer.screen, desktop);
         }
+        rise(ui, |ui| self.draw_panel(layer, ui, desktop))
+    }
+
+    fn draw_panel(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
+        let all = ui.area();
         let Some(open) = &mut self.open else { return Look::default() };
         let now = Instant::now();
         let is_choosing = matches!(open.stage, Stage::Choose);

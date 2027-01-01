@@ -3,9 +3,9 @@
 
 use std::collections::HashMap;
 
-use alovira::{Color, ImageId, Motion, Ui};
+use alovira::{Color, ImageId, Ui};
 use plumora_look::surface::ScreenId;
-use plumora_look::{Backdrop, Desktop};
+use plumora_look::{Backdrop, Desktop, arrives};
 
 /// Above the wallpaper, so that white letters can be read on it.
 const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.35);
@@ -19,8 +19,7 @@ impl Veil {
     pub fn draw(&mut self, ui: &mut Ui, screen: ScreenId, desktop: &Desktop) -> Option<ImageId> {
         let backdrop = self.0.entry(screen).or_insert_with(Backdrop::above);
         backdrop.show(ui, &desktop.settings);
-        let id = ui.name("veil");
-        let light = ui.ctx.animate(id, 1.0, Motion::SMOOTH);
+        let light = arrives(ui, "veil");
         let all = ui.area();
         ui.painter().fill(all, 0.0, DIM.fade(light));
         backdrop.image()

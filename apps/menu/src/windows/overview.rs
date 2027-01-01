@@ -9,7 +9,7 @@ use alovira::input::Key;
 use plumora_look::link::WorkAct;
 use plumora_look::settings::PROGRAM_SETS;
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Space, Window, WindowId, Wish};
-use plumora_look::{Desktop, Field};
+use plumora_look::{Desktop, Field, arrives};
 
 use super::order::make_room;
 use super::overview_view as view;
@@ -128,7 +128,8 @@ impl Overview {
         }
         let pull = open.pull.filter(|pull| pull.screen == layer.screen);
         seen.paper = open.veil.draw(ui, layer.screen, desktop);
-        let shown = view::draw(ui, (&sheet, &seen), (open.marked, pull), desktop);
+        let there = arrives(ui, "windows");
+        let shown = ui.faded(there, |ui| view::draw(ui, (&sheet, &seen), (open.marked, pull), desktop));
         does = shown.does.or(does);
         for (window, size) in shown.sizes {
             // It can be there twice, small and large.
@@ -152,8 +153,9 @@ impl Overview {
         let sizes = sizes.collect();
         desktop.watch(sizes);
         let naming = if has_keys { open.naming.as_mut() } else { None };
-        let act =
-            sheet.shelf.and_then(|row| shelf::show(ui, row, (&sets, !programs.is_empty()), naming, &desktop.words));
+        let act = sheet.shelf.and_then(|row| {
+            ui.faded(there, |ui| shelf::show(ui, row, (&sets, !programs.is_empty()), naming, &desktop.words))
+        });
         if let Some(act) = act {
             self.shelve(act, layer.screen, &programs, desktop);
             ui.ctx.request_repaint();

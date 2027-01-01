@@ -10,7 +10,7 @@ use plumora_look::link::{Act, Badge, Happening, State, Topic};
 use plumora_look::settings::{Bar, Edge, Hides, Part, USAGE_COUNT};
 use plumora_look::surface::{Depth, Keys, Layer, Look, Screen, WindowId, Wish};
 use plumora_look::{
-    Answer, Desktop, Item, Menu, Picture, Popup, Program, Tips, button, panel as ground, show_picture, told,
+    Answer, Desktop, Item, Menu, Picture, Popup, Program, Tips, button, panel as ground, rise, show_picture, told,
 };
 
 use crate::away::{Away, goes};
@@ -146,7 +146,12 @@ impl Program for Bars {
         if layer.name == panel::NAME {
             let Some(panel) = &mut self.panel else { return Look { input: Some(Vec::new()), blurred: Vec::new() } };
             let bars = corner::bars(desktop.bars(), &panel.screen);
-            let (look, is_done) = panel.draw(ui, desktop, &bars, &mut self.signs.status);
+            let mut is_done = false;
+            let look = rise(ui, |ui| {
+                let look;
+                (look, is_done) = panel.draw(ui, desktop, &bars, &mut self.signs.status);
+                look
+            });
             if is_done {
                 self.close_panel(desktop);
                 ui.ctx.request_repaint();

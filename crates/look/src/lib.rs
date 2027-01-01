@@ -1,6 +1,7 @@
 //! What Plumora looks like: its colors, its pictures and its layers on the screen, drawn with Alovira.
 
 mod access;
+mod arrival;
 mod arrows;
 mod asked;
 mod backdrop;
@@ -39,6 +40,7 @@ mod tips;
 mod told;
 mod window;
 
+pub use arrival::{arrives, rise};
 pub use arrows::{follow_arrows, spot};
 pub use backdrop::Backdrop;
 pub use buttons::Buttons;
