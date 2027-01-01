@@ -7,6 +7,7 @@ mod bars;
 mod card;
 mod clock;
 mod entries;
+mod keys;
 mod notices;
 mod order;
 mod panel;

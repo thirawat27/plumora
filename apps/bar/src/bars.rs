@@ -7,13 +7,14 @@ use alovira::{Motion, Rect, Response, Ui, vec2};
 use plumora_base::complain;
 use plumora_look::corner;
 use plumora_look::link::{Act, Badge, State, Topic};
-use plumora_look::settings::{BARS, Bar, Edge, Hides, Part};
+use plumora_look::settings::{Bar, Edge, Hides, Part};
 use plumora_look::surface::{Depth, Keys, Layer, Look, Screen, WindowId, Wish};
 use plumora_look::{
     Answer, Desktop, Item, Menu, Picture, Popup, Program, Tips, button, panel as ground, show_picture, told,
 };
 
 use crate::away::{Away, goes};
+use crate::keys::{self, Typing};
 use crate::notices::{self, Notices};
 use crate::order::Order;
 use crate::panel::{self, Panel};
@@ -68,11 +69,12 @@ struct Signs {
     tray: Tray,
     badges: Vec<Badge>,
     status: Status,
+    typing: Typing,
 }
 
 /// Which bars each screen has. The first one at an edge counts, and somewhere there is always one.
 fn bars(desktop: &Desktop) -> Vec<(&Screen, Bar)> {
-    let wanted = desktop.settings.get(&BARS);
+    let wanted = desktop.bars();
     let mut all: Vec<(&Screen, Bar)> = Vec::new();
     for screen in &desktop.screens {
         for bar in wanted.iter().filter(|bar| bar.is_on(&screen.name)) {
@@ -113,11 +115,11 @@ impl Program for Bars {
             Some(panel) => Some(panel.layer(desktop)),
             None => self.notices.layer(desktop),
         };
-        bars(desktop).into_iter().map(layer).chain(more).collect()
+        bars(desktop).into_iter().map(layer).chain(more).chain(self.signs.typing.layer()).collect()
     }
 
     fn zoom(&self, layer: &Layer, desktop: &Desktop) -> f32 {
-        bar_of(layer, desktop).map_or(1.0, |(_, bar)| bar.zoom())
+        if layer.name == keys::NAME { 1.0 } else { bar_of(layer, desktop).map_or(1.0, |(_, bar)| bar.zoom()) }
     }
 
     fn follows_windows(&self) -> bool {
@@ -125,6 +127,9 @@ impl Program for Bars {
     }
 
     fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
+        if layer.name == keys::NAME {
+            return self.signs.typing.draw(ui, desktop);
+        }
         if layer.name == notices::NAME {
             let on = |(screen, bar): (&Screen, Bar)| (screen.id == layer.screen).then_some(bar);
             let bars: Vec<Bar> = bars(desktop).into_iter().filter_map(on).collect();
@@ -132,7 +137,7 @@ impl Program for Bars {
         }
         if layer.name == panel::NAME {
             let Some(panel) = &mut self.panel else { return Look { input: Some(Vec::new()), blurred: Vec::new() } };
-            let bars = corner::bars(desktop.settings.get(&BARS), &panel.screen);
+            let bars = corner::bars(desktop.bars(), &panel.screen);
             let (look, is_done) = panel.draw(ui, desktop, &bars, &mut self.signs.status);
             if is_done {
                 self.close_panel(ui);
@@ -147,6 +152,7 @@ impl Program for Bars {
             desktop.wish(window.id, Wish::Use);
         }
         self.spare.follow(desktop);
+        self.signs.typing.follow(ui, desktop);
         let whole = ui.area();
         let away = self.away.entry((screen.name.clone(), bar.edge)).or_default();
         // It stays as long as its menu is open, or its windows are looked at.
@@ -230,6 +236,10 @@ impl Program for Bars {
         look
     }
 
+    fn writes(&mut self, is: bool, desktop: &mut Desktop) {
+        self.signs.typing.writes(is, desktop);
+    }
+
     fn popup_closed(&mut self) {
         self.tips.close();
         self.signs.tray.close();
@@ -257,6 +267,7 @@ impl Program for Bars {
                 }
                 self.start_on = screen;
             }
+            State::Keypad(is) => self.signs.typing.turn(is, desktop),
             State::Panel if self.panel.is_some() => self.panel = None,
             State::Panel => {
                 let screen = desktop.used_screen().map(|screen| screen.name.clone());
@@ -273,7 +284,7 @@ impl Program for Bars {
     }
 }
 
-const USUAL: [Topic; 10] = [
+const USUAL: [Topic; 11] = [
     Topic::Signs,
     Topic::SignMenu,
     Topic::Badges,
@@ -284,6 +295,7 @@ const USUAL: [Topic; 10] = [
     Topic::Menu,
     Topic::Popups,
     Topic::Panel,
+    Topic::Keypad,
 ];
 
 const WITH_PANEL: [Topic; USUAL.len() + panel::TOPICS.len()] = {
@@ -332,13 +344,14 @@ fn show_parts(
     let lines = if rail.is_upright || bar.zoom() >= 0.9 { 2 } else { 1 };
     let clock = clock::Shown::new(ui, desktop, rail, lines);
     let status = signs.status.measure(ui, rail, lines, desktop);
+    let typing = if signs.typing.has_button(desktop) { BUTTON } else { 0.0 };
     let mut row: Option<Row> = None;
     let placed = arrange(&bar.parts, rail.long(), |part, most| match part {
         Part::Start => START,
         Part::Overview | Part::Desktop => BUTTON,
         Part::Line | Part::Space => GROUP,
         Part::Workspaces => spaces::long(screen.id, desktop),
-        Part::Tray => signs.tray.long(ui, rail),
+        Part::Tray => signs.tray.long(ui, rail) + typing,
         Part::Status => status.long(rail),
         Part::Clock => clock.long(),
         Part::Programs => row.insert(windows::row(ui, order, screen, desktop, (most, rail.is_upright))).long(),
@@ -375,7 +388,10 @@ fn show_parts(
             Part::Space => {}
             Part::Workspaces => spaces::show(ui, teller, start, screen.id, desktop),
             Part::Tray => {
-                if let Some(place) = signs.tray.show(ui, teller, start, desktop) {
+                if typing > 0.0 {
+                    signs.typing.button(ui, teller, rail.place(start, typing), desktop);
+                }
+                if let Some(place) = signs.tray.show(ui, teller, start + typing, desktop) {
                     let pixels = (20.0 * ui.ctx.pixels_per_point()).round() as u32;
                     menu = Some((spot(teller, place), all(signs.tray.others(rail, pixels, desktop), Does::Tray)));
                 }

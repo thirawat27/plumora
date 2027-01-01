@@ -6,7 +6,7 @@ use std::os::fd::BorrowedFd;
 
 use alovira::Ui;
 use plumora_look::corner::{bars, free};
-use plumora_look::settings::{BARS, Bar, DESKTOP_CLOCK, DESKTOP_ICONS, Hides};
+use plumora_look::settings::{Bar, DESKTOP_CLOCK, DESKTOP_ICONS, Hides};
 use plumora_look::surface::{CarryEvent, Depth, Edges, Keys, Layer, Look, ScreenId};
 use plumora_look::{Ask, Backdrop, Desktop, Popup, Program};
 
@@ -43,7 +43,7 @@ impl Program for Desk {
         let light = self.walls.entry(layer.screen).or_default().show(ui, &desktop.settings);
         let place = ui.area();
         let screen = desktop.screens.iter().find(|screen| screen.id == layer.screen);
-        let bars = bars(desktop.settings.get(&BARS), screen.map_or("", |screen| &screen.name));
+        let bars = bars(desktop.bars(), screen.map_or("", |screen| &screen.name));
         // This layer lies below those as well that never go away.
         let bars: Vec<Bar> = bars.into_iter().map(|bar| Bar { hides: Hides::Unused, ..bar }).collect();
         let room = free(place, &bars);

@@ -9,7 +9,7 @@ use alovira::{Rect, Ui, rect};
 use plumora_base::complain;
 use plumora_look::corner::{bars, free, place};
 use plumora_look::link::{Act, Leave, State, Timer, Ways};
-use plumora_look::settings::{self, BARS, SIMPLE, Simple};
+use plumora_look::settings::{self, SIMPLE, Simple};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Side, Window};
 use plumora_look::{Answer, Desktop, Field, Menu, Popup, Program, open_settings, panel};
 
@@ -213,7 +213,7 @@ impl Program for Launcher {
 
     fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
         let Some(open) = &mut self.open else { return Look { input: Some(Vec::new()), blurred: Vec::new() } };
-        let bars = bars(desktop.settings.get(&BARS), &open.screen);
+        let bars = bars(desktop.bars(), &open.screen);
         let (free, is_mirrored) = (free(ui.area(), &bars), desktop.words.is_from_right());
         let sheet = Sheet { panel: place(free, &bars, is_mirrored, SIZE, (&[settings::Part::Start], 0)), is_mirrored };
         // A click on a bar belongs to the bar, which then closes the menu.
