@@ -268,8 +268,11 @@ impl Stage {
                 }
             }
             Event::Key(id, told) => {
-                if let KeyEvent::Pressed { key: Some(Key::Function(number)), .. } = told {
-                    self.desktop.function = Some(number);
+                if let KeyEvent::Pressed { key, .. } = told {
+                    self.desktop.number = client.number();
+                    if let Some(Key::Function(number)) = key {
+                        self.desktop.function = Some(number);
+                    }
                 }
                 if matches!(told, KeyEvent::Held(_)) {
                     self.desktop.typing = client.typing();
