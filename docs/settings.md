@@ -308,6 +308,12 @@ stands behind the `=` is its name.
 An alarm rings for five minutes at the most, as loud as the computer is, and stays on the screen until you choose "Later" or
 "Stop". It cannot wake up a computer that sleeps or is off. What you have missed then is said once, when you are back.
 
+## Calendars on the internet
+
+The accounts are on the page "Date and time", and with [`plumora calendar`](command.md#calendar). They are not in this file: which
+ones there are stands in `~/.local/state/plumora/accounts`, and their passwords are in the keyring. Most servers want a password for
+apps, which you make in your account there, and not the one with which you log in.
+
 ## Messages of programs
 
 Each line of `notices.programs` is a program and what becomes of its messages. The program is the name of its `.desktop` file

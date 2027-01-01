@@ -249,12 +249,24 @@ you have missed it. It is as loud as the computer is.
 ```sh
 plumora calendar                    # what is planned in the next days
 plumora calendar open meeting.ics   # puts the events of this file into the calendar
+
+plumora calendar accounts           # the calendars on servers, and how it goes with them
+plumora calendar add cloud.example.org emma   # adds those of Emma. A window asks for the password
+plumora calendar remove 1           # takes the calendars of the first account away from here
+plumora calendar sync               # looks at once whether a server has something new
 ```
 
 The calendar of the control panel shows them, and there you can add, change and delete events. Each one is a file in
 `~/.local/share/plumora/calendars`, in a folder for its calendar: iCalendar, as other programs read and write it. What Plumora
-does not know in such a file stays as it is, and only you can open the folder. A server, such as CalDAV, is not asked. `plumora --json calendar` has an object in
+does not know in such a file stays as it is, and only you can open the folder. `plumora --json calendar` has an object in
 each line, with `title`, `place`, `from`, `until`, `whole`, `repeats`, `reminder` in minutes, `calendar` and `file`.
+
+Calendars on a server with CalDAV, such as Nextcloud, iCloud and Fastmail, have a folder each in the same place, so you can read
+and change them without the internet. Every 15 minutes, after each change and when the network is back, Plumora makes both sides
+the same. If an event was changed on both, both stay, and nothing is lost. If a calendar
+with more than ten events is suddenly empty on one side, they are not deleted on the other one. The connection is always encrypted. The password goes into the keyring of the desktop. Where there
+is none, it is kept until you leave, and then asked for again. In a script, `plumora calendar add` reads it from the input.
+`plumora --json calendar accounts` has an object in each line, with `number` and `account`.
 
 ## Leaving
 

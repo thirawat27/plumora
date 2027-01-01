@@ -37,7 +37,8 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
   file or a setting, or to do a sum.
 - **The control panel** at the end of the bar, or with Super+A: the network, Bluetooth, do not disturb, dark mode, the sound,
   the brightness, the battery, the music that plays, a calendar, and the notifications that you have not closed yet.
-- **A calendar with your events**, with reminders, as plain iCalendar files on your computer. There is no server for it yet.
+- **A calendar with your events**, with reminders, as plain iCalendar files on your computer. Those of Nextcloud, iCloud, Fastmail and
+  others with CalDAV can be there as well, and you can read and change them without the internet too.
 - **Alarms** that repeat, ring again later, and can be stopped on the locked screen. And if you want it, the time that you
   have used the screen today, and a word when a break is due.
 - **Notifications** in the corner you choose, with their buttons and an answer in place. Do not disturb, quiet hours and
