@@ -3,7 +3,8 @@
 use alovira::access::{AccessNode, Role};
 use alovira::{Color, Motion, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::settings::{
-    ACCENT, BARS, BLUR, DARK, DESKTOP_CLOCK, DESKTOP_ICONS, FONT, GUESTS, ICONS, SHELF_EDGE, SIMPLE, WALLPAPER,
+    ACCENT, BARS, BLUR, DARK, DESKTOP_CLOCK, DESKTOP_ICONS, DESKTOP_THINGS, FONT, GUESTS, ICONS, SHELF_EDGE, SIMPLE,
+    Thing, WALLPAPER,
 };
 use plumora_look::words::to_say;
 use plumora_look::{accent_colors, button, layout};
@@ -12,6 +13,7 @@ use crate::command::is_there;
 use crate::here::Here;
 use crate::rows::{
     BETWEEN, card, choice, colors, file as file_row, ground, noted_choice, one_of, one_of_names, row, switch, theme,
+    toggle,
 };
 use crate::{looks, small};
 
@@ -28,6 +30,7 @@ const GUESTS_NAME: &str = to_say("Programs look like the desktop");
 const FILE_NAME: &str = to_say("Picture");
 const DESKTOP_NAME: &str = to_say("Files on the desktop");
 const CLOCK_NAME: &str = to_say("Clock on the desktop");
+const THINGS_NAME: &str = to_say("Things on the desktop");
 const SHELF_NAME: &str = to_say("Shelf for files, pictures and texts");
 
 pub const FINDS: &[&str] = &[
@@ -46,6 +49,7 @@ pub const FINDS: &[&str] = &[
     DESKTOP_NAME,
     CLOCK_NAME,
     SHELF_NAME,
+    THINGS_NAME,
 ];
 
 const COLORS: [&str; 6] = ["#6A57D5", "#2F6FE4", "#0E8A8A", "#2A8C4A", "#C4377A", "#4A4C57"];
@@ -80,7 +84,33 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         let names = [to_say("Left"), to_say("Right"), to_say("Only with the key")];
         noted_choice(ui, here, SHELF_NAME, note, &SHELF_EDGE, &names);
     });
+    card(ui, here, things);
     card(ui, here, looks::draw);
+}
+
+/// The cards on the wallpaper. The desktop finds a place for each, and there they can be pulled to another one.
+fn things(ui: &mut Ui, here: &mut Here) {
+    let (name, note) = (here.say(THINGS_NAME), here.say("Right-click the desktop to put them where you want them"));
+    row(ui, here, &name, &note, |_, _| {});
+    let all = [
+        (Thing::Calendar, to_say("Calendar"), to_say("The month, with today in it")),
+        (Thing::Coming, to_say("Next events"), to_say("What is planned in your calendar")),
+        (Thing::Music, to_say("Music"), to_say("What is playing, with its buttons")),
+        (Thing::Computer, to_say("This computer"), to_say("How busy the processor, the memory and the disk are")),
+        (Thing::Note(1), to_say("Note"), to_say("You write on it right there, and its text is kept when it goes")),
+    ];
+    for (thing, name, note) in all {
+        let there = here.desktop.settings.get(&DESKTOP_THINGS);
+        // There can be several notes, and all of them go together.
+        let is_it = |one: &Thing| *one == thing || one.is_note() && thing.is_note();
+        let (name, note) = (here.say(name), here.say(note));
+        row(ui, here, &name, &note, |ui, here| {
+            let Some(is) = toggle(ui, &name, there.iter().any(is_it)) else { return };
+            let others = there.iter().copied().filter(|one| !is_it(one));
+            let new: Vec<String> = others.chain(is.then_some(thing)).map(Thing::word).collect();
+            here.set_written(DESKTOP_THINGS.name, new.join(","));
+        });
+    }
 }
 
 fn font(ui: &mut Ui, here: &mut Here) {
