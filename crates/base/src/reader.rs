@@ -1,12 +1,14 @@
-//! The program that reads the screen aloud. Orca is the one that every distribution has.
+//! The program that reads the screen aloud.
 
 use std::process::{Child, Command, Stdio};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use plumora_base::complain;
+use crate::complain;
 
+/// The one that every distribution has.
+pub const ORCA: &str = "orca";
 /// How often somebody looks whether it still runs, but only while it is wanted.
 const LOOK: Duration = Duration::from_secs(2);
 /// One that ends sooner than that does so each time.
@@ -20,10 +22,10 @@ enum Event {
 pub struct Reader(Sender<Event>);
 
 impl Reader {
-    /// `fails` hears why nothing is read.
-    pub fn start(program: &'static str, fails: impl Fn(String) + Send + 'static) -> Self {
+    /// `also` are variables that it has to know besides those of this program. `fails` hears why nothing is read.
+    pub fn start(program: &'static str, also: Vec<(String, String)>, fails: impl Fn(String) + Send + 'static) -> Self {
         let (says, heard) = channel();
-        thread::spawn(move || follow(&heard, program, &fails));
+        thread::spawn(move || follow(&heard, &Program { name: program, also }, &fails));
         Self(says)
     }
 
@@ -40,7 +42,12 @@ impl Reader {
     }
 }
 
-fn follow(heard: &Receiver<Event>, program: &str, fails: &dyn Fn(String)) {
+struct Program {
+    name: &'static str,
+    also: Vec<(String, String)>,
+}
+
+fn follow(heard: &Receiver<Event>, program: &Program, fails: &dyn Fn(String)) {
     let mut running: Option<(Child, Instant)> = None;
     loop {
         let event = match running {
@@ -58,11 +65,11 @@ fn follow(heard: &Receiver<Event>, program: &str, fails: &dyn Fn(String)) {
             Err(RecvTimeoutError::Timeout) => {
                 let Some((child, since)) = &mut running else { continue };
                 if let Ok(Some(how)) = child.try_wait() {
-                    complain!("plumora-daemon: {program} has ended: {how}");
+                    complain!("plumora: {} has ended: {how}", program.name);
                     let is_short = since.elapsed() < SHORT;
                     running = None;
                     if is_short {
-                        fails(format!("{program} ends as soon as it begins"));
+                        fails(format!("{} ends as soon as it begins", program.name));
                     } else {
                         // Whoever needs it cannot look for the reason.
                         running = begin(program, fails);
@@ -74,10 +81,17 @@ fn follow(heard: &Receiver<Event>, program: &str, fails: &dyn Fn(String)) {
     }
 }
 
-fn begin(program: &str, fails: &dyn Fn(String)) -> Option<(Child, Instant)> {
+fn begin(program: &Program, fails: &dyn Fn(String)) -> Option<(Child, Instant)> {
     // There may be one from before.
-    let child = Command::new(program).arg("--replace").stdin(Stdio::null()).stdout(Stdio::null()).spawn();
-    child.map_err(|error| fails(format!("{program}: {error}"))).ok().map(|child| (child, Instant::now()))
+    let mut command = Command::new(program.name);
+    command.arg("--replace").envs(program.also.iter().cloned());
+    // What greetd asks is for the login screen alone.
+    command.env_remove("GREETD_SOCK").stdin(Stdio::null()).stdout(Stdio::null());
+    command
+        .spawn()
+        .map_err(|error| fails(format!("{}: {error}", program.name)))
+        .ok()
+        .map(|child| (child, Instant::now()))
 }
 
 fn stop(running: Option<(Child, Instant)>) {
@@ -97,7 +111,7 @@ mod tests {
     #[test]
     fn somebody_hears_why_nothing_is_read() {
         let (says, heard) = channel();
-        let reader = Reader::start("/no/such/reader", move |why| says.send(why).unwrap());
+        let reader = Reader::start("/no/such/reader", Vec::new(), move |why| says.send(why).unwrap());
         reader.set(false);
         reader.set(true);
         let why = heard.recv_timeout(Duration::from_secs(5)).unwrap();

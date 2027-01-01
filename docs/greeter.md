@@ -58,6 +58,16 @@ layouts = ["us", "th"]
 Super+Space goes to the next layout. The button with a keyboard opens one on the screen, and a tablet without a real one has
 it from the beginning.
 
+To have the login screen read aloud, switch on the reader in the same file:
+
+```toml
+[access]
+reader = true
+```
+
+This needs Orca with a voice such as espeak-ng, Xwayland, and a user in step 4 who may use the sound of the computer. The
+password is not spoken. If Orca is missing, the login screen works as before, and the log of greetd says why it is silent.
+
 The pictures of people are those in `/var/lib/AccountsService/icons`, or `.face` in the home of somebody if the login
 screen may read it. In most homes it may not.
 
