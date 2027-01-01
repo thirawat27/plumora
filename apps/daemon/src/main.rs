@@ -1,5 +1,6 @@
 //! `plumora-daemon`: keeps the settings, and tells the parts of the desktop how everything is. It shows nothing itself.
 
+mod airplane;
 mod alarms;
 mod battery;
 mod camera;
@@ -26,6 +27,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::{env, io, thread};
 
+use airplane::Airplane;
 use alarms::Alarms;
 use battery::Warner;
 use chimes::Chimes;
@@ -215,12 +217,18 @@ fn run() -> Result<(), String> {
         chimes.hear(&state);
         tells(state);
     });
-    let tells = tell();
+    let airplane = Arc::new(Airplane::new(state_folder().join("airplane"), tell()));
+    let (tells, flies) = (tell(), Arc::clone(&airplane));
     let network = Network::start(None, move |state| {
         login.hear(&state);
+        flies.hear(&state);
         tells(state);
     });
-    let bluetooth = Bluetooth::start(None, tell());
+    let (tells, flies) = (tell(), Arc::clone(&airplane));
+    let bluetooth = Bluetooth::start(None, move |state| {
+        flies.hear(&state);
+        tells(state);
+    });
     let player = Player::start(None, tell());
     let screen = Screen::start(Default::default(), tell());
     let knows = Arc::clone(&sleep_locks);
@@ -256,6 +264,11 @@ fn run() -> Result<(), String> {
         Act::Sound(does) => sound.act(does),
         Act::Network(does) => network.act(does),
         Act::Bluetooth(does) => bluetooth.act(does),
+        Act::Airplane(is) => airplane.turn(is)?.into_iter().try_for_each(|act| match act {
+            Act::Network(does) => network.act(does),
+            Act::Bluetooth(does) => bluetooth.act(does),
+            _ => Ok(()),
+        }),
         Act::Notice(does) => notices.act(does),
         Act::Clip(does) => clips.act(does),
         Act::Timer(does) => timers.act(does),

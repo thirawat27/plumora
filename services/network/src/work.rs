@@ -68,6 +68,9 @@ impl Worker {
             Job::Radio(on) => {
                 self.call(PLACE, PROPERTIES, "Set", &(MANAGER, "WirelessEnabled", Variant::from(*on)))?;
             }
+            Job::Mobile(on) => {
+                self.call(PLACE, PROPERTIES, "Set", &(MANAGER, "WwanEnabled", Variant::from(*on)))?;
+            }
             Job::Search(devices) => {
                 for device in devices {
                     // One that has just searched refuses, which is as good.

@@ -45,6 +45,8 @@ pub struct Status {
     pub power: Power,
     /// The programs that have a camera open.
     pub camera: Vec<String>,
+    /// Whether all radios are off. Nothing without any.
+    pub airplane: Option<bool>,
     pub wheel: Wheel,
 }
 
@@ -117,6 +119,7 @@ impl Status {
             State::Sound(sound) => self.sound = sound,
             State::Power(power) => self.power = power,
             State::Camera(camera) => self.camera = camera,
+            State::Airplane(is) => self.airplane = is,
             _ => {}
         }
     }
@@ -183,6 +186,12 @@ impl Status {
             let response = ui.interact(id, around, Sense::Click);
             let words = &desktop.words;
             let tip = match what {
+                // A cable still connects it.
+                What::Network if self.airplane == Some(true) && self.network.way.is_none() => {
+                    let color = ui.surface.text();
+                    ui.painter().icon(place.center(), shown.size, icons::AIRPLANE, color);
+                    words.say("Airplane mode").to_string()
+                }
                 What::Network => {
                     show_network(ui, place, shown.size, &self.network, words.is_from_right());
                     about_network(&self.network, words)

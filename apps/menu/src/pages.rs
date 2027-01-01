@@ -51,7 +51,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 150] = [
+pub const THINGS: [Thing; 151] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -93,6 +93,7 @@ pub const THINGS: [Thing; 150] = [
     thing("sound.events", "sound", to_say("Sounds of the desktop"), to_say("message notification charger beep")),
     thing("", "sound", to_say("Microphone"), to_say("input audio recording mute")),
     thing("", "network", to_say("Wi-Fi"), to_say("wireless wlan internet connection password")),
+    thing("", "network", to_say("Airplane mode"), to_say("flight radio off wireless bluetooth")),
     thing("", "network", to_say("VPN"), to_say("tunnel private network")),
     thing("", "power", to_say("Energy mode"), to_say("battery saver performance fast power plan")),
     thing("", "about", to_say("About this computer"), to_say("version system memory processor information")),

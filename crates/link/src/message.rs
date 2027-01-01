@@ -65,6 +65,8 @@ pub enum Act {
     Sound(SoundAct),
     Network(NetworkAct),
     Bluetooth(BluetoothAct),
+    /// All radios off, or as they were before. Without a word it does whatever is not so now.
+    Airplane(Option<bool>),
     Notice(NoticeAct),
     Clip(ClipAct),
     Timer(TimerAct),
@@ -150,6 +152,7 @@ pub enum Topic {
     Keypad,
     Tablet,
     Camera,
+    Airplane,
 }
 
 /// How something is, always all of it.
@@ -212,6 +215,8 @@ pub enum State {
     Tablet(bool),
     /// The names of the programs that have a camera open. One that nobody knows has an empty name.
     Camera(Vec<String>),
+    /// Whether all radios are off because somebody wanted that. Nothing for a computer without any.
+    Airplane(Option<bool>),
 }
 
 impl State {
@@ -250,6 +255,7 @@ impl State {
             Self::Keypad(_) => Topic::Keypad,
             Self::Tablet(_) => Topic::Tablet,
             Self::Camera(_) => Topic::Camera,
+            Self::Airplane(_) => Topic::Airplane,
         }
     }
 }

@@ -92,6 +92,7 @@ plumora <command>
   pause                    stops it for a while
   microphone               turns all microphones off, or on again
   microphone <on|off>      only does this one of both, for a key that you hold to talk
+  airplane [on|off]        turns all radios off, or on again as they were before
   awake [on|off]           does not lock, darken or sleep by itself while nobody is there, or does it again
   reader [on|off]          reads the screen aloud, or stops that
   keyboard [on|off]        opens the keyboard on the screen, or closes it
@@ -185,6 +186,9 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["panel"] => daemon::act(Act::Panel)?,
         ["play"] => daemon::act(Act::Music(MusicAct::Play))?,
         ["pause"] => daemon::act(Act::Music(MusicAct::Pause))?,
+        ["airplane"] => daemon::act(Act::Airplane(None))?,
+        ["airplane", "on"] => daemon::act(Act::Airplane(Some(true)))?,
+        ["airplane", "off"] => daemon::act(Act::Airplane(Some(false)))?,
         ["microphone"] => daemon::act(Act::Sound(SoundAct::Hear(None)))?,
         ["microphone", "on"] => daemon::act(Act::Sound(SoundAct::Hear(Some(true))))?,
         ["microphone", "off"] => daemon::act(Act::Sound(SoundAct::Hear(Some(false))))?,

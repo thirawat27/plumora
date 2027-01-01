@@ -324,6 +324,17 @@ The key for the microphone on many laptops does the first one, behind the locked
 other keys as well, and "Hold it to talk": the microphones hear as long as you hold that key. While all of them are off the bar
 has a sign for it.
 
+## Airplane mode
+
+```sh
+plumora airplane          # turns Wi-Fi, mobile networks and Bluetooth off, or on again
+plumora airplane on       # only does this one of both
+plumora airplane off
+```
+
+Afterwards only those are on that were on before, also when the computer was off in between. Turning one of them on by hand
+ends it. The control panel and the page "Network" have a switch for it.
+
 ## Reading aloud
 
 ```sh

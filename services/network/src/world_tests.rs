@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use plumora_link::{Guard, Hotspot, Network, Radio, Stand, Trouble, Way, Why};
 use zbus::{ObjectPath, Variant};
 
-use super::{ACTIVE, CABLE, DEVICE, HOTSPOT, MANAGER, MOST, PLACE, POINT, VETH, WIFI, WIRELESS, World};
+use super::{ACTIVE, CABLE, DEVICE, HOTSPOT, MANAGER, MODEM, MOST, PLACE, POINT, VETH, WIFI, WIRELESS, World};
 use crate::know::{Known, Values};
 
 const RADIO: &str = "/radio";
@@ -231,4 +231,14 @@ fn the_device_knows_best_why_it_failed() {
     assert_eq!(world.failure("/active", RADIO), Some(Why::WrongPassword));
     world.forget_failures();
     assert_eq!(world.failure("/active", RADIO), None);
+}
+
+#[test]
+fn only_a_modem_has_a_radio_for_mobile_networks() {
+    let mut world = at_home();
+    assert_eq!(world.told().mobile, None);
+    put(&mut world, "/modem", DEVICE, [("DeviceType", MODEM.into()), ("State", 30_u32.into())]);
+    assert_eq!(world.told().mobile, Some(false));
+    set(&mut world, PLACE, MANAGER, "WwanEnabled", true.into());
+    assert_eq!(world.told().mobile, Some(true));
 }

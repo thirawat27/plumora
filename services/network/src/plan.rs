@@ -15,6 +15,7 @@ const LONGEST_NAME: usize = 32;
 #[derive(Debug, PartialEq)]
 pub enum Job {
     Radio(bool),
+    Mobile(bool),
     /// With all these devices.
     Search(Vec<String>),
     /// Makes a connection, and uses it.
@@ -58,6 +59,7 @@ pub enum Key {
 pub fn plan(world: &World, does: NetworkAct) -> Result<Option<Job>, Failed> {
     Ok(match does {
         NetworkAct::Radio(on) => Some(Job::Radio(on)),
+        NetworkAct::Mobile(on) => Some(Job::Mobile(on)),
         NetworkAct::Search => Some(Job::Search(world.radios().map(str::to_string).collect())),
         NetworkAct::Join { net, password } => {
             Some(join(world, &net, password).map_err(|why| Failed { what: Target::Net(net), why })?)

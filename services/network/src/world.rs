@@ -181,6 +181,7 @@ impl World {
                 is_on: manager.flag("WirelessEnabled"),
                 is_allowed: manager.flag("WirelessHardwareEnabled"),
             }),
+            mobile: self.devices(MODEM).next().map(|_| manager.flag("WwanEnabled")),
             nets: self.nets().into_iter().take(MOST_NETS).map(|heard| heard.net).collect(),
             tunnels: self.tunnels(),
             hotspot: self.hotspot(),

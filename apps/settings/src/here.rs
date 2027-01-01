@@ -113,6 +113,8 @@ pub struct Computer {
     pub rights: Option<Service<Rights>>,
     /// The programs that have a camera open now.
     pub camera: Vec<String>,
+    /// Whether all radios are off. Nothing without any.
+    pub airplane: Option<bool>,
     pub phones: Option<Service<Vec<Phone>>>,
     pub printers: Option<Service<Printers>>,
     /// The name and the address of a new one.
@@ -137,6 +139,7 @@ impl Computer {
             State::Spent(spent) => self.spent = spent,
             State::Ways(ways) => self.sleeps_deep = ways.sleeps_deep,
             State::Camera(camera) => self.camera = camera,
+            State::Airplane(is) => self.airplane = is,
             State::Screen(light) => self.screen = light,
             _ => {}
         }

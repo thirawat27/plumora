@@ -17,6 +17,9 @@ pub struct Network {
     pub login: Option<String>,
     /// There is none in a computer without Wi-Fi.
     pub radio: Option<Radio>,
+    /// Whether the one for mobile networks is on. Nothing without a modem.
+    #[serde(default)]
+    pub mobile: Option<bool>,
     /// Those that can be heard, the one that is used first.
     pub nets: Vec<Net>,
     pub tunnels: Vec<Tunnel>,
@@ -146,6 +149,8 @@ pub enum Why {
 pub enum NetworkAct {
     /// Whether the radio is on.
     Radio(bool),
+    /// The same for mobile networks.
+    Mobile(bool),
     /// Listens for networks once more.
     Search,
     /// One that nobody hears is one that hides. A known one only needs a password if it has a new one.

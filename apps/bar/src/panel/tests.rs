@@ -37,6 +37,7 @@ impl Seen {
         self.status.sound.outputs = vec![output("Speaker"), output("Headphones")];
         let radio = Some(Radio { is_on: true, is_allowed: true });
         self.status.network = Network { is_there: true, radio, ..Network::default() };
+        self.status.airplane = Some(false);
         let battery = Battery { level: 82, flow: Flow::Drains, minutes: Some(120), is_ups: false };
         let plans = vec![Plan::Saver, Plan::Balanced, Plan::Fast];
         self.status.power = Power { battery: Some(battery), plan: Some(Plan::Fast), plans, ..Power::default() };

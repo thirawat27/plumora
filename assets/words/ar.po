@@ -4475,3 +4475,9 @@ msgstr "إذن صلاحيات كاميرا ميكروفون موقع flatpak"
 
 msgid "flatpak running without window"
 msgstr "flatpak يعمل في الخلفية بلا نافذة"
+
+msgid "Wi-Fi, mobile networks and Bluetooth off at once"
+msgstr "إيقاف Wi-Fi وشبكات الهاتف وبلوتوث دفعة واحدة"
+
+msgid "flight radio off wireless bluetooth"
+msgstr "طيران إيقاف اللاسلكي بلوتوث"

@@ -15,10 +15,11 @@ use crate::pages::{hotspot, invite};
 use crate::rows::{card, missing, press, row, toggle};
 
 const RADIO: &str = to_say("Wi-Fi");
+const AIRPLANE: &str = to_say("Airplane mode");
 const NETS: &str = to_say("Networks nearby");
 const VPN: &str = to_say("VPN");
 
-pub const FINDS: &[&str] = &[RADIO, NETS, VPN, hotspot::HOTSPOT, to_say("Cable"), to_say("Password")];
+pub const FINDS: &[&str] = &[RADIO, AIRPLANE, NETS, VPN, hotspot::HOTSPOT, to_say("Cable"), to_say("Password")];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let Some(network) = here.computer.network.clone().filter(|network| network.is_there) else {
@@ -89,6 +90,14 @@ fn state(ui: &mut Ui, here: &mut Here, network: &Network) {
                     here.act(Act::Network(NetworkAct::Radio(is)));
                 }
             });
+        });
+    }
+    if let Some(is_on) = here.computer.airplane {
+        let (name, note) = (here.say(AIRPLANE), here.say("Wi-Fi, mobile networks and Bluetooth off at once"));
+        row(ui, here, &name, &note, |ui, here| {
+            if let Some(is) = toggle(ui, &name, is_on) {
+                here.act(Act::Airplane(Some(is)));
+            }
         });
     }
 }

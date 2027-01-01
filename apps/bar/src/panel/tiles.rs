@@ -30,6 +30,8 @@ pub struct Known<'a> {
     pub network: &'a Network,
     pub bluetooth: Option<&'a Bluetooth>,
     pub stand: Option<&'a NoticeStand>,
+    /// Whether all radios are off. Nothing without any.
+    pub airplane: Option<bool>,
 }
 
 impl Known<'_> {
@@ -46,6 +48,14 @@ impl Known<'_> {
             all.extend(cable(self.network, here));
         }
         all.extend(self.bluetooth.and_then(|bluetooth| blue(bluetooth, here)));
+        all.extend(self.airplane.map(|is_on| Tile {
+            icon: icons::AIRPLANE,
+            name: here.say("Airplane mode"),
+            note: String::new(),
+            is_on: Some(is_on),
+            does: Some(Act::Airplane(Some(!is_on))),
+            page: None,
+        }));
         let settings = &here.desktop.settings;
         let set = |name: &str, is: bool| Some(Act::Set { name: name.into(), word: is.to_string() });
         // It can also be quiet because of the hour, which only the settings can change.

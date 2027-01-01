@@ -220,7 +220,12 @@ impl Panel {
     /// What this computer has, and how high each of it is.
     fn parts(&self, here: &Here, status: &Status) -> Vec<(Control, f32)> {
         let (light, music) = (self.light.flatten(), self.music.as_ref().and_then(Option::as_ref));
-        let known = Known { network: &status.network, bluetooth: self.bluetooth.as_ref(), stand: self.stand.as_ref() };
+        let known = Known {
+            network: &status.network,
+            bluetooth: self.bluetooth.as_ref(),
+            stand: self.stand.as_ref(),
+            airplane: status.airplane,
+        };
         let all = [
             (Control::Tiles, known.high(here)),
             (Control::Levels, self.levels.high(status, light)),
@@ -237,7 +242,8 @@ impl Panel {
             match part {
                 Control::Tiles => {
                     let (bluetooth, stand) = (self.bluetooth.as_ref(), self.stand.as_ref());
-                    Known { network: &status.network, bluetooth, stand }.show(ui, here, area);
+                    Known { network: &status.network, bluetooth, stand, airplane: status.airplane }
+                        .show(ui, here, area);
                 }
                 Control::Levels => {
                     let mut light = self.light.flatten();

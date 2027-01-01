@@ -59,6 +59,7 @@ impl Program for Control {
             Topic::Crashes,
             Topic::Spent,
             Topic::Camera,
+            Topic::Airplane,
         ]
     }
 

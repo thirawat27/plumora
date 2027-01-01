@@ -4475,3 +4475,9 @@ msgstr "สิทธิ์ อนุญาต กล้อง ไมโครโ
 
 msgid "flatpak running without window"
 msgstr "flatpak ทำงานเบื้องหลัง ไม่มีหน้าต่าง"
+
+msgid "Wi-Fi, mobile networks and Bluetooth off at once"
+msgstr "ปิด Wi-Fi เครือข่ายมือถือ และบลูทูธพร้อมกัน"
+
+msgid "flight radio off wireless bluetooth"
+msgstr "เครื่องบิน ปิดวิทยุ ไร้สาย บลูทูธ"
