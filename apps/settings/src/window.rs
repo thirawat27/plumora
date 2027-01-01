@@ -3,7 +3,7 @@
 use alovira::{Rect, Scroll, Ui, vec2};
 use plumora_look::link::{Act, State, Topic};
 use plumora_look::surface::OwnWindow;
-use plumora_look::{Buttons, Desktop, Program, turn};
+use plumora_look::{Buttons, Desktop, Program, ground, turn};
 
 use crate::here::{Computer, Here};
 use crate::pages::{PAGES, called};
@@ -13,7 +13,9 @@ use crate::side::{self, Side};
 const NAME: &str = "plumora-settings";
 const SIDE: f32 = 208.0;
 const AROUND: f32 = 20.0;
-/// Between the list and the line beside it, and between that and the page.
+/// Around the ground on which the list lies.
+const INSET: f32 = 10.0;
+/// Between the list and the page, where its ground ends.
 const BESIDE: f32 = 14.0;
 /// How far below its buttons the list begins, if they are above it.
 const BELOW: f32 = 54.0;
@@ -101,10 +103,9 @@ impl Program for Control {
         let line = AROUND + SIDE + BESIDE;
         let room = Buttons::of(&desktop.settings, &desktop.words).room();
         let (start, end) = if is_mirrored { (room.1, room.0) } else { room };
-        let color = ui.surface.separator();
-        ui.painter().fill(part(line, line + 1.0, AROUND, AROUND), 0.0, color);
+        ground(ui, part(INSET, line - BESIDE + INSET, INSET, INSET));
         let name = ui.name("side");
-        let side = part(AROUND, AROUND + SIDE, if start > 0.0 { BELOW } else { AROUND }, 8.0);
+        let side = part(AROUND, AROUND + SIDE, if start > 0.0 { BELOW } else { AROUND }, INSET + 4.0);
         let chosen = ui.at(name, side, |ui| side::show(ui, &mut self.side, self.page, desktop)).inner;
         if let Some((page, mark)) = chosen {
             (self.page, self.mark) = (page, mark);
