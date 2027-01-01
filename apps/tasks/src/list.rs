@@ -1,11 +1,11 @@
 //! The list with its columns.
 
 use alovira::access::{AccessNode, Role};
-use alovira::{Icon, Rect, Scroll, TextStyle, Ui, Weight, rect, vec2};
+use alovira::{Icon, Rect, TextStyle, Ui, Weight, rect, vec2};
 use plumora_busy::percent;
 use plumora_files::shown;
 use plumora_look::words::to_say;
-use plumora_look::{Desktop, Icon as Drawing, Picture, button, layout, layout_line, picture, show_icon};
+use plumora_look::{Desktop, Icon as Drawing, Picture, button, layout, layout_line, picture, rolls, show_icon};
 
 use crate::rows::{Key, Order, Row, long};
 
@@ -13,6 +13,8 @@ const HIGH: f32 = 46.0;
 const HEAD: f32 = 30.0;
 const ICON: f32 = 28.0;
 const PADDING: f32 = 12.0;
+/// Free at the sides of the lists, up to the edges of the window.
+pub const BESIDE: f32 = 18.0;
 /// Of the numbers, from the end of the line on.
 const COLUMNS: [(Order, &str, f32); 3] = [
     (Order::Disk, to_say("Disk"), 100.0),
@@ -80,12 +82,17 @@ fn column(line: Rect, from: f32, wide: f32, is_mirrored: bool) -> Rect {
 pub fn show(ui: &mut Ui, rows: &[Row], chosen: Option<&Key>, desktop: &Desktop) -> Option<Key> {
     let mut clicked = None;
     ui.spacing = 0.0;
-    Scroll::vertical().show_rows(ui, HIGH, rows.len(), |ui, seen| {
-        for row in rows.get(seen).unwrap_or_default() {
-            if line(ui, row, chosen == Some(&row.key), desktop) {
-                clicked = Some(row.key.clone());
+    let name = ui.name("rows");
+    let (area, scroll) = rolls(ui.area(), BESIDE);
+    ui.at(name, area, |ui| {
+        ui.spacing = 0.0;
+        scroll.show_rows(ui, HIGH, rows.len(), |ui, seen| {
+            for row in rows.get(seen).unwrap_or_default() {
+                if line(ui, row, chosen == Some(&row.key), desktop) {
+                    clicked = Some(row.key.clone());
+                }
             }
-        }
+        });
     });
     clicked
 }

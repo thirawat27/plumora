@@ -1,10 +1,12 @@
 //! How warm the computer is, how fast its fans turn and how many watts it needs, as far as it tells.
 
 use alovira::input::Key;
-use alovira::{Color, Rect, Scroll, TextStyle, Ui, Weight, rect, vec2};
+use alovira::{Color, Rect, TextStyle, Ui, Weight, rect, vec2};
 use plumora_busy::{Fan, Flow, Heat, Place, Sensed, Watts};
 use plumora_look::words::{Words, to_say};
-use plumora_look::{Desktop, ground, layout, layout_line, told_heading, told_text};
+use plumora_look::{Desktop, ground, layout, layout_line, rolls, told_heading, told_text};
+
+use crate::list::BESIDE;
 
 const HEADING: TextStyle = TextStyle::new(13.5).weight(Weight::Semibold).max_lines(1);
 const NAME: TextStyle = TextStyle::new(14.0).max_lines(1);
@@ -66,21 +68,23 @@ pub fn show(ui: &mut Ui, sensed: Option<&Sensed>, by: f32, desktop: &Desktop) {
         (words.say("Fans"), fans, no_fans),
         (words.say("Watts"), watts, closed),
     ];
-    let scroll = Scroll::vertical();
-    if by != 0.0 {
-        let now = scroll.offset(ui);
-        scroll.scroll_to(ui, now + vec2(0.0, by));
-    }
-    scroll.show(ui, |ui| {
-        let top = ui.cursor();
-        // The bar at the end covers nothing.
-        let wide = 0.5 * (ui.available_width() - BETWEEN);
-        let [first, second, third] = groups;
-        let (one, other) = if words.is_from_right() { (wide + BETWEEN, 0.0) } else { (0.0, wide + BETWEEN) };
-        let left = group(ui, rect(top.x + one, top.y, wide, 0.0), &first, words);
-        let middle = group(ui, rect(top.x + other, top.y, wide, 0.0), &second, words);
-        let right = group(ui, rect(top.x + other, middle + BETWEEN, wide, 0.0), &third, words);
-        ui.allocate(vec2(2.0 * wide + BETWEEN, left.max(right) - top.y + BETWEEN));
+    let (area, scroll) = rolls(ui.area(), BESIDE);
+    let name = ui.name("groups");
+    ui.at(name, area, |ui| {
+        if by != 0.0 {
+            let now = scroll.offset(ui);
+            scroll.scroll_to(ui, now + vec2(0.0, by));
+        }
+        scroll.show(ui, |ui| {
+            let top = ui.cursor();
+            let wide = 0.5 * (ui.available_width() - BETWEEN);
+            let [first, second, third] = groups;
+            let (one, other) = if words.is_from_right() { (wide + BETWEEN, 0.0) } else { (0.0, wide + BETWEEN) };
+            let left = group(ui, rect(top.x + one, top.y, wide, 0.0), &first, words);
+            let middle = group(ui, rect(top.x + other, top.y, wide, 0.0), &second, words);
+            let right = group(ui, rect(top.x + other, middle + BETWEEN, wide, 0.0), &third, words);
+            ui.allocate(vec2(2.0 * wide + BETWEEN, left.max(right) - top.y + BETWEEN));
+        });
     });
 }
 
