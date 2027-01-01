@@ -2401,6 +2401,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "plumora-deeds"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "plumora-base",
+ "plumora-files",
+ "plumora-programs",
+ "rustix 1.1.7",
+]
+
+[[package]]
 name = "plumora-desk"
 version = "1.0.0-alpha.0"
 dependencies = [
@@ -2410,7 +2420,6 @@ dependencies = [
  "plumora-files",
  "plumora-look",
  "rustix 1.1.7",
- "unicode-segmentation",
 ]
 
 [[package]]
@@ -2420,6 +2429,20 @@ dependencies = [
  "proc-macro2",
  "serde_json",
  "toml",
+]
+
+[[package]]
+name = "plumora-file-manager"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "alovira",
+ "plumora-base",
+ "plumora-bus",
+ "plumora-deeds",
+ "plumora-files",
+ "plumora-look",
+ "rustix 1.1.7",
+ "zbus",
 ]
 
 [[package]]
@@ -2508,6 +2531,7 @@ version = "1.0.0-alpha.0"
 dependencies = [
  "accesskit",
  "alovira",
+ "imagesize",
  "nexaccess-unix",
  "plumora-base",
  "plumora-link",
@@ -2517,6 +2541,7 @@ dependencies = [
  "plumora-words",
  "pollster",
  "resvg",
+ "unicode-segmentation",
 ]
 
 [[package]]

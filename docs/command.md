@@ -119,6 +119,33 @@ keys. The keys 1 to 8 are the tools, Ctrl+Z takes the last one back, Enter saves
 is hidden is made of large squares of the picture before it is saved. Nothing takes a picture while the screens are locked, and
 a notice always says that there is one. Where the pictures go is in [the settings](settings.md).
 
+## Files and folders
+
+```sh
+plumora files                       # opens your home folder
+plumora files ~/Documents /tmp      # opens these, each in a tab
+plumora files --select ~/a.txt      # shows a file in its folder
+plumora files --properties ~/a.txt  # and what it is
+```
+
+Folders open in this program unless you choose another one, on the page "Usual programs" of the settings. What is copied,
+moved or put into the trash can be undone with Ctrl+Z. A copy that was cut off, by a crash or an empty battery, can go on
+where it was: the next window asks. Old files are never replaced without a question.
+
+| Keys | What they do |
+| --- | --- |
+| Ctrl+T, Ctrl+W, Ctrl+Tab | A new tab, close it, the next one |
+| F3 | Two folders beside each other |
+| F2 | Another name; for several files all at once |
+| Ctrl+L, Ctrl+F | Type a path, or look for a file in this folder |
+| Space | A look at the file without opening it |
+| Ctrl+H | Hidden files |
+| Alt+Left, Alt+Right, Alt+Up | Back, on, and to the folder around this one |
+| Delete, Shift+Delete | Into the trash, or away for good after a question |
+
+Commands of your own stand in the menu of files. They are kept in `~/.config/plumora/file-commands`, one in each line, such
+as `Make smaller = mogrify -resize 50% %F`. `%F` are all chosen files, `%f` is the first one.
+
 ## What runs
 
 ```sh

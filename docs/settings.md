@@ -99,6 +99,10 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `screens.night_warmth` | `4000` | How warm they are then, from 1500 to 6000 kelvins. Less is warmer |
 | `screen_time.count` | `false` | Counts how long you use the screen today, and with which programs. It stays on this computer, and only until the day is over |
 | `screen_time.break` | `0` | After how many minutes without a break the desktop reminds you of one, up to 240. 0 is never. Five minutes away are a break |
+| `files.list` | `false` | The program for files shows a list with sizes and times, and not pictures |
+| `files.order` | `"name"` | What comes first in a folder: `"name"`, `"time"` with the last one first, `"size"` with the largest first, or `"kind"` |
+| `files.turned` | `false` | The other way round |
+| `files.hidden` | `false` | Shows files whose names begin with a dot as well |
 | `crashes.tell` | `true` | Tells you when a program ends by itself, and keeps what is known of it on this computer, for the page "Problems" and `plumora crashes`. Without it nothing is kept |
 | `notices.quiet` | `false` | Do not disturb: messages are only kept, and only urgent ones pop up |
 | `notices.quiet_hours` | `false` | The same every day between the two hours below |

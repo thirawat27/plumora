@@ -4004,3 +4004,429 @@ msgstr "เลือกหรือเก็บชุด…"
 
 msgid "Keys for a set"
 msgstr "คีย์ลัดสำหรับชุด"
+
+msgid "1 item"
+msgstr "1 รายการ"
+
+msgid "A folder cannot go into itself."
+msgstr "ใส่โฟลเดอร์ลงในตัวมันเองไม่ได้"
+
+msgid "Always for this kind: {name}"
+msgstr "ใช้กับชนิดนี้เสมอ: {name}"
+
+msgid "Another command"
+msgstr "เพิ่มคำสั่ง"
+
+msgid "As a list"
+msgstr "แบบรายการ"
+
+msgid "As pictures"
+msgstr "แบบรูป"
+
+msgid "Begins …"
+msgstr "กำลังเริ่ม …"
+
+msgid "Belongs to"
+msgstr "เจ้าของ"
+
+msgid "Both folders can come together. What has the same name in them is asked for again."
+msgstr "รวมสองโฟลเดอร์เข้าด้วยกันได้ ถ้าข้างในมีชื่อซ้ำจะถามอีกครั้ง"
+
+msgid "Bring together"
+msgstr "รวมกัน"
+
+msgid "Change it"
+msgstr "แก้ไข"
+
+msgid "Change the commands"
+msgstr "แก้ไขคำสั่ง"
+
+msgid "Change what is in it"
+msgstr "แก้ไขสิ่งที่อยู่ข้างใน"
+
+msgid "Checks the copy of “{name}”"
+msgstr "กำลังตรวจสำเนาของ “{name}”"
+
+msgid "Choose everything"
+msgstr "เลือกทั้งหมด"
+
+msgid "Close the tab"
+msgstr "ปิดแท็บ"
+
+msgid "Connect to another computer"
+msgstr "เชื่อมต่อเครื่องอื่น"
+
+msgid "Connect …"
+msgstr "เชื่อมต่อ …"
+
+msgid "Connects …"
+msgstr "กำลังเชื่อมต่อ …"
+
+msgid "Copy to the other side"
+msgstr "คัดลอกไปอีกฝั่ง"
+
+msgid "Cut"
+msgstr "ตัด"
+
+msgid "Delete for good"
+msgstr "ลบถาวร"
+
+msgid "Drive with {size}"
+msgstr "ไดรฟ์ {size}"
+
+msgid "Drives"
+msgstr "ไดรฟ์"
+
+msgid "Empty the trash"
+msgstr "ล้างถังขยะ"
+
+msgid "Everything in the trash is deleted for good."
+msgstr "ทุกอย่างในถังขยะจะถูกลบถาวร"
+
+msgid "Files"
+msgstr "ไฟล์"
+
+msgid "Find in the name"
+msgstr "หาในชื่อ"
+
+msgid "Find in this folder"
+msgstr "ค้นหาในโฟลเดอร์นี้"
+
+msgid "Folder above"
+msgstr "โฟลเดอร์ชั้นบน"
+
+msgid "For all others as well"
+msgstr "ใช้กับรายการที่เหลือด้วย"
+
+msgid "Forward"
+msgstr "ไปข้างหน้า"
+
+msgid "Go into it"
+msgstr "เข้าไปข้างใน"
+
+msgid "Group"
+msgstr "กลุ่ม"
+
+msgid "Hidden files"
+msgstr "ไฟล์ที่ซ่อนอยู่"
+
+msgid "Home"
+msgstr "หน้าหลัก"
+
+msgid "In it"
+msgstr "ข้างใน"
+
+msgid "It can only be put back on its own disk."
+msgstr "นำกลับได้เฉพาะในดิสก์เดิมเท่านั้น"
+
+msgid "It did not work."
+msgstr "ทำไม่สำเร็จ"
+
+msgid "It is not there any more."
+msgstr "ไม่อยู่ที่นั่นแล้ว"
+
+msgid "Keep both"
+msgstr "เก็บไว้ทั้งคู่"
+
+msgid "Leads to"
+msgstr "ลิงก์ไปที่"
+
+msgid "Leave all out"
+msgstr "ข้ามทั้งหมด"
+
+msgid "Leave it"
+msgstr "ปล่อยไว้"
+
+msgid "Leave out"
+msgstr "ข้าม"
+
+msgid "Looks for it …"
+msgstr "กำลังค้นหา …"
+
+msgid "More"
+msgstr "เพิ่มเติม"
+
+msgid "Move to the other side"
+msgstr "ย้ายไปอีกฝั่ง"
+
+msgid "New"
+msgstr "อันใหม่"
+
+msgid "New name"
+msgstr "ชื่อใหม่"
+
+msgid "New tab"
+msgstr "แท็บใหม่"
+
+msgid "New text file"
+msgstr "ไฟล์ข้อความใหม่"
+
+msgid "No original is lost. It can go on where it ended, or stay as it is."
+msgstr "ต้นฉบับไม่หาย จะทำต่อจากที่ค้างไว้หรือปล่อยไว้อย่างนี้ก็ได้"
+
+msgid "No program could be started for this."
+msgstr "ไม่มีโปรแกรมที่เปิดสิ่งนี้ได้"
+
+msgid "Nobody can bring it back."
+msgstr "จะนำกลับมาไม่ได้อีก"
+
+msgid "Nothing was found"
+msgstr "ไม่พบอะไร"
+
+msgid "Number of the first"
+msgstr "เลขของไฟล์แรก"
+
+msgid "Open a terminal here"
+msgstr "เปิดเทอร์มินัลที่นี่"
+
+msgid "Open beside this"
+msgstr "เปิดไว้ข้างกัน"
+
+msgid "Open in a new tab"
+msgstr "เปิดในแท็บใหม่"
+
+msgid "Open with"
+msgstr "เปิดด้วย"
+
+msgid "Open with …"
+msgstr "เปิดด้วย …"
+
+msgid "Other computers"
+msgstr "เครื่องอื่น"
+
+msgid "Other drives are not seen: UDisks2 is missing or does not run."
+msgstr "ไม่เห็นไดรฟ์อื่น เพราะไม่มี UDisks2 หรือไม่ได้ทำงานอยู่"
+
+msgid "Own commands"
+msgstr "คำสั่งของตัวเอง"
+
+msgid "Owner"
+msgstr "เจ้าของ"
+
+msgid "Pack"
+msgstr "บีบอัด"
+
+msgid "Paste"
+msgstr "วาง"
+
+msgid "Paused"
+msgstr "หยุดชั่วคราว"
+
+msgid "Properties"
+msgstr "คุณสมบัติ"
+
+msgid "Put back"
+msgstr "นำกลับ"
+
+msgid "Put in its place"
+msgstr "แทนด้วย"
+
+msgid "Read it"
+msgstr "อ่าน"
+
+msgid "Rename all …"
+msgstr "เปลี่ยนชื่อทั้งหมด …"
+
+msgid "Rename {count} files"
+msgstr "เปลี่ยนชื่อ {count} ไฟล์"
+
+msgid "Replace"
+msgstr "แทนที่"
+
+msgid "Run it as a program"
+msgstr "เรียกใช้เป็นโปรแกรม"
+
+msgid "See what is in it"
+msgstr "ดูสิ่งที่อยู่ข้างใน"
+
+msgid "Something else has this name already."
+msgstr "มีอย่างอื่นใช้ชื่อนี้แล้ว"
+
+msgid "Something was interrupted"
+msgstr "มีงานที่ค้างอยู่"
+
+msgid "Take away safely"
+msgstr "ถอดอย่างปลอดภัย"
+
+msgid "The commands could not be kept."
+msgstr "บันทึกคำสั่งไม่ได้"
+
+msgid "The drive can be taken away now"
+msgstr "ถอดไดรฟ์ได้แล้ว"
+
+msgid "The other way round"
+msgstr "กลับลำดับ"
+
+msgid "The program for this is not installed."
+msgstr "ยังไม่ได้ติดตั้งโปรแกรมสำหรับงานนี้"
+
+msgid "The same with {count} more."
+msgstr "อีก {count} รายการก็เช่นกัน"
+
+msgid "The trash is empty"
+msgstr "ถังขยะว่าง"
+
+msgid "This computer"
+msgstr "เครื่องนี้"
+
+msgid "There already"
+msgstr "ที่มีอยู่แล้ว"
+
+msgid "There are only hidden files here"
+msgstr "ที่นี่มีแต่ไฟล์ที่ซ่อนอยู่"
+
+msgid "There is no more room on the disk."
+msgstr "ดิสก์เต็มแล้ว"
+
+msgid "There is nothing to show of this file"
+msgstr "ไฟล์นี้ไม่มีอะไรให้ดูก่อนเปิด"
+
+msgid "There seems to be too little room on the disk for all of it. Nothing has begun."
+msgstr "ที่ว่างในดิสก์น่าจะไม่พอสำหรับทั้งหมด ยังไม่ได้เริ่มทำอะไร"
+
+msgid "This disk can only be read."
+msgstr "ดิสก์นี้อ่านได้อย่างเดียว"
+
+msgid "This disk cannot have such a large file."
+msgstr "ดิสก์นี้เก็บไฟล์ใหญ่ขนาดนี้ไม่ได้"
+
+msgid "This disk cannot have such a name."
+msgstr "ดิสก์นี้ใช้ชื่อแบบนี้ไม่ได้"
+
+msgid "This does not work"
+msgstr "ทำสิ่งนี้ไม่ได้"
+
+msgid "This folder cannot be read."
+msgstr "อ่านโฟลเดอร์นี้ไม่ได้"
+
+msgid "This folder is empty"
+msgstr "โฟลเดอร์นี้ว่าง"
+
+msgid "Trash"
+msgstr "ถังขยะ"
+
+msgid "Try it all the same"
+msgstr "ลองทำต่อไป"
+
+msgid "Two sides"
+msgstr "สองฝั่ง"
+
+msgid "Two would have the same name"
+msgstr "จะมีสองไฟล์ที่ชื่อซ้ำกัน"
+
+msgid "Type a folder"
+msgstr "พิมพ์ชื่อโฟลเดอร์"
+
+msgid "Type an address such as smb://computer/folder, sftp://computer or davs://computer/folder."
+msgstr "พิมพ์ที่อยู่ เช่น smb://computer/folder, sftp://computer หรือ davs://computer/folder"
+
+msgid "Unpack here"
+msgstr "แตกไฟล์ที่นี่"
+
+msgid "What is replaced goes into the trash."
+msgstr "สิ่งที่ถูกแทนที่จะไปอยู่ในถังขยะ"
+
+msgid "Where it is"
+msgstr "ที่อยู่"
+
+msgid "You may not do this here."
+msgstr "ไม่มีสิทธิ์ทำสิ่งนี้ที่นี่"
+
+msgid "ZIP, for every computer"
+msgstr "ZIP ใช้ได้ทุกเครื่อง"
+
+msgid "tar.xz, small but slow"
+msgstr "tar.xz เล็กแต่ช้า"
+
+msgid "tar.zst, small and fast"
+msgstr "tar.zst เล็กและเร็ว"
+
+msgid "today, {time}"
+msgstr "วันนี้ {time}"
+
+msgid "{count} chosen"
+msgstr "เลือกอยู่ {count} รายการ"
+
+msgid "{count} chosen, {size}"
+msgstr "เลือกอยู่ {count} รายการ {size}"
+
+msgid "{count} files and folders"
+msgstr "{count} ไฟล์และโฟลเดอร์"
+
+msgid "{count} files and folders are deleted for good."
+msgstr "ไฟล์และโฟลเดอร์ {count} รายการจะถูกลบถาวร"
+
+msgid "{count} found so far …"
+msgstr "พบแล้ว {count} รายการ …"
+
+msgid "{count} h left"
+msgstr "เหลือ {count} ชม."
+
+msgid "{count} items"
+msgstr "{count} รายการ"
+
+msgid "{count} min left"
+msgstr "เหลือ {count} นาที"
+
+msgid "{count} s left"
+msgstr "เหลือ {count} วินาที"
+
+msgid "{done} of {all}"
+msgstr "{done} จาก {all}"
+
+msgid "Files: {files}, folders: {folders}"
+msgstr "{files} ไฟล์ {folders} โฟลเดอร์"
+
+msgid "{name} stands for the old name, and {number} counts."
+msgstr "{name} คือชื่อเดิม ส่วน {number} คือเลขที่นับไปเรื่อย ๆ"
+
+msgid "{size} ({count} bytes)"
+msgstr "{size} ({count} ไบต์)"
+
+msgid "{size} free"
+msgstr "ว่าง {size}"
+
+msgid "“{name}”"
+msgstr "“{name}”"
+
+msgid "“{name}” and {count} more were on their way to “{folder}”."
+msgstr "“{name}” และอีก {count} รายการกำลังไปที่ “{folder}”"
+
+msgid "“{name}” can be taken away now"
+msgstr "ถอด “{name}” ได้แล้ว"
+
+msgid "“{name}” is deleted for good."
+msgstr "“{name}” จะถูกลบถาวร"
+
+msgid "“{name}” is there already"
+msgstr "มี “{name}” อยู่แล้ว"
+
+msgid "“{name}” was on its way to “{folder}”."
+msgstr "“{name}” กำลังไปที่ “{folder}”"
+
+msgid "“{name}”, {size}"
+msgstr "“{name}” {size}"
+
+msgid "“{name}”: {why}"
+msgstr "“{name}”: {why}"
+
+msgid "“{name}”: {why} The original is where it was."
+msgstr "“{name}”: {why} ต้นฉบับยังอยู่ที่เดิม"
+
+msgid "“{text}”"
+msgstr "“{text}”"
+
+msgid "Documents"
+msgstr "เอกสาร"
+
+msgid "Downloads"
+msgstr "ดาวน์โหลด"
+
+msgid "How folders look"
+msgstr "หน้าตาของโฟลเดอร์"
+
+msgid "files folders hidden list sort order"
+msgstr "ไฟล์ โฟลเดอร์ ซ่อน รายการ เรียง ลำดับ"
+
+msgid "Folder"
+msgstr "โฟลเดอร์"

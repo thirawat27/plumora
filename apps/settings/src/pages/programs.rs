@@ -5,7 +5,7 @@ use plumora_base::complain;
 use plumora_look::programs::{Kind, Role, choose, choose_kind};
 use plumora_look::words::to_say;
 
-use super::{entries, sets};
+use super::{entries, folders, sets};
 use crate::here::Here;
 use crate::rows::{at_start, card, missing, one_of_said, row};
 
@@ -40,6 +40,7 @@ pub const FINDS: &[&str] = &[
     sets::TITLE,
     sets::WORK,
     KINDS,
+    folders::TITLE,
     entries::TITLE,
 ];
 
@@ -78,6 +79,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     }
     sets::draw(ui, here);
     kinds(ui, here);
+    folders::draw(ui, here);
     entries::draw(ui, here);
 }
 

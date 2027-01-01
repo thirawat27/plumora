@@ -1,0 +1,24 @@
+[package]
+name = "plumora-file-manager"
+description = "The files and folders, and everything that one does with them"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "plumora-files"
+path = "src/main.rs"
+
+[dependencies]
+alovira.workspace = true
+plumora-base.workspace = true
+plumora-bus.workspace = true
+plumora-deeds.workspace = true
+plumora-files.workspace = true
+plumora-look.workspace = true
+rustix = { workspace = true, features = ["event", "fs", "process"] }
+zbus.workspace = true
+
+[lints]
+workspace = true

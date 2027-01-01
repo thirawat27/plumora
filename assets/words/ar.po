@@ -4004,3 +4004,429 @@ msgstr "اختيار أو حفظ…"
 
 msgid "Keys for a set"
 msgstr "مفاتيح لمجموعة"
+
+msgid "1 item"
+msgstr "عنصر واحد"
+
+msgid "A folder cannot go into itself."
+msgstr "لا يمكن وضع مجلد داخل نفسه."
+
+msgid "Always for this kind: {name}"
+msgstr "دائمًا لهذا النوع: {name}"
+
+msgid "Another command"
+msgstr "أمر آخر"
+
+msgid "As a list"
+msgstr "كقائمة"
+
+msgid "As pictures"
+msgstr "كصور"
+
+msgid "Begins …"
+msgstr "يبدأ …"
+
+msgid "Belongs to"
+msgstr "المالك"
+
+msgid "Both folders can come together. What has the same name in them is asked for again."
+msgstr "يمكن دمج المجلدين. وما يتكرر اسمه داخلهما سيُسأل عنه مجددًا."
+
+msgid "Bring together"
+msgstr "دمج"
+
+msgid "Change it"
+msgstr "تعديله"
+
+msgid "Change the commands"
+msgstr "تعديل الأوامر"
+
+msgid "Change what is in it"
+msgstr "تعديل محتواه"
+
+msgid "Checks the copy of “{name}”"
+msgstr "يتحقق من نسخة “{name}”"
+
+msgid "Choose everything"
+msgstr "تحديد الكل"
+
+msgid "Close the tab"
+msgstr "إغلاق التبويب"
+
+msgid "Connect to another computer"
+msgstr "الاتصال بحاسوب آخر"
+
+msgid "Connect …"
+msgstr "اتصال …"
+
+msgid "Connects …"
+msgstr "يتصل …"
+
+msgid "Copy to the other side"
+msgstr "نسخ إلى الجانب الآخر"
+
+msgid "Cut"
+msgstr "قص"
+
+msgid "Delete for good"
+msgstr "حذف نهائي"
+
+msgid "Drive with {size}"
+msgstr "قرص بسعة {size}"
+
+msgid "Drives"
+msgstr "الأقراص"
+
+msgid "Empty the trash"
+msgstr "إفراغ المهملات"
+
+msgid "Everything in the trash is deleted for good."
+msgstr "سيُحذف كل ما في المهملات نهائيًا."
+
+msgid "Files"
+msgstr "الملفات"
+
+msgid "Find in the name"
+msgstr "البحث في الاسم"
+
+msgid "Find in this folder"
+msgstr "البحث في هذا المجلد"
+
+msgid "Folder above"
+msgstr "المجلد الأعلى"
+
+msgid "For all others as well"
+msgstr "لكل ما تبقى أيضًا"
+
+msgid "Forward"
+msgstr "إلى الأمام"
+
+msgid "Go into it"
+msgstr "الدخول إليه"
+
+msgid "Group"
+msgstr "المجموعة"
+
+msgid "Hidden files"
+msgstr "الملفات المخفية"
+
+msgid "Home"
+msgstr "المنزل"
+
+msgid "In it"
+msgstr "بداخله"
+
+msgid "It can only be put back on its own disk."
+msgstr "لا يمكن إرجاعه إلا إلى قرصه."
+
+msgid "It did not work."
+msgstr "لم ينجح ذلك."
+
+msgid "It is not there any more."
+msgstr "لم يعد موجودًا."
+
+msgid "Keep both"
+msgstr "الاحتفاظ بكليهما"
+
+msgid "Leads to"
+msgstr "يشير إلى"
+
+msgid "Leave all out"
+msgstr "تخطي الكل"
+
+msgid "Leave it"
+msgstr "تركه"
+
+msgid "Leave out"
+msgstr "تخطي"
+
+msgid "Looks for it …"
+msgstr "يبحث …"
+
+msgid "More"
+msgstr "المزيد"
+
+msgid "Move to the other side"
+msgstr "نقل إلى الجانب الآخر"
+
+msgid "New"
+msgstr "الجديد"
+
+msgid "New name"
+msgstr "الاسم الجديد"
+
+msgid "New tab"
+msgstr "تبويب جديد"
+
+msgid "New text file"
+msgstr "ملف نصي جديد"
+
+msgid "No original is lost. It can go on where it ended, or stay as it is."
+msgstr "لم يُفقد أي أصل. يمكن المتابعة من حيث توقف، أو تركه كما هو."
+
+msgid "No program could be started for this."
+msgstr "تعذر تشغيل برنامج لهذا."
+
+msgid "Nobody can bring it back."
+msgstr "ولا يمكن استرجاعه."
+
+msgid "Nothing was found"
+msgstr "لم يُعثر على شيء"
+
+msgid "Number of the first"
+msgstr "رقم الأول"
+
+msgid "Open a terminal here"
+msgstr "فتح الطرفية هنا"
+
+msgid "Open beside this"
+msgstr "فتح بجانب هذا"
+
+msgid "Open in a new tab"
+msgstr "فتح في تبويب جديد"
+
+msgid "Open with"
+msgstr "فتح باستخدام"
+
+msgid "Open with …"
+msgstr "فتح باستخدام …"
+
+msgid "Other computers"
+msgstr "حواسيب أخرى"
+
+msgid "Other drives are not seen: UDisks2 is missing or does not run."
+msgstr "لا تظهر الأقراص الأخرى: UDisks2 غير موجود أو لا يعمل."
+
+msgid "Own commands"
+msgstr "أوامر خاصة"
+
+msgid "Owner"
+msgstr "المالك"
+
+msgid "Pack"
+msgstr "ضغط"
+
+msgid "Paste"
+msgstr "لصق"
+
+msgid "Paused"
+msgstr "متوقف مؤقتًا"
+
+msgid "Properties"
+msgstr "الخصائص"
+
+msgid "Put back"
+msgstr "إرجاع"
+
+msgid "Put in its place"
+msgstr "استبداله بـ"
+
+msgid "Read it"
+msgstr "قراءته"
+
+msgid "Rename all …"
+msgstr "إعادة تسمية الكل …"
+
+msgid "Rename {count} files"
+msgstr "إعادة تسمية {count} من الملفات"
+
+msgid "Replace"
+msgstr "استبدال"
+
+msgid "Run it as a program"
+msgstr "تشغيله كبرنامج"
+
+msgid "See what is in it"
+msgstr "رؤية محتواه"
+
+msgid "Something else has this name already."
+msgstr "هناك شيء آخر بهذا الاسم."
+
+msgid "Something was interrupted"
+msgstr "توقفت مهمة قبل أن تكتمل"
+
+msgid "Take away safely"
+msgstr "إزالة بأمان"
+
+msgid "The commands could not be kept."
+msgstr "تعذر حفظ الأوامر."
+
+msgid "The drive can be taken away now"
+msgstr "يمكن إزالة القرص الآن"
+
+msgid "The other way round"
+msgstr "بالعكس"
+
+msgid "The program for this is not installed."
+msgstr "البرنامج اللازم لهذا غير مثبت."
+
+msgid "The same with {count} more."
+msgstr "والأمر نفسه مع {count} أخرى."
+
+msgid "The trash is empty"
+msgstr "المهملات فارغة"
+
+msgid "This computer"
+msgstr "هذا الحاسوب"
+
+msgid "There already"
+msgstr "الموجود"
+
+msgid "There are only hidden files here"
+msgstr "لا توجد هنا إلا ملفات مخفية"
+
+msgid "There is no more room on the disk."
+msgstr "لم تعد هناك مساحة على القرص."
+
+msgid "There is nothing to show of this file"
+msgstr "لا يوجد ما يُعرض من هذا الملف"
+
+msgid "There seems to be too little room on the disk for all of it. Nothing has begun."
+msgstr "يبدو أن المساحة على القرص لا تكفي للكل. لم يبدأ شيء بعد."
+
+msgid "This disk can only be read."
+msgstr "هذا القرص للقراءة فقط."
+
+msgid "This disk cannot have such a large file."
+msgstr "لا يقبل هذا القرص ملفًا بهذا الحجم."
+
+msgid "This disk cannot have such a name."
+msgstr "لا يقبل هذا القرص اسمًا كهذا."
+
+msgid "This does not work"
+msgstr "هذا لا يعمل"
+
+msgid "This folder cannot be read."
+msgstr "تتعذر قراءة هذا المجلد."
+
+msgid "This folder is empty"
+msgstr "هذا المجلد فارغ"
+
+msgid "Trash"
+msgstr "المهملات"
+
+msgid "Try it all the same"
+msgstr "المحاولة رغم ذلك"
+
+msgid "Two sides"
+msgstr "جانبان"
+
+msgid "Two would have the same name"
+msgstr "سيحمل اثنان الاسم نفسه"
+
+msgid "Type a folder"
+msgstr "اكتب مسار مجلد"
+
+msgid "Type an address such as smb://computer/folder, sftp://computer or davs://computer/folder."
+msgstr "اكتب عنوانًا مثل smb://computer/folder أو sftp://computer أو davs://computer/folder."
+
+msgid "Unpack here"
+msgstr "فك الضغط هنا"
+
+msgid "What is replaced goes into the trash."
+msgstr "ما يُستبدل يُنقل إلى المهملات."
+
+msgid "Where it is"
+msgstr "المكان"
+
+msgid "You may not do this here."
+msgstr "لا يُسمح لك بهذا هنا."
+
+msgid "ZIP, for every computer"
+msgstr "ZIP، لكل الحواسيب"
+
+msgid "tar.xz, small but slow"
+msgstr "tar.xz، صغير لكنه بطيء"
+
+msgid "tar.zst, small and fast"
+msgstr "tar.zst، صغير وسريع"
+
+msgid "today, {time}"
+msgstr "اليوم، {time}"
+
+msgid "{count} chosen"
+msgstr "المحدد: {count}"
+
+msgid "{count} chosen, {size}"
+msgstr "المحدد: {count}، {size}"
+
+msgid "{count} files and folders"
+msgstr "{count} من الملفات والمجلدات"
+
+msgid "{count} files and folders are deleted for good."
+msgstr "سيُحذف {count} من الملفات والمجلدات نهائيًا."
+
+msgid "{count} found so far …"
+msgstr "عُثر على {count} حتى الآن …"
+
+msgid "{count} h left"
+msgstr "بقي {count} س"
+
+msgid "{count} items"
+msgstr "العناصر: {count}"
+
+msgid "{count} min left"
+msgstr "بقي {count} د"
+
+msgid "{count} s left"
+msgstr "بقي {count} ث"
+
+msgid "{done} of {all}"
+msgstr "{done} من {all}"
+
+msgid "Files: {files}, folders: {folders}"
+msgstr "الملفات: {files}، المجلدات: {folders}"
+
+msgid "{name} stands for the old name, and {number} counts."
+msgstr "{name} هو الاسم القديم، و{number} رقم يتزايد."
+
+msgid "{size} ({count} bytes)"
+msgstr "{size} ({count} بايت)"
+
+msgid "{size} free"
+msgstr "المتاح: {size}"
+
+msgid "“{name}”"
+msgstr "“{name}”"
+
+msgid "“{name}” and {count} more were on their way to “{folder}”."
+msgstr "كان “{name}” و{count} أخرى في الطريق إلى “{folder}”."
+
+msgid "“{name}” can be taken away now"
+msgstr "يمكن إزالة “{name}” الآن"
+
+msgid "“{name}” is deleted for good."
+msgstr "سيُحذف “{name}” نهائيًا."
+
+msgid "“{name}” is there already"
+msgstr "“{name}” موجود بالفعل"
+
+msgid "“{name}” was on its way to “{folder}”."
+msgstr "كان “{name}” في الطريق إلى “{folder}”."
+
+msgid "“{name}”, {size}"
+msgstr "“{name}”، {size}"
+
+msgid "“{name}”: {why}"
+msgstr "“{name}”: {why}"
+
+msgid "“{name}”: {why} The original is where it was."
+msgstr "“{name}”: {why} الأصل باقٍ في مكانه."
+
+msgid "“{text}”"
+msgstr "“{text}”"
+
+msgid "Documents"
+msgstr "المستندات"
+
+msgid "Downloads"
+msgstr "التنزيلات"
+
+msgid "How folders look"
+msgstr "مظهر المجلدات"
+
+msgid "files folders hidden list sort order"
+msgstr "ملفات مجلدات مخفية قائمة ترتيب فرز"
+
+msgid "Folder"
+msgstr "مجلد"

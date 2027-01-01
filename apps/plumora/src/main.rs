@@ -46,6 +46,7 @@ plumora <command>
   clips                    shows what has been copied, the newest first
   clips <number>           takes that one again, to paste it
   clips clear              forgets it all
+  files [folder...]        opens the folders, each in a tab. `--select <file>` shows it in its folder
   tasks                    opens the task manager: what runs, how much it needs, and a way to end it
   shot                     takes a picture of the screen: choose a part, draw on it, then save or copy it
   shot <screen|window>     takes one of the whole screen or of the window that is used, at once
@@ -144,6 +145,7 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["settings"] => window("plumora-settings", &[])?,
         ["settings", page] => window("plumora-settings", &[page])?,
         ["welcome"] => window("plumora-settings", &["--welcome"])?,
+        ["files", rest @ ..] => window("plumora-files", rest)?,
         ["tasks"] => window("plumora-tasks", &[])?,
         ["page", rest @ ..] => window("plumora-page", rest)?,
         ["shot", how @ ..] => shots::take(&mut out, how)?,

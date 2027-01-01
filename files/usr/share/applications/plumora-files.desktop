@@ -1,0 +1,20 @@
+[Desktop Entry]
+Name=Files
+Name[th]=ไฟล์
+Name[ar]=الملفات
+GenericName=File manager
+GenericName[th]=ตัวจัดการไฟล์
+GenericName[ar]=مدير الملفات
+Comment=Look into your folders, copy, move and find files
+Comment[th]=เปิดโฟลเดอร์ คัดลอก ย้าย และค้นหาไฟล์
+Comment[ar]=تصفّح مجلداتك وانسخ ملفاتك وانقلها وابحث عنها
+Keywords=folder;explorer;disk;trash;copy;archive;
+Keywords[th]=โฟลเดอร์;แฟ้ม;ดิสก์;ถังขยะ;คัดลอก;ไฟล์บีบอัด;
+Keywords[ar]=مجلد;قرص;سلة المهملات;نسخ;أرشيف;
+Exec=plumora files %F
+Icon=system-file-manager
+Type=Application
+Categories=System;FileTools;FileManager;
+MimeType=inode/directory;
+StartupWMClass=plumora-files
+OnlyShowIn=Plumora;

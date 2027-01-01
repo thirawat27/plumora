@@ -10,6 +10,7 @@ mod cleaning;
 mod display;
 mod entries;
 mod fingers;
+mod folders;
 mod hands;
 mod hotspot;
 mod invite;

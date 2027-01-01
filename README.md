@@ -63,9 +63,11 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
 - **A welcome** at the first login: language, keyboard, network and look, and all of it can be skipped.
 - **The command** [`plumora`](docs/command.md) for scripts and keys.
 - **Icons, cursors and wallpapers** of one kind, light and dark.
+- **A file manager** with tabs, two sides, the trash, archives and a look at a file with Space. What you do can be undone,
+  a copy that was cut off goes on where it was, and no old file is replaced without a question.
 - **English, Thai and Arabic.**
 
-A file manager and more are still to come. What is done, what is next and why is in [the plan](docs/PLAN.md), in Thai.
+More is still to come. What is done, what is next and why is in [the plan](docs/PLAN.md), in Thai.
 
 ## Build it
 
