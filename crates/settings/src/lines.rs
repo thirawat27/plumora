@@ -11,7 +11,7 @@ use crate::manager::*;
 use crate::rest::{AWAKE, POWER_BUTTON, PowerButton, SLEEP_ON_BATTERY, SLEEP_PLUGGED_IN};
 use crate::setting::Named;
 use crate::spaces::*;
-use crate::table::STILL;
+use crate::table::{BLUR, SIMPLE, STILL, Simple};
 use crate::titles::*;
 
 /// Those that the window manager has too, with their name there.
@@ -174,6 +174,10 @@ pub fn chosen_lines(settings: &Settings) -> String {
         if settings.get(setting) != usual {
             line(name, value);
         }
+    }
+    // Otherwise it gives blur up by itself while the graphics card is too slow.
+    if !settings.get(&BLUR) || settings.get(&SIMPLE) == Simple::On {
+        line("blur", "no");
     }
     for (setting, place) in [
         (&TOP_LEFT, "top-left"),
@@ -381,6 +385,16 @@ mod tests {
                 "keyboard options = caps:escape",
             ]
         );
+    }
+
+    #[test]
+    fn nothing_is_blurred_for_those_who_want_it_solid_or_simple() {
+        for (name, word, is) in [("look.blur", "off", true), ("look.simple", "on", true), ("look.simple", "off", false)]
+        {
+            let mut settings = Settings::default();
+            settings.set_typed(name, word).unwrap();
+            assert_eq!(text(&settings, "").contains("\nblur = no\n"), is, "{name} {word}");
+        }
     }
 
     #[test]
