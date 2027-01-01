@@ -23,6 +23,7 @@ mod shots;
 mod spaces;
 mod spoken;
 mod table;
+mod things;
 mod titles;
 mod videos;
 
@@ -49,6 +50,7 @@ pub use shots::*;
 pub use spaces::*;
 pub use spoken::spoken;
 pub use table::*;
+pub use things::*;
 pub use titles::*;
 pub use toml_edit::Value;
 pub use videos::*;
