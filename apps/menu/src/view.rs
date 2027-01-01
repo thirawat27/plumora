@@ -31,9 +31,17 @@ const LETTER: TextStyle = TextStyle::new(14.0).weight(Weight::Semibold).max_line
 pub struct Sheet {
     pub panel: Rect,
     pub is_mirrored: bool,
+    /// How wide the longest name of a part is.
+    pub name: f32,
 }
 
 impl Sheet {
+    pub fn new(ui: &mut Ui, panel: Rect, parts: &[Part], words: &Words) -> Self {
+        let wide = |part: &Part| layout(ui, words.say(part.title()), &TITLE, None).size.x;
+        let name = parts.iter().map(wide).fold(0.0, f32::max).ceil();
+        Self { panel, is_mirrored: words.is_from_right(), name }
+    }
+
     fn at(&self, x: f32, y: f32, wide: f32, high: f32) -> Rect {
         let left = if self.is_mirrored { self.panel.max.x - x - wide } else { self.panel.min.x + x };
         rect(left, self.panel.min.y + y, wide, high)
@@ -43,9 +51,10 @@ impl Sheet {
         self.at(15.0, 16.0, self.panel.width() - 30.0, 36.0)
     }
 
-    /// Less than usual on a small screen.
+    /// Less than usual on a small screen, and more where a language has long names.
     fn side(&self) -> f32 {
-        (self.panel.width() * 0.265).clamp(60.0, 164.0)
+        let usual = (self.panel.width() * 0.265).clamp(60.0, 164.0);
+        usual.max((self.name + 46.0).min(self.panel.width() * 0.34))
     }
 
     fn high(&self) -> f32 {
@@ -307,7 +316,20 @@ fn show_rolled(ui: &mut Ui, sheet: &Sheet, room: Rect, high: f32, rolled: f32) {
 
 #[cfg(test)]
 mod tests {
-    use super::{BETWEEN, Part, ROW, top_of};
+    use alovira::rect;
+
+    use super::{BETWEEN, Part, ROW, Sheet, top_of};
+
+    #[test]
+    fn long_names_take_room_from_the_page() {
+        let sheet = |name| Sheet { panel: rect(0.0, 0.0, 620.0, 500.0), is_mirrored: false, name };
+        let (short, long, endless) = (sheet(80.0), sheet(150.0), sheet(900.0));
+        assert_eq!((short.parts().width(), long.parts().width()), (164.0, 196.0));
+        assert!(endless.parts().width() < 220.0);
+        for sheet in [short, long, endless] {
+            assert!(sheet.parts().max.x < sheet.page().min.x && sheet.page().max.x <= 620.0);
+        }
+    }
 
     #[test]
     fn only_groups_of_parts_stand_apart() {

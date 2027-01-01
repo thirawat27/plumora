@@ -212,7 +212,8 @@ impl Program for Launcher {
         let Some(open) = &mut self.open else { return Look { input: Some(Vec::new()), blurred: Vec::new() } };
         let bars = bars(desktop.bars(), &open.screen);
         let (free, is_mirrored) = (free(ui.area(), &bars), desktop.words.is_from_right());
-        let sheet = Sheet { panel: place(free, &bars, is_mirrored, SIZE, (&[settings::Part::Start], 0)), is_mirrored };
+        let all = place(free, &bars, is_mirrored, SIZE, (&[settings::Part::Start], 0));
+        let sheet = Sheet::new(ui, all, &parts(desktop.programs.all()), &desktop.words);
         // A click on a bar belongs to the bar, which then closes the menu.
         let look = Look { input: Some(vec![area(free)]), blurred: area(sheet.panel).rounded(view::CORNERS as i32) };
         if let Some(disk) = open.disk.as_ref().and_then(|disk| disk.try_recv().ok()) {
@@ -479,7 +480,7 @@ mod tests {
 
     #[test]
     fn the_keys_reach_the_last_line_and_come_back() {
-        let sheet = Sheet { panel: rect(0.0, 0.0, 620.0, 500.0), is_mirrored: false };
+        let sheet = Sheet { panel: rect(0.0, 0.0, 620.0, 500.0), is_mirrored: false, name: 0.0 };
         let grid = Grid::new(TILES, 400.0, &[(3, false)]);
         let mut open = Open { marked: Some(2), ..Open::default() };
         let mut go = |way| {
