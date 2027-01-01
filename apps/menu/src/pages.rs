@@ -51,7 +51,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 177] = [
+pub const THINGS: [Thing; 178] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -67,6 +67,12 @@ pub const THINGS: [Thing; 177] = [
     thing("", "personalize", to_say("The look as a file"), to_say("theme save open share export import")),
     thing("desktop.icons", "personalize", to_say("Files on the desktop"), to_say("desktop icons folder show hide")),
     thing("desktop.clock", "personalize", to_say("Clock on the desktop"), to_say("time date widget wallpaper")),
+    thing(
+        "desktop.things",
+        "personalize",
+        to_say("Things on the desktop"),
+        to_say("widgets calendar notes music processor memory events"),
+    ),
     thing(
         "shelf.edge",
         "personalize",
