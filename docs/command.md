@@ -153,7 +153,7 @@ plumora record screen               # the whole screen that is used, at once
 plumora record window --microphone  # the window that is used, with the microphone in it
 plumora record screen --silent      # without any sound
 plumora record --save film.mp4      # only this file, which must not be there yet
-plumora record --fps 60 --quality best --size 1080 --kind webm --after 3  # other settings for this one
+plumora record --fps 60 --quality 90 --size 50 --kind webm --after 3  # other settings for this one
 plumora record stop                 # ends it
 ```
 
