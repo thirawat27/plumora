@@ -8,6 +8,7 @@ publish = false
 
 [dependencies]
 plumora-base.workspace = true
+rustix = { workspace = true, features = ["net", "process"] }
 serde.workspace = true
 serde_json.workspace = true
 

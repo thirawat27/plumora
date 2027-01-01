@@ -45,14 +45,21 @@ impl Locker {
         Arc::new(Self { surroundings, door, stand: Mutex::default(), is_other: Condvar::new() })
     }
 
-    /// Waits until they are.
-    pub fn lock(self: &Arc<Self>, is_away: bool) -> Result<(), String> {
+    pub fn is_open(&self) -> bool {
+        matches!(*self.stand(), Stand::Open | Stand::Unable)
+    }
+
+    /// Waits until they are. `begun` is done as soon as [`is_open`](Self::is_open) says no.
+    pub fn lock(self: &Arc<Self>, is_away: bool, begun: impl FnOnce()) -> Result<(), String> {
         let mut stand = self.stand();
         if matches!(*stand, Stand::Open | Stand::Unable) {
             *stand = Stand::Begins;
             let own = Arc::clone(self);
             thread::spawn(move || own.keep(is_away));
         }
+        drop(stand);
+        begun();
+        let stand = self.stand();
         let waited = self.is_other.wait_timeout_while(stand, PATIENCE, |stand| *stand == Stand::Begins);
         match *waited.unwrap_or_else(PoisonError::into_inner).0 {
             // Somebody was very quick.

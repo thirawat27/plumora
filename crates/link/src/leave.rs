@@ -2,6 +2,8 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::shots::ShotWanted;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Leave {
@@ -96,7 +98,7 @@ pub enum LeaveAct {
 }
 
 /// To `plumora-session`, which has a socket of its own: it also hears when the daemon does not run.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum SessionAct {
     /// Ends the session, and with it all windows.
@@ -106,4 +108,8 @@ pub enum SessionAct {
     Lock { away: bool },
     /// Starts all parts of the desktop anew. The window manager goes on, and with it all windows.
     Restart,
+    /// Takes a picture of the screen. The answer comes when somebody is done with it, and is a [`ShotDone`].
+    ///
+    /// [`ShotDone`]: crate::ShotDone
+    Shot(ShotWanted),
 }

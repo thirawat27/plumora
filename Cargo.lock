@@ -2468,6 +2468,7 @@ name = "plumora-link"
 version = "1.0.0-alpha.0"
 dependencies = [
  "plumora-base",
+ "rustix 1.1.7",
  "serde",
  "serde_json",
 ]
@@ -2548,6 +2549,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "plumora-portal"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "plumora-base",
+ "plumora-bus",
+ "plumora-link",
+ "zbus",
+]
+
+[[package]]
 name = "plumora-power"
 version = "1.0.0-alpha.0"
 dependencies = [
@@ -2597,6 +2608,16 @@ version = "1.0.0-alpha.0"
 dependencies = [
  "plumora-base",
  "toml_edit",
+]
+
+[[package]]
+name = "plumora-shot"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "alovira",
+ "plumora-base",
+ "plumora-files",
+ "plumora-look",
 ]
 
 [[package]]

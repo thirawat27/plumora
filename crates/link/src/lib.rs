@@ -11,6 +11,7 @@ mod notices;
 mod place;
 mod power;
 mod session;
+mod shots;
 mod signs;
 mod sound;
 mod talk;
@@ -30,7 +31,8 @@ pub use network::{
 pub use notices::{Button, Notice, NoticeAct, NoticeStand, Reply, Sender, Weight};
 pub use place::{own_session, session_socket, socket};
 pub use power::{Battery, Flow, Kind, Light, Plan, Power, PowerAct, Thing};
-pub use session::{Asker, ask_session, hear_session};
+pub use session::{Asker, ShotAsked, ask_session, ask_shot, hear_session};
+pub use shots::{ShotDone, ShotTo, ShotWanted, ShotWhat};
 pub use signs::{Badge, Drawn, Line, Mark, Pixels, Sign, SignAct, SignMenu};
 pub use sound::{Device, Level, Player, Sound, SoundAct, Source};
 pub use talk::Talk;

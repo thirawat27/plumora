@@ -8,7 +8,8 @@ use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 use std::{io, thread};
 
-use rustix::process::{Pid, PidfdFlags, Signal, pidfd_open, pidfd_send_signal};
+use rustix::io::Errno;
+use rustix::process::{Pid, PidfdFlags, Signal, WaitId, WaitIdOptions, pidfd_open, pidfd_send_signal, waitid};
 
 /// Before it is started again. A window manager that ends takes them along, and then so does the session.
 const PAUSE: Duration = Duration::from_secs(1);
@@ -25,6 +26,7 @@ struct State {
     turn: u64,
     /// The one that runs. This stays with it, even when its number is given to another one.
     program: Option<OwnedFd>,
+    number: Option<u32>,
 }
 
 pub struct Running {
@@ -51,6 +53,11 @@ impl Kept {
             let _ = pidfd_send_signal(program, Signal::TERM);
         }
         self.is_wanted_anew.notify_all();
+    }
+
+    /// Whether it is the process with this number.
+    pub fn is(&self, number: u32) -> bool {
+        self.state().number == Some(number)
     }
 
     fn state(&self) -> MutexGuard<'_, State> {
@@ -97,12 +104,33 @@ impl Kept {
     }
 
     fn run(&self, Running { mut child, input }: Running) -> io::Result<ExitStatus> {
-        self.state().program = pidfd_open(Pid::from_child(&child), PidfdFlags::empty()).ok();
-        let ended = child.wait();
-        self.state().program = None;
+        let program = pidfd_open(Pid::from_child(&child), PidfdFlags::empty()).ok();
+        {
+            let mut state = self.state();
+            (state.program, state.number) = (program, Some(child.id()));
+        }
+        // Its number is its own until this has returned, and is forgotten before anybody else can have it.
+        let ended = wait_for(&child).and_then(|()| {
+            self.state().number = None;
+            child.wait()
+        });
+        let mut state = self.state();
+        (state.program, state.number) = (None, None);
+        drop(state);
         drop(input);
         ended
     }
+}
+
+/// Until it has ended. Its number stays with it after that.
+fn wait_for(child: &Child) -> io::Result<()> {
+    let ended = WaitIdOptions::EXITED | WaitIdOptions::NOWAIT;
+    while let Err(error) = waitid(WaitId::Pid(Pid::from_child(child)), ended) {
+        if error != Errno::INTR {
+            return Err(error.into());
+        }
+    }
+    Ok(())
 }
 
 /// When a program was started. One that never gets far must not keep the computer busy.

@@ -1,12 +1,13 @@
 //! Runs the program with a window manager that is only a script.
 
 use std::fs;
-use std::io::{BufRead, BufReader, Read};
+use std::io::{BufRead, BufReader, Read, Write};
+use std::os::unix::net::UnixStream;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::Duration;
 
-use plumora_link::{SessionAct, ask_session};
+use plumora_link::{SessionAct, ShotDone, ShotWanted, ShotWhat, ask_session, ask_shot, line};
 
 struct Folder(PathBuf);
 
@@ -40,6 +41,7 @@ impl Folder {
                 "plumora-daemon",
                 "[ \"$*\" = --with-input ] || exit 9; exec > /dev/null 2>&1; cat; echo $WAYLAND_DISPLAY > \"$0.ended\"",
             ),
+            ("plumora-portal", "exec > /dev/null 2>&1; exec cat"),
             ("dbus-update-activation-environment", tells),
             ("systemctl", tells),
         ] {
@@ -209,10 +211,66 @@ fn nothing_is_locked_that_nobody_could_open() {
     assert!(child.wait().unwrap().success());
 }
 
+#[test]
+fn a_picture_is_taken_by_one_at_a_time_and_never_of_locked_screens() {
+    let manager = "trap 'exit 0' TERM; printf 'wayland-7\\n\\n'; exec >&-; while :; do sleep 0.05; done";
+    let folder = Folder::new("shots", manager);
+    write_program(&folder.0.join("plumora-lock"), "echo locked; until [ -e \"$0.opens\" ]; do sleep 0.02; done");
+    let shot = "[ -S /dev/stdin ] && [ \"$WAYLAND_SOCKET\" = 0 ] || exit 9; case $1 in *'\"after\":7'*) ;; *) exit 8;; \
+                esac; echo \"$1\" > \"$0.wanted\"; echo start >> \"$0.did\"; \
+                until [ -e \"$0.goes\" ]; do sleep 0.02; done; \
+                echo '{\"Ok\":{\"saved\":\"/a/b.png\"}}'; exec >&-; exec sleep 5";
+    write_program(&folder.0.join("plumora-shot"), shot);
+    let did = |count| {
+        let did = || fs::read_to_string(folder.0.join("plumora-shot.did")).unwrap_or_default().lines().count();
+        assert!((0..500).any(|_| did() == count || {
+            std::thread::sleep(Duration::from_millis(10));
+            false
+        }));
+    };
+    let mut child = folder.session().spawn().unwrap();
+    ask(&folder, SessionAct::Restart);
+    let socket = folder.0.join("run/plumora/wayland-7.session");
+    let begin = || {
+        let socket = socket.clone();
+        std::thread::spawn(move || {
+            let done = ask_shot(&socket, ShotWanted { after: 7, ..ShotWanted::default() });
+            done.map_err(|error| error.to_string())
+        })
+    };
+    let first = begin();
+    did(1);
+    assert!(begin().join().unwrap().unwrap_err().contains("already"));
+    // Nobody may see anything any more.
+    ask(&folder, SessionAct::Lock { away: false });
+    assert!(first.join().unwrap().unwrap_err().contains("has ended"));
+    assert!(begin().join().unwrap().unwrap_err().contains("locked"));
+    fs::write(folder.0.join("plumora-lock.opens"), "").unwrap();
+    std::thread::sleep(Duration::from_millis(200));
+    // Whoever has asked for it goes away.
+    let mut gone = UnixStream::connect(&socket).unwrap();
+    gone.write_all(line(&SessionAct::Shot(ShotWanted { after: 7, ..ShotWanted::default() })).as_bytes()).unwrap();
+    did(2);
+    drop(gone);
+    std::thread::sleep(Duration::from_millis(200));
+    // One that is done holds what was copied, and is in nobody's way.
+    fs::write(folder.0.join("plumora-shot.goes"), "").unwrap();
+    for _ in 0..2 {
+        assert_eq!(begin().join().unwrap(), Ok(ShotDone::Saved("/a/b.png".into())));
+    }
+    // This test is no part of the desktop, and somebody has to say yes to what it wants at once.
+    let wanted = ShotWanted { what: ShotWhat::Screen, after: 7, ..ShotWanted::default() };
+    ask_shot(&socket, wanted).unwrap();
+    let heard = fs::read_to_string(folder.0.join("plumora-shot.wanted")).unwrap();
+    assert!(heard.contains("\"who\":\""), "{heard}");
+    ask(&folder, SessionAct::End);
+    assert!(child.wait().unwrap().success());
+}
+
 /// Says it as `plumora` does, as soon as there is somebody to hear it.
 fn ask(folder: &Folder, act: SessionAct) {
     let socket = folder.0.join("run/plumora/wayland-7.session");
-    assert!((0..500).any(|_| ask_session(&socket, act).is_ok() || {
+    assert!((0..500).any(|_| ask_session(&socket, act.clone()).is_ok() || {
         std::thread::sleep(Duration::from_millis(10));
         false
     }));

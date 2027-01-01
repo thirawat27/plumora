@@ -7,6 +7,7 @@ mod door;
 mod kept;
 mod locker;
 mod own_place;
+mod shots;
 mod surroundings;
 mod window_manager;
 
@@ -17,13 +18,14 @@ use plumora_base::complain;
 
 use door::Door;
 use locker::Locker;
+use shots::Shots;
 
 const HELP: &str = "\
 plumora-session
 
 Starts the desktop Plumora on the console on which it runs. A login screen lists it as Plumora.
 
-While it runs, `plumora leave`, `plumora lock` and `plumora restart` tell it what to do.
+While it runs, `plumora leave`, `plumora lock`, `plumora restart` and `plumora shot` tell it what to do.
 
   --help      shows this
   --version   shows the version";
@@ -66,8 +68,9 @@ fn run() -> Result<(), String> {
     surroundings.extend(own_place::data());
     let door = Arc::new(door);
     let companions = companions::start(&surroundings, &door);
-    let locker = Locker::new(&surroundings, door);
-    let asked = asked::listen(&manager.places().wayland, companions, locker, manager.end());
+    let locker = Locker::new(&surroundings, Arc::clone(&door));
+    let shots = Shots::new(&surroundings, door, Arc::clone(&locker));
+    let asked = asked::listen(&manager.places().wayland, companions, (locker, shots), manager.end());
     let ended = manager.wait();
     drop(asked);
     surroundings::forget();

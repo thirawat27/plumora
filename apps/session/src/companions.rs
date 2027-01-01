@@ -13,8 +13,8 @@ use crate::kept::{Kept, Running};
 use plumora_base::complain;
 use plumora_base::place_of;
 
-/// Knows how everything is, and shows nothing.
-const DAEMON: &str = "plumora-daemon";
+/// They show nothing. The first knows how everything is, and the other answers programs that ask for the screen.
+const HIDDEN: [&str; 2] = ["plumora-daemon", "plumora-portal"];
 /// In this order, so that the first window already has a title.
 const SHOWN: [&str; 5] = ["plumora-frames", "plumora-desk", "plumora-bar", "plumora-menu", "plumora-ask"];
 
@@ -26,9 +26,11 @@ pub struct Companions(Vec<Arc<Kept>>);
 /// `surroundings` is what they find the window manager with.
 pub fn start(surroundings: &[(&'static str, String)], door: &Arc<Door>) -> Companions {
     let mut all = Vec::new();
-    let mut daemon = Command::new(place_of(DAEMON));
-    daemon.arg("--with-input").env_remove("DISPLAY").envs(surroundings.iter().cloned());
-    all.push(Kept::start(DAEMON, move || run_with_session(&mut daemon)));
+    for name in HIDDEN {
+        let mut command = Command::new(place_of(name));
+        command.arg("--with-input").env_remove("DISPLAY").envs(surroundings.iter().cloned());
+        all.push(Kept::start(name, move || run_with_session(&mut command)));
+    }
     let mut startup = Command::new(place_of("plumora"));
     startup.args(["startup", "run"]).stdin(Stdio::null()).envs(surroundings.iter().cloned());
     thread::spawn(move || {
@@ -53,6 +55,11 @@ pub fn start(surroundings: &[(&'static str, String)], door: &Arc<Door>) -> Compa
 }
 
 impl Companions {
+    /// Whether the process with this number is one of them.
+    pub fn has(&self, number: u32) -> bool {
+        self.0.iter().any(|one| one.is(number))
+    }
+
     /// The window manager and all windows stay as they are.
     pub fn restart(&self) {
         self.0.iter().for_each(|one| one.restart());

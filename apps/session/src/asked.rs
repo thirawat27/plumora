@@ -7,10 +7,12 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::{io, thread};
 
+use plumora_base::clean;
 use plumora_link::{SessionAct, hear_session, session_socket};
 
 use crate::companions::Companions;
 use crate::locker::Locker;
+use crate::shots::Shots;
 
 /// Takes the socket away when it is dropped.
 pub struct Asked(PathBuf);
@@ -19,7 +21,7 @@ pub struct Asked(PathBuf);
 pub fn listen(
     display: &str,
     companions: Companions,
-    locker: Arc<Locker>,
+    (locker, shots): (Arc<Locker>, Arc<Shots>),
     end: impl Fn() + Send + 'static,
 ) -> Option<Asked> {
     let opened = session_socket(display.as_ref())
@@ -27,7 +29,7 @@ pub fn listen(
     let (listener, place) = opened
         .map_err(|error| {
             plumora_base::complain!(
-                "plumora-session: `plumora leave`, `plumora lock` and `plumora restart` do not work: {error}"
+                "plumora-session: `plumora leave`, `lock`, `restart` and `shot` do not work: {error}"
             )
         })
         .ok()?;
@@ -35,14 +37,20 @@ pub fn listen(
         for socket in listener.incoming() {
             let done = socket.and_then(hear_session).and_then(|(act, asker)| match act {
                 SessionAct::Lock { away } => {
-                    let locker = Arc::clone(&locker);
+                    let (locker, shots) = (Arc::clone(&locker), Arc::clone(&shots));
                     // Others can ask for something else meanwhile. Whoever does not wait any more needs no answer.
-                    thread::spawn(move || asker.answer(locker.lock(away)));
+                    thread::spawn(move || asker.answer(locker.lock(away, || shots.stop(None))));
                     Ok(())
                 }
+                SessionAct::Shot(mut wanted) => {
+                    if wanted.who.is_none() && wanted.is_quiet() {
+                        wanted.who = stranger(&companions, asker.process());
+                    }
+                    shots.take(&wanted, asker)
+                }
                 // Whoever asks may end with the session, and has to hear it before.
-                SessionAct::End => asker.answer(Ok(())).map(|()| end()),
-                SessionAct::Restart => asker.answer(Ok(())).map(|()| companions.restart()),
+                SessionAct::End => asker.answer::<()>(Ok(())).map(|()| end()),
+                SessionAct::Restart => asker.answer::<()>(Ok(())).map(|()| companions.restart()),
             });
             // Somebody who says nothing, or something else.
             if let Err(error) = done {
@@ -51,6 +59,21 @@ pub fn listen(
         }
     });
     Some(Asked(place))
+}
+
+/// Keys come from the window manager to one of ours. What any other program wants at once needs a yes, and somebody has to
+/// know its name then: `plumora` asks for whoever has started it.
+fn stranger(companions: &Companions, process: Option<u32>) -> Option<String> {
+    if process.is_some_and(|process| companions.has(process)) {
+        return None;
+    }
+    let parent = process.and_then(|process| {
+        let stat = fs::read_to_string(format!("/proc/{process}/stat")).ok()?;
+        // Its name may have any sign in it, and stands in brackets.
+        let parent = stat.rsplit_once(") ")?.1.split(' ').nth(1)?.to_string();
+        fs::read_to_string(format!("/proc/{parent}/comm")).ok()
+    });
+    Some(parent.map(|name| clean(&name)).unwrap_or_default())
 }
 
 /// The window manager has just got this name, so an old socket belongs to a session that has gone.
