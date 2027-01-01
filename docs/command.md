@@ -251,7 +251,8 @@ plumora calendar                    # what is planned in the next days
 plumora calendar open meeting.ics   # puts the events of this file into the calendar
 
 plumora calendar accounts           # the calendars on servers, and how it goes with them
-plumora calendar add cloud.example.org emma   # adds those of Emma. A window asks for the password
+plumora calendar add emma@icloud.com          # adds those of this account. A window asks for the password
+plumora calendar add cloud.example.org emma   # the same, if the server is not found by an email address
 plumora calendar remove 1           # takes the calendars of the first account away from here
 plumora calendar sync               # looks at once whether a server has something new
 ```
@@ -264,7 +265,11 @@ each line, with `title`, `place`, `from`, `until`, `whole`, `repeats`, `reminder
 Calendars on a server with CalDAV, such as Nextcloud, iCloud and Fastmail, have a folder each in the same place, so you can read
 and change them without the internet. Every 15 minutes, after each change and when the network is back, Plumora makes both sides
 the same. If an event was changed on both, both stay, and nothing is lost. If a calendar
-with more than ten events is suddenly empty on one side, they are not deleted on the other one. The connection is always encrypted. The password goes into the keyring of the desktop. Where there
+with more than ten events is suddenly empty on one side, they are not deleted on the other one. The connection is always encrypted.
+
+An email address is enough for iCloud, Fastmail, mailbox.org, Posteo, GMX, WEB.DE, Yahoo, AOL and Mail.ru. For any other domain
+Plumora asks there, and at names such as `cloud.` and `caldav.` in front of it, whether there is a calendar. The password goes
+only to one that says so. Google and Microsoft let nobody in with a password. The password goes into the keyring of the desktop. Where there
 is none, it is kept until you leave, and then asked for again. In a script, `plumora calendar add` reads it from the input.
 `plumora --json calendar accounts` has an object in each line, with `number` and `account`.
 
