@@ -31,6 +31,7 @@ use crate::service::Service;
 use crate::shares::Share;
 use crate::thunder::Thing;
 use crate::tint;
+use crate::tokens::Tokens;
 use crate::under::Under;
 
 /// Layouts of keyboards: their names for the system, such as `us(dvorak)`, and for people.
@@ -151,6 +152,9 @@ pub struct Computer {
     /// The finger that is shown to it now, and the place of the one that somebody chooses.
     pub learning: Option<Learning>,
     pub finger: usize,
+    /// Security keys, and the PIN that somebody types for a new one.
+    pub tokens: Option<Service<Tokens>>,
+    pub pin: String,
     pub firewall: Option<Service<Firewall>>,
     /// Nothing without such a socket.
     pub thunder: Option<Service<Option<Vec<Thing>>>>,

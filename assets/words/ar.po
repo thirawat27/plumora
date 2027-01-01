@@ -5825,3 +5825,30 @@ msgstr "لا يظهر شيء خاص أثناء مشاركة الشاشة أو ت
 
 msgid "Record this part"
 msgstr "تسجيل هذا الجزء"
+
+msgid "Security keys"
+msgstr "مفاتيح الأمان"
+
+msgid "Security key {number}"
+msgstr "مفتاح الأمان {number}"
+
+msgid "Add a security key"
+msgstr "إضافة مفتاح أمان"
+
+msgid "PIN of the key, if it has one"
+msgstr "رمز PIN للمفتاح إن وُجد"
+
+msgid "It needs pam_u2f and pamu2fcfg, which are not installed here"
+msgstr "يحتاج إلى pam_u2f وpamu2fcfg، وهما غير مثبتين هنا"
+
+msgid "Touch the key as soon as it blinks"
+msgstr "المس المفتاح حالما يومض"
+
+msgid "Plug it in first"
+msgstr "وصّله أولًا"
+
+msgid "Whoever touches one of them while it is plugged in opens the locked screens without the password, so take it with you."
+msgstr "من يلمس أحدها وهو موصول يفتح الشاشات المقفلة بلا كلمة مرور، فخذه معك."
+
+msgid "Or touch your security key."
+msgstr "أو المس مفتاح الأمان."
