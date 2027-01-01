@@ -203,6 +203,19 @@ fn a_new_note_hears_the_next_letter_and_keeps_it() {
 }
 
 #[test]
+fn nothing_blinks_when_the_keys_are_elsewhere() {
+    let mut stage = Stage::new("blink", &[Thing::Note(1)]);
+    stage.things.notes.note(1).text = "one\ntwo".into();
+    stage.hear([Event::Focus(true)]);
+    // Below the last line: the next letter goes to its end.
+    stage.click(stage.place(Thing::Note(1)).max - vec2(20.0, 20.0));
+    stage.hear([Event::Text("!".into())]);
+    assert_eq!(stage.things.notes.note(1).text, "one\ntwo!");
+    stage.hear([Event::Focus(false)]);
+    assert!(stage.ctx.focus().is_none());
+}
+
+#[test]
 fn nobody_is_asked_for_what_is_not_there() {
     let mut stage = Stage::new("topics", &[]);
     assert!(stage.things.topics() == [Topic::Shelf] && stage.things.bell().is_none());

@@ -65,6 +65,8 @@ pub struct Things {
     lands: Option<(Thing, Vec2, f64)>,
     /// A new note, into which the next letter goes.
     begins: Option<Thing>,
+    /// The desktop had the keys.
+    had_keys: bool,
 }
 
 impl Default for Things {
@@ -87,6 +89,7 @@ impl Things {
             pull: None,
             lands: None,
             begins: None,
+            had_keys: false,
         }
     }
 
@@ -121,6 +124,11 @@ impl Things {
         let (time, now) = (ui.ctx.time(), now().datetime());
         let mut did = Did::default();
         self.follow_beats();
+        let has_keys = ui.ctx.input.focused;
+        if std::mem::replace(&mut self.had_keys, has_keys) && !has_keys {
+            // Somebody writes elsewhere now, and the line that blinks would draw everything again all the time.
+            ui.ctx.set_focus(None);
+        }
         if self.has(Thing::Calendar) || self.has(Thing::Coming) {
             ui.ctx.request_repaint_after(until_new_day(now));
         }
@@ -142,8 +150,9 @@ impl Things {
             let input = &ui.ctx.input;
             if input.pointer.is_some_and(|at| place.contains(at)) {
                 did.is_pressed |= input.pressed;
-                // Also on a button in it.
-                if input.secondary_clicked {
+                // Also on a button in it. Where somebody writes, a finger opens the menu of the text.
+                let is_text = seat.thing.is_note() && !response.secondary_clicked && ui.ctx.has_finger();
+                if input.secondary_clicked && !is_text {
                     did.menu = Some(seat.thing);
                 }
             }
