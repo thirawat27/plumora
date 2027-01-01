@@ -50,7 +50,7 @@ const WIDE: f32 = 336.0;
 /// As much of the notices is always seen when there are any.
 const LEAST: f32 = 120.0;
 /// So high it is at most with the calendar below what can be changed.
-const LOW: f32 = 520.0;
+const LOW: f32 = 640.0;
 /// The panel does not become higher only for more of them.
 const MOST: f32 = 236.0;
 
