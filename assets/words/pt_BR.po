@@ -1,0 +1,5984 @@
+# The texts of Plumora. A file with this name in /usr/local/share/plumora/words adds to these or replaces them.
+# What stands in braces, such as {time}, is filled in by the program and keeps its English name.
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# The bar, its menus and its tips
+
+msgid "Start menu"
+msgstr "Menu Iniciar"
+
+msgid "Panel with switches and calendar"
+msgstr "Painel com botões e calendário"
+
+msgid "All windows"
+msgstr "Todas as janelas"
+
+msgid "More icons"
+msgstr "Mais ícones"
+
+msgid "Cable"
+msgstr "Cabo"
+
+msgid "Mobile network"
+msgstr "Rede móvel"
+
+msgid "No network"
+msgstr "Sem rede"
+
+msgid "A web page wants something first"
+msgstr "Uma página web pede algo antes"
+
+msgid "VPN is on"
+msgstr "VPN ativada"
+
+msgid "Silent"
+msgstr "Silencioso"
+
+msgid "UPS"
+msgstr "Nobreak"
+
+msgid "Charging"
+msgstr "Carregando"
+
+msgid "Full in {hours}:{minutes} h"
+msgstr "Carga completa em {hours}:{minutes} h"
+
+msgid "{hours}:{minutes} h left"
+msgstr "Tempo restante: {hours}:{minutes} h"
+
+msgid "Show the desktop"
+msgstr "Mostrar a área de trabalho"
+
+msgid "Minimized"
+msgstr "Minimizada"
+
+msgid "New window"
+msgstr "Nova janela"
+
+msgid "Open with the other graphics card"
+msgstr "Abrir com a outra placa de vídeo"
+
+msgid "Keep on the bar"
+msgstr "Manter na barra"
+
+msgid "Remove from the bar"
+msgstr "Remover da barra"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Close the window"
+msgstr "Fechar a janela"
+
+msgid "Copy where it is"
+msgstr "Copiar o local"
+
+msgid "Open the folder it is in"
+msgstr "Abrir a pasta onde está"
+
+msgid "Close all windows"
+msgstr "Fechar todas as janelas"
+
+msgid "No open windows"
+msgstr "Nenhuma janela aberta"
+
+msgid "Arrange the bar"
+msgstr "Organizar a barra"
+
+msgid "Settings of the bar"
+msgstr "Configurações da barra"
+
+msgid "Programs in the background"
+msgstr "Apps em segundo plano"
+
+msgid "This program does not answer"
+msgstr "Este app não responde"
+
+msgid "There is nothing in this menu"
+msgstr "Este menu está vazio"
+
+msgid "{program} uses the microphone"
+msgstr "{program} está usando o microfone"
+
+msgid "{program} uses the camera"
+msgstr "{program} está usando a câmera"
+
+msgid "The camera is in use"
+msgstr "A câmera está em uso"
+
+msgid "The microphone is in use"
+msgstr "O microfone está em uso"
+
+# Workspaces
+
+msgid "Workspace {number}"
+msgstr "Espaço de trabalho {number}"
+
+msgid "Workspaces"
+msgstr "Espaços de trabalho"
+
+msgid "Next workspace"
+msgstr "Próximo espaço de trabalho"
+
+msgid "Previous workspace"
+msgstr "Espaço de trabalho anterior"
+
+msgid "Add a workspace"
+msgstr "Adicionar um espaço de trabalho"
+
+msgid "Remove this workspace"
+msgstr "Remover este espaço de trabalho"
+
+msgid "Rename"
+msgstr "Renomear"
+
+msgid "Save"
+msgstr "Salvar"
+
+# The panel
+#. Of a switch
+
+msgid "On"
+msgstr "Ativado"
+
+#. Of a switch
+
+msgid "Off"
+msgstr "Desativado"
+
+msgid "Not available"
+msgstr "Não disponível"
+
+msgid "Settings"
+msgstr "Configurações"
+
+msgid "Back"
+msgstr "Voltar"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Dark mode"
+msgstr "Modo escuro"
+
+msgid "Night light"
+msgstr "Luz noturna"
+
+msgid "Do not disturb"
+msgstr "Não perturbe"
+
+msgid "Notifications"
+msgstr "Notificações"
+
+msgid "No notifications"
+msgstr "Nenhuma notificação"
+
+msgid "Next month"
+msgstr "Próximo mês"
+
+msgid "Previous month"
+msgstr "Mês anterior"
+
+msgid "Control panel"
+msgstr "Painel rápido"
+
+msgid "{month} {year}"
+msgstr "{month} de {year}"
+
+msgid "Back to today"
+msgstr "Voltar para hoje"
+
+msgid "Open in the settings"
+msgstr "Abrir nas configurações"
+
+msgid "Settings of the notifications"
+msgstr "Configurações de notificações"
+
+msgid "Close all"
+msgstr "Fechar todas"
+
+msgid "just now"
+msgstr "agora mesmo"
+
+msgid "{count} min ago"
+msgstr "há {count} min"
+
+msgid "{count} h ago"
+msgstr "há {count} h"
+
+msgid "{count} d ago"
+msgstr "há {count} d"
+
+msgid "As it is set"
+msgstr "Conforme as configurações"
+
+msgid "{count} devices"
+msgstr "Dispositivos: {count}"
+
+msgid "Play"
+msgstr "Reproduzir"
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "Play the one before"
+msgstr "Reproduzir a anterior"
+
+msgid "Play the next one"
+msgstr "Reproduzir a próxima"
+
+msgid "Place in what is played"
+msgstr "Posição da reprodução"
+
+# Networks
+
+msgid "Network"
+msgstr "Rede"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Rede cabeada"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Dados móveis"
+
+msgid "Hotspot"
+msgstr "Ponto de acesso"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Outros dispositivos usam a internet por este computador. Enquanto isso, ele sai da própria rede Wi-Fi."
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Airplane mode"
+msgstr "Modo avião"
+
+msgid "Connected"
+msgstr "Conectado"
+
+msgid "Not connected"
+msgstr "Não conectado"
+
+msgid "Connecting…"
+msgstr "Conectando…"
+
+msgid "Almost there…"
+msgstr "Quase lá…"
+
+msgid "Connect"
+msgstr "Conectar"
+
+msgid "Disconnect"
+msgstr "Desconectar"
+
+msgid "Forget"
+msgstr "Esquecer"
+
+msgid "Saved"
+msgstr "Salva"
+
+msgid "Hidden network"
+msgstr "Rede oculta"
+
+msgid "Name of the network"
+msgstr "Nome da rede"
+
+msgid "Network details"
+msgstr "Detalhes da rede"
+
+msgid "Password"
+msgstr "Senha"
+
+msgid "Show the password"
+msgstr "Mostrar a senha"
+
+msgid "Private key"
+msgstr "Chave privada"
+
+msgid "Password of the certificate"
+msgstr "Senha do certificado"
+
+msgid "All networks"
+msgstr "Todas as redes"
+
+msgid "Search again"
+msgstr "Procurar de novo"
+
+msgid "Searching…"
+msgstr "Procurando…"
+
+msgid "No networks nearby"
+msgstr "Nenhuma rede por perto"
+
+msgid "No internet"
+msgstr "Sem internet"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Este computador está conectado, mas a rede não chega à internet."
+
+msgid "No cable"
+msgstr "Sem cabo"
+
+msgid "This computer has no Wi-Fi."
+msgstr "Este computador não tem Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Uma tecla ou chave do computador desligou o Wi-Fi."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Não é possível escolher redes aqui porque o NetworkManager não está em execução neste computador."
+
+msgid "Open the login page"
+msgstr "Abrir a página de login"
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Esta rede pede que você faça login antes em uma página web."
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Esta rede não tem senha. Outras pessoas por perto podem conseguir ler o que é enviado."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "A proteção desta rede é antiga e fácil de quebrar. Ela só pode ser configurada nos detalhes da rede."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Esta rede precisa de uma conta de empresa ou escola. Informe-a nos detalhes da rede."
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Esta VPN pede a senha de um jeito que não pode ser mostrado aqui. Salve a senha nos detalhes da rede e ative a VPN de novo."
+
+msgid "The connection did not work. Try again."
+msgstr "A conexão não funcionou. Tente de novo."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "O serviço de rede não responde. Tente de novo daqui a pouco."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "A rede não responde. Reiniciar o roteador pode ajudar."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Você não tem permissão para mudar isto. Fale com quem administra este computador."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "A rede recusou este computador. A senha pode estar errada ou a rede pode estar longe demais."
+
+msgid "The password has at least 8 characters."
+msgstr "A senha tem pelo menos 8 caracteres."
+
+msgid "This network is not nearby any more."
+msgstr "Esta rede não está mais por perto."
+
+msgid "The password is wrong. Try again."
+msgstr "A senha está errada. Tente de novo."
+
+# Sound and brightness
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Mute"
+msgstr "Silenciar"
+
+msgid "Volume of each app"
+msgstr "Volume de cada app"
+
+msgid "Play on"
+msgstr "Reproduzir em"
+
+msgid "Listen with"
+msgstr "Gravar com"
+
+msgid "Microphone"
+msgstr "Microfone"
+
+msgid "The sound system does not answer"
+msgstr "O sistema de som não responde"
+
+msgid "Brightness"
+msgstr "Brilho"
+
+msgid "Keyboard light"
+msgstr "Luz do teclado"
+
+# The battery and power
+
+msgid "Battery"
+msgstr "Bateria"
+
+msgid "Plugged in"
+msgstr "Na tomada"
+
+msgid "On battery"
+msgstr "Na bateria"
+
+msgid "The battery is almost empty"
+msgstr "A bateria está quase vazia"
+
+msgid "Plug the computer in soon."
+msgstr "Ligue logo o computador na tomada."
+
+msgid "Power"
+msgstr "Energia"
+
+msgid "Saving"
+msgstr "Economia"
+
+msgid "Balanced"
+msgstr "Equilibrado"
+
+msgid "Fast"
+msgstr "Rápido"
+
+msgid "Stay awake"
+msgstr "Manter ativo"
+
+#. How long the computer stays awake
+
+msgid "Until {time}."
+msgstr "Até {time}."
+
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+# Leaving
+
+msgid "Lock"
+msgstr "Bloquear"
+
+msgid "Switch person"
+msgstr "Trocar de usuário"
+
+msgid "Log out"
+msgstr "Sair"
+
+msgid "Sleep"
+msgstr "Suspender"
+
+msgid "Hibernate"
+msgstr "Hibernar"
+
+msgid "Restart"
+msgstr "Reiniciar"
+
+msgid "Shut down"
+msgstr "Desligar"
+
+msgid "Log out?"
+msgstr "Sair da sessão?"
+
+msgid "Restart the computer?"
+msgstr "Reiniciar o computador?"
+
+msgid "Shut the computer down?"
+msgstr "Desligar o computador?"
+
+#. What was asked is done when these seconds are over
+
+msgid "By itself in {seconds} s"
+msgstr "Automaticamente em {seconds} s"
+
+msgid "Stay"
+msgstr "Cancelar"
+
+msgid "Do it anyway"
+msgstr "Continuar mesmo assim"
+
+msgid "The programs are closing…"
+msgstr "Fechando os apps…"
+
+msgid "Something is still working and asks you to wait."
+msgstr "Algo ainda está trabalhando e pede que você espere."
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Estes ainda estão abertos. Podem ter algo que não foi salvo."
+
+msgid "Restart into the settings of the firmware"
+msgstr "Reiniciar nas configurações do firmware"
+
+msgid "Restart into {system}"
+msgstr "Reiniciar no {system}"
+
+msgid "How do you want to leave?"
+msgstr "Como você quer sair?"
+
+msgid "Everything stays open, and hardly any energy is used."
+msgstr "Tudo fica aberto e quase não se gasta energia."
+
+msgid "Everything stays open, and no energy is used. It takes longer to come back."
+msgstr "Tudo fica aberto e não se gasta energia. Demora mais para voltar."
+
+msgid "Your programs are closed, and somebody else can log in."
+msgstr "Seus apps são fechados e outra pessoa pode entrar."
+
+msgid "Your programs are closed, and the computer starts anew."
+msgstr "Seus apps são fechados e o computador reinicia."
+
+msgid "Your programs are closed, and the computer goes off."
+msgstr "Seus apps são fechados e o computador desliga."
+
+msgid "suspend standby"
+msgstr "suspender repouso dormir espera"
+
+msgid "suspend to disk"
+msgstr "suspender para o disco hibernação"
+
+msgid "sign out quit leave"
+msgstr "sair encerrar sessão logout"
+
+msgid "reboot"
+msgstr "reiniciar reboot"
+
+msgid "power off switch off"
+msgstr "desligar apagar"
+
+msgid "One moment…"
+msgstr "Um momento…"
+
+msgid "Not saved?"
+msgstr "Não salvou?"
+
+msgid "and {count} more"
+msgstr "e mais {count}"
+
+msgid "The computer does not go to sleep"
+msgstr "O computador não é suspenso"
+
+msgid "You are still logged in"
+msgstr "A sessão continua aberta"
+
+msgid "The computer stays on"
+msgstr "O computador continua ligado"
+
+msgid "It was not allowed."
+msgstr "Não foi permitido."
+
+msgid "This computer cannot do that."
+msgstr "Este computador não consegue fazer isso."
+
+msgid "The part of the system that does it has not answered as it should."
+msgstr "A parte do sistema que cuida disso não respondeu como deveria."
+
+msgid "Log out or shut down"
+msgstr "Sair ou desligar"
+
+# The settings
+
+msgid "Personal"
+msgstr "Pessoal"
+
+msgid "Devices"
+msgstr "Dispositivos"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Personalize"
+msgstr "Personalizar"
+
+msgid "Bar"
+msgstr "Barra"
+
+msgid "Display"
+msgstr "Tela"
+
+msgid "Sound"
+msgstr "Som"
+
+msgid "Date and time"
+msgstr "Data e hora"
+
+msgid "About"
+msgstr "Sobre"
+
+msgid "Desktop"
+msgstr "Área de trabalho"
+
+msgid "Operating system"
+msgstr "Sistema operacional"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Processor"
+msgstr "Processador"
+
+msgid "Memory"
+msgstr "Memória"
+
+msgid "Graphics"
+msgstr "Gráficos"
+
+msgid "Version"
+msgstr "Versão"
+
+msgid "Edge of the screen"
+msgstr "Borda da tela"
+
+msgid "Hide the bar"
+msgstr "Ocultar a barra"
+
+msgid "Size"
+msgstr "Tamanho"
+
+msgid "Titles beside the windows"
+msgstr "Títulos ao lado dos ícones"
+
+msgid "Windows of all workspaces"
+msgstr "Janelas de todos os espaços de trabalho"
+
+msgid "Join the windows of a program"
+msgstr "Agrupar as janelas de um app"
+
+msgid "Battery in percent"
+msgstr "Porcentagem da bateria"
+
+msgid "Seconds"
+msgstr "Segundos"
+
+msgid "Date below the time"
+msgstr "Data abaixo da hora"
+
+msgid "Add a bar"
+msgstr "Adicionar uma barra"
+
+msgid "At the bottom"
+msgstr "Embaixo"
+
+msgid "At the top"
+msgstr "Em cima"
+
+msgid "At the left"
+msgstr "À esquerda"
+
+msgid "At the right"
+msgstr "À direita"
+
+msgid "Never"
+msgstr "Nunca"
+
+msgid "While it is not used"
+msgstr "Enquanto não é usada"
+
+msgid "While a window fills the screen"
+msgstr "Quando uma janela ocupa a tela"
+
+msgid "Bar {number}"
+msgstr "Barra {number}"
+
+msgid "As long as there is room"
+msgstr "Enquanto houver espaço"
+
+msgid "Always"
+msgstr "Sempre"
+
+msgid "When there is no room"
+msgstr "Quando não houver espaço"
+
+msgid "Remove this bar"
+msgstr "Remover esta barra"
+
+msgid "Screens"
+msgstr "Telas"
+
+msgid "The brightness of this screen cannot be changed from here."
+msgstr "O brilho desta tela não pode ser alterado daqui."
+
+msgid "Screen {number}"
+msgstr "Tela {number}"
+
+msgid "Networks nearby"
+msgstr "Redes próximas"
+
+msgid "Nobody looks after the networks. It needs NetworkManager."
+msgstr "Nada gerencia as redes. É preciso ter o NetworkManager."
+
+msgid "No network can be heard."
+msgstr "Nenhuma rede detectada."
+
+msgid "Connecting"
+msgstr "Conectando"
+
+msgid "A switch at the computer keeps it off"
+msgstr "Uma chave do computador o mantém desligado"
+
+msgid "Forget this network"
+msgstr "Esquecer esta rede"
+
+msgid "Used before"
+msgstr "Já usada"
+
+msgid "Open: everybody can read along"
+msgstr "Aberta: qualquer pessoa pode ler o que é enviado"
+
+msgid "Protected by WEP, which is broken"
+msgstr "Protegida por WEP, que não é seguro"
+
+msgid "Needs an account"
+msgstr "Precisa de uma conta"
+
+msgid "Needs a password"
+msgstr "Precisa de senha"
+
+msgid "The password is wrong."
+msgstr "A senha está errada."
+
+msgid "The network did not let the computer in. The password may be wrong."
+msgstr "A rede não deixou o computador entrar. A senha pode estar errada."
+
+msgid "The network gave the computer no address."
+msgstr "A rede não deu um endereço ao computador."
+
+msgid "The network is too far away."
+msgstr "A rede está longe demais."
+
+msgid "You are not allowed to change the network."
+msgstr "Você não tem permissão para mudar a rede."
+
+msgid "This network needs more than a password."
+msgstr "Esta rede precisa de mais do que uma senha."
+
+msgid "The network did not connect."
+msgstr "A rede não conectou."
+
+msgid "See-through panels"
+msgstr "Painéis translúcidos"
+
+msgid "Wallpaper"
+msgstr "Papel de parede"
+
+msgid "Color of the wallpaper"
+msgstr "Cor do papel de parede"
+
+msgid "Picture"
+msgstr "Imagem"
+
+msgid "What is behind shines through, blurred"
+msgstr "O que está atrás aparece desfocado"
+
+msgid "One color"
+msgstr "Uma cor"
+
+msgid "Own picture"
+msgstr "Imagem própria"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Sky by the time of day"
+msgstr "Céu conforme a hora do dia"
+
+msgid "There is no such file"
+msgstr "Esse arquivo não existe"
+
+msgid "Where the picture is, such as /home/me/sea.jpg"
+msgstr "Onde está a imagem, por exemplo /home/me/mar.jpg"
+
+msgid "Use"
+msgstr "Usar"
+
+msgid "Energy mode"
+msgstr "Modo de energia"
+
+msgid "Light of the keyboard"
+msgstr "Luz do teclado"
+
+msgid "Batteries of other devices"
+msgstr "Baterias de outros dispositivos"
+
+msgid "Beside its sign on the bar"
+msgstr "Ao lado do ícone na barra"
+
+msgid "The energy mode cannot be chosen on this computer. It needs power-profiles-daemon."
+msgstr "Não é possível escolher o modo de energia neste computador. É preciso ter o power-profiles-daemon."
+
+msgid "Device without a name"
+msgstr "Dispositivo sem nome"
+
+msgid "Save energy"
+msgstr "Economizar energia"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+msgid "{time} left"
+msgstr "Tempo restante: {time}"
+
+msgid "Full in {time}"
+msgstr "Carga completa em {time}"
+
+msgid "Hear with"
+msgstr "Gravar com"
+
+msgid "Sensitivity"
+msgstr "Sensibilidade"
+
+msgid "Programs"
+msgstr "Apps"
+
+msgid "Speaker"
+msgstr "Alto-falante"
+
+msgid "The sound does not answer. It needs PipeWire or PulseAudio."
+msgstr "O som não responde. É preciso ter o PipeWire ou o PulseAudio."
+
+msgid "There is nothing to play on."
+msgstr "Não há onde reproduzir."
+
+msgid "There is no microphone."
+msgstr "Não há microfone."
+
+msgid "Listens now: {programs}"
+msgstr "Ouvindo agora: {programs}"
+
+msgid "Turn the sound on"
+msgstr "Ativar o som"
+
+msgid "Turn the sound off"
+msgstr "Silenciar o som"
+
+msgid "Hours"
+msgstr "Horas"
+
+msgid "Time zone"
+msgstr "Fuso horário"
+
+msgid "12 hours"
+msgstr "12 horas"
+
+msgid "24 hours"
+msgstr "24 horas"
+
+msgid "As in the language"
+msgstr "Conforme o idioma"
+
+msgid "Back to the usual"
+msgstr "Voltar ao padrão"
+
+msgid "Find a setting"
+msgstr "Buscar uma configuração"
+
+msgid "Nothing found"
+msgstr "Nada encontrado"
+
+# Dates and times
+#. The long date: Monday, 28 December 2026
+
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{weekday}, {day} de {month} de {year}"
+
+#. A day where there is little room: Mon 28
+
+msgid "{weekday} {day}"
+msgstr "{weekday} {day}"
+
+#. The short date: Mon 28 Dec 2026
+
+msgid "{weekday} {day} {month} {year}"
+msgstr "{weekday}, {day} {month} {year}"
+
+#. Before noon
+
+msgid "{time} AM"
+msgstr "{time} AM"
+
+#. After noon
+
+msgid "{time} PM"
+msgstr "{time} PM"
+
+msgid "Monday"
+msgstr "segunda-feira"
+
+msgid "Tuesday"
+msgstr "terça-feira"
+
+msgid "Wednesday"
+msgstr "quarta-feira"
+
+msgid "Thursday"
+msgstr "quinta-feira"
+
+msgid "Friday"
+msgstr "sexta-feira"
+
+msgid "Saturday"
+msgstr "sábado"
+
+msgid "Sunday"
+msgstr "domingo"
+
+msgid "January"
+msgstr "janeiro"
+
+msgid "February"
+msgstr "fevereiro"
+
+msgid "March"
+msgstr "março"
+
+msgid "April"
+msgstr "abril"
+
+msgid "May"
+msgstr "maio"
+
+msgid "June"
+msgstr "junho"
+
+msgid "July"
+msgstr "julho"
+
+msgid "August"
+msgstr "agosto"
+
+msgid "September"
+msgstr "setembro"
+
+msgid "October"
+msgstr "outubro"
+
+msgid "November"
+msgstr "novembro"
+
+msgid "December"
+msgstr "dezembro"
+
+msgctxt "short"
+msgid "Mon"
+msgstr "seg"
+
+msgctxt "short"
+msgid "Tue"
+msgstr "ter"
+
+msgctxt "short"
+msgid "Wed"
+msgstr "qua"
+
+msgctxt "short"
+msgid "Thu"
+msgstr "qui"
+
+msgctxt "short"
+msgid "Fri"
+msgstr "sex"
+
+msgctxt "short"
+msgid "Sat"
+msgstr "sáb"
+
+msgctxt "short"
+msgid "Sun"
+msgstr "dom"
+
+msgctxt "short"
+msgid "Jan"
+msgstr "jan"
+
+msgctxt "short"
+msgid "Feb"
+msgstr "fev"
+
+msgctxt "short"
+msgid "Mar"
+msgstr "mar"
+
+msgctxt "short"
+msgid "Apr"
+msgstr "abr"
+
+msgctxt "short"
+msgid "May"
+msgstr "mai"
+
+msgctxt "short"
+msgid "Jun"
+msgstr "jun"
+
+msgctxt "short"
+msgid "Jul"
+msgstr "jul"
+
+msgctxt "short"
+msgid "Aug"
+msgstr "ago"
+
+msgctxt "short"
+msgid "Sep"
+msgstr "set"
+
+msgctxt "short"
+msgid "Oct"
+msgstr "out"
+
+msgctxt "short"
+msgid "Nov"
+msgstr "nov"
+
+msgctxt "short"
+msgid "Dec"
+msgstr "dez"
+
+msgid "As before"
+msgstr "Restaurar"
+
+msgid "Maximize"
+msgstr "Maximizar"
+
+msgid "Minimize"
+msgstr "Minimizar"
+
+msgid "Accent color"
+msgstr "Cor de destaque"
+
+msgid "Light mode"
+msgstr "Modo claro"
+
+msgid "Purple"
+msgstr "Roxo"
+
+msgid "Blue"
+msgstr "Azul"
+
+msgid "Teal"
+msgstr "Turquesa"
+
+msgid "Green"
+msgstr "Verde"
+
+msgid "Orange"
+msgstr "Laranja"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Gray"
+msgstr "Cinza"
+
+msgid "Windows"
+msgstr "Janelas"
+
+msgid "Mouse and touchpad"
+msgstr "Mouse e touchpad"
+
+msgid "Keyboard"
+msgstr "Teclado"
+
+msgid "Usual programs"
+msgstr "Apps padrão"
+
+msgid "Languages of the keyboard"
+msgstr "Idiomas do teclado"
+
+msgid "Add a language"
+msgstr "Adicionar um idioma"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock funciona como"
+
+msgid "How fast a held key repeats"
+msgstr "Velocidade de repetição das teclas"
+
+msgid "Wait before it repeats"
+msgstr "Espera antes de repetir"
+
+msgid "Numbers at the right side are on after the login"
+msgstr "Ativar o teclado numérico ao entrar"
+
+msgid "Try it here"
+msgstr "Teste aqui"
+
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Escape"
+msgstr "Esc"
+
+msgid "Nothing"
+msgstr "Nada"
+
+msgid "Times in a second"
+msgstr "Vezes por segundo"
+
+msgid "Add one to choose for yourself"
+msgstr "Adicione um para você mesmo escolher"
+
+msgid "That of the system"
+msgstr "O do sistema"
+
+msgid "Super+Space goes to the next one"
+msgstr "Super+Espaço passa para o próximo"
+
+msgid "Further up"
+msgstr "Mais para cima"
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "Mouse"
+msgstr "Mouse"
+
+msgid "Touchpad"
+msgstr "Touchpad"
+
+msgid "Pointer"
+msgstr "Ponteiro"
+
+msgid "Speed of the pointer"
+msgstr "Velocidade do ponteiro"
+
+msgid "How far it scrolls"
+msgstr "Velocidade da rolagem"
+
+msgid "Move the page and not the view"
+msgstr "Mover a página, e não a visão"
+
+msgid "For the left hand"
+msgstr "Para a mão esquerda"
+
+msgid "Always as fast as the hand"
+msgstr "Sempre tão rápido quanto a mão"
+
+msgid "Both buttons are the middle one"
+msgstr "Os dois botões juntos são o do meio"
+
+msgid "Tap to click"
+msgstr "Tocar para clicar"
+
+msgid "Tap and drag"
+msgstr "Tocar e arrastar"
+
+msgid "Rest while you type"
+msgstr "Pausar enquanto você digita"
+
+msgid "Size of the pointer"
+msgstr "Tamanho do ponteiro"
+
+msgid "Look of the pointer"
+msgstr "Aparência do ponteiro"
+
+msgid "Good for games"
+msgstr "Bom para jogos"
+
+msgid "As on a phone"
+msgstr "Como no celular"
+
+msgid "Changes the buttons with each other"
+msgstr "Troca os botões entre si"
+
+msgid "When they are pressed at once"
+msgstr "Quando são pressionados ao mesmo tempo"
+
+msgid "Two fingers are the right button"
+msgstr "Dois dedos são o botão direito"
+
+msgid "Open programs follow after a restart"
+msgstr "Apps abertos mudam depois de reiniciados"
+
+msgid "Icons"
+msgstr "Ícones"
+
+msgid "Web"
+msgstr "Web"
+
+msgid "Mail"
+msgstr "E-mail"
+
+msgid "Files and folders"
+msgstr "Arquivos e pastas"
+
+msgid "Texts"
+msgstr "Textos"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Pictures"
+msgstr "Imagens"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "Videos"
+msgstr "Vídeos"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Store"
+msgstr "Loja"
+
+msgid "No programs are installed that could be chosen."
+msgstr "Não há apps instalados para escolher."
+
+msgid "Room around windows"
+msgstr "Espaço entre as janelas"
+
+msgid "Round corners"
+msgstr "Cantos arredondados"
+
+msgid "Shadows"
+msgstr "Sombras"
+
+msgid "Use the window below the pointer"
+msgstr "Foco segue o ponteiro"
+
+msgid "Bring it to the front too"
+msgstr "Trazer também a janela para a frente"
+
+msgid "Corners of the screen"
+msgstr "Cantos da tela"
+
+msgid "Where they share the screen"
+msgstr "Quando dividem a tela"
+
+msgid "Without a click"
+msgstr "Sem clicar"
+
+msgid "As many as there are after the login"
+msgstr "Quantos existem ao entrar"
+
+msgid "Workspace before"
+msgstr "Espaço de trabalho anterior"
+
+msgid "At the top left"
+msgstr "No canto superior esquerdo"
+
+msgid "At the top right"
+msgstr "No canto superior direito"
+
+msgid "At the bottom left"
+msgstr "No canto inferior esquerdo"
+
+msgid "At the bottom right"
+msgstr "No canto inferior direito"
+
+msgid "Size of the picture"
+msgstr "Resolução"
+
+msgid "Pictures in a second"
+msgstr "Imagens por segundo"
+
+msgid "How large everything is"
+msgstr "Tamanho geral"
+
+msgid "Turned"
+msgstr "Rotação"
+
+msgid "Wait for the pictures of games"
+msgstr "Esperar as imagens dos jogos"
+
+msgid "Smoother, if the screen can do it"
+msgstr "Mais fluido, se a tela permitir"
+
+msgid "Use this screen"
+msgstr "Usar esta tela"
+
+msgid "Its place among the others"
+msgstr "Posição entre as outras"
+
+msgid "Can you see everything?"
+msgstr "Dá para ver tudo?"
+
+msgid "Otherwise it goes back in {seconds} seconds"
+msgstr "Se não, tudo volta em {seconds} s"
+
+msgid "Keep it"
+msgstr "Manter"
+
+msgid "Go back"
+msgstr "Voltar"
+
+msgid "Not at all"
+msgstr "Nenhuma"
+
+msgid "To the left"
+msgstr "Para a esquerda"
+
+msgid "Upside down"
+msgstr "De cabeça para baixo"
+
+msgid "To the right"
+msgstr "Para a direita"
+
+msgid "best"
+msgstr "ideal"
+
+msgid "Further to the left"
+msgstr "Mais para a esquerda"
+
+msgid "Further to the right"
+msgstr "Mais para a direita"
+
+msgid "Shortcuts"
+msgstr "Atalhos"
+
+msgid "Your own"
+msgstr "Seus atalhos"
+
+msgid "Keys for a program"
+msgstr "Teclas para um app"
+
+msgid "Keys for a command"
+msgstr "Teclas para um comando"
+
+msgid "Workspaces and screens"
+msgstr "Espaços de trabalho e telas"
+
+msgid "Next window"
+msgstr "Próxima janela"
+
+msgid "Window before"
+msgstr "Janela anterior"
+
+msgid "Next window of the same program"
+msgstr "Próxima janela do mesmo app"
+
+msgid "Menu of the window"
+msgstr "Menu da janela"
+
+msgid "Move with the arrows"
+msgstr "Mover com as setas"
+
+msgid "Change the size with the arrows"
+msgstr "Mudar o tamanho com as setas"
+
+msgid "Left half"
+msgstr "Metade esquerda"
+
+msgid "Right half"
+msgstr "Metade direita"
+
+msgid "Upper half or whole screen"
+msgstr "Metade superior ou tela inteira"
+
+msgid "Lower half or smaller"
+msgstr "Metade inferior ou menor"
+
+msgid "Keep on top"
+msgstr "Manter no topo"
+
+msgid "Show on all workspaces"
+msgstr "Mostrar em todos os espaços de trabalho"
+
+msgid "Arrange the windows by themselves"
+msgstr "Organizar as janelas automaticamente"
+
+msgid "Put windows into tabs"
+msgstr "Juntar janelas em abas"
+
+msgid "Put the window aside"
+msgstr "Deixar a janela de lado"
+
+msgid "Show what was put aside"
+msgstr "Mostrar o que foi deixado de lado"
+
+msgid "Workspace to the left"
+msgstr "Espaço de trabalho à esquerda"
+
+msgid "Workspace to the right"
+msgstr "Espaço de trabalho à direita"
+
+msgid "Take the window to the left workspace"
+msgstr "Levar a janela para o espaço à esquerda"
+
+msgid "Take the window to the right workspace"
+msgstr "Levar a janela para o espaço à direita"
+
+msgid "New workspace"
+msgstr "Novo espaço de trabalho"
+
+msgid "Remove the workspace"
+msgstr "Remover o espaço de trabalho"
+
+msgid "Next screen"
+msgstr "Próxima tela"
+
+msgid "Take the window to the next screen"
+msgstr "Levar a janela para a próxima tela"
+
+msgid "Next language of the keyboard"
+msgstr "Próximo idioma do teclado"
+
+msgid "Picture of the screen"
+msgstr "Captura de tela"
+
+msgid "{keys} did something else before: {name}"
+msgstr "{keys} antes fazia outra coisa: {name}"
+
+msgid "Take the keys away"
+msgstr "Remover as teclas"
+
+msgid "Press the keys"
+msgstr "Pressione as teclas"
+
+msgid "Choose other keys"
+msgstr "Escolher outras teclas"
+
+msgid "Choose keys"
+msgstr "Escolher teclas"
+
+msgid "Programs at the login"
+msgstr "Apps ao entrar"
+
+msgid "Add a program"
+msgstr "Adicionar um app"
+
+msgid "Comes with the system"
+msgstr "Vem com o sistema"
+
+msgid "Autostart"
+msgstr "Início automático"
+
+msgid "Easier to use"
+msgstr "Acessibilidade"
+
+msgid "More contrast"
+msgstr "Mais contraste"
+
+msgid "Nothing moves by itself"
+msgstr "Nada se move sozinho"
+
+msgid "Wait before a held key repeats"
+msgstr "Espera antes de uma tecla se repetir"
+
+msgid "Lines and letters are easier to see"
+msgstr "Linhas e letras ficam mais fáceis de ver"
+
+msgid "Menus and windows open at once"
+msgstr "Menus e janelas abrem na hora"
+
+msgid "Longer if your hands need more time"
+msgstr "Mais longa se suas mãos precisarem de mais tempo"
+
+msgid "Language and region"
+msgstr "Idioma e região"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Region"
+msgstr "Região"
+
+msgid "Dates, numbers and money as in"
+msgstr "Formato de datas, números e moeda"
+
+msgid "As the language"
+msgstr "Como o idioma"
+
+msgid "This counts from the next login on. Languages that are missing here have to be installed first."
+msgstr "Vale a partir do próximo login. Os idiomas que faltam aqui precisam ser instalados antes."
+
+msgid "Storage"
+msgstr "Armazenamento"
+
+msgid "Disks"
+msgstr "Discos"
+
+msgid "Free space"
+msgstr "Espaço livre"
+
+msgid "The largest folders of yours"
+msgstr "Suas maiores pastas"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Still counting …"
+msgstr "Ainda contando…"
+
+msgid "Home folder"
+msgstr "Pasta pessoal"
+
+msgid "{free} of {size} free"
+msgstr "{free} de {size} livres"
+
+msgid "Fill the screen or not"
+msgstr "Maximizar ou restaurar"
+
+msgid "Whole screen without bars"
+msgstr "Tela cheia sem barras"
+
+msgid "Put the window away"
+msgstr "Minimizar a janela"
+
+msgid "Show a part of the screen larger"
+msgstr "Ampliar uma parte da tela"
+
+msgid "Less large"
+msgstr "Ampliar menos"
+
+msgid "No service looks after Bluetooth. It needs BlueZ."
+msgstr "Nenhum serviço gerencia o Bluetooth. É preciso ter o BlueZ."
+
+msgid "This computer has no Bluetooth."
+msgstr "Este computador não tem Bluetooth."
+
+msgid "Your devices"
+msgstr "Seus dispositivos"
+
+msgid "Devices nearby"
+msgstr "Dispositivos próximos"
+
+msgid "Search for devices"
+msgstr "Procurar dispositivos"
+
+msgid "Stop searching"
+msgstr "Parar de procurar"
+
+msgid "Headphones"
+msgstr "Fones de ouvido"
+
+msgid "Put the device into the mode in which it can be found."
+msgstr "Deixe o dispositivo visível para que ele possa ser encontrado."
+
+msgid "Forget this device"
+msgstr "Esquecer este dispositivo"
+
+msgid "Does the device show the number {number}?"
+msgstr "O dispositivo mostra o número {number}?"
+
+msgid "Type {number} on the device, and then Enter."
+msgstr "Digite {number} no dispositivo e depois Enter."
+
+msgid "Type the code of the device"
+msgstr "Digite o código do dispositivo"
+
+msgid "It is often 0000 or 1234."
+msgstr "Muitas vezes é 0000 ou 1234."
+
+msgid "Yes"
+msgstr "Sim"
+
+msgid "No"
+msgstr "Não"
+
+msgid "The device did not agree."
+msgstr "O dispositivo não aceitou."
+
+msgid "The device does not answer. It may be off or too far away."
+msgstr "O dispositivo não responde. Ele pode estar desligado ou longe demais."
+
+msgid "A switch or the airplane mode keeps Bluetooth off."
+msgstr "Uma chave ou o modo avião mantém o Bluetooth desligado."
+
+msgid "Bluetooth did not do it."
+msgstr "O Bluetooth não conseguiu."
+
+msgid "Connected, battery {level}"
+msgstr "Conectado, bateria em {level}"
+
+msgid "Each window keeps its own language"
+msgstr "Cada janela mantém seu idioma"
+
+msgid "The middle button writes what is marked"
+msgstr "O botão do meio cola o que está selecionado"
+
+msgid "Hide it while you type"
+msgstr "Ocultar enquanto você digita"
+
+msgid "Open windows where they were the last time"
+msgstr "Abrir as janelas onde estavam da última vez"
+
+msgid "Games show each picture at once"
+msgstr "Jogos sem sincronização vertical"
+
+msgid "Faster, but the picture can tear"
+msgstr "Mais rápido, mas a imagem pode se partir"
+
+msgid "Press Shift, Ctrl and Alt one after the other"
+msgstr "Teclas de aderência"
+
+msgid "Keys count only when they are held"
+msgstr "Teclas lentas"
+
+msgid "Do not count a key twice"
+msgstr "Ignorar toques repetidos"
+
+msgid "Move the pointer with the numbers"
+msgstr "Teclas do mouse"
+
+msgid "Read the screen aloud"
+msgstr "Ler a tela em voz alta"
+
+msgid "Super + Ctrl + Enter does it anywhere. It needs the program Orca"
+msgstr "Super + Ctrl + Enter faz isso em qualquer lugar. Precisa do programa Orca"
+
+msgid "screen reader orca speech blind voice narrator"
+msgstr "leitor de tela orca fala cego voz narrador"
+
+msgid "Magnifier"
+msgstr "Lupa"
+
+msgid "zoom larger screen lens"
+msgstr "zoom ampliar aumentar tela lente"
+
+msgid "How much larger with each press"
+msgstr "Quanto amplia a cada toque"
+
+msgid "Super and = or -. Shortcuts has other keys"
+msgstr "Super e = ou -. Em Atalhos há outras teclas"
+
+msgid "Only around the pointer"
+msgstr "Só ao redor do ponteiro"
+
+msgid "How wide that part is. 0 is the whole screen"
+msgstr "Largura dessa parte. 0 é a tela inteira"
+
+msgid "Soft edges in the larger picture"
+msgstr "Bordas suaves na imagem ampliada"
+
+msgid "Without it each point is a square"
+msgstr "Sem isso, cada ponto é um quadrado"
+
+msgid "The screen is not read aloud"
+msgstr "A tela não está sendo lida"
+
+msgid "The program Orca is missing, or it does not start."
+msgstr "O programa Orca não está instalado ou não inicia."
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Click when the pointer rests"
+msgstr "Clicar quando o ponteiro parar"
+
+msgid "Seeing"
+msgstr "Visão"
+
+msgid "Keyboard and mouse"
+msgstr "Teclado e mouse"
+
+msgid "A tap counts for the next key"
+msgstr "Um toque vale para a próxima tecla"
+
+msgid "Against keys that are touched by mistake"
+msgstr "Contra teclas tocadas sem querer"
+
+msgid "For hands that tremble"
+msgstr "Para mãos que tremem"
+
+msgid "Those at the right side of the keyboard"
+msgstr "Os do lado direito do teclado"
+
+msgid "0 is never"
+msgstr "0 é nunca"
+
+msgid "Warmer light for the night"
+msgstr "Luz mais quente para a noite"
+
+msgid "How warm"
+msgstr "Tom quente"
+
+msgid "At night"
+msgstr "À noite"
+
+msgid "From"
+msgstr "De"
+
+msgid "Until"
+msgstr "Até"
+
+msgid "Less is warmer. Some screens cannot do this"
+msgstr "Menos é mais quente. Algumas telas não conseguem"
+
+msgid "Search apps, files and settings"
+msgstr "Buscar apps, arquivos e configurações"
+
+msgid "Favorites"
+msgstr "Favoritos"
+
+msgid "All apps"
+msgstr "Todos os apps"
+
+msgid "Last used"
+msgstr "Usados por último"
+
+msgid "Games"
+msgstr "Jogos"
+
+msgid "Programming"
+msgstr "Programação"
+
+msgid "Office"
+msgstr "Escritório"
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Media"
+msgstr "Multimídia"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Learning"
+msgstr "Educação"
+
+msgid "Tools"
+msgstr "Ferramentas"
+
+msgid "Others"
+msgstr "Outros"
+
+msgid "Places"
+msgstr "Locais"
+
+msgid "Recent files"
+msgstr "Arquivos recentes"
+
+msgid "Nothing here yet"
+msgstr "Ainda não há nada aqui"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Add to the favorites"
+msgstr "Adicionar aos favoritos"
+
+msgid "Remove from the favorites"
+msgstr "Remover dos favoritos"
+
+msgid "night light theme colors black"
+msgstr "luz noturna tema cores preto escuro"
+
+msgid "Blur behind panels"
+msgstr "Desfocar atrás dos painéis"
+
+msgid "transparent glass see through"
+msgstr "transparente vidro translúcido transparência"
+
+msgid "background picture desktop image"
+msgstr "fundo imagem área de trabalho papel de parede"
+
+msgid "icon theme symbols"
+msgstr "tema de ícones símbolos"
+
+msgid "Place and size of the bar"
+msgstr "Posição e tamanho da barra"
+
+msgid "taskbar dock panel edge hide position"
+msgstr "barra de tarefas dock painel borda ocultar posição"
+
+msgid "Programs on the bar"
+msgstr "Apps na barra"
+
+msgid "pinned taskbar dock apps"
+msgstr "fixar fixados barra de tarefas dock aplicativos"
+
+msgid "Titles of windows on the bar"
+msgstr "Títulos das janelas na barra"
+
+msgid "names labels taskbar"
+msgstr "nomes rótulos barra de tarefas"
+
+msgid "Windows of all workspaces on the bar"
+msgstr "Janelas de todos os espaços de trabalho na barra"
+
+msgid "virtual desktops taskbar"
+msgstr "áreas de trabalho virtuais barra de tarefas"
+
+msgid "Windows of a program as one button"
+msgstr "Janelas de um app em um só botão"
+
+msgid "group combine taskbar"
+msgstr "agrupar combinar barra de tarefas"
+
+msgid "Seconds of the clock"
+msgstr "Segundos no relógio"
+
+msgid "time bar"
+msgstr "hora barra"
+
+msgid "Date on the bar"
+msgstr "Data na barra"
+
+msgid "day calendar clock"
+msgstr "dia calendário relógio"
+
+msgid "charge number bar"
+msgstr "carga número barra"
+
+msgid "Favorites of the start menu"
+msgstr "Favoritos do menu Iniciar"
+
+msgid "pinned apps launcher"
+msgstr "aplicativos fixados lançador"
+
+msgid "12 or 24 hours"
+msgstr "12 ou 24 horas"
+
+msgid "clock format am pm"
+msgstr "relógio formato am pm"
+
+msgid "screen light darker brighter"
+msgstr "tela luz escuro claro brilho"
+
+msgid "loud quiet mute audio"
+msgstr "alto baixo mudo áudio"
+
+msgid "Speakers and headphones"
+msgstr "Alto-falantes e fones de ouvido"
+
+msgid "output audio device"
+msgstr "saída áudio dispositivo caixa de som"
+
+msgid "input audio recording mute"
+msgstr "entrada áudio gravação mudo"
+
+msgid "wireless wlan internet connection password"
+msgstr "sem fio wireless wlan internet conexão senha"
+
+msgid "tunnel private network"
+msgstr "túnel rede privada"
+
+msgid "battery saver performance fast power plan"
+msgstr "economia de bateria desempenho rápido plano de energia"
+
+msgid "About this computer"
+msgstr "Sobre este computador"
+
+msgid "version system memory processor information"
+msgstr "versão sistema memória processador informações"
+
+msgid "Your password is needed"
+msgstr "Sua senha é necessária"
+
+msgid "The password of {name} is needed"
+msgstr "A senha de {name} é necessária"
+
+msgid "Asked by {program}"
+msgstr "Pedido por {program}"
+
+msgid "That was not right. Try again."
+msgstr "Não está certa. Tente de novo."
+
+msgid "This computer cannot check a password: polkit is not complete."
+msgstr "Este computador não consegue verificar senhas: o polkit está incompleto."
+
+msgid "Allow"
+msgstr "Permitir"
+
+msgid "Try again"
+msgstr "Tentar de novo"
+
+msgid "Time from the internet"
+msgstr "Hora da internet"
+
+msgid "Set the time"
+msgstr "Acertar a hora"
+
+msgid "Set"
+msgstr "Acertar"
+
+msgid "Nothing was changed, as it was not allowed."
+msgstr "Nada foi alterado, pois não foi permitido."
+
+msgid "This computer has no program that asks for it"
+msgstr "Este computador não tem um programa que a busque"
+
+msgid "The clock is right"
+msgstr "O relógio está certo"
+
+msgid "Nobody has answered yet"
+msgstr "Ninguém respondeu ainda"
+
+msgid "Year, month, day, hours and minutes"
+msgstr "Ano, mês, dia, horas e minutos"
+
+msgid "People"
+msgstr "Usuários"
+
+msgid "Other people"
+msgstr "Outros usuários"
+
+msgid "Add a person"
+msgstr "Adicionar um usuário"
+
+msgid "Administrator"
+msgstr "Administrador"
+
+msgid "User account"
+msgstr "Conta de usuário"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Not an administrator"
+msgstr "Não é administrador"
+
+msgid "May change the computer for everybody"
+msgstr "Pode mudar o computador para todos"
+
+msgid "Remove {name}?"
+msgstr "Remover {name}?"
+
+msgid "Files that are removed cannot be brought back"
+msgstr "Arquivos removidos não podem ser recuperados"
+
+msgid "Remove the files, too"
+msgstr "Remover também os arquivos"
+
+msgid "Keep the files"
+msgstr "Manter os arquivos"
+
+msgid "Change"
+msgstr "Alterar"
+
+msgid "New password"
+msgstr "Nova senha"
+
+msgid "Once more"
+msgstr "Mais uma vez"
+
+msgid "Both are not the same"
+msgstr "As duas não são iguais"
+
+msgid "Name for the login"
+msgstr "Nome para entrar"
+
+msgid "Small letters from a to z, and numbers"
+msgstr "Letras minúsculas de a até z e números"
+
+msgid "Add"
+msgstr "Adicionar"
+
+msgid "The accounts cannot be changed here. It needs the accounts service, accountsservice."
+msgstr "As contas não podem ser alteradas aqui. É preciso ter o serviço de contas, accountsservice."
+
+msgid "Printers"
+msgstr "Impressoras"
+
+msgid "Printer"
+msgstr "Impressora"
+
+msgid "Print on"
+msgstr "Imprimir em"
+
+msgid "Add a printer"
+msgstr "Adicionar uma impressora"
+
+msgid "Waiting to be printed"
+msgstr "Aguardando impressão"
+
+msgid "There is nothing to print with. It needs CUPS, and its service has to run."
+msgstr "Não há como imprimir. É preciso ter o CUPS com o serviço em execução."
+
+msgid "There is no printer. Those in the network come by themselves when they are on."
+msgstr "Não há impressora. As da rede aparecem sozinhas quando estão ligadas."
+
+msgid "Do not print it"
+msgstr "Não imprimir"
+
+msgid "If a program does not ask"
+msgstr "Se um app não perguntar"
+
+msgid "Ready"
+msgstr "Pronta"
+
+msgid "Prints now"
+msgstr "Imprimindo"
+
+msgid "Stopped"
+msgstr "Parada"
+
+msgid "Go on"
+msgstr "Continuar"
+
+msgid "Address"
+msgstr "Endereço"
+
+msgid "Its name or number in the network, such as 192.168.1.9"
+msgstr "Nome ou número dela na rede, por exemplo 192.168.1.9"
+
+msgid "Nothing answers at {address}. The printer may be off, or the address wrong."
+msgstr "Nada responde em {address}. A impressora pode estar desligada ou o endereço pode estar errado."
+
+msgid "Privacy and security"
+msgstr "Privacidade e segurança"
+
+msgid "Security"
+msgstr "Segurança"
+
+msgid "Firewall"
+msgstr "Firewall"
+
+msgid "Last files"
+msgstr "Últimos arquivos"
+
+msgid "Last programs"
+msgstr "Últimos apps"
+
+msgid "What the computer remembers"
+msgstr "O que o computador lembra"
+
+msgid "Those that programs have opened"
+msgstr "Os que foram abertos por apps"
+
+msgid "Those from the start menu"
+msgstr "Os do menu Iniciar"
+
+msgid "There is nothing"
+msgstr "Não há nada"
+
+msgid "Forget them"
+msgstr "Esquecer"
+
+msgid "There is no firewall. Install firewalld or ufw to have one."
+msgstr "Não há firewall. Instale o firewalld ou o ufw para ter um."
+
+msgid "Its service has to be started and ended by hand here"
+msgstr "Aqui o serviço precisa ser iniciado e encerrado à mão"
+
+msgid "Others in the network only reach what is allowed"
+msgstr "Outros na rede só alcançam o que é permitido"
+
+msgid "Others in the network can reach every open program"
+msgstr "Outros na rede podem alcançar qualquer app aberto"
+
+msgid "Others go online through this computer"
+msgstr "Outros usam a internet por este computador"
+
+msgid "Starting"
+msgstr "Iniciando"
+
+msgid "Lets others go online through this computer. Its own Wi-Fi may end meanwhile."
+msgstr "Permite que outros usem a internet por este computador. Enquanto isso, o próprio Wi-Fi pode cair."
+
+msgid "At least 8 signs. Others need it to join."
+msgstr "Pelo menos 8 caracteres. Outros precisam dela para entrar."
+
+msgid "Start"
+msgstr "Iniciar"
+
+msgid "Others cannot go online through this computer. It may need dnsmasq."
+msgstr "Outros não podem usar a internet por este computador. Talvez seja preciso ter o dnsmasq."
+
+msgid "The hotspot did not start."
+msgstr "O ponto de acesso não iniciou."
+
+msgid "Show a code"
+msgstr "Mostrar um código"
+
+msgid "Hide the code"
+msgstr "Ocultar o código"
+
+msgid "Wi-Fi code"
+msgstr "Código do Wi-Fi"
+
+msgid "Point the camera of a phone at it to join. Whoever sees it knows the password."
+msgstr "Para se conectar, aponte a câmera de um celular para o código. Quem vê o código fica sabendo a senha."
+
+msgid "You are not allowed to see the password."
+msgstr "Você não tem permissão para ver a senha."
+
+msgid "The system does not keep a password for it."
+msgstr "O sistema não guarda uma senha para ela."
+
+msgid "Programs in the start menu"
+msgstr "Apps no menu Iniciar"
+
+msgid "hide rename edit command launcher"
+msgstr "ocultar renomear editar comando lançador"
+
+msgid "Hide in the start menu"
+msgstr "Ocultar no menu Iniciar"
+
+msgid "Show it in the start menu"
+msgstr "Mostrar no menu Iniciar"
+
+msgid "Command"
+msgstr "Comando"
+
+msgid "Hidden"
+msgstr "Oculto"
+
+msgid "As it was"
+msgstr "Restaurar"
+
+msgid "Look for a program"
+msgstr "Procurar um app"
+
+msgid "No program is called like that."
+msgstr "Nenhum app tem esse nome."
+
+msgid "Nothing can start with this command."
+msgstr "Nada pode ser iniciado com este comando."
+
+msgid "Kinds of files"
+msgstr "Tipos de arquivo"
+
+msgid "Look for one, such as png"
+msgstr "Procure um, por exemplo png"
+
+msgid "No program opens such files."
+msgstr "Nenhum app abre esses arquivos."
+
+msgid "animations motion effects"
+msgstr "animações movimento efeitos"
+
+msgid "sticky keys"
+msgstr "teclas de aderência fixas"
+
+msgid "virtual desktops"
+msgstr "áreas de trabalho virtuais"
+
+msgid "resolution refresh rate scale zoom rotate"
+msgstr "resolução taxa de atualização escala zoom girar"
+
+msgid "blue light filter"
+msgstr "filtro de luz azul"
+
+msgid "scroll direction"
+msgstr "direção da rolagem"
+
+msgid "layout input typing"
+msgstr "layout entrada digitação"
+
+msgid "hotkeys"
+msgstr "teclas de atalho"
+
+msgid "autostart"
+msgstr "inicialização automática iniciar"
+
+msgid "default apps"
+msgstr "aplicativos padrão programas"
+
+msgid "free space full"
+msgstr "espaço livre cheio disco"
+
+msgid "open with file types"
+msgstr "abrir com tipos de arquivo"
+
+msgid "share internet tethering"
+msgstr "compartilhar internet roteador tethering hotspot"
+
+msgid "print paper"
+msgstr "imprimir papel"
+
+msgid "name password login"
+msgstr "nome senha login"
+
+msgid "new user account"
+msgstr "novo usuário conta"
+
+msgid "security network protection"
+msgstr "segurança rede proteção"
+
+msgid "history recent files clear"
+msgstr "histórico arquivos recentes limpar"
+
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Reply"
+msgstr "Responder"
+
+msgid "Write an answer"
+msgstr "Escreva uma resposta"
+
+msgid "silent focus messages quiet hours"
+msgstr "silêncio foco mensagens não perturbe horário"
+
+msgid "Where they pop up"
+msgstr "Onde aparecem"
+
+msgid "messages popups banners"
+msgstr "mensagens pop-ups avisos"
+
+msgid "How long they stay"
+msgstr "Quanto tempo ficam"
+
+msgid "Also over a window that fills the screen"
+msgstr "Também sobre uma janela que ocupa a tela"
+
+msgid "Programs with notifications"
+msgstr "Apps com notificações"
+
+msgid "Every day between two hours"
+msgstr "Todos os dias entre dois horários"
+
+msgid "Below, where lines end"
+msgstr "Padrão (canto inferior direito)"
+
+msgid "As all others"
+msgstr "Como as outras"
+
+msgid "Without popping up"
+msgstr "Sem aparecer"
+
+msgid "Another program shows the notifications now. When it ends, Plumora does."
+msgstr "Outro app está mostrando as notificações agora. Quando ele terminar, o Plumora assume."
+
+msgid "Only urgent ones pop up. The others are kept"
+msgstr "Só as urgentes aparecem. As outras ficam guardadas"
+
+msgid "Urgent ones stay until you close them"
+msgstr "As urgentes ficam até você fechar"
+
+msgid "A program"
+msgstr "Um app"
+
+msgid " s"
+msgstr " s"
+
+msgid "What you have copied"
+msgstr "O que você copiou"
+
+msgid "How many copied things are kept"
+msgstr "Quantos itens copiados são guardados"
+
+msgid "Never written to the disk, and without passwords"
+msgstr "Nunca é gravado no disco e não inclui senhas"
+
+msgid "clipboard history paste"
+msgstr "área de transferência histórico colar"
+
+msgid "Run a command"
+msgstr "Executar um comando"
+
+msgid "Type a command"
+msgstr "Digite um comando"
+
+msgid "Enter runs it, and Tab runs it in a terminal"
+msgstr "Enter executa, e Tab executa em um terminal"
+
+msgid "Search what you have copied"
+msgstr "Buscar no que você copiou"
+
+msgid "Enter takes it again, to paste it. Delete forgets it"
+msgstr "Enter copia de novo, para colar. Delete esquece"
+
+msgid "Nothing is copied yet"
+msgstr "Nada foi copiado ainda"
+
+msgid "There is no such command"
+msgstr "Esse comando não existe"
+
+msgid "{} letters"
+msgstr "Letras: {}"
+
+msgid "A password"
+msgstr "Uma senha"
+
+msgid "It is not kept, so that nobody finds it here"
+msgstr "Ela não é guardada, para que ninguém a encontre aqui"
+
+msgid "Timer: {long}"
+msgstr "Timer: {long}"
+
+msgid "Time is up"
+msgstr "O tempo acabou"
+
+msgid "Begins now"
+msgstr "Começa agora"
+
+msgid "Ends at {time}. Choose it to stop it"
+msgstr "Termina às {time}. Escolha-o para parar"
+
+msgid "{hours} h"
+msgstr "{hours} h"
+
+msgid "{seconds} s"
+msgstr "{seconds} s"
+
+msgid "Emoji"
+msgstr "Emojis"
+
+msgid "Search emoji"
+msgstr "Buscar emojis"
+
+msgid "Enter copies it, to paste it"
+msgstr "Enter copia, para colar"
+
+msgid "The whole screen, without bars"
+msgstr "A tela inteira, sem barras"
+
+msgid "Only the title"
+msgstr "Só o título"
+
+msgid "Leave it where I put it"
+msgstr "Deixar onde eu colocar"
+
+msgid "Part of the screen"
+msgstr "Parte da tela"
+
+msgid "To another workspace"
+msgstr "Para outro espaço de trabalho"
+
+msgid "To another screen"
+msgstr "Para outra tela"
+
+msgid "Upper half"
+msgstr "Metade superior"
+
+msgid "Lower half"
+msgstr "Metade inferior"
+
+msgid "Quarter at the top left"
+msgstr "Quarto superior esquerdo"
+
+msgid "Quarter at the top right"
+msgstr "Quarto superior direito"
+
+msgid "Quarter at the bottom left"
+msgstr "Quarto inferior esquerdo"
+
+msgid "Quarter at the bottom right"
+msgstr "Quarto inferior direito"
+
+msgid "Window without a name"
+msgstr "Janela sem nome"
+
+msgid "No windows here"
+msgstr "Nenhuma janela aqui"
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab mostra"
+
+msgid "Pictures of the windows"
+msgstr "Miniaturas das janelas"
+
+msgid "Names"
+msgstr "Nomes"
+
+msgid "Overview"
+msgstr "Visão geral"
+
+msgid "Sets of programs"
+msgstr "Conjuntos de apps"
+
+msgid "group of apps open together session"
+msgstr "grupo de aplicativos abrir juntos sessão"
+
+msgid "Forget this set"
+msgstr "Esquecer este conjunto"
+
+msgid "Keep these programs as a set"
+msgstr "Guardar estes apps como conjunto"
+
+msgid "Name of the set, then Enter"
+msgstr "Nome do conjunto e depois Enter"
+
+msgid "Open what belongs together, press Super+Tab and keep it as a set."
+msgstr "Abra o que combina, pressione Super+Tab e guarde como conjunto."
+
+msgid "This computer cannot check a password now."
+msgstr "Este computador não consegue verificar senhas agora."
+
+msgid "Press a key to go on."
+msgstr "Pressione uma tecla para continuar."
+
+msgid "Caps Lock is on."
+msgstr "O Caps Lock está ativado."
+
+msgid "1 new notification"
+msgstr "1 nova notificação"
+
+msgid "{count} new notifications"
+msgstr "Novas notificações: {count}"
+
+msgid "Everything stays open, and nobody sees it without your password."
+msgstr "Tudo fica aberto, e ninguém vê sem a sua senha."
+
+msgid "lock screen away"
+msgstr "bloquear tela ausente"
+
+msgid "The screens are not locked"
+msgstr "As telas não estão bloqueadas"
+
+msgid "Lock the screens after"
+msgstr "Bloquear as telas após"
+
+msgid "lock screen password away minutes"
+msgstr "bloquear tela senha ausente minutos"
+
+msgid "Without a password for"
+msgstr "Sem senha por"
+
+msgid "lock screen seconds"
+msgstr "bloquear tela segundos"
+
+msgid "Lock the screens before the computer sleeps"
+msgstr "Bloquear as telas antes de suspender"
+
+msgid "lock screen password"
+msgstr "bloquear tela senha"
+
+msgid "New notifications on locked screens"
+msgstr "Novas notificações nas telas bloqueadas"
+
+msgid "lock screen messages"
+msgstr "bloquear tela mensagens"
+
+msgid "Screens off after"
+msgstr "Desligar as telas após"
+
+msgid "display blank energy minutes"
+msgstr "tela apagar energia minutos"
+
+msgid "Lock the screens"
+msgstr "Bloquear as telas"
+
+msgid "min"
+msgstr "min"
+
+msgid "When nobody uses the computer. 0 is never"
+msgstr "Quando ninguém usa o computador. 0 é nunca"
+
+msgid "Locked screens"
+msgstr "Telas bloqueadas"
+
+msgid "A key is enough so long"
+msgstr "Durante esse tempo, basta uma tecla"
+
+msgid "With their text"
+msgstr "Com o texto"
+
+msgid "How many"
+msgstr "Quantas são"
+
+msgid "None"
+msgstr "Nada"
+
+msgid "Picture of the account"
+msgstr "Imagem da conta"
+
+msgid "photo face avatar"
+msgstr "foto rosto avatar perfil"
+
+msgid "This file is no picture."
+msgstr "Este arquivo não é uma imagem."
+
+msgid "Fingerprints"
+msgstr "Impressões digitais"
+
+msgid "finger touch reader login"
+msgstr "dedo toque leitor digital login"
+
+msgid "usb fido passkey yubikey token unlock"
+msgstr "usb fido passkey yubikey token desbloquear chave"
+
+msgid "Right index finger"
+msgstr "Indicador direito"
+
+msgid "Left index finger"
+msgstr "Indicador esquerdo"
+
+msgid "Right thumb"
+msgstr "Polegar direito"
+
+msgid "Left thumb"
+msgstr "Polegar esquerdo"
+
+msgid "Right middle finger"
+msgstr "Dedo médio direito"
+
+msgid "Left middle finger"
+msgstr "Dedo médio esquerdo"
+
+msgid "Right ring finger"
+msgstr "Anelar direito"
+
+msgid "Left ring finger"
+msgstr "Anelar esquerdo"
+
+msgid "Right little finger"
+msgstr "Dedo mínimo direito"
+
+msgid "Left little finger"
+msgstr "Dedo mínimo esquerdo"
+
+msgid "That was too short. Once more."
+msgstr "Foi curto demais. Mais uma vez."
+
+msgid "Lay the finger in the middle, once more."
+msgstr "Ponha o dedo no centro, mais uma vez."
+
+msgid "Lift the finger, and once more."
+msgstr "Levante o dedo e tente mais uma vez."
+
+msgid "That was not clear. Once more."
+msgstr "Não ficou nítido. Mais uma vez."
+
+msgid "The reader knows this finger already."
+msgstr "O leitor já conhece este dedo."
+
+msgid "The reader has no room for another finger."
+msgstr "O leitor não tem espaço para outro dedo."
+
+msgid "The reader is no longer there."
+msgstr "O leitor não está mais conectado."
+
+msgid "The reader could not learn the finger."
+msgstr "O leitor não conseguiu registrar o dedo."
+
+msgid "They also open the locked screens and the login, where the system is set up for that."
+msgstr "Elas também abrem as telas bloqueadas e a tela de login, se o sistema estiver configurado para isso."
+
+msgid "Add a finger"
+msgstr "Adicionar um dedo"
+
+msgid "Draw the finger over the reader, again and again"
+msgstr "Passe o dedo pelo leitor várias vezes"
+
+msgid "Lay the finger on the reader and lift it, again and again"
+msgstr "Ponha o dedo no leitor e levante, várias vezes"
+
+msgid "{note} ({seen} of {times})"
+msgstr "{note} ({seen} de {times})"
+
+msgid "Or use your fingerprint."
+msgstr "Ou use sua impressão digital."
+
+msgid "That was not the right finger. Try again."
+msgstr "Não é o dedo certo. Tente de novo."
+
+msgid "Too many wrong fingers. Only the password is left."
+msgstr "Muitas tentativas com o dedo errado. Agora só com a senha."
+
+msgid "Sleep after"
+msgstr "Suspender após"
+
+msgid "Sleep on battery after"
+msgstr "Suspender na bateria após"
+
+msgid "Hibernate when the battery is nearly empty"
+msgstr "Hibernar quando a bateria estiver quase vazia"
+
+msgid "Sleep when the lid is closed"
+msgstr "Suspender ao fechar a tampa"
+
+msgid "Power button"
+msgstr "Botão de energia"
+
+msgid "While it is plugged in"
+msgstr "Enquanto está na tomada"
+
+msgid "What is open goes to the disk while the computer sleeps"
+msgstr "O que está aberto vai para o disco enquanto o computador está suspenso"
+
+msgid "Ask what to do"
+msgstr "Perguntar o que fazer"
+
+msgid "suspend idle energy minutes"
+msgstr "suspender inativo energia minutos"
+
+msgid "laptop suspend close"
+msgstr "notebook laptop suspender fechar tampa"
+
+msgid "shut down key off"
+msgstr "desligar tecla botão"
+
+msgid "suspend disk low charge"
+msgstr "suspender disco bateria fraca"
+
+msgid "The microphones are off"
+msgstr "Os microfones estão desativados"
+
+msgid "Microphones off or on"
+msgstr "Ativar ou desativar os microfones"
+
+msgid "Hold it to talk"
+msgstr "Segurar para falar"
+
+# The files on the desktop
+
+msgid "Open the folder of the desktop"
+msgstr "Abrir a pasta da área de trabalho"
+
+msgid "New folder"
+msgstr "Nova pasta"
+
+msgid "Sort by"
+msgstr "Ordenar por"
+
+msgid "Kind"
+msgstr "Tipo"
+
+msgid "Last change"
+msgstr "Última alteração"
+
+msgid "Undo"
+msgstr "Desfazer"
+
+msgid "Redo"
+msgstr "Refazer"
+
+msgid "Move to the trash"
+msgstr "Mover para a lixeira"
+
+msgid "Wallpaper and desktop"
+msgstr "Papel de parede e área de trabalho"
+
+msgid "{count} more"
+msgstr "mais {count}"
+
+msgid "Something else has this name already"
+msgstr "Outro item já tem este nome"
+
+msgid "No file can have this name"
+msgstr "Nenhum arquivo pode ter este nome"
+
+msgid "There is something else called “{name}” now"
+msgstr "Agora existe outro item chamado “{name}”"
+
+msgid "You may not change “{name}”"
+msgstr "Você não pode alterar “{name}”"
+
+msgid "“{name}” stays as it is: this did not work"
+msgstr "“{name}” fica como está: não funcionou"
+
+msgid "“{name}” could not be opened"
+msgstr "Não foi possível abrir “{name}”"
+
+msgid "Files on the desktop"
+msgstr "Arquivos na área de trabalho"
+
+msgid "Shows what is in the desktop folder"
+msgstr "Mostra o que há na pasta da área de trabalho"
+
+msgid "Clock on the desktop"
+msgstr "Relógio na área de trabalho"
+
+msgid "Large, with the date"
+msgstr "Grande, com a data"
+
+msgid "desktop icons folder show hide"
+msgstr "área de trabalho ícones pasta mostrar ocultar"
+
+msgid "time date widget wallpaper"
+msgstr "hora data widget papel de parede"
+
+msgid "Clean up by itself"
+msgstr "Limpeza automática"
+
+msgid "Empty the trash of what is older than"
+msgstr "Tirar da lixeira o que tem mais de"
+
+msgid "Put downloads into the trash after"
+msgstr "Mover downloads para a lixeira após"
+
+msgid "Forget what programs keep to be faster after"
+msgstr "Apagar dados temporários dos apps após"
+
+msgid "It is gone for good then. 0 is never"
+msgstr "Aí some para sempre. 0 é nunca"
+
+msgid "When nobody has opened them since"
+msgstr "Se ninguém os abriu desde então"
+
+msgid "They make it again when they need it"
+msgstr "Eles são criados de novo quando preciso"
+
+msgid "days"
+msgstr "dias"
+
+msgid "Looking for what is old …"
+msgstr "Procurando o que é antigo…"
+
+msgid "Nothing is old now"
+msgstr "Não há nada antigo agora"
+
+msgid "{count} of them are old now: {size}"
+msgstr "Itens antigos: {count} ({size})"
+
+msgid "{count} of them could not go"
+msgstr "Não puderam ser removidos: {count}"
+
+msgid "Clean up now"
+msgstr "Limpar agora"
+
+msgid "In the trash"
+msgstr "Na lixeira"
+
+msgid "Goes into the trash"
+msgstr "Vai para a lixeira"
+
+msgid "clean up delete old bin days"
+msgstr "limpar apagar antigos lixeira dias"
+
+msgid "clean up cache temporary days"
+msgstr "limpar cache temporários dias"
+
+msgid "Task manager"
+msgstr "Gerenciador de tarefas"
+
+msgid "Disk"
+msgstr "Disco"
+
+msgid "{used} of {all}"
+msgstr "{used} de {all}"
+
+msgid "{in}/s · {out}/s"
+msgstr "{in}/s · {out}/s"
+
+msgid "The desktop"
+msgstr "O ambiente Plumora"
+
+msgid "The system"
+msgstr "O sistema"
+
+msgid "{count} processes"
+msgstr "Processos: {count}"
+
+msgid "Processes"
+msgstr "Processos"
+
+msgid "Find a program"
+msgstr "Buscar um app"
+
+msgid "End"
+msgstr "Encerrar"
+
+msgid "End at once"
+msgstr "Encerrar já"
+
+msgid "{name} cannot be ended: {why}"
+msgstr "Não é possível encerrar {name}: {why}"
+
+msgid "{name} does not answer. What is not saved in it is lost"
+msgstr "{name} não responde. O que não foi salvo nele será perdido"
+
+msgid "{name} is asked to end …"
+msgstr "Pedindo que {name} encerre…"
+
+msgid "{name} is needed here"
+msgstr "{name} é necessário aqui"
+
+msgid "What needs the most now"
+msgstr "O que mais consome agora"
+
+msgid "slow busy memory processor programs"
+msgstr "lento ocupado memória processador aplicativos"
+
+msgid "{processor} of the processor"
+msgstr "{processor} do processador"
+
+msgid "{size}/s"
+msgstr "{size}/s"
+
+msgid "Font"
+msgstr "Fonte"
+
+msgid "letters typeface text"
+msgstr "letras tipografia texto"
+
+msgid "Programs look like the desktop"
+msgstr "Apps com o visual do sistema"
+
+msgid "gtk qt theme style apps"
+msgstr "gtk qt tema estilo aplicativos"
+
+msgid "Those of GTK, Qt and others get the same colors, font and icons"
+msgstr "Os de GTK, Qt e outros recebem as mesmas cores, fonte e ícones"
+
+msgid "Those of GTK need the program gsettings for it, which is not there"
+msgstr "Os de GTK precisam do programa gsettings, que não está aqui"
+
+msgid "The look as a file"
+msgstr "O visual como arquivo"
+
+msgid "theme save open share export import"
+msgstr "tema salvar abrir compartilhar exportar importar"
+
+msgid "To keep it, or to give it to somebody"
+msgstr "Para guardar ou dar a alguém"
+
+msgid "Where the file is"
+msgstr "Onde está o arquivo"
+
+msgid "It is saved"
+msgstr "Foi salvo"
+
+msgid "The desktop looks like that now"
+msgstr "A área de trabalho agora tem esse visual"
+
+msgid "That did not work: {reason}"
+msgstr "Não funcionou: {reason}"
+
+msgid "Draw less, for slow computers"
+msgstr "Desenhar menos, para computadores lentos"
+
+msgid "fast performance old light lag effects"
+msgstr "rápido desempenho antigo leve lento efeitos"
+
+msgid "By itself"
+msgstr "Automático"
+
+msgid "Panels are not see-through any more"
+msgstr "Os painéis não são mais translúcidos"
+
+msgid "This computer is faster like that. The settings can undo it on the page Personalize."
+msgstr "Este computador fica mais rápido assim. Dá para desfazer nas configurações, na página Personalizar."
+
+msgid "Welcome"
+msgstr "Boas-vindas"
+
+msgid "Choose your language. You can change everything here later in the settings."
+msgstr "Escolha seu idioma. Depois você pode mudar tudo isto nas configurações."
+
+msgid "Your keyboard"
+msgstr "Seu teclado"
+
+msgid "Add the languages in which you write."
+msgstr "Adicione os idiomas em que você escreve."
+
+msgid "Your network"
+msgstr "Sua rede"
+
+msgid "How this computer gets to the internet."
+msgstr "Como este computador acessa a internet."
+
+msgid "Your look"
+msgstr "Seu visual"
+
+msgid "Everything follows at once."
+msgstr "Tudo muda na hora."
+
+msgid "That is all"
+msgstr "Isso é tudo"
+
+msgid "A few things that are good to know."
+msgstr "Algumas coisas que é bom saber."
+
+msgid "Opens the start menu. Type to find anything"
+msgstr "Abre o menu Iniciar. Digite para buscar qualquer coisa"
+
+msgid "Shows all windows and workspaces"
+msgstr "Mostra todas as janelas e espaços de trabalho"
+
+msgid "Goes to the next language of the keyboard"
+msgstr "Passa para o próximo idioma do teclado"
+
+msgid "Locks the screens"
+msgstr "Bloqueia as telas"
+
+msgid "Opens the control panel: sound, network, light"
+msgstr "Abre o painel rápido: som, rede, brilho"
+
+msgid "Your language counts from the next login on."
+msgstr "Seu idioma vale a partir do próximo login."
+
+msgid "Log out now"
+msgstr "Sair agora"
+
+msgid "Next"
+msgstr "Avançar"
+
+msgid "Begin"
+msgstr "Começar"
+
+msgid "Skip all"
+msgstr "Pular tudo"
+
+msgid "Look"
+msgstr "Visual"
+
+msgid "Titles of windows"
+msgstr "Barras de título"
+
+msgid "A double click"
+msgstr "Clique duplo"
+
+msgid "The middle button"
+msgstr "Botão do meio"
+
+msgid "The right button"
+msgstr "Botão direito"
+
+msgid "The wheel rolls the window up and down"
+msgstr "A roda enrola e desenrola a janela"
+
+msgid "Where the buttons are"
+msgstr "Onde ficam os botões"
+
+msgid "A button to minimize"
+msgstr "Um botão para minimizar"
+
+msgid "A button to maximize"
+msgstr "Um botão para maximizar"
+
+msgid "As high as the screen"
+msgstr "Ocupar toda a altura"
+
+msgid "Show only the title"
+msgstr "Mostrar só o título"
+
+msgid "Behind the others"
+msgstr "Atrás das outras"
+
+msgid "Where lines end"
+msgstr "Padrão (direita)"
+
+msgid "Left"
+msgstr "Esquerda"
+
+msgid "Right"
+msgstr "Direita"
+
+msgid "title bar titlebar maximize shade"
+msgstr "barra de título maximizar enrolar"
+
+msgid "title bar titlebar"
+msgstr "barra de título"
+
+msgid "shade title bar"
+msgstr "enrolar barra de título"
+
+msgid "title bar left right close"
+msgstr "barra de título esquerda direita fechar"
+
+msgid "title bar buttons minimize maximize"
+msgstr "barra de título botões minimizar maximizar"
+
+msgid "New windows open"
+msgstr "Novas janelas abrem"
+
+msgid "In the middle"
+msgstr "No centro"
+
+msgid "Where there is room"
+msgstr "Onde houver espaço"
+
+msgid "At the pointer"
+msgstr "Junto ao ponteiro"
+
+msgid "placement position center"
+msgstr "posicionamento posição centro"
+
+msgid "How many there are"
+msgstr "Quantos existem"
+
+msgid "Names of the workspaces"
+msgstr "Nomes dos espaços de trabalho"
+
+msgid "Name of workspace {number}"
+msgstr "Nome do espaço de trabalho {number}"
+
+msgid "virtual desktops rename"
+msgstr "áreas de trabalho virtuais renomear"
+
+msgid "Workspaces come and go by themselves"
+msgstr "Espaços de trabalho surgem e somem sozinhos"
+
+msgid "There is always an empty one at the end"
+msgstr "Sempre há um vazio no final"
+
+msgid "virtual desktops dynamic automatic"
+msgstr "áreas de trabalho virtuais dinâmicas automáticas"
+
+msgid "Hold a button and move to scroll"
+msgstr "Segurar um botão e mover para rolar"
+
+msgid "Press it once in place of holding it"
+msgstr "Pressionar uma vez em vez de segurar"
+
+msgid "Hide it when nobody moves it"
+msgstr "Ocultar quando ninguém o move"
+
+msgid "More for the touchpad"
+msgstr "Mais para o touchpad"
+
+msgid "Scroll with"
+msgstr "Rolar com"
+
+msgid "The right button when you press it down"
+msgstr "Botão direito ao pressionar o touchpad"
+
+msgid "Two fingers are"
+msgstr "Dois dedos são"
+
+msgid "Lift the finger while you drag"
+msgstr "Levantar o dedo ao arrastar"
+
+msgid "Drag without a tap"
+msgstr "Arrastar sem tocar antes"
+
+msgid "Switch the touchpad off"
+msgstr "Desativar o touchpad"
+
+msgid "Swipes with three fingers"
+msgstr "Gestos com três dedos"
+
+msgid "Swipes with four fingers"
+msgstr "Gestos com quatro dedos"
+
+msgid "Pen"
+msgstr "Caneta"
+
+msgid "Pen: {name}"
+msgstr "Caneta: {name}"
+
+msgid "The back button"
+msgstr "O botão de voltar"
+
+msgid "The forward button"
+msgstr "O botão de avançar"
+
+msgid "Two fingers are the middle button"
+msgstr "Dois dedos são o botão do meio"
+
+msgid "While there is a mouse"
+msgstr "Enquanto houver um mouse"
+
+msgid "As usual"
+msgstr "Como de costume"
+
+msgid "Two fingers"
+msgstr "Dois dedos"
+
+msgid "Three fingers"
+msgstr "Três dedos"
+
+msgid "Four fingers"
+msgstr "Quatro dedos"
+
+msgid "The corner at the right"
+msgstr "O canto direito"
+
+msgid "One finger at the edge"
+msgstr "Um dedo na borda"
+
+msgid "For a moment"
+msgstr "Por um momento"
+
+msgid "Until the next tap"
+msgstr "Até o próximo toque"
+
+msgid "Up"
+msgstr "Para cima"
+
+msgid "Down"
+msgstr "Para baixo"
+
+msgid "These fingers drag, so they do nothing else."
+msgstr "Estes dedos arrastam, então não fazem mais nada."
+
+msgid "Close the overview"
+msgstr "Fechar a visão geral"
+
+msgid "Windows side by side"
+msgstr "Janelas lado a lado"
+
+msgid "All screens"
+msgstr "Todas as telas"
+
+msgid "Writes on"
+msgstr "Escreve em"
+
+msgid "All of it"
+msgstr "Toda"
+
+msgid "The middle"
+msgstr "O centro"
+
+msgid "Used part of the tablet"
+msgstr "Parte usada da mesa digitalizadora"
+
+msgid "Usual"
+msgstr "Normal"
+
+msgid "A light hand"
+msgstr "Mão leve"
+
+msgid "A heavy hand"
+msgstr "Mão pesada"
+
+msgid "How hard you press"
+msgstr "Força ao escrever"
+
+msgid "The tablet lies the other way around"
+msgstr "A mesa fica virada ao contrário"
+
+msgid "{keys} puts the windows of a workspace side by side, and once more in another way."
+msgstr "{keys} coloca as janelas de um espaço de trabalho lado a lado e, repetindo, de outro jeito."
+
+msgid "Tap it quickly"
+msgstr "Tocar rapidamente"
+
+msgid "Five taps of Shift switch that on and off"
+msgstr "Cinco toques no Shift ativam e desativam isso"
+
+msgid "How fast the numbers move it"
+msgstr "Velocidade ao mover com os números"
+
+msgid "Another width for a window side by side"
+msgstr "Outra largura para uma janela lado a lado"
+
+msgid "Let a window go free from the others"
+msgstr "Soltar uma janela das outras"
+
+msgid "Show the whole window again"
+msgstr "Mostrar a janela inteira de novo"
+
+msgid "mouse keys numpad"
+msgstr "teclas do mouse teclado numérico"
+
+msgid "cursor pointer idle"
+msgstr "cursor ponteiro inativo"
+
+msgid "trackball trackpoint wheel"
+msgstr "trackball trackpoint roda"
+
+msgid "acceleration touchpad"
+msgstr "aceleração touchpad"
+
+msgid "edge scrolling touchpad"
+msgstr "rolagem na borda touchpad"
+
+msgid "click areas clickfinger touchpad middle"
+msgstr "áreas de clique clickfinger touchpad meio"
+
+msgid "drag lock touchpad"
+msgstr "trava de arrasto touchpad"
+
+msgid "three finger drag touchpad"
+msgstr "arrastar três dedos touchpad"
+
+msgid "disable touchpad external mouse"
+msgstr "desativar touchpad mouse externo"
+
+msgid "gestures touchpad"
+msgstr "gestos touchpad"
+
+msgid "stylus drawing tablet wacom"
+msgstr "caneta stylus desenho mesa digitalizadora wacom"
+
+msgid "Bars and keys together"
+msgstr "Barras e teclas juntas"
+
+msgid "Arrangement"
+msgstr "Disposição"
+
+msgid "My own"
+msgstr "A minha"
+
+msgid "For arranging windows"
+msgstr "Para organizar janelas"
+
+msgid "One bar at the bottom, and the usual keys"
+msgstr "Uma barra embaixo e as teclas de costume"
+
+msgid "One bar with the programs in its middle"
+msgstr "Uma barra com os apps no centro"
+
+msgid "A bar at the top, the programs at the bottom"
+msgstr "Uma barra em cima e os apps embaixo"
+
+msgid "A thin bar at the top, and Super shows all windows"
+msgstr "Uma barra fina em cima, e Super mostra todas as janelas"
+
+msgid "A thin bar with the workspaces, and keys for arranging windows"
+msgstr "Uma barra fina com os espaços de trabalho e teclas para organizar janelas"
+
+msgid "Not what you wanted?"
+msgstr "Não era o que você queria?"
+
+msgid "Back to what it was before"
+msgstr "Voltar ao que era antes"
+
+msgid "This is what changes"
+msgstr "Isto é o que muda"
+
+msgid "Use it"
+msgstr "Usar"
+
+msgid "Buttons of the windows"
+msgstr "Botões das janelas"
+
+msgid "On the other side"
+msgstr "Do outro lado"
+
+msgid "layout arrangement dock top bar preset"
+msgstr "disposição layout dock barra superior predefinição"
+
+msgid "No button"
+msgstr "Nenhum botão"
+
+msgid "When pressed"
+msgstr "Ao pressionar"
+
+msgid "When let go"
+msgstr "Ao soltar"
+
+msgid "Phones and other computers"
+msgstr "Celulares e outros computadores"
+
+msgid "They need KDE Connect, here and on the phone."
+msgstr "É preciso ter o KDE Connect aqui e no celular."
+
+msgid "None is near. Open KDE Connect on the phone, in the same network."
+msgstr "Nenhum por perto. Abra o KDE Connect no celular, na mesma rede."
+
+msgid "Say yes there, if it shows {code}"
+msgstr "Aceite lá se aparecer {code}"
+
+msgid "It wants to join. It has to show {code}"
+msgstr "Quer se conectar. Precisa mostrar {code}"
+
+msgid "Not near"
+msgstr "Não está por perto"
+
+msgid "Let it ring"
+msgstr "Fazer tocar"
+
+msgid "Thunderbolt and USB4"
+msgstr "Thunderbolt e USB4"
+
+msgid "Nothing is connected."
+msgstr "Nada está conectado."
+
+msgid "Waits until you allow it"
+msgstr "Espera até você permitir"
+
+msgid "Not connected now"
+msgstr "Não conectado agora"
+
+msgid "Allow always"
+msgstr "Permitir sempre"
+
+msgid "Such a device can reach the memory of the computer. Only allow those that you know."
+msgstr "Um dispositivo assim pode acessar a memória do computador. Permita só os que você conhece."
+
+msgid "dock cable security devices"
+msgstr "dock cabo segurança dispositivos"
+
+msgid "android iphone kde connect mobile ring"
+msgstr "android iphone kde connect celular tocar"
+
+# The login screen
+
+msgid "Somebody else"
+msgstr "Outra pessoa"
+
+msgid "Old password"
+msgstr "Senha antiga"
+
+msgid "New password again"
+msgstr "Nova senha de novo"
+
+msgid "Your password has expired. Choose a new one."
+msgstr "Sua senha expirou. Escolha uma nova."
+
+msgid "The new passwords are not the same. Try again."
+msgstr "As novas senhas não são iguais. Tente de novo."
+
+msgid "No password is needed. Press Enter to log in."
+msgstr "Não precisa de senha. Pressione Enter para entrar."
+
+msgid "The desktop is starting…"
+msgstr "Iniciando o ambiente…"
+
+msgid "Your password has expired. Log in on a console with Ctrl+Alt+F3 to choose a new one, then come back."
+msgstr "Sua senha expirou. Entre em um console com Ctrl+Alt+F3 para escolher uma nova e depois volte."
+
+msgid "This account has expired. Ask whoever looks after this computer."
+msgstr "Esta conta expirou. Fale com quem administra este computador."
+
+msgid "This account may not log in here now."
+msgstr "Esta conta não pode entrar aqui agora."
+
+msgid "The login service does not answer. Press Enter to try again, or log in on a console with Ctrl+Alt+F3."
+msgstr "O serviço de login não responde. Pressione Enter para tentar de novo ou entre em um console com Ctrl+Alt+F3."
+
+msgid "There is no desktop on this computer that could be started."
+msgstr "Não há nenhum ambiente neste computador que possa ser iniciado."
+
+msgid "The desktop could not be started. Choose another one, or try again."
+msgstr "Não foi possível iniciar o ambiente. Escolha outro ou tente de novo."
+
+msgid "This did not work. Press Enter to try again."
+msgstr "Não funcionou. Pressione Enter para tentar de novo."
+
+msgid "Keyboard on the screen"
+msgstr "Teclado na tela"
+
+msgid "Tablet mode"
+msgstr "Modo tablet"
+
+msgid "Fingers"
+msgstr "Dedos"
+
+msgid "In tablet mode"
+msgstr "No modo tablet"
+
+msgid "Whenever you write"
+msgstr "Sempre que você escrever"
+
+msgid "Only when you ask"
+msgstr "Só quando você pedir"
+
+msgid "Super + Ctrl + O opens it anywhere"
+msgstr "Super + Ctrl + O abre em qualquer lugar"
+
+msgid "Without a keyboard"
+msgstr "Sem teclado"
+
+msgid "The bar is larger, and keys come on the screen"
+msgstr "A barra fica maior e as teclas aparecem na tela"
+
+msgid "virtual keyboard osk touch type fingers"
+msgstr "teclado virtual toque digitar dedos"
+
+msgid "touch fingers 2-in-1 convertible"
+msgstr "toque dedos 2 em 1 conversível"
+
+msgid "Delete backwards"
+msgstr "Apagar para trás"
+
+msgid "New line"
+msgstr "Nova linha"
+
+msgid "Space"
+msgstr "Espaço"
+
+msgid "Letters"
+msgstr "Letras"
+
+msgid "Numbers and signs"
+msgstr "Números e sinais"
+
+msgid "More signs and keys"
+msgstr "Mais sinais e teclas"
+
+msgid "Next language"
+msgstr "Próximo idioma"
+
+msgid "Close the keyboard"
+msgstr "Fechar o teclado"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Alt"
+msgstr "Alt"
+
+msgid "Open the folder"
+msgstr "Abrir a pasta"
+
+msgid "Picture of the whole screen, at once"
+msgstr "Capturar a tela inteira na hora"
+
+msgid "Picture of the window, at once"
+msgstr "Capturar a janela na hora"
+
+msgid "Copy a color from the screen"
+msgstr "Copiar uma cor da tela"
+
+msgid "Change the part"
+msgstr "Alterar a parte"
+
+msgid "Line"
+msgstr "Linha"
+
+msgid "Arrow"
+msgstr "Seta"
+
+msgid "Box"
+msgstr "Retângulo"
+
+msgid "Marker"
+msgstr "Marcador"
+
+msgid "Text"
+msgstr "Texto"
+
+msgid "Make illegible"
+msgstr "Tornar ilegível"
+
+msgid "Color of the desktop"
+msgstr "Cor do tema"
+
+msgid "Red"
+msgstr "Vermelho"
+
+msgid "Yellow"
+msgstr "Amarelo"
+
+msgid "Black"
+msgstr "Preto"
+
+msgid "White"
+msgstr "Branco"
+
+msgid "Middle"
+msgstr "Médio"
+
+msgid "Thick"
+msgstr "Grosso"
+
+msgid "Thin"
+msgstr "Fino"
+
+msgid "Part"
+msgstr "Parte"
+
+msgid "Window"
+msgstr "Janela"
+
+msgid "Whole screen"
+msgstr "Tela inteira"
+
+msgid "{count} s"
+msgstr "{count} s"
+
+msgid "In {count} seconds"
+msgstr "Em {count} s"
+
+msgid "Done"
+msgstr "Concluído"
+
+msgid "{program} wants a color from the screen"
+msgstr "{program} quer uma cor da tela"
+
+msgid "Click the color that you want"
+msgstr "Clique na cor que você quer"
+
+msgid "{program} wants a picture of the screen"
+msgstr "{program} quer uma captura de tela"
+
+msgid "It sees everything that is on it now. It gets only this one picture."
+msgstr "Ele vê tudo o que está na tela agora. Recebe só esta imagem."
+
+msgid "Screenshots"
+msgstr "Capturas de tela"
+
+msgid "Screenshot"
+msgstr "Captura de tela"
+
+msgid "Write a text"
+msgstr "Escreva um texto"
+
+msgid "Click a window"
+msgstr "Clique em uma janela"
+
+msgid "Drag over the part that you want"
+msgstr "Arraste sobre a parte que você quer"
+
+msgid "The color can be pasted"
+msgstr "A cor já pode ser colada"
+
+msgid "not saved: {why}"
+msgstr "não foi salva: {why}"
+
+msgid "The picture is saved, and can be pasted"
+msgstr "A captura foi salva e já pode ser colada"
+
+msgid "The picture is saved"
+msgstr "A captura foi salva"
+
+msgid "The picture can be pasted"
+msgstr "A captura já pode ser colada"
+
+msgid "Pictures of the screen"
+msgstr "Capturas de tela"
+
+msgid "Folder for pictures of the screen"
+msgstr "Pasta das capturas de tela"
+
+msgid "The pointer is in pictures of the screen"
+msgstr "Incluir o ponteiro nas capturas"
+
+msgid "Saved ones can be pasted, too"
+msgstr "As que foram salvas também podem ser coladas"
+
+msgid "In your pictures, or a whole path such as ~/Shots"
+msgstr "Nas suas imagens, ou um caminho completo como ~/Shots"
+
+msgid "screenshot save print"
+msgstr "captura de tela print salvar screenshot"
+
+msgid "screenshot cursor"
+msgstr "captura de tela print cursor"
+
+msgid "screenshot clipboard copy"
+msgstr "captura de tela print área de transferência copiar"
+
+msgid "Alarm"
+msgstr "Alarme"
+
+msgid "Alarm at {time}"
+msgstr "Alarme às {time}"
+
+msgid "Alarms"
+msgstr "Alarmes"
+
+msgid "Alarms ring again after"
+msgstr "Os alarmes tocam de novo após"
+
+msgid "All day"
+msgstr "O dia todo"
+
+msgid "All days of this event"
+msgstr "Todos os dias deste evento"
+
+msgid "An alarm rings at its time, and stays until you stop it."
+msgstr "O alarme toca na hora e continua até você parar."
+
+msgid "And {number} more"
+msgstr "E mais {number}"
+
+msgid "Beeps"
+msgstr "Bipes"
+
+msgid "Bells"
+msgstr "Sinos"
+
+msgid "Counts how long you use the screen today. It never leaves this computer"
+msgstr "Conta quanto você usa a tela hoje. Nunca sai deste computador"
+
+msgid "Event"
+msgstr "Evento"
+
+msgid "Every day"
+msgstr "Todo dia"
+
+msgid "Every month"
+msgstr "Todo mês"
+
+msgid "Every week"
+msgstr "Toda semana"
+
+msgid "Every year"
+msgstr "Todo ano"
+
+msgid "Five minutes away are a break. 0 is never"
+msgstr "Cinco minutos longe são uma pausa. 0 é nunca"
+
+msgid "Forget this alarm"
+msgstr "Esquecer este alarme"
+
+msgid "From Monday to Friday"
+msgstr "De segunda a sexta"
+
+msgid "Hours and minutes, such as 7:30"
+msgstr "Horas e minutos, por exemplo 7:30"
+
+msgid "In its own way"
+msgstr "Personalizado"
+
+msgid "It has no time"
+msgstr "Não tem hora"
+
+msgid "It repeats. What is to be deleted?"
+msgstr "Ele se repete. O que você quer excluir?"
+
+msgid "Later"
+msgstr "Soneca"
+
+msgid "Morning"
+msgstr "Manhã"
+
+msgid "New alarm"
+msgstr "Novo alarme"
+
+msgid "New event"
+msgstr "Novo evento"
+
+msgid "Next day"
+msgstr "Próximo dia"
+
+msgid "Next event instead of the date"
+msgstr "O próximo evento no lugar da data"
+
+msgid "Next event on the bar"
+msgstr "Próximo evento na barra"
+
+msgid "Nothing is counted. This window manager does not say whether somebody is there."
+msgstr "Nada é contado. Este gerenciador de janelas não informa se há alguém aí."
+
+msgid "Nothing is planned"
+msgstr "Nada planejado"
+
+msgid "On these days"
+msgstr "Nestes dias"
+
+msgid "Once"
+msgstr "Uma vez"
+
+msgid "One day before"
+msgstr "Um dia antes"
+
+msgid "Only this day"
+msgstr "Só este dia"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Previous day"
+msgstr "Dia anterior"
+
+msgid "Remind of a break after"
+msgstr "Lembrar de uma pausa após"
+
+msgid "Reminder"
+msgstr "Lembrete"
+
+msgid "Repeats"
+msgstr "Repete"
+
+msgid "Rings once, the next time that it is so late"
+msgstr "Toca uma vez, na próxima vez que chegar essa hora"
+
+msgid "Screen time"
+msgstr "Tempo de tela"
+
+msgid "Stop"
+msgstr "Parar"
+
+msgid "That day at {time}"
+msgstr "No dia às {time}"
+
+msgid "The calendar could not keep this."
+msgstr "O calendário não conseguiu guardar isto."
+
+msgid "The day before at {time}"
+msgstr "Na véspera às {time}"
+
+msgid "The event is deleted."
+msgstr "O evento foi excluído."
+
+msgid "Those of today, from your calendar"
+msgstr "Os de hoje, do seu calendário"
+
+msgid "Time"
+msgstr "Hora"
+
+msgid "Time for a break"
+msgstr "Hora de uma pausa"
+
+msgid "Today"
+msgstr "Hoje"
+
+msgid "Tomorrow"
+msgstr "Amanhã"
+
+msgid "What for"
+msgstr "Para quê"
+
+msgid "What is planned?"
+msgstr "O que está planejado?"
+
+msgid "When it begins"
+msgstr "Quando começa"
+
+msgid "When you choose “Later”"
+msgstr "Quando você escolhe “Soneca”"
+
+msgid "While you were away"
+msgstr "Enquanto você estava fora"
+
+msgid "Without a title"
+msgstr "Sem título"
+
+msgid "Without one it rings once"
+msgstr "Sem nenhum, toca uma vez"
+
+msgid "You have missed an alarm"
+msgstr "Você perdeu um alarme"
+
+msgid "You have used the computer for {minutes} min. Look at something far away, and walk a little."
+msgstr "Você usou o computador por {minutes} min. Olhe para algo distante e ande um pouco."
+
+msgid "alarm clock wake up ring morning"
+msgstr "alarme despertador relógio tocar manhã"
+
+msgid "alarm snooze later minutes"
+msgstr "alarme soneca mais tarde minutos"
+
+msgid "calendar appointment clock"
+msgstr "calendário compromisso relógio agenda"
+
+msgid "screen time rest eyes health minutes"
+msgstr "tempo de tela descanso olhos saúde minutos"
+
+msgid "usage how long today programs health"
+msgstr "uso quanto tempo hoje aplicativos saúde"
+
+msgid "{days} days before"
+msgstr "{days} d antes"
+
+msgid "{day}, {time}"
+msgstr "{day}, {time}"
+
+msgid "{from} – {until}"
+msgstr "{from} – {until}"
+
+msgid "{hours} h before"
+msgstr "{hours} h antes"
+
+msgid "{minutes} min after"
+msgstr "{minutes} min depois"
+
+msgid "{minutes} min before"
+msgstr "{minutes} min antes"
+
+msgid "{number} planned"
+msgstr "Planejados: {number}"
+
+msgid "Delete"
+msgstr "Excluir"
+
+msgid "No reminder"
+msgstr "Sem lembrete"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "One moment …"
+msgstr "Um momento…"
+
+msgid "For a film or a talk. It does not lock, darken or sleep by itself"
+msgstr "Para um filme ou uma palestra. Não bloqueia, não escurece nem suspende sozinho"
+
+msgid "caffeine presentation film idle sleep"
+msgstr "cafeína apresentação filme inativo suspender"
+
+msgid "The computer stays awake"
+msgstr "O computador continua ativo"
+
+msgid "Write marked text in the other keyboard layout"
+msgstr "Reescrever o texto selecionado com o outro layout"
+
+msgid "The text stays as it is"
+msgstr "O texto fica como está"
+
+msgid "Mark the text first that was typed with the wrong layout."
+msgstr "Selecione antes o texto que foi digitado com o layout errado."
+
+msgid "There is only one keyboard layout. Add another one in the settings."
+msgstr "Só há um layout de teclado. Adicione outro nas configurações."
+
+msgid "The marked text cannot be typed with one of your keyboard layouts."
+msgstr "O texto selecionado não pode ser digitado com nenhum dos seus layouts de teclado."
+
+msgid "Sounds of the desktop"
+msgstr "Sons do sistema"
+
+msgid "For messages, the charger and another volume"
+msgstr "Para mensagens, o carregador e a mudança de volume"
+
+msgid "message notification charger beep"
+msgstr "mensagem notificação carregador bipe"
+
+msgid "The battery is at {level} %"
+msgstr "A bateria está em {level} %"
+
+msgid "Plug the computer in, or save what is open."
+msgstr "Ligue o computador na tomada ou salve o que está aberto."
+
+msgid "Details"
+msgstr "Detalhes"
+
+msgid "Several programs have ended by themselves"
+msgstr "Vários apps fecharam sozinhos"
+
+msgid "{name} ends again and again"
+msgstr "{name} fecha repetidamente"
+
+msgid "It has ended by itself {count} times."
+msgstr "Vezes que fechou sozinho: {count}."
+
+msgid "{name} did not start"
+msgstr "{name} não iniciou"
+
+msgid "Something that it needs is missing or broken."
+msgstr "Algo de que ele precisa está faltando ou danificado."
+
+msgid "{name} has ended by itself"
+msgstr "{name} fechou sozinho"
+
+msgid "What was not saved in it may be lost."
+msgstr "O que não foi salvo nele pode ter se perdido."
+
+msgid "Open again"
+msgstr "Abrir de novo"
+
+msgid "Problems"
+msgstr "Problemas"
+
+msgid "Tell when a program ends by itself"
+msgstr "Avisar quando um app fecha sozinho"
+
+msgid "crash crashes error broken closed report"
+msgstr "falha erro travou fechou quebrado relatório"
+
+msgid "Programs that have ended by themselves"
+msgstr "Apps que fecharam sozinhos"
+
+msgid "Crashes"
+msgstr "Falhas"
+
+msgid "What is known of it stays on this computer, and is never sent"
+msgstr "O que se sabe sobre isso fica neste computador e nunca é enviado"
+
+msgid "No program has ended by itself."
+msgstr "Nenhum app fechou sozinho."
+
+msgid "Nothing is kept as long as this is off."
+msgstr "Nada é guardado enquanto isto estiver desativado."
+
+msgid "Forget all of them"
+msgstr "Esquecer todos"
+
+msgid "{count} times"
+msgstr "Vezes: {count}"
+
+msgid "Forget it"
+msgstr "Esquecer"
+
+msgid "Program file"
+msgstr "Arquivo do programa"
+
+msgid "Ended with"
+msgstr "Terminou com"
+
+msgid "It ran for"
+msgstr "Ficou aberto por"
+
+msgid "Its memory is kept in"
+msgstr "A memória dele está guardada em"
+
+msgid "For a report to those who make it"
+msgstr "Para um relatório a quem o desenvolve"
+
+msgid "Without names of files and without what you have typed"
+msgstr "Sem nomes de arquivos e sem o que você digitou"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "It used memory that is not its own"
+msgstr "Usou memória que não é dele"
+
+msgid "It found a mistake in itself and stopped"
+msgstr "Encontrou um erro em si mesmo e parou"
+
+msgid "It asked for something that the processor cannot do"
+msgstr "Pediu algo que o processador não consegue fazer"
+
+msgid "It did something that it may not do"
+msgstr "Fez algo que não pode fazer"
+
+msgid "Something that it needs is missing or broken"
+msgstr "Algo de que ele precisa está faltando ou danificado"
+
+msgid "It has ended with a mistake"
+msgstr "Terminou com um erro"
+
+msgid "A part of the desktop"
+msgstr "Uma parte do ambiente Plumora"
+
+msgid "Window after {time}, {processor} of the processor"
+msgstr "Janela após {time}, {processor} do processador"
+
+msgid "{processor} of the processor, no window"
+msgstr "{processor} do processador, sem janela"
+
+msgid "Disk in all"
+msgstr "Disco no total"
+
+msgid "Most memory"
+msgstr "Pico de memória"
+
+msgid "Processor time"
+msgstr "Tempo de processador"
+
+msgid "Began with the login, and its window was there after {time}"
+msgstr "Começou ao entrar, e a janela apareceu após {time}"
+
+msgid "Began with the login"
+msgstr "Começou ao entrar"
+
+msgid "This computer tells only administrators how much it needs, and nothing of temperatures and fans."
+msgstr "Este computador só informa aos administradores quanto consome e nada sobre temperaturas e ventoinhas."
+
+msgid "This computer tells nothing of temperatures, fans and watts. A virtual machine mostly does not."
+msgstr "Este computador não informa temperaturas, ventoinhas nem watts. É o normal em uma máquina virtual."
+
+msgid "How much the processor needs is told only to administrators."
+msgstr "O consumo do processador só é informado aos administradores."
+
+msgid "This computer does not tell how much it needs."
+msgstr "Este computador não informa quanto consome."
+
+msgid "This computer does not tell how warm it is."
+msgstr "Este computador não informa a temperatura."
+
+msgid "This computer tells of no fan."
+msgstr "Este computador não informa nenhuma ventoinha."
+
+msgid "Temperatures"
+msgstr "Temperaturas"
+
+msgid "Fans"
+msgstr "Ventoinhas"
+
+msgid "Watts"
+msgstr "Watts"
+
+msgid "Mainboard"
+msgstr "Placa-mãe"
+
+msgid "Something else"
+msgstr "Outro"
+
+msgid "too much from {degrees} on"
+msgstr "alta demais a partir de {degrees}"
+
+msgid "stands still"
+msgstr "parada"
+
+msgid "{count} a minute"
+msgstr "{count} rpm"
+
+msgid "The whole computer"
+msgstr "O computador inteiro"
+
+msgid "out of the battery"
+msgstr "sai da bateria"
+
+msgid "is charged with it"
+msgstr "entra na bateria"
+
+msgid "Sensors"
+msgstr "Sensores"
+
+msgid "Since login"
+msgstr "Desde o login"
+
+msgid "Added up since {time}. It is forgotten when you log out"
+msgstr "Somado desde {time}. É esquecido quando você sai"
+
+msgid "Nothing is added up, because the daemon of the desktop is not there."
+msgstr "Nada é somado, porque o serviço do ambiente não está em execução."
+
+msgid "Sets of work"
+msgstr "Conjuntos de trabalho"
+
+msgid "Switch to it"
+msgstr "Mudar para ele"
+
+msgid "Only open its programs"
+msgstr "Só abrir os apps dele"
+
+msgid "Switch, or keep what is open now"
+msgstr "Mudar, ou guardar o que está aberto agora"
+
+msgid "switch activity save session workspace"
+msgstr "mudar atividade salvar sessão espaço de trabalho"
+
+msgid "Arrange everything as you need it for your work, and keep it. Later one step brings it back."
+msgstr "Organize tudo como você precisa para trabalhar e guarde. Depois, um só passo traz tudo de volta."
+
+msgid "Windows that do not belong to it are closed. You are asked before anything is lost."
+msgstr "As janelas que não são dele são fechadas. Você é avisado antes que algo se perca."
+
+msgid "Only opens {programs}"
+msgstr "Só abre {programs}"
+
+msgid "Keep what is open now"
+msgstr "Guardar o que está aberto agora"
+
+msgid "Programs, workspaces, wallpaper and do not disturb"
+msgstr "Apps, espaços de trabalho, papel de parede e não perturbe"
+
+msgid "The programs are kept with their workspaces, the wallpaper, and whether nothing pops up. It takes the place of a set with the same name."
+msgstr "São guardados os apps com seus espaços de trabalho, o papel de parede e se as notificações aparecem. Substitui um conjunto com o mesmo nome."
+
+msgid "Name, such as Work or Photos"
+msgstr "Nome, por exemplo Trabalho ou Fotos"
+
+msgid "Keep"
+msgstr "Guardar"
+
+msgid "Leave them open"
+msgstr "Deixar abertas"
+
+msgid "Programs with their workspaces, the wallpaper and do not disturb, in one step."
+msgstr "Apps com seus espaços de trabalho, o papel de parede e não perturbe, em um só passo."
+
+msgid "Choose or keep…"
+msgstr "Escolher ou guardar…"
+
+msgid "Keys for a set"
+msgstr "Teclas para um conjunto"
+
+msgid "1 item"
+msgstr "1 item"
+
+msgid "A folder cannot go into itself."
+msgstr "Uma pasta não pode ir para dentro dela mesma."
+
+msgid "Always for this kind: {name}"
+msgstr "Sempre para este tipo: {name}"
+
+msgid "Another command"
+msgstr "Outro comando"
+
+msgid "As a list"
+msgstr "Como lista"
+
+msgid "As pictures"
+msgstr "Como imagens"
+
+msgid "Begins …"
+msgstr "Começando…"
+
+msgid "Belongs to"
+msgstr "Pertence a"
+
+msgid "Both folders can come together. What has the same name in them is asked for again."
+msgstr "As duas pastas podem ser unidas. O que tiver o mesmo nome nelas será perguntado de novo."
+
+msgid "Bring together"
+msgstr "Unir"
+
+msgid "Change it"
+msgstr "Alterar"
+
+msgid "Change the commands"
+msgstr "Alterar os comandos"
+
+msgid "Change what is in it"
+msgstr "Alterar o conteúdo"
+
+msgid "Checks the copy of “{name}”"
+msgstr "Verificando a cópia de “{name}”"
+
+msgid "Choose everything"
+msgstr "Selecionar tudo"
+
+msgid "Close the tab"
+msgstr "Fechar a aba"
+
+msgid "Connect to another computer"
+msgstr "Conectar a outro computador"
+
+msgid "Connect …"
+msgstr "Conectar…"
+
+msgid "Connects …"
+msgstr "Conectando…"
+
+msgid "Copy to the other side"
+msgstr "Copiar para o outro lado"
+
+msgid "Cut"
+msgstr "Recortar"
+
+msgid "Delete for good"
+msgstr "Excluir para sempre"
+
+msgid "Drive with {size}"
+msgstr "Unidade de {size}"
+
+msgid "Drives"
+msgstr "Unidades"
+
+msgid "Empty the trash"
+msgstr "Esvaziar a lixeira"
+
+msgid "Everything in the trash is deleted for good."
+msgstr "Tudo o que está na lixeira será excluído para sempre."
+
+msgid "Files"
+msgstr "Arquivos"
+
+msgid "Find in the name"
+msgstr "Buscar no nome"
+
+msgid "Find in this folder"
+msgstr "Buscar nesta pasta"
+
+msgid "Folder above"
+msgstr "Pasta acima"
+
+msgid "For all others as well"
+msgstr "Também para todos os outros"
+
+msgid "Forward"
+msgstr "Avançar"
+
+msgid "Go into it"
+msgstr "Entrar nela"
+
+msgid "Group"
+msgstr "Grupo"
+
+msgid "Hidden files"
+msgstr "Arquivos ocultos"
+
+msgid "Home"
+msgstr "Início"
+
+msgid "In it"
+msgstr "Conteúdo"
+
+msgid "It can only be put back on its own disk."
+msgstr "Só pode ser restaurado no próprio disco."
+
+msgid "It did not work."
+msgstr "Não funcionou."
+
+msgid "It is not there any more."
+msgstr "Não está mais lá."
+
+msgid "Keep both"
+msgstr "Manter os dois"
+
+msgid "Leads to"
+msgstr "Leva a"
+
+msgid "Leave all out"
+msgstr "Pular todos"
+
+msgid "Leave it"
+msgstr "Deixar"
+
+msgid "Leave out"
+msgstr "Pular"
+
+msgid "Looks for it …"
+msgstr "Procurando…"
+
+msgid "More"
+msgstr "Mais"
+
+msgid "Move to the other side"
+msgstr "Mover para o outro lado"
+
+msgid "New"
+msgstr "Novo"
+
+msgid "New name"
+msgstr "Novo nome"
+
+msgid "New tab"
+msgstr "Nova aba"
+
+msgid "New text file"
+msgstr "Novo arquivo de texto"
+
+msgid "No original is lost. It can go on where it ended, or stay as it is."
+msgstr "Nenhum original se perdeu. Dá para continuar de onde parou ou deixar como está."
+
+msgid "No program could be started for this."
+msgstr "Nenhum app pôde ser iniciado para isto."
+
+msgid "Nobody can bring it back."
+msgstr "Ninguém poderá recuperar."
+
+msgid "Nothing was found"
+msgstr "Nada foi encontrado"
+
+msgid "Number of the first"
+msgstr "Número do primeiro"
+
+msgid "Open a terminal here"
+msgstr "Abrir um terminal aqui"
+
+msgid "Open beside this"
+msgstr "Abrir ao lado"
+
+msgid "Open in a new tab"
+msgstr "Abrir em uma nova aba"
+
+msgid "Open with"
+msgstr "Abrir com"
+
+msgid "Open with …"
+msgstr "Abrir com…"
+
+msgid "Other computers"
+msgstr "Outros computadores"
+
+msgid "Other drives are not seen: UDisks2 is missing or does not run."
+msgstr "Outras unidades não são vistas: o UDisks2 está faltando ou não está em execução."
+
+msgid "Own commands"
+msgstr "Comandos próprios"
+
+msgid "Owner"
+msgstr "Proprietário"
+
+msgid "Pack"
+msgstr "Compactar"
+
+msgid "Paste"
+msgstr "Colar"
+
+msgid "Paused"
+msgstr "Pausado"
+
+msgid "Properties"
+msgstr "Propriedades"
+
+msgid "Put back"
+msgstr "Restaurar"
+
+msgid "Put in its place"
+msgstr "Substituir por"
+
+msgid "Read it"
+msgstr "Ler"
+
+msgid "Rename all …"
+msgstr "Renomear todos…"
+
+msgid "Rename {count} files"
+msgstr "Renomear arquivos: {count}"
+
+msgid "Replace"
+msgstr "Substituir"
+
+msgid "Run it as a program"
+msgstr "Executar como programa"
+
+msgid "See what is in it"
+msgstr "Ver o conteúdo"
+
+msgid "Something else has this name already."
+msgstr "Outro item já tem este nome."
+
+msgid "Something was interrupted"
+msgstr "Algo foi interrompido"
+
+msgid "Take away safely"
+msgstr "Remover com segurança"
+
+msgid "The commands could not be kept."
+msgstr "Não foi possível guardar os comandos."
+
+msgid "The drive can be taken away now"
+msgstr "A unidade já pode ser removida"
+
+msgid "The other way round"
+msgstr "Ordem inversa"
+
+msgid "The program for this is not installed."
+msgstr "O programa para isto não está instalado."
+
+msgid "The same with {count} more."
+msgstr "O mesmo aconteceu com mais {count}."
+
+msgid "The trash is empty"
+msgstr "A lixeira está vazia"
+
+msgid "This computer"
+msgstr "Este computador"
+
+msgid "There already"
+msgstr "Já existente"
+
+msgid "There are only hidden files here"
+msgstr "Só há arquivos ocultos aqui"
+
+msgid "There is no more room on the disk."
+msgstr "Não há mais espaço no disco."
+
+msgid "There is nothing to show of this file"
+msgstr "Não há nada para mostrar deste arquivo"
+
+msgid "There seems to be too little room on the disk for all of it. Nothing has begun."
+msgstr "Parece que não há espaço para tudo no disco. Nada foi iniciado."
+
+msgid "This disk can only be read."
+msgstr "Este disco é somente leitura."
+
+msgid "This disk cannot have such a large file."
+msgstr "Este disco não aceita um arquivo tão grande."
+
+msgid "This disk cannot have such a name."
+msgstr "Este disco não aceita esse nome."
+
+msgid "This does not work"
+msgstr "Não funciona"
+
+msgid "This folder cannot be read."
+msgstr "Não é possível ler esta pasta."
+
+msgid "This folder is empty"
+msgstr "Esta pasta está vazia"
+
+msgid "Trash"
+msgstr "Lixeira"
+
+msgid "Try it all the same"
+msgstr "Tentar mesmo assim"
+
+msgid "Two sides"
+msgstr "Dois lados"
+
+msgid "Two would have the same name"
+msgstr "Dois teriam o mesmo nome"
+
+msgid "Type a folder"
+msgstr "Digite uma pasta"
+
+msgid "Type an address such as smb://computer/folder, sftp://computer or davs://computer/folder."
+msgstr "Digite um endereço como smb://computador/pasta, sftp://computador ou davs://computador/pasta."
+
+msgid "Unpack here"
+msgstr "Extrair aqui"
+
+msgid "What is replaced goes into the trash."
+msgstr "O que for substituído vai para a lixeira."
+
+msgid "Where it is"
+msgstr "Local"
+
+msgid "You may not do this here."
+msgstr "Você não tem permissão para fazer isto aqui."
+
+msgid "ZIP, for every computer"
+msgstr "ZIP, para qualquer computador"
+
+msgid "tar.xz, small but slow"
+msgstr "tar.xz, pequeno mas lento"
+
+msgid "tar.zst, small and fast"
+msgstr "tar.zst, pequeno e rápido"
+
+msgid "today, {time}"
+msgstr "hoje, {time}"
+
+msgid "{count} chosen"
+msgstr "Selecionados: {count}"
+
+msgid "{count} chosen, {size}"
+msgstr "Selecionados: {count}, {size}"
+
+msgid "{count} files and folders"
+msgstr "Arquivos e pastas: {count}"
+
+msgid "{count} files and folders are deleted for good."
+msgstr "Arquivos e pastas a excluir para sempre: {count}."
+
+msgid "{count} found so far …"
+msgstr "Encontrados até agora: {count}…"
+
+msgid "{count} h left"
+msgstr "Tempo restante: {count} h"
+
+msgid "{count} items"
+msgstr "Itens: {count}"
+
+msgid "{count} min left"
+msgstr "Tempo restante: {count} min"
+
+msgid "{count} s left"
+msgstr "Tempo restante: {count} s"
+
+msgid "{done} of {all}"
+msgstr "{done} de {all}"
+
+msgid "Files: {files}, folders: {folders}"
+msgstr "Arquivos: {files}, pastas: {folders}"
+
+msgid "{name} stands for the old name, and {number} counts."
+msgstr "{name} é o nome antigo, e {number} conta."
+
+msgid "{size} ({count} bytes)"
+msgstr "{size} ({count} bytes)"
+
+msgid "{size} free"
+msgstr "{size} livres"
+
+msgid "“{name}”"
+msgstr "“{name}”"
+
+msgid "“{name}” and {count} more were on their way to “{folder}”."
+msgstr "“{name}” e mais {count} estavam a caminho de “{folder}”."
+
+msgid "“{name}” can be taken away now"
+msgstr "“{name}” já pode ser removido"
+
+msgid "“{name}” is deleted for good."
+msgstr "“{name}” será excluído para sempre."
+
+msgid "“{name}” is there already"
+msgstr "“{name}” já existe"
+
+msgid "“{name}” was on its way to “{folder}”."
+msgstr "“{name}” estava a caminho de “{folder}”."
+
+msgid "“{name}”, {size}"
+msgstr "“{name}”, {size}"
+
+msgid "“{name}”: {why}"
+msgstr "“{name}”: {why}"
+
+msgid "“{name}”: {why} The original is where it was."
+msgstr "“{name}”: {why} O original está onde estava."
+
+msgid "“{text}”"
+msgstr "“{text}”"
+
+msgid "Documents"
+msgstr "Documentos"
+
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "How folders look"
+msgstr "Aparência das pastas"
+
+msgid "files folders hidden list sort order preview"
+msgstr "arquivos pastas ocultos lista ordenar prévia"
+
+msgid "Folder"
+msgstr "Pasta"
+
+msgid "Camera"
+msgstr "Câmera"
+
+msgid "In use now"
+msgstr "Em uso agora"
+
+msgid "What programs may do"
+msgstr "O que os apps podem fazer"
+
+msgid "Nobody uses it"
+msgstr "Ninguém está usando"
+
+msgid "A program without a name"
+msgstr "Um app sem nome"
+
+msgid "Where you are"
+msgstr "Sua localização"
+
+msgid "Go on without a window"
+msgstr "Continuar ativo sem janela"
+
+msgid "Let it ask again"
+msgstr "Deixar que pergunte de novo"
+
+msgid "No program has asked yet. Those of Flatpak ask before they use the camera or see the screen."
+msgstr "Nenhum app perguntou ainda. Os do Flatpak perguntam antes de usar a câmera ou ver a tela."
+
+msgid "This is for programs that run in a box, such as those of Flatpak. Others can use all of it unasked."
+msgstr "Isto vale para apps isolados, como os do Flatpak. Os outros podem usar tudo sem perguntar."
+
+msgid "camera microphone webcam spy"
+msgstr "câmera microfone webcam espionar"
+
+msgid "permission rights camera microphone location flatpak"
+msgstr "permissões direitos câmera microfone localização flatpak"
+
+msgid "flatpak running without window"
+msgstr "flatpak em execução sem janela segundo plano"
+
+msgid "Wi-Fi, mobile networks and Bluetooth off at once"
+msgstr "Desliga de uma vez o Wi-Fi, as redes móveis e o Bluetooth"
+
+msgid "flight radio off wireless bluetooth"
+msgstr "voo avião rádio desligar sem fio bluetooth"
+
+msgid "Turned in the hand"
+msgstr "Ângulo na mão"
+
+msgid "For a mouse or a trackball that does not lie straight"
+msgstr "Para um mouse ou trackball que não fica reto"
+
+msgid "angle degrees trackball"
+msgstr "ângulo graus trackball"
+
+msgid "Exactly as it is set there, with small and large letters"
+msgstr "Exatamente como foi definido lá, com maiúsculas e minúsculas"
+
+msgid "Leave it empty if the network has none"
+msgstr "Deixe vazio se a rede não tiver"
+
+msgid "wifi wireless ssid name join"
+msgstr "wifi sem fio ssid nome entrar conectar"
+
+msgid "Screen and sleep"
+msgstr "Tela e suspensão"
+
+msgid "Buttons and lid"
+msgstr "Botões e tampa"
+
+msgid "Speakers"
+msgstr "Alto-falantes"
+
+msgid "Colors"
+msgstr "Cores"
+
+msgid "Wallpaper, icons and font"
+msgstr "Papel de parede, ícones e fonte"
+
+msgid "Place and time on the screen"
+msgstr "Posição e tempo na tela"
+
+msgid "Clock on the bar"
+msgstr "Relógio na barra"
+
+msgid "Special keys"
+msgstr "Teclas especiais"
+
+msgid "While a key is held"
+msgstr "Ao segurar uma tecla"
+
+msgid "Clock and battery"
+msgstr "Relógio e bateria"
+
+msgid "Is yours not here?"
+msgstr "A sua não está aqui?"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "Color profile"
+msgstr "Perfil de cores"
+
+msgid "More colors and brighter light in films and games that have it"
+msgstr "Mais cores e luz mais intensa em filmes e jogos que têm isso"
+
+msgid "For a screen that was measured. ICC files in {folder} are here"
+msgstr "Para uma tela calibrada. Os arquivos ICC de {folder} estão aqui"
+
+msgid "high dynamic range bright colors"
+msgstr "hdr alto alcance dinâmico brilho cores"
+
+msgid "icc calibration colors measured"
+msgstr "icc calibração cores medida"
+
+msgid "No profile"
+msgstr "Sem perfil"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Nothing here"
+msgstr "Nada aqui"
+
+msgid "Clear text"
+msgstr "Limpar o texto"
+
+msgid "Decrease"
+msgstr "Diminuir"
+
+msgid "Increase"
+msgstr "Aumentar"
+
+msgid "Progress"
+msgstr "Progresso"
+
+msgid "Select all"
+msgstr "Selecionar tudo"
+
+msgid "Calendars on the internet"
+msgstr "Calendários na internet"
+
+msgid "caldav nextcloud icloud fastmail account sync events"
+msgstr "caldav nextcloud icloud fastmail conta sincronizar eventos"
+
+msgid "New events come into"
+msgstr "Novos eventos vão para"
+
+msgid "Those of Nextcloud, iCloud, Fastmail and others with CalDAV can be here as well. You can read and change them without the internet too."
+msgstr "Os do Nextcloud, iCloud, Fastmail e outros com CalDAV também podem ficar aqui. Você pode ler e alterar mesmo sem internet."
+
+msgid "Add an account"
+msgstr "Adicionar uma conta"
+
+msgid "Remove the account from this computer"
+msgstr "Remover a conta deste computador"
+
+msgid "Open the keyring"
+msgstr "Abrir o chaveiro"
+
+msgid "Look now"
+msgstr "Atualizar agora"
+
+msgid "Can only be read"
+msgstr "Somente leitura"
+
+msgid "The server is being asked"
+msgstr "Consultando o servidor"
+
+msgid "The user name or the password is not right"
+msgstr "O nome de usuário ou a senha não estão certos"
+
+msgid "The keyring with the password is locked"
+msgstr "O chaveiro com a senha está bloqueado"
+
+msgid "No answer. Changes wait here"
+msgstr "Sem resposta. As alterações esperam aqui"
+
+msgid "There is no calendar at this address"
+msgstr "Não há calendário neste endereço"
+
+msgid "You have changed one that can only be read"
+msgstr "Você alterou um que é somente leitura"
+
+msgid "This did not work: {why}"
+msgstr "Não funcionou: {why}"
+
+msgid "No keyring: the password is asked for again after the next login"
+msgstr "Sem chaveiro: a senha será pedida de novo no próximo login"
+
+msgid "The same on both sides: {day}, {time}"
+msgstr "Igual nos dois lados: {day}, {time}"
+
+msgid "Its events stay on the server"
+msgstr "Os eventos dela continuam no servidor"
+
+msgid "Remove the account?"
+msgstr "Remover a conta?"
+
+msgid "Log in"
+msgstr "Entrar"
+
+msgid "Only this computer"
+msgstr "Só este computador"
+
+msgid "Such as cloud.example.org"
+msgstr "Por exemplo cloud.example.org"
+
+msgid "Make one for apps in your account there"
+msgstr "Crie uma para apps na sua conta desse serviço"
+
+msgid "Email or user name"
+msgstr "E-mail ou nome de usuário"
+
+msgid "The server is found by itself"
+msgstr "O servidor é encontrado sozinho"
+
+msgid "{name} lets no calendar program in with a password"
+msgstr "{name} não aceita senha de nenhum app de calendário"
+
+msgid "Enter the address of the server"
+msgstr "Digite o endereço do servidor"
+
+msgid "Muharram"
+msgstr "muharram"
+
+msgid "Safar"
+msgstr "safar"
+
+msgid "Rabi I"
+msgstr "rabi I"
+
+msgid "Rabi II"
+msgstr "rabi II"
+
+msgid "Jumada I"
+msgstr "jumada I"
+
+msgid "Jumada II"
+msgstr "jumada II"
+
+msgid "Rajab"
+msgstr "rajab"
+
+msgid "Shaban"
+msgstr "shaban"
+
+msgid "Ramadan"
+msgstr "ramadã"
+
+msgid "Shawwal"
+msgstr "shawwal"
+
+msgid "Dhu al-Qadah"
+msgstr "dhu al-qadah"
+
+msgid "Dhu al-Hijjah"
+msgstr "dhu al-hijjah"
+
+msgid "{day} {month} {year} AH"
+msgstr "{day} de {month} de {year} AH"
+
+msgid "Chinese New Year"
+msgstr "Ano-Novo Chinês"
+
+msgid "Day {day} of Chinese month {month}"
+msgstr "Dia {day} do mês chinês {month}"
+
+msgid "Day {day} of the second Chinese month {month}"
+msgstr "Dia {day} do segundo mês chinês {month}"
+
+msgid "wax {day}"
+msgstr "cresc. {day}"
+
+msgid "wane {day}"
+msgstr "ming. {day}"
+
+msgid "Waxing {day}, month {month}"
+msgstr "Crescente {day}, mês {month}"
+
+msgid "Waning {day}, month {month}"
+msgstr "Minguante {day}, mês {month}"
+
+msgid "Makha Bucha"
+msgstr "Makha Bucha"
+
+msgid "Visakha Bucha"
+msgstr "Visakha Bucha"
+
+msgid "Asalha Bucha"
+msgstr "Asalha Bucha"
+
+msgid "Buddhist holy day"
+msgstr "Dia sagrado budista"
+
+msgid "Second calendar"
+msgstr "Segundo calendário"
+
+msgid "Calendar of the control panel"
+msgstr "Calendário do painel rápido"
+
+msgid "Chinese lunar"
+msgstr "Lunar chinês"
+
+msgid "Thai lunar, with the holy days"
+msgstr "Lunar tailandês, com os dias sagrados"
+
+msgid "Islamic (Umm al-Qura)"
+msgstr "Islâmico (Umm al-Qura)"
+
+msgid "Small, below each day"
+msgstr "Pequeno, abaixo de cada dia"
+
+msgid "Its days are known until November 2028"
+msgstr "Os dias dele são conhecidos até novembro de 2028"
+
+msgid "Where the moon has to be seen first, a month can begin later"
+msgstr "Onde é preciso ver a lua antes, o mês pode começar mais tarde"
+
+msgid "lunar moon chinese thai buddhist holy days islamic hijri"
+msgstr "lunar lua chinês tailandês budista feriados islâmico hijri"
+
+msgid "Add a printer that Windows shares"
+msgstr "Adicionar uma impressora compartilhada pelo Windows"
+
+msgid "print paper windows samba smb network shared"
+msgstr "imprimir papel windows samba smb rede compartilhada"
+
+msgid "This needs Samba. Install the package “smbclient” or “samba-client”, and come back."
+msgstr "É preciso ter o Samba. Instale o pacote “smbclient” ou “samba-client” e volte aqui."
+
+msgid "Computer"
+msgstr "Computador"
+
+msgid "The name under which Windows shares it"
+msgstr "O nome com que o Windows a compartilha"
+
+msgid "Windows asks who prints"
+msgstr "O Windows pergunta quem imprime"
+
+msgid "The name and the password are asked for when you print"
+msgstr "O nome e a senha são pedidos quando você imprime"
+
+msgid "What it understands"
+msgstr "Que linguagem ela entende"
+
+msgid "Most office printers know PCL"
+msgstr "A maioria das impressoras de escritório entende PCL"
+
+msgid "Say when it will not last for an event"
+msgstr "Avisar se ela não for durar até o fim de um evento"
+
+msgid "The next one of today in your calendar"
+msgstr "O próximo de hoje no seu calendário"
+
+msgid "Say when the battery will not last for an event"
+msgstr "Avisar se a bateria não for durar para um evento"
+
+msgid "charge calendar meeting warning empty plug"
+msgstr "carga calendário reunião aviso vazia tomada"
+
+msgid "The battery will not last for “{event}” at {time}"
+msgstr "A bateria não vai durar até “{event}”, às {time}"
+
+msgid "The battery will be empty before “{event}” ends at {time}"
+msgstr "A bateria vai acabar antes de “{event}” terminar às {time}"
+
+msgid "Plug it in now."
+msgstr "Ligue na tomada agora."
+
+msgid "New event: {title}"
+msgstr "Novo evento: {title}"
+
+msgid "Turn on: {name}"
+msgstr "Ativar: {name}"
+
+msgid "Turn off: {name}"
+msgstr "Desativar: {name}"
+
+msgid "It is so already"
+msgstr "Já está assim"
+
+msgid "This computer has no radio"
+msgstr "Este computador não tem conexão sem fio"
+
+msgid "Processors…"
+msgstr "Processadores…"
+
+msgid "{name} runs on {count} of {all} processors until it ends"
+msgstr "{name} usa {count} de {all} processadores até terminar"
+
+msgid "{name} belongs to somebody else, who alone can choose its processors"
+msgstr "{name} é de outra pessoa, e só ela pode escolher os processadores"
+
+msgid "The processors stay as they are: {why}"
+msgstr "Os processadores ficam como estão: {why}"
+
+msgid "Processor {number}"
+msgstr "Processador {number}"
+
+msgid "Until the program ends"
+msgstr "Até o app terminar"
+
+msgid "All processors"
+msgstr "Todos os processadores"
+
+msgid "In a window that is wide enough and has only one side."
+msgstr "Em uma janela larga o bastante e com um só lado."
+
+msgid "Preview beside the files"
+msgstr "Prévia ao lado dos arquivos"
+
+msgid "Choose a file to see here what is in it"
+msgstr "Escolha um arquivo para ver aqui o que há nele"
+
+msgid "The window has no room for the preview now"
+msgstr "A janela não tem espaço para a prévia agora"
+
+msgid "The preview comes back when there is only one side"
+msgstr "A prévia volta quando houver um só lado"
+
+msgid "It is on another computer. The space key shows it."
+msgstr "Está em outro computador. A tecla de espaço mostra."
+
+msgid "Stop the video"
+msgstr "Parar o vídeo"
+
+msgid "Show something else"
+msgstr "Mostrar outra coisa"
+
+msgid "End it"
+msgstr "Encerrar"
+
+msgid "{program} can use this computer"
+msgstr "{program} pode usar este computador"
+
+msgid "{program} shows {what}"
+msgstr "{program} mostra {what}"
+
+msgid "Record a video"
+msgstr "Gravar um vídeo"
+
+msgid "Choose what is in it. A red sign on the bar ends it."
+msgstr "Escolha o que entra nele. Um ícone vermelho na barra encerra."
+
+msgid "What {program} sees from now on"
+msgstr "O que {program} vê a partir de agora"
+
+msgid "Until then it sees what it has seen so far."
+msgstr "Até lá, ele vê o mesmo que viu até agora."
+
+msgid "{program} wants to use this computer"
+msgstr "{program} quer usar este computador"
+
+msgid "It can move the pointer and write, as somebody who sits here. A sign on the bar ends it."
+msgstr "Ele pode mover o ponteiro e digitar, como alguém sentado aqui. Um ícone na barra encerra."
+
+msgid "{program} wants to see and use this computer"
+msgstr "{program} quer ver e usar este computador"
+
+msgid "Somebody far away sees the whole screen, and everything that comes onto it. A sign on the bar ends it."
+msgstr "Alguém a distância vê a tela inteira e tudo o que aparecer nela. Um ícone na barra encerra."
+
+msgid "{program} wants to show your screen"
+msgstr "{program} quer mostrar sua tela"
+
+msgid "Others see what you choose here, and everything that happens there. A sign on the bar ends it."
+msgstr "Outros veem o que você escolher aqui e tudo o que acontecer ali. Um ícone na barra encerra."
+
+msgid "Show this"
+msgstr "Mostrar isto"
+
+msgid "Record"
+msgstr "Gravar"
+
+msgid "It can use what is copied"
+msgstr "Pode usar o que é copiado"
+
+msgid "It can use the mouse and the keyboard"
+msgstr "Pode usar o mouse e o teclado"
+
+msgid "Allow it the next time without asking"
+msgstr "Permitir da próxima vez sem perguntar"
+
+msgid "With what the computer plays"
+msgstr "Com o som do computador"
+
+msgid "With the microphone"
+msgstr "Com o microfone"
+
+msgid "With the pointer"
+msgstr "Com o ponteiro"
+
+msgid "Whole screens"
+msgstr "Telas inteiras"
+
+msgid "This needs GStreamer with its good plugins. Install them, and try again."
+msgstr "É preciso ter o GStreamer com os plugins “good”. Instale-os e tente de novo."
+
+msgid "Screen recordings"
+msgstr "Gravações de tela"
+
+msgid "Screen recording"
+msgstr "Gravação de tela"
+
+msgid "The video is saved"
+msgstr "O vídeo foi salvo"
+
+msgid "There is no video"
+msgstr "Não há vídeo"
+
+msgid "Folder for videos of the screen"
+msgstr "Pasta das gravações de tela"
+
+msgid "recording record film save"
+msgstr "gravação gravar filmar salvar vídeo"
+
+msgid "Videos have what the computer plays in them"
+msgstr "Incluir o som do computador nos vídeos"
+
+msgid "recording record audio"
+msgstr "gravação gravar áudio som"
+
+msgid "Videos have the microphone in them"
+msgstr "Incluir o microfone nos vídeos"
+
+msgid "recording record voice"
+msgstr "gravação gravar voz"
+
+msgid "The pointer is in videos of the screen"
+msgstr "Incluir o ponteiro nas gravações de tela"
+
+msgid "recording record cursor"
+msgstr "gravação gravar cursor"
+
+msgid "Video of the screen: begin and end"
+msgstr "Gravação de tela: começar e encerrar"
+
+msgid "Videos of the screen"
+msgstr "Gravações de tela"
+
+msgid "In your videos, or a whole path such as ~/Films"
+msgstr "Nos seus vídeos, ou um caminho completo como ~/Films"
+
+msgid "You can also choose it for each of them"
+msgstr "Você também pode escolher em cada um"
+
+msgid "It has ended."
+msgstr "Terminou."
+
+msgid "Copy the command line"
+msgstr "Copiar a linha de comando"
+
+msgid "Number"
+msgstr "Número"
+
+msgid "Command line"
+msgstr "Linha de comando"
+
+msgid "File"
+msgstr "Arquivo"
+
+msgid "Started by"
+msgstr "Iniciado por"
+
+msgid "User"
+msgstr "Usuário"
+
+msgid "Began"
+msgstr "Início"
+
+msgid "State"
+msgstr "Estado"
+
+msgid "Priority"
+msgstr "Prioridade"
+
+msgid "Threads"
+msgstr "Threads"
+
+msgid "Time used"
+msgstr "Tempo usado"
+
+msgid "Open files"
+msgstr "Arquivos abertos"
+
+msgid "Memory of its own"
+msgstr "Memória própria"
+
+msgid "Shared with others"
+msgstr "Compartilhada com outros"
+
+msgid "Moved out of the memory"
+msgstr "Movida para fora da memória"
+
+msgid "Read from the disks"
+msgstr "Lido dos discos"
+
+msgid "Written to the disks"
+msgstr "Gravado nos discos"
+
+msgid "As a tree"
+msgstr "Como árvore"
+
+msgid "Every {seconds} s"
+msgstr "A cada {seconds} s"
+
+msgid "Part of the memory"
+msgstr "Parte da memória"
+
+msgid "Reads"
+msgstr "Lê"
+
+msgid "Writes"
+msgstr "Grava"
+
+msgid "Speed"
+msgstr "Velocidade"
+
+msgid "Load in 1, 5 and 15 minutes"
+msgstr "Carga em 1, 5 e 15 minutos"
+
+msgid "Switched on for"
+msgstr "Ligado há"
+
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgid "Used by programs"
+msgstr "Usada por apps"
+
+msgid "Kept for files, free at once"
+msgstr "Para arquivos, liberada na hora"
+
+msgid "Free"
+msgstr "Livre"
+
+msgid "{size} in {room}"
+msgstr "{size} em {room}"
+
+msgid "Pressed together"
+msgstr "Comprimida"
+
+msgid "Busy"
+msgstr "Ocupado"
+
+msgid "Disk {name}"
+msgstr "Disco {name}"
+
+msgid "How full the disks are"
+msgstr "Ocupação dos discos"
+
+msgid "Receives"
+msgstr "Recebe"
+
+msgid "Sends"
+msgstr "Envia"
+
+msgid "Received in all"
+msgstr "Recebido no total"
+
+msgid "Sent in all"
+msgstr "Enviado no total"
+
+msgid "Can carry"
+msgstr "Capacidade"
+
+msgid "Own memory"
+msgstr "Memória própria"
+
+msgid "sleeps"
+msgstr "em repouso"
+
+msgid "{name} stays as it is: {why}"
+msgstr "{name} fica como está: {why}"
+
+msgid "Works"
+msgstr "Trabalhando"
+
+msgid "Waits"
+msgstr "Esperando"
+
+msgid "Waits for a disk"
+msgstr "Esperando um disco"
+
+msgid "Higher"
+msgstr "Mais alta"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "A bit lower"
+msgstr "Um pouco mais baixa"
+
+msgid "Lower"
+msgstr "Mais baixa"
+
+msgid "Copy the number"
+msgstr "Copiar o número"
+
+msgid "Let it go on"
+msgstr "Continuar"
+
+msgid "Let it pause"
+msgstr "Pausar"
+
+msgid "It belongs to somebody else"
+msgstr "É de outra pessoa"
+
+msgid "Only administrators can raise it"
+msgstr "Só administradores podem aumentá-la"
+
+msgid "The numbers change"
+msgstr "Números ao vivo"
+
+msgid "Not now (Space)"
+msgstr "Em pausa (Espaço)"
+
+msgid "As a tree (F5)"
+msgstr "Como árvore (F5)"
+
+msgid "Columns"
+msgstr "Colunas"
+
+msgid "As many as there is room for"
+msgstr "Quantas couberem"
+
+msgid "{days} d {hours} h"
+msgstr "{days} d {hours} h"
+
+msgid "To another computer"
+msgstr "Levar para outro computador"
+
+msgid "What you have chosen as a file"
+msgstr "Suas escolhas como arquivo"
+
+msgid "move new computer backup export import transfer migrate"
+msgstr "mudança computador novo backup exportar importar transferir migrar"
+
+msgid "Look, keys, bars, sets and all else that you have chosen. Not in it: passwords, accounts, networks, files, and what you have copied or used. The screens and the devices of a computer stay as they are."
+msgstr "Visual, teclas, barras, conjuntos e tudo o mais que você escolheu. Não inclui senhas, contas, redes, arquivos nem o que você copiou ou usou. As telas e os dispositivos de cada computador ficam como estão."
+
+msgid "To go on with them elsewhere"
+msgstr "Para continuar com elas em outro lugar"
+
+msgid "It is all here now"
+msgstr "Tudo já está aqui"
+
+msgid "It is saved without this: {names}"
+msgstr "Foi salvo sem isto: {names}"
+
+msgid "It is as it was before"
+msgstr "Está como era antes"
+
+msgid "Some keys in this file run a command. Take them only if the file is from you."
+msgstr "Algumas teclas neste arquivo executam um comando. Aceite só se o arquivo for seu."
+
+msgid "Everything is like that already"
+msgstr "Tudo já está assim"
+
+msgid "You can go back afterwards"
+msgstr "Você pode voltar atrás depois"
+
+msgid "Also the keys that run a command"
+msgstr "Também as teclas que executam um comando"
+
+msgid "Each of them"
+msgstr "Mostrar cada mudança"
+
+msgid "Left out, as it is unknown or not for this computer: {names}"
+msgstr "Ignorado, por ser desconhecido ou não servir para este computador: {names}"
+
+msgid "Join with a code"
+msgstr "Conectar com um código"
+
+msgid "wifi wireless qr scan camera picture zbar"
+msgstr "wifi sem fio qr escanear câmera imagem zbar"
+
+msgid "It needs the programs zbarcam and zbarimg of ZBar, which are not there"
+msgstr "São necessários os programas zbarcam e zbarimg do ZBar, que não estão aqui"
+
+msgid "The camera needs the program zbarcam of ZBar, which is not there"
+msgstr "A câmera precisa do programa zbarcam do ZBar, que não está aqui"
+
+msgid "There is no camera, but a picture of the code will do"
+msgstr "Não há câmera, mas uma imagem do código serve"
+
+msgid "From a phone that shares its Wi-Fi, a router or a card"
+msgstr "De um celular que compartilha o Wi-Fi, um roteador ou um cartão"
+
+msgid "Scan a code"
+msgstr "Ler um código com a câmera"
+
+msgid "From a picture"
+msgstr "De uma imagem"
+
+msgid "Hold the code before the camera"
+msgstr "Segure o código diante da câmera"
+
+msgid "Near enough to fill half of the picture, and still"
+msgstr "Perto o bastante para ocupar metade da imagem, e sem mexer"
+
+msgid "Looking at the picture"
+msgstr "Olhando a imagem"
+
+msgid "Picture of the code"
+msgstr "Imagem do código"
+
+msgid "With a password, which is in the code. It hides its name"
+msgstr "Com senha, que está no código. Ela oculta o nome"
+
+msgid "With a password, which is in the code"
+msgstr "Com senha, que está no código"
+
+msgid "This code is not for a Wi-Fi network"
+msgstr "Este código não é de uma rede Wi-Fi"
+
+msgid "The code is broken: its name or its password cannot be right"
+msgstr "O código está danificado: o nome ou a senha nele não é válido"
+
+msgid "This network needs an account, which cannot be in a code"
+msgstr "Esta rede precisa de uma conta, que não cabe em um código"
+
+msgid "No code can be seen in it"
+msgstr "Nenhum código foi visto nela"
+
+msgid "The camera does not open. Another program may use it"
+msgstr "A câmera não abre. Outro app pode estar usando"
+
+msgid "The picture cannot be read"
+msgstr "Não é possível ler a imagem"
+
+msgid "No code came, so it has stopped"
+msgstr "Nenhum código apareceu, então parou"
+
+msgid "Read the code"
+msgstr "Ler o código"
+
+msgid "Send to a phone"
+msgstr "Enviar para um celular"
+
+msgid "Get files from a phone"
+msgstr "Receber arquivos de um celular"
+
+msgid "This computer is in no network. Connect it to the Wi-Fi of the phone first."
+msgstr "Este computador não está em nenhuma rede. Conecte-o antes ao Wi-Fi do celular."
+
+msgid "No address could be opened for the phone."
+msgstr "Não foi possível abrir um endereço para o celular."
+
+msgid "Send files to the computer"
+msgstr "Enviar arquivos para o computador"
+
+msgid "They come into its folder for downloads."
+msgstr "Eles vão para a pasta de downloads dele."
+
+msgid "Files from the computer"
+msgstr "Arquivos do computador"
+
+msgid "Tap a button to keep the file."
+msgstr "Toque em um botão para guardar o arquivo."
+
+msgid "Download"
+msgstr "Baixar"
+
+msgid "Choose files"
+msgstr "Escolher arquivos"
+
+msgid "Sent"
+msgstr "Enviado"
+
+msgid "Failed"
+msgstr "Falhou"
+
+msgid "“{name}” did not come through. Try it again."
+msgstr "“{name}” não chegou. Tente de novo."
+
+msgid "{done} of {count} files are on the phone."
+msgstr "No celular: {done} de {count} arquivos."
+
+msgid "“{name}” is in your downloads."
+msgstr "“{name}” está nos seus downloads."
+
+msgid "{count} files"
+msgstr "Arquivos: {count}"
+
+msgid "The time is over. Nobody has used the address."
+msgstr "O tempo acabou. Ninguém usou o endereço."
+
+msgid "This is over. The address no longer works."
+msgstr "Isto terminou. O endereço não funciona mais."
+
+msgid "The last files are still on their way. Leave the window open."
+msgstr "Os últimos arquivos ainda estão a caminho. Deixe a janela aberta."
+
+msgid "The code with the address for the phone"
+msgstr "O código com o endereço para o celular"
+
+msgid "Point the camera of the phone at the code. The phone has to be in the same network."
+msgstr "Aponte a câmera do celular para o código. O celular precisa estar na mesma rede."
+
+msgid "It is not encrypted: others in this network could read along, so only use it in your own. The address ends with this window, or after ten minutes."
+msgstr "Não é criptografado: outros nesta rede poderiam ler, então use só na sua. O endereço deixa de valer ao fechar esta janela ou após dez minutos."
+
+msgid "If the phone finds nothing, a firewall on this computer may block port {port}, or the Wi-Fi keeps its devices apart."
+msgstr "Se o celular não encontrar nada, um firewall neste computador pode estar bloqueando a porta {port}, ou o Wi-Fi mantém os dispositivos separados."
+
+msgid "Copy the address"
+msgstr "Copiar o endereço"
+
+msgid "Not all of the sound is in it: this computer gave none."
+msgstr "Falta parte do som: este computador não forneceu o dele."
+
+msgid "The whole screen"
+msgstr "A tela inteira"
+
+msgid "Screen of the laptop"
+msgstr "Tela do notebook"
+
+msgid "Screen {number} ({name})"
+msgstr "Tela {number} ({name})"
+
+msgid "Quality of videos"
+msgstr "Qualidade dos vídeos"
+
+msgid "Size of videos"
+msgstr "Tamanho dos vídeos"
+
+msgid "Kind of the files with videos"
+msgstr "Tipo de arquivo dos vídeos"
+
+msgid "Time to get ready for a video"
+msgstr "Tempo para se preparar para um vídeo"
+
+msgid "Small files"
+msgstr "Arquivos pequenos"
+
+msgid "MP4 plays nearly everywhere, and WebM is free of patents"
+msgstr "MP4 funciona em quase todo lugar, e WebM é livre de patentes"
+
+msgid "The best one"
+msgstr "O melhor"
+
+msgid "At once"
+msgstr "Na hora"
+
+msgid "Quality"
+msgstr "Qualidade"
+
+msgid "Kind of the file"
+msgstr "Tipo de arquivo"
+
+msgid "Back to the pictures"
+msgstr "Voltar às imagens"
+
+msgid "This computer cannot make files of this kind. Choose another one."
+msgstr "Este computador não consegue criar arquivos deste tipo. Escolha outro."
+
+msgid "recording record fps frames smooth"
+msgstr "gravação gravar fps quadros fluido"
+
+msgid "recording record bitrate sharp"
+msgstr "gravação gravar bitrate nitidez"
+
+msgid "recording record resolution 1080p 720p"
+msgstr "gravação gravar resolução 1080p 720p"
+
+msgid "recording record mp4 webm format"
+msgstr "gravação gravar mp4 webm formato"
+
+msgid "recording record countdown timer"
+msgstr "gravação gravar contagem regressiva timer"
+
+msgid "Frames in a second"
+msgstr "Quadros por segundo"
+
+msgid "See it larger: Super and + or −"
+msgstr "Ampliar: Super e + ou −"
+
+msgid "Circle"
+msgstr "Círculo"
+
+msgid "Light around the pointer"
+msgstr "Luz ao redor do ponteiro"
+
+msgid "Take all marks away"
+msgstr "Apagar todos os traços"
+
+msgid "Make the tools small"
+msgstr "Diminuir as ferramentas"
+
+msgid "End drawing"
+msgstr "Parar de desenhar"
+
+msgid "Draw again"
+msgstr "Continuar desenhando"
+
+msgid "Marks go away by themselves"
+msgstr "Os traços somem sozinhos"
+
+msgid "Use the computer, and keep the marks"
+msgstr "Usar o computador e manter os traços"
+
+msgid "Show the tools"
+msgstr "Mostrar as ferramentas"
+
+msgid "Draw on the screen: begin and end"
+msgstr "Desenhar na tela: começar e parar"
+
+msgid "Very sharp"
+msgstr "Muito nítido"
+
+msgid "{rate} fps · {quality} %"
+msgstr "{rate} fps · {quality} %"
+
+msgid "How videos look"
+msgstr "Aparência dos vídeos"
+
+msgid "More are smoother, and need a faster computer"
+msgstr "Mais quadros são mais fluidos e pedem um computador mais rápido"
+
+msgid "More is sharper, and makes larger files"
+msgstr "Mais é mais nítido e gera arquivos maiores"
+
+msgid "Of what is on the screen"
+msgstr "Em relação ao que está na tela"
+
+msgid "Counts down before it begins"
+msgstr "Faz uma contagem regressiva antes de começar"
+
+msgid "Countdown"
+msgstr "Contagem regressiva"
+
+msgid "Use these the next time, too"
+msgstr "Usar isto também da próxima vez"
+
+msgid "Adjust it yourself"
+msgstr "Ajustar por conta própria"
+
+msgid "{number} s"
+msgstr "{number} s"
+
+msgid "Draw on the screen"
+msgstr "Desenhar na tela"
+
+msgid "Move the sliders"
+msgstr "Mova os controles"
+
+msgid "Open the closed window again"
+msgstr "Reabrir a janela fechada"
+
+msgid "Open again: {name}"
+msgstr "Abrir de novo: {name}"
+
+msgid "No window was closed yet"
+msgstr "Nenhuma janela foi fechada ainda"
+
+msgid "reopen closed window again undo restore"
+msgstr "reabrir janela fechada de novo desfazer restaurar"
+
+msgid "The computer is slow"
+msgstr "O computador está lento"
+
+msgid "There is no internet"
+msgstr "Não há internet"
+
+msgid "There is no sound"
+msgstr "Não há som"
+
+msgid "The battery empties fast"
+msgstr "A bateria acaba rápido"
+
+msgid "Mend it"
+msgstr "Corrigir"
+
+msgid "Show"
+msgstr "Mostrar"
+
+msgid "Everything else has to wait for it"
+msgstr "Todo o resto precisa esperar por ele"
+
+msgid "Many programs together need the whole processor"
+msgstr "Muitos apps juntos ocupam todo o processador"
+
+msgid "{program} needs {part} of the processor"
+msgstr "{program} ocupa {part} do processador"
+
+msgid "The memory is full: {program} has {size}"
+msgstr "A memória está cheia: {program} usa {size}"
+
+msgid "The computer puts some of it on the disk now, which takes long"
+msgstr "O computador está passando uma parte dela para o disco, o que demora"
+
+msgid "The disk is nearly full: only {size} are free"
+msgstr "O disco está quase cheio: só restam {size} livres"
+
+msgid "Programs cannot keep what they need, and can lose what you do"
+msgstr "Os apps não conseguem guardar o que precisam, e seu trabalho pode se perder"
+
+msgid "The computer is too hot: {degrees} °C"
+msgstr "O computador está quente demais: {degrees} °C"
+
+msgid "It slows down to cool. Keep its openings free, and take the dust out"
+msgstr "Ele fica mais lento para esfriar. Deixe as aberturas livres e tire a poeira"
+
+msgid "The computer saves energy, and works slower for it"
+msgstr "O computador economiza energia e por isso trabalha mais devagar"
+
+msgid "It is plugged in, so that it does not have to"
+msgstr "Ele está na tomada, então não precisa disso"
+
+msgid "Plug them in, or connect them with Bluetooth"
+msgstr "Conecte-os com o cabo ou por Bluetooth"
+
+msgid "There are no speakers and no headphones"
+msgstr "Não há alto-falantes nem fones de ouvido"
+
+msgid "PipeWire or PulseAudio has to run. Logging out and in again starts it"
+msgstr "O PipeWire ou o PulseAudio precisa estar em execução. Sair e entrar de novo o inicia"
+
+msgid "The service for the sound does not run"
+msgstr "O serviço de som não está em execução"
+
+msgid "No speaker is chosen"
+msgstr "Nenhum alto-falante foi escolhido"
+
+msgid "{device} could play it"
+msgstr "{device} poderia reproduzir"
+
+msgid "The sound is off"
+msgstr "O som está silenciado"
+
+msgid "The volume is nearly zero"
+msgstr "O volume está quase em zero"
+
+msgid "It would come out of {device}"
+msgstr "Ele sairia por {device}"
+
+msgid "The sound of {name} is off"
+msgstr "O som de {name} está silenciado"
+
+msgid "{name} plays with nearly no volume"
+msgstr "{name} toca quase sem volume"
+
+msgid "Only this program cannot be heard"
+msgstr "Só este app não pode ser ouvido"
+
+msgid "What works all the time needs the most energy"
+msgstr "O que trabalha o tempo todo é o que mais gasta energia"
+
+msgid "The screen is very bright"
+msgstr "A tela está muito clara"
+
+msgid "Half of it is enough in most rooms, and saves a lot"
+msgstr "Metade basta na maioria dos ambientes e economiza muito"
+
+msgid "The computer is as fast as it can be"
+msgstr "O computador está no modo mais rápido"
+
+msgid "That needs more energy, also when you do little"
+msgstr "Isso gasta mais energia, mesmo quando você faz pouco"
+
+msgid "Ask whoever looks after the network, or start the router anew"
+msgstr "Fale com quem administra a rede ou reinicie o roteador"
+
+msgid "NetworkManager has to run for Wi-Fi and the settings of the network"
+msgstr "O NetworkManager precisa estar em execução para o Wi-Fi e as configurações da rede"
+
+msgid "Nobody looks after the networks"
+msgstr "Nada gerencia as redes"
+
+msgid "The computer is just connecting"
+msgstr "O computador está se conectando"
+
+msgid "That can take half a minute"
+msgstr "Isso pode levar meio minuto"
+
+msgid "The network wants you to log in on a web page"
+msgstr "A rede quer que você faça login em uma página web"
+
+msgid "That is usual in hotels, trains and cafes"
+msgstr "É comum em hotéis, trens e cafés"
+
+msgid "The network gives the computer no address"
+msgstr "A rede não dá um endereço ao computador"
+
+msgid "The network has no way to others"
+msgstr "A rede não tem saída para outras"
+
+msgid "The router does not answer ({address})"
+msgstr "O roteador não responde ({address})"
+
+msgid "Start it anew, or go nearer to it"
+msgstr "Reinicie-o ou chegue mais perto dele"
+
+msgid "Without one no page is found by its name"
+msgstr "Sem um, nenhuma página é encontrada pelo nome"
+
+msgid "No server for names (DNS) is set"
+msgstr "Nenhum servidor de nomes (DNS) está configurado"
+
+msgid "No page is found by its name. Another server may help, such as that of the router"
+msgstr "Nenhuma página é encontrada pelo nome. Outro servidor pode ajudar, por exemplo o do roteador"
+
+msgid "The server for names (DNS) does not answer: {address}"
+msgstr "O servidor de nomes (DNS) não responde: {address}"
+
+msgid "Start the router anew, or ask the company that brings the internet to you"
+msgstr "Reinicie o roteador ou fale com seu provedor de internet"
+
+msgid "The network works, but it has no internet itself"
+msgstr "A rede funciona, mas está sem internet"
+
+msgid "It keeps Wi-Fi, mobile networks and Bluetooth off"
+msgstr "Ele mantém o Wi-Fi, as redes móveis e o Bluetooth desligados"
+
+msgid "Airplane mode is on"
+msgstr "O modo avião está ativado"
+
+msgid "No cable is plugged in, and the computer has no Wi-Fi"
+msgstr "Nenhum cabo está conectado, e o computador não tem Wi-Fi"
+
+msgid "If it should have Wi-Fi, its driver may be missing"
+msgstr "Se ele deveria ter Wi-Fi, o driver pode estar faltando"
+
+msgid "Look for a switch at the side, or a key with an antenna"
+msgstr "Procure uma chave na lateral ou uma tecla com uma antena"
+
+msgid "A switch at the computer keeps Wi-Fi off"
+msgstr "Uma chave do computador mantém o Wi-Fi desligado"
+
+msgid "No cable is plugged in either"
+msgstr "Também não há cabo conectado"
+
+msgid "Wi-Fi is off"
+msgstr "O Wi-Fi está desligado"
+
+msgid "Choose a network, and type its password if it wants one"
+msgstr "Escolha uma rede e digite a senha, se ela pedir"
+
+msgid "The password for the network was wrong"
+msgstr "A senha da rede estava errada"
+
+msgid "The network is too far away"
+msgstr "A rede está longe demais"
+
+msgid "Go nearer to it"
+msgstr "Chegue mais perto dela"
+
+msgid "The network has not let the computer in"
+msgstr "A rede não deixou o computador entrar"
+
+msgid "No Wi-Fi network can be heard here"
+msgstr "Nenhuma rede Wi-Fi detectada aqui"
+
+msgid "The computer is not connected to any network"
+msgstr "O computador não está conectado a nenhuma rede"
+
+msgid "Looking for what is wrong …"
+msgstr "Procurando o problema…"
+
+msgid "Nothing is wrong: it is fast enough, online, and can be heard."
+msgstr "Está tudo certo: o computador está rápido, conectado e com som."
+
+msgid "End {program}?"
+msgstr "Encerrar {program}?"
+
+msgid "What is not saved there can be lost"
+msgstr "O que não foi salvo nele pode se perder"
+
+msgid "slow lag hangs hot fan disk full help wrong"
+msgstr "lento travando quente ventoinha disco cheio ajuda problema"
+
+msgid "no internet offline wi-fi network help wrong"
+msgstr "sem internet offline wi-fi rede ajuda problema"
+
+msgid "no sound silent mute speakers headphones help wrong"
+msgstr "sem som mudo alto-falantes fones ajuda problema"
+
+msgid "battery drains charge short help wrong"
+msgstr "bateria acaba rápido carga dura pouco ajuda problema"
+
+msgid "You are in the network “{name}”"
+msgstr "Você está na rede “{name}”"
+
+msgid "Put it back"
+msgstr "Desfazer"
+
+msgid "The sound comes out of {name}"
+msgstr "O som sai por {name}"
+
+msgid "The volume is {name}"
+msgstr "O volume está em {name}"
+
+msgid "The usual printer is {name}"
+msgstr "A impressora padrão é {name}"
+
+msgid "The programs of “{name}” open"
+msgstr "Os apps de “{name}” são abertos"
+
+msgid "Nothing disturbs you"
+msgstr "Nada perturba você"
+
+msgid "Notifications pop up again"
+msgstr "As notificações voltam a aparecer"
+
+msgid "What changes in your networks"
+msgstr "O que muda nas suas redes"
+
+msgid "How loud it is there"
+msgstr "Volume lá"
+
+msgid "Play sound on"
+msgstr "Reproduzir o som em"
+
+msgid "Print there on"
+msgstr "Imprimir lá em"
+
+msgid "Open a set of programs"
+msgstr "Abrir um conjunto de apps"
+
+msgid "Hide what changes here"
+msgstr "Ocultar o que muda aqui"
+
+msgid "What changes here"
+msgstr "O que muda aqui"
+
+msgid "Leave it as it is"
+msgstr "Deixar como está"
+
+msgid "The gear of a network that you know sets how loud it is there, and what opens."
+msgstr "A engrenagem de uma rede conhecida define o volume lá e o que se abre."
+
+msgid "Change nothing there"
+msgstr "Não mudar nada lá"
+
+msgid "office home place wi-fi location profile mute printer automatic"
+msgstr "escritório casa lugar wi-fi localização perfil mudo impressora automático"
+
+msgid "Shelf"
+msgstr "Prateleira"
+
+msgid "Pull things here, and out again"
+msgstr "Arraste coisas para cá e tire depois"
+
+msgid "Files, pictures and texts can wait here for their new place"
+msgstr "Arquivos, imagens e textos podem esperar aqui até o novo lugar deles"
+
+msgid "Take all"
+msgstr "Pegar tudo"
+
+msgid "Clear all"
+msgstr "Limpar tudo"
+
+msgid "Really clear?"
+msgstr "Limpar mesmo?"
+
+msgid "Take “{name}” off the shelf"
+msgstr "Tirar “{name}” da prateleira"
+
+msgid "Not there any more"
+msgstr "Não está mais lá"
+
+msgid "This could not be saved here"
+msgstr "Não foi possível salvar aqui"
+
+msgid "There is no room for more"
+msgstr "Não há espaço para mais"
+
+msgid "This could not be opened"
+msgstr "Não foi possível abrir"
+
+msgid "Shelf for files, pictures and texts"
+msgstr "Prateleira para arquivos, imagens e textos"
+
+msgid "It comes when you pull something to this edge, and with its key"
+msgstr "Aparece quando você arrasta algo até esta borda e com a tecla dela"
+
+msgid "Only with the key"
+msgstr "Só com a tecla"
+
+msgid "drag and drop tray hold temporary collect"
+msgstr "arrastar e soltar bandeja temporário juntar"
+
+msgid "Quiet while others see the screen"
+msgstr "Silêncio enquanto outros veem a tela"
+
+msgid "Nothing private pops up while you share the screen or record it"
+msgstr "Nada particular aparece enquanto você compartilha ou grava a tela"
+
+msgid "Record this part"
+msgstr "Gravar esta parte"
+
+msgid "Security keys"
+msgstr "Chaves de segurança"
+
+msgid "Security key {number}"
+msgstr "Chave de segurança {number}"
+
+msgid "Add a security key"
+msgstr "Adicionar uma chave de segurança"
+
+msgid "PIN of the key, if it has one"
+msgstr "PIN da chave, se ela tiver"
+
+msgid "It needs pam_u2f and pamu2fcfg, which are not installed here"
+msgstr "É preciso ter pam_u2f e pamu2fcfg, que não estão instalados aqui"
+
+msgid "Touch the key as soon as it blinks"
+msgstr "Toque na chave assim que ela piscar"
+
+msgid "Plug it in first"
+msgstr "Conecte-a antes"
+
+msgid "Whoever touches one of them while it is plugged in opens the locked screens without the password, so take it with you."
+msgstr "Quem toca em uma delas enquanto está conectada abre as telas bloqueadas sem a senha, então leve-a com você."
+
+msgid "Or touch your security key."
+msgstr "Ou toque na sua chave de segurança."
+
+msgid "Choose an icon"
+msgstr "Escolher um ícone"
+
+msgid "Change the shortcut"
+msgstr "Alterar o atalho"
+
+msgid "New shortcut"
+msgstr "Novo atalho"
+
+msgid "There is one like that already."
+msgstr "Já existe um igual."
+
+msgid "Nothing can be written into this folder."
+msgstr "Não é possível gravar nesta pasta."
+
+msgid "It could not be saved."
+msgstr "Não foi possível salvar."
+
+msgid "Program"
+msgstr "App"
+
+msgid "File or folder"
+msgstr "Arquivo ou pasta"
+
+msgid "Web page"
+msgstr "Página web"
+
+msgid "Look for an icon, or write where a picture is"
+msgstr "Procure um ícone ou digite onde está uma imagem"
+
+msgid "Choose a program from the list."
+msgstr "Escolha um app da lista."
+
+msgid "Choose a file or a folder from the list."
+msgstr "Escolha um arquivo ou uma pasta da lista."
+
+msgid "Write the address of the page, such as example.com."
+msgstr "Digite o endereço da página, por exemplo example.com."
+
+msgid "It needs a name."
+msgstr "É preciso dar um nome."
+
+msgid "There is no folder for the desktop."
+msgstr "Não há uma pasta para a área de trabalho."
+
+msgid "It is on the desktop now."
+msgstr "Já está na área de trabalho."
+
+msgid "Not everything came onto the desktop."
+msgstr "Nem tudo foi para a área de trabalho."
+
+msgid "Put on the desktop"
+msgstr "Pôr na área de trabalho"
+
+msgid "Remove from the desktop"
+msgstr "Remover da área de trabalho"
+
+msgid "Write a name, or where it is"
+msgstr "Digite um nome ou o local"
+
+msgid "Bar at the bottom"
+msgstr "Barra embaixo"
+
+msgid "Programs in the middle"
+msgstr "Apps no centro"
+
+msgid "Bar at the top"
+msgstr "Barra em cima"
+
+msgid "Thin bar at the top"
+msgstr "Barra fina em cima"
+
+msgid "Things on the desktop"
+msgstr "Widgets da área de trabalho"
+
+msgid "Calendar"
+msgstr "Calendário"
+
+msgid "Next events"
+msgstr "Próximos eventos"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "New note"
+msgstr "Nova nota"
+
+msgid "Nothing is playing"
+msgstr "Nada em reprodução"
+
+msgid "Write something"
+msgstr "Escreva algo"
+
+msgid "This note is not saved"
+msgstr "Esta nota não foi salva"
+
+msgid "This note cannot be read"
+msgstr "Não é possível ler esta nota"
+
+msgid "Right-click the desktop to put them where you want them"
+msgstr "Clique com o botão direito na área de trabalho para colocá-los onde quiser"
+
+msgid "The month, with today in it"
+msgstr "O mês, com o dia de hoje marcado"
+
+msgid "What is planned in your calendar"
+msgstr "O que está na sua agenda"
+
+msgid "What is playing, with its buttons"
+msgstr "O que está tocando, com os botões"
+
+msgid "How busy the processor, the memory and the disk are"
+msgstr "O uso do processador, da memória e do disco"
+
+msgid "You write on it right there, and its text is kept when it goes"
+msgstr "Escreva direto nela; o texto é mantido ao removê-la"
+
+msgid "widgets calendar notes music processor memory events"
+msgstr "widgets calendário agenda notas música processador memória eventos"
