@@ -49,6 +49,11 @@ pub fn allow(process: &Process, only: &BTreeSet<usize>) -> io::Result<()> {
     if set.count() == 0 {
         return Err(io::ErrorKind::InvalidInput.into());
     }
+    each_thread(process, |thread| sched_setaffinity(Some(thread), &set))
+}
+
+/// Does this with every thread, also with those that begin in the meantime.
+pub(crate) fn each_thread(process: &Process, does: impl Fn(Pid) -> Result<(), Errno>) -> io::Result<()> {
     let tasks = Path::new("/proc").join(process.id.to_string()).join("task");
     let mut told = HashSet::new();
     for _ in 0..ROUNDS {
@@ -63,7 +68,7 @@ pub fn allow(process: &Process, only: &BTreeSet<usize>) -> io::Result<()> {
             break;
         }
         for task in new {
-            match sched_setaffinity(Some(pid(task)?), &set) {
+            match does(pid(task)?) {
                 Ok(()) | Err(Errno::SRCH) => {}
                 Err(error) => return Err(error.into()),
             }
