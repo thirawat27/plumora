@@ -7,6 +7,7 @@ mod bar;
 mod bluetooth;
 mod busy;
 mod cleaning;
+mod colors;
 mod display;
 mod entries;
 mod fingers;

@@ -191,6 +191,12 @@ keys = ["super+b = run firefox", "super+left = none"]
 all = ["eDP-1 = scale 1.5, place 0 0", "HDMI-A-1 = size 2560x1440, rate 144, place 1280 0"]
 ```
 
+The page "Display" writes the lines of the screens, and keeps what it does not know, such as `margin`. HDR has a switch there if
+the screen says that it can do it. You can also write it: `"DP-1 = hdr on"`. A color profile is an ICC file of a screen that was
+measured: `"eDP-1 = profile /home/emma/.local/share/icc/laptop.icc"`. The page finds those in `~/.local/share/icc` and in
+`color/icc` of the folders in `XDG_DATA_DIRS`. Both need a graphics card, so a computer without 3D has neither, and with
+either a picture of the whole screen has colors that look wrong elsewhere. Nobody has tried them on a real screen here yet.
+
 With `release` behind them, keys do it when they go up: `"super+b release = run firefox"`. So the same keys can begin something
 and end it again.
 

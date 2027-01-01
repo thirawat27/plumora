@@ -26,6 +26,7 @@ mod service;
 mod side;
 mod small;
 mod thunder;
+mod tint;
 mod welcome;
 mod window;
 

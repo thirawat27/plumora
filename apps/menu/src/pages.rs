@@ -51,7 +51,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 153] = [
+pub const THINGS: [Thing; 155] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -181,6 +181,8 @@ pub const THINGS: [Thing; 153] = [
     thing("notices.fullscreen", "notices", to_say("Also over a window that fills the screen"), ""),
     thing("notices.programs", "notices", to_say("Programs with notifications"), to_say("messages popups banners")),
     thing("screens.all", "display", to_say("Screens"), to_say("resolution refresh rate scale zoom rotate")),
+    thing("", "display", to_say("HDR"), to_say("high dynamic range bright colors")),
+    thing("", "display", to_say("Color profile"), to_say("icc calibration colors measured")),
     thing(
         "screens.night screens.night_from screens.night_until screens.night_warmth",
         "display",

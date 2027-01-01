@@ -7,8 +7,9 @@ use plumora_look::surface::{Mode, Monitor, monitors};
 use plumora_look::words::to_say;
 
 use crate::here::{Here, Screens};
-use crate::pages::usage;
+use crate::pages::{colors, usage};
 use crate::rows::{amount, card, choice, fact, missing, number, one_of, one_of_said, percent, row, slider, toggle};
+use crate::tint;
 
 const LIGHT: &str = to_say("Brightness");
 const SCREENS_NAME: &str = to_say("Screens");
@@ -22,8 +23,23 @@ const ORDER: &str = to_say("Its place among the others");
 const NIGHT_NAME: &str = to_say("Warmer light for the night");
 const WARMTH: &str = to_say("How warm");
 
-pub const FINDS: &[&str] =
-    &[LIGHT, SCREENS_NAME, SIZE, RATE, SCALE, TURN, WAITS, USED, ORDER, NIGHT_NAME, WARMTH, usage::TITLE, usage::BREAK];
+pub const FINDS: &[&str] = &[
+    LIGHT,
+    SCREENS_NAME,
+    SIZE,
+    RATE,
+    SCALE,
+    TURN,
+    WAITS,
+    USED,
+    ORDER,
+    colors::HDR,
+    colors::PROFILE,
+    NIGHT_NAME,
+    WARMTH,
+    usage::TITLE,
+    usage::BREAK,
+];
 
 /// How long somebody has to say that they still see something.
 const TRIAL: u32 = 15;
@@ -47,13 +63,17 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         plain(ui, here);
     }
     night(ui, here);
+    let names = || known.all.iter().map(|monitor| monitor.name.as_str());
+    let colors = known.colors.take().filter(|it| it.is_of(names())).unwrap_or_else(|| tint::Known::read(names()));
+    let old = here.desktop.settings.get(&SCREENS);
     let mut wanted = None;
     for place in 0..known.all.len() {
-        ui.keyed(place, |ui| wanted = screen(ui, here, &known.all, place).or(wanted.take()));
+        ui.keyed(place, |ui| wanted = screen(ui, here, (&known.all, &colors, &old), place).or(wanted.take()));
     }
+    known.colors = Some(colors);
     usage::draw(ui, here);
-    if let Some(wanted) = wanted {
-        let word = SCREENS.kind.write(&lines(here.desktop.settings.get(&SCREENS), &wanted)).to_string();
+    if let Some((wanted, old)) = wanted {
+        let word = SCREENS.kind.write(&lines(old, &wanted)).to_string();
         here.act(Act::Try { name: SCREENS.name.into(), word, seconds: TRIAL });
         known.until = Some(now + f64::from(TRIAL));
         known.all = wanted;
@@ -137,8 +157,15 @@ fn plain(ui: &mut Ui, here: &mut Here) {
 }
 
 /// Says how all of them shall be, if somebody has chosen something.
-fn screen(ui: &mut Ui, here: &mut Here, all: &[Monitor], place: usize) -> Option<Vec<Monitor>> {
+fn screen(
+    ui: &mut Ui,
+    here: &mut Here,
+    (all, colors, old): (&[Monitor], &tint::Known, &Lines),
+    place: usize,
+) -> Option<(Vec<Monitor>, Lines)> {
     let monitor = &all[place];
+    let was = line_of(old, &monitor.name);
+    let mut line = was.clone();
     let mut new = all.to_vec();
     let about = if monitor.about.is_empty() { &monitor.name } else { &monitor.about };
     let heading = here.fill("Screen {number}", &[("number", &(place + 1).to_string())]);
@@ -190,15 +217,17 @@ fn screen(ui: &mut Ui, here: &mut Here, all: &[Monitor], place: usize) -> Option
                 }
             });
         }
+        colors::draw(ui, here, colors, &monitor.name, &mut line);
         if used > 1 {
             order(ui, here, &mut new, place, used);
         }
     });
-    if new == all {
+    if new == all && line == was {
         return None;
     }
     side_by_side(&mut new);
-    Some(new)
+    let others = old.iter().filter(|(name, _)| *name != monitor.name).cloned();
+    Some((new, others.chain([(monitor.name.clone(), line)]).collect()))
 }
 
 fn modes(ui: &mut Ui, here: &mut Here, monitor: &Monitor, new: &mut Monitor) {
@@ -271,13 +300,28 @@ fn side_by_side(all: &mut [Monitor]) {
     }
 }
 
-/// The lines for the window manager. Those for screens that are not plugged in stay.
-fn lines(old: Vec<(String, String)>, all: &[Monitor]) -> Vec<(String, String)> {
+/// What the settings say of each screen, by its name.
+type Lines = Vec<(String, String)>;
+
+/// Everything that they say of this one.
+fn line_of(lines: &Lines, screen: &str) -> String {
+    let all = lines.iter().filter(|(name, _)| name == screen).map(|(_, line)| line.as_str());
+    all.collect::<Vec<_>>().join(", ")
+}
+
+/// The lines for the window manager. Those for screens that are not plugged in stay, and so does what this page does not
+/// know.
+fn lines(old: Lines, all: &[Monitor]) -> Lines {
+    let was: Vec<String> = all.iter().map(|monitor| line_of(&old, &monitor.name)).collect();
     let is_here = |name: &str| all.iter().any(|monitor| monitor.name == name);
     let mut lines: Vec<_> = old.into_iter().filter(|(name, _)| !is_here(name)).collect();
-    for monitor in all {
+    for (monitor, was) in all.iter().zip(&was) {
+        // Where it is not known whether it adapts, what somebody has written of it stays.
+        let knows = |part: &&str| monitor.waits.is_none() || !part.starts_with("adaptive");
+        let kept = tint::kept(was).filter(knows).map(String::from);
         if !monitor.is_on {
-            lines.push((monitor.name.clone(), "off".into()));
+            lines
+                .push((monitor.name.clone(), std::iter::once("off".into()).chain(kept).collect::<Vec<_>>().join(", ")));
             continue;
         }
         let mut parts = vec!["on".to_string()];
@@ -294,6 +338,7 @@ fn lines(old: Vec<(String, String)>, all: &[Monitor]) -> Vec<(String, String)> {
         if let Some(waits) = monitor.waits {
             parts.push(format!("adaptive {}", if waits { "on" } else { "off" }));
         }
+        parts.extend(kept);
         lines.push((monitor.name.clone(), parts.join(", ")));
     }
     lines
@@ -322,16 +367,21 @@ mod tests {
         all[1].mode = fastest(&all[1].modes, (1920, 1080));
         side_by_side(&mut all);
         let away = ("Z".to_string(), "scale 2".to_string());
-        let old = vec![away.clone(), ("A".into(), "scale 3".into())];
+        let old = vec![
+            away.clone(),
+            ("A".into(), "scale 3, hdr on".into()),
+            ("C".into(), "profile /c.icc".into()),
+            ("A".into(), "margin 20".into()),
+        ];
         let lines = lines(old, &all);
         assert_eq!(lines[0], away);
         let told: Vec<&str> = lines[1..].iter().map(|(_, line)| line.as_str()).collect();
         assert_eq!(
             told,
             [
-                "on, size 1920x1080, rate 60, scale 1.5, turn none, place 0 0",
+                "on, size 1920x1080, rate 60, scale 1.5, turn none, place 0 0, hdr on, margin 20",
                 "on, size 1920x1080, rate 144, scale 1, turn left, place 1280 0",
-                "off",
+                "off, profile /c.icc",
                 "on, size 1920x1080, rate 60, scale 1, turn none, place 2360 0",
             ]
         );

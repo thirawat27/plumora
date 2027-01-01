@@ -21,6 +21,7 @@ use crate::printers::Printers;
 use crate::rights::Rights;
 use crate::service::Service;
 use crate::thunder::Thing;
+use crate::tint;
 
 /// Layouts of keyboards: their names for the system, such as `us(dvorak)`, and for people.
 pub type Layouts = Vec<(String, String)>;
@@ -32,6 +33,7 @@ pub struct Screens {
     pub read: Option<f64>,
     /// Until when somebody can keep what was chosen last.
     pub until: Option<f64>,
+    pub colors: Option<tint::Known>,
 }
 
 /// Keys that are to be pressed, for something that the window manager does.
