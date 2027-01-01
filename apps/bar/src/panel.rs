@@ -195,6 +195,10 @@ impl Panel {
                 self.show_rest(ui, here, None);
             }
         });
+        // What can be changed is at one side, and what has happened at the other.
+        let line = here.place(whole, 1.5 * PAD + WIDE, PAD, 1.0, whole.height() - 2.0 * PAD);
+        let color = ui.surface.separator();
+        ui.painter().fill(line, 0.0, color);
         let column = here.place(whole, 2.0 * PAD + WIDE, 0.0, WIDTH, whole.height());
         let rest = column.height() - 2.0 * PAD - kept::HEAD;
         let beside = rest - GAP - month::HIGH;
