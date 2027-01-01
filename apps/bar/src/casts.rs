@@ -20,6 +20,10 @@ pub struct Casts(Vec<Cast>);
 
 /// So long it goes on already.
 fn time(seconds: i64) -> String {
+    if seconds < 0 {
+        // It begins then.
+        return seconds.to_string();
+    }
     let (hours, minutes, seconds) = (seconds / 3600, seconds / 60 % 60, seconds % 60);
     if hours > 0 { format!("{hours}:{minutes:02}:{seconds:02}") } else { format!("{minutes}:{seconds:02}") }
 }
@@ -151,7 +155,7 @@ impl Casts {
 }
 
 fn age(cast: &Cast) -> i64 {
-    (now().timestamp().as_second() - cast.since).max(0)
+    now().timestamp().as_second() - cast.since
 }
 
 fn about(cast: &Cast, desktop: &Desktop) -> String {
@@ -170,6 +174,7 @@ mod tests {
 
     #[test]
     fn the_time_is_short() {
+        assert_eq!(time(-3), "-3");
         assert_eq!([0, 59, 61, 3600, 36_061].map(time), ["0:00", "0:59", "1:01", "1:00:00", "10:01:01"]);
     }
 }
