@@ -2,6 +2,7 @@
 //! right into it.
 #![allow(unsafe_code)]
 
+use std::collections::HashSet;
 use std::ffi::{CStr, CString, c_char, c_int};
 use std::fs::File;
 use std::os::fd::{AsRawFd, OwnedFd};
@@ -61,6 +62,8 @@ struct Ears {
     bell: OwnedFd,
     size: (u32, u32),
     is_ready: bool,
+    /// Memory that is taken for the next pictures, and still there.
+    taken: HashSet<usize>,
 }
 
 pub(super) struct Stream {
@@ -123,7 +126,8 @@ impl Stream {
             if lane.is_null() {
                 return Err("PipeWire has no loop".into());
             }
-            let ears = Ears { library, stream: null_mut(), say, bell: rings, size, is_ready: false };
+            let ears =
+                Ears { library, stream: null_mut(), say, bell: rings, size, is_ready: false, taken: HashSet::new() };
             let mut all = Self {
                 library,
                 lane,
@@ -190,18 +194,23 @@ impl Stream {
     /// Free memory for the next picture. Nothing if whoever looks still has all of it.
     pub(super) fn take(&mut self) -> Option<usize> {
         let _locked = Locked::new(self.library, self.lane);
-        // SAFETY: the stream lives as long as this.
-        let buffer = unsafe { (self.library.stream_take)(self.stream) };
-        (!buffer.is_null()).then_some(buffer as usize)
+        // SAFETY: the stream lives as long as this, and nobody else looks at the ears while the loop is locked.
+        unsafe {
+            let buffer = (self.library.stream_take)(self.stream);
+            (!buffer.is_null()).then(|| {
+                (*self.ears).taken.insert(buffer as usize);
+                buffer as usize
+            })
+        }
     }
 
-    /// The picture that was drawn into it, or nothing new if there is none. `name` comes from [`take`](Self::take), and
-    /// has to be there: [`Said::Less`] tells when it is not.
+    /// The picture that was drawn into it, or nothing new if there is none. `name` comes from [`take`](Self::take).
+    /// Nothing happens if it has gone since then, as it does when whoever looks leaves.
     pub(super) fn give(&mut self, name: usize, time: Option<Duration>) {
         let _locked = Locked::new(self.library, self.lane);
         let buffer = name as *mut Buffer;
-        // It may have gone while nobody had heard it yet.
-        if self.hears_of_end(name) {
+        // SAFETY: nobody else looks at the ears while the loop is locked.
+        if !unsafe { (*self.ears).taken.remove(&name) } {
             return;
         }
         // SAFETY: nothing goes away while the loop is locked, and it was there before. The parts of it are as PipeWire
@@ -226,16 +235,6 @@ impl Stream {
             }
             (self.library.stream_give)(self.stream, buffer);
         }
-    }
-
-    /// What is heard here is heard again by [`said`](Self::said).
-    fn hears_of_end(&self, name: usize) -> bool {
-        let waiting: Vec<Said> = self.hears.try_iter().collect();
-        let has_gone = waiting.iter().any(|said| matches!(said, Said::Less(gone) if *gone == name));
-        // SAFETY: the loop is locked, so nobody else looks at the ears.
-        let ears = unsafe { &*self.ears };
-        waiting.into_iter().for_each(|said| ears.tell(said));
-        has_gone
     }
 }
 
@@ -345,6 +344,8 @@ unsafe extern "C" fn on_remove(data: Thing, buffer: *mut Buffer) {
         if !file.is_null() {
             drop(Box::from_raw(file.cast::<File>()));
         }
-        ears(data).tell(Said::Less(buffer as usize));
+        let ears = ears(data);
+        ears.taken.remove(&(buffer as usize));
+        ears.tell(Said::Less(buffer as usize));
     }
 }
