@@ -34,6 +34,7 @@ use crate::captures::Hears;
 use crate::protocol::luminus_desktop_v1::{self as desktop, LuminusDesktopV1 as Desktop};
 use crate::protocol::luminus_window_v1::{self as window, LuminusWindowV1 as Window};
 use crate::state::{Event, State};
+use crate::times::ScreenTimes;
 use crate::windows::{MenuWanted, WindowId};
 
 /// How Luminus calls the menu.
@@ -78,8 +79,13 @@ impl Dispatch<Desktop, ()> for State {
                 state.windows.choice_end();
                 state.events.push(Event::Choosing);
             }
-            // Only whoever asks for them gets these, from version 2 on.
-            desktop::Event::Frames { .. } | desktop::Event::FramesDone => {}
+            desktop::Event::Frames { output: screen, room, mean, longest, late, .. } => {
+                state.times.told(ScreenTimes { screen, room, mean, longest, late });
+            }
+            desktop::Event::FramesDone => {
+                state.times.done();
+                state.events.push(Event::Times);
+            }
         }
     }
 

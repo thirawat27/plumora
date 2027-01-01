@@ -78,3 +78,18 @@ fn a_window_gives_its_picture_as_small_as_it_is_shown() {
     client.wish(window, Wish::Close);
     until(&mut client, |client| client.windows().is_empty());
 }
+
+#[test]
+fn the_window_manager_tells_how_long_its_pictures_take() {
+    let manager = Manager::start("");
+    let _window = manager.open("first", "org.first");
+    let mut client = manager.connect();
+    client.follow_windows();
+    until(&mut client, |client| client.windows().len() == 1);
+    assert!(client.times().is_empty(), "nobody has asked for them");
+    client.ask_for_times();
+    until(&mut client, |client| !client.times().is_empty());
+    let (times, screens) = (client.times(), client.screens());
+    assert_eq!((times.len(), times[0].screen.as_str()), (1, screens[0].name.as_str()));
+    assert!(times[0].room > 0 && times[0].mean <= times[0].longest, "{times:?}");
+}

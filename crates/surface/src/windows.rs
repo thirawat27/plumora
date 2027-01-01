@@ -11,6 +11,7 @@ use wayland_protocols::ext::foreign_toplevel_list::v1::client::ext_foreign_tople
 use crate::protocol::luminus_desktop_v1::LuminusDesktopV1;
 use crate::protocol::luminus_window_v1::{self, Can as Cans, LuminusWindowV1, State as Flags};
 use crate::screens::ScreenId;
+use crate::times::{SINCE, ask};
 
 /// Never used again for another window, as long as the program runs.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -159,7 +160,11 @@ impl Windows {
             return;
         }
         let names = list.bind::<List, _, _>(handle, 1..=1, ());
-        self.desktop = names.and_then(|_| list.bind(handle, 1..=1, ())).ok();
+        self.desktop = names.and_then(|_| list.bind(handle, 1..=SINCE, ())).ok();
+    }
+
+    pub(crate) fn ask_for_times(&self) {
+        self.desktop.iter().for_each(ask);
     }
 
     /// In the order in which they came.

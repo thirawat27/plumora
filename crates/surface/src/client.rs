@@ -34,6 +34,7 @@ use crate::shots::{self, ScreenPicture};
 use crate::spaces::{Space, SpaceId, Spaces};
 use crate::state::{Event, Stand, State};
 use crate::target::Target;
+use crate::times::{ScreenTimes, Times};
 use crate::touch::Touch;
 use crate::waiting::wait;
 use crate::windows::{Choosing, Window, WindowId, Windows, Wish};
@@ -73,6 +74,7 @@ impl Client {
             method: Method::default(),
             writer: Writer::default(),
             windows: Windows::default(),
+            times: Times::default(),
             spaces: Spaces::default(),
             captures: Captures::default(),
             clipboard: Clipboard::default(),
@@ -121,6 +123,17 @@ impl Client {
             _ => None,
         };
         self.state.windows.wish(window, wish, screen.map(|screen| screen.name.as_str()));
+    }
+
+    /// How long the window manager needs for its pictures: [`Event::Times`] comes, if it can tell. Only after
+    /// [`follow_windows`](Self::follow_windows).
+    pub fn ask_for_times(&self) {
+        self.state.windows.ask_for_times();
+    }
+
+    /// The last answer.
+    pub fn times(&self) -> &[ScreenTimes] {
+        self.state.times.known()
     }
 
     /// What somebody chooses from while Alt is held.

@@ -51,6 +51,7 @@ use crate::own;
 use crate::pointer::{Pointer, PointerEvent};
 use crate::screens::{ScreenId, Screens};
 use crate::spaces::Spaces;
+use crate::times::Times;
 use crate::touch::{Touch, TouchEvent};
 use crate::windows::{MenuWanted, WindowId, Windows};
 use crate::writer::Writer;
@@ -102,6 +103,8 @@ pub enum Event {
     Picture(WindowId),
     /// Something about [`spaces`](crate::Client::spaces) is new.
     Spaces,
+    /// The answer to [`ask_for_times`](crate::Client::ask_for_times): [`times`](crate::Client::times) has it.
+    Times,
     /// The window manager blurs again, or not any more, such as when that took too long.
     Blur,
     /// The screens are [locked](crate::Client::lock), and nobody sees anything else any more.
@@ -128,6 +131,7 @@ pub(crate) struct State {
     pub(crate) method: Method,
     pub(crate) writer: Writer,
     pub(crate) windows: Windows,
+    pub(crate) times: Times,
     pub(crate) spaces: Spaces,
     pub(crate) captures: Captures,
     pub(crate) clipboard: Clipboard,
