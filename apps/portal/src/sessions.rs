@@ -12,7 +12,7 @@ use plumora_link::{Began, CastAsked, CastDoes, CastTold, CastWanted, Remembered}
 use zbus::message::Header;
 use zbus::{Connection, OwnedObjectPath, Structure, Variant, fdo};
 
-use crate::clipboard::Board;
+use crate::board::Board;
 use crate::common::{Answer, FAILED, GIVEN, LEFT, Values, option, put};
 use crate::hands::Hands;
 use crate::request::{Place, until};

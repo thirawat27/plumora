@@ -5,7 +5,7 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use crate::write_whole;
+use crate::files::write_whole;
 
 /// In the home. The module of PAM looks there, too, as `plumora-key` tells it. The usual file of that module is another
 /// one, because whoever wants a key besides the password does not want it instead of the password.

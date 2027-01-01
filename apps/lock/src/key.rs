@@ -3,10 +3,9 @@
 use std::thread;
 use std::time::{Duration, Instant};
 
-use plumora_base::{Bell, has_token, tokens};
+use plumora_base::{has_token, tokens};
 
 use crate::checker::{Checker, Way, Word};
-use crate::lock::Event;
 
 /// How often somebody looks whether one was plugged in.
 const LOOKS: Duration = Duration::from_secs(1);
@@ -33,7 +32,7 @@ pub enum Next {
 }
 
 /// Tells when one comes and goes, as long as the program runs. Without one that may open anything there is nothing to do.
-pub fn watch(bell: Bell<Event>) {
+pub fn watch(tell: impl Fn(bool) + Send + 'static) {
     if tokens().is_empty() {
         return;
     }
@@ -42,7 +41,7 @@ pub fn watch(bell: Bell<Event>) {
         loop {
             let is = has_token();
             if is != was {
-                bell.send(Event::Plugged(is));
+                tell(is);
                 was = is;
             }
             thread::sleep(LOOKS);

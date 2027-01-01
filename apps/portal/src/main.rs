@@ -1,6 +1,7 @@
 //! `plumora-portal`: programs ask `xdg-desktop-portal` for pictures of the screen, and to show it to others and let them
 //! use it, and that asks here. Nothing is given without a yes on the screen.
 
+mod board;
 mod bus;
 mod clipboard;
 mod common;

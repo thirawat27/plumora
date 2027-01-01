@@ -207,7 +207,10 @@ impl Program for Lock {
             complain!("plumora-lock: nobody hears that the screens are locked: {error}");
         }
         drop(hint::tell(true));
-        key::watch(self.bell.clone());
+        let bell = self.bell.clone();
+        key::watch(move |is_there| {
+            bell.send(Event::Plugged(is_there));
+        });
         if takes_fingers() {
             self.look_for_finger();
             self.later(LATE, Event::Late);
