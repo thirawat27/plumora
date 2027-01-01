@@ -2,13 +2,13 @@
 Name=Question
 Name[th]=คำถาม
 Name[ar]=سؤال
-Name[zh_CN]=询问
-Name[zh_TW]=詢問
-Name[ja]=確認
 Name[ko]=질문
 Name[vi]=Câu hỏi
 Name[id]=Pertanyaan
 Name[hi]=सवाल
+Name[zh_CN]=询问
+Name[zh_TW]=詢問
+Name[ja]=確認
 Exec=plumora page
 Icon=dialog-question
 Type=Application

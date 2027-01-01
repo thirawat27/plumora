@@ -488,7 +488,7 @@ msgid "By itself in {seconds} s"
 msgstr "{seconds} सेकंड में अपने आप"
 
 msgid "Stay"
-msgstr "यहीं रहें"
+msgstr "रद्द करें"
 
 msgid "Do it anyway"
 msgstr "फिर भी करें"
@@ -2212,7 +2212,7 @@ msgid "Every day between two hours"
 msgstr "हर दिन दो तय समय के बीच"
 
 msgid "Below, where lines end"
-msgstr "नीचे दाईं ओर"
+msgstr "डिफ़ॉल्ट (नीचे दाएँ)"
 
 msgid "As all others"
 msgstr "बाकी सबकी तरह"
@@ -2922,7 +2922,7 @@ msgid "Behind the others"
 msgstr "सबसे पीछे भेजें"
 
 msgid "Where lines end"
-msgstr "दाईं ओर"
+msgstr "डिफ़ॉल्ट (दाएँ)"
 
 msgid "Left"
 msgstr "बाएँ"
@@ -4163,7 +4163,7 @@ msgid "Move to the other side"
 msgstr "दूसरी तरफ़ ले जाएँ"
 
 msgid "New"
-msgstr "नया"
+msgstr "नई फ़ाइल"
 
 msgid "New name"
 msgstr "नया नाम"
@@ -4283,7 +4283,7 @@ msgid "This computer"
 msgstr "यह कंप्यूटर"
 
 msgid "There already"
-msgstr "पहले से मौजूद"
+msgstr "मौजूदा फ़ाइल"
 
 msgid "There are only hidden files here"
 msgstr "यहाँ सिर्फ़ छिपी हुई फ़ाइलें हैं"
@@ -5438,7 +5438,7 @@ msgid "End drawing"
 msgstr "ड्रॉ करना खत्म करें"
 
 msgid "Draw again"
-msgstr "फिर से ड्रॉ करें"
+msgstr "ड्रॉ करना जारी रखें"
 
 msgid "Marks go away by themselves"
 msgstr "ड्रॉइंग अपने आप मिट जाए"

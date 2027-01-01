@@ -488,10 +488,10 @@ msgid "By itself in {seconds} s"
 msgstr "{seconds}秒後に自動で実行します"
 
 msgid "Stay"
-msgstr "とどまる"
+msgstr "キャンセル"
 
 msgid "Do it anyway"
-msgstr "強制的に続行"
+msgstr "このまま続行"
 
 msgid "The programs are closing…"
 msgstr "アプリを終了しています…"
@@ -1030,7 +1030,7 @@ msgid "Dec"
 msgstr "12月"
 
 msgid "As before"
-msgstr "以前のまま"
+msgstr "元に戻す"
 
 msgid "Maximize"
 msgstr "最大化"
@@ -1234,7 +1234,7 @@ msgid "Shadows"
 msgstr "影"
 
 msgid "Use the window below the pointer"
-msgstr "ポインターの下のウィンドウを使う"
+msgstr "ポインターの下のウィンドウをアクティブにする"
 
 msgid "Bring it to the front too"
 msgstr "最前面にも表示する"
@@ -1594,22 +1594,22 @@ msgid "Open windows where they were the last time"
 msgstr "ウィンドウを前回の位置で開く"
 
 msgid "Games show each picture at once"
-msgstr "ゲームの映像をすぐに表示"
+msgstr "ゲームの垂直同期オフを許可"
 
 msgid "Faster, but the picture can tear"
-msgstr "速くなりますが、映像が途中でずれて見えることがあります"
+msgstr "遅延が減りますが、画面が途中でずれて見えること（ティアリング）があります"
 
 msgid "Press Shift, Ctrl and Alt one after the other"
-msgstr "Shift、Ctrl、Altを順番に押せるようにする"
+msgstr "固定キー（Shift、Ctrl、Altを順に押す）"
 
 msgid "Keys count only when they are held"
-msgstr "長く押したときだけキーを認識する"
+msgstr "スローキー（長く押したときだけ認識）"
 
 msgid "Do not count a key twice"
 msgstr "キーの二重入力を無視する"
 
 msgid "Move the pointer with the numbers"
-msgstr "数字キーでポインターを動かす"
+msgstr "マウスキー（テンキーでポインターを動かす）"
 
 msgid "Read the screen aloud"
 msgstr "画面を読み上げる"
@@ -2212,7 +2212,7 @@ msgid "Every day between two hours"
 msgstr "毎日決まった時間帯"
 
 msgid "Below, where lines end"
-msgstr "下の行末側"
+msgstr "標準（右下）"
 
 msgid "As all others"
 msgstr "ほかのアプリと同じ"
@@ -2922,7 +2922,7 @@ msgid "Behind the others"
 msgstr "ほかのウィンドウの後ろへ"
 
 msgid "Where lines end"
-msgstr "行末側"
+msgstr "標準（右）"
 
 msgid "Left"
 msgstr "左"
@@ -3108,7 +3108,7 @@ msgid "{keys} puts the windows of a workspace side by side, and once more in ano
 msgstr "{keys}でワークスペースのウィンドウを並べて表示し、もう一度押すと並べ方が変わります。"
 
 msgid "Tap it quickly"
-msgstr "軽くたたくように押す"
+msgstr "すばやく押してください"
 
 msgid "Five taps of Shift switch that on and off"
 msgstr "Shiftを5回押すとオン/オフが切り替わります"
@@ -3159,7 +3159,7 @@ msgid "stylus drawing tablet wacom"
 msgstr "スタイラス 描画 ペンタブレット 液タブ wacom"
 
 msgid "Bars and keys together"
-msgstr "タスクバーとキーの組み合わせ"
+msgstr "タスクバーとショートカットキー"
 
 msgid "Arrangement"
 msgstr "レイアウト"
@@ -3171,7 +3171,7 @@ msgid "For arranging windows"
 msgstr "ウィンドウの整列向け"
 
 msgid "One bar at the bottom, and the usual keys"
-msgstr "下にタスクバー1本と、一般的なキー"
+msgstr "下にタスクバー1本と、一般的なショートカットキー"
 
 msgid "One bar with the programs in its middle"
 msgstr "アプリを中央に並べたタスクバー1本"
@@ -3183,7 +3183,7 @@ msgid "A thin bar at the top, and Super shows all windows"
 msgstr "上に細いタスクバー、Superですべてのウィンドウを表示"
 
 msgid "A thin bar with the workspaces, and keys for arranging windows"
-msgstr "ワークスペース付きの細いタスクバーと、ウィンドウを並べるキー"
+msgstr "ワークスペース付きの細いタスクバーと、ウィンドウを並べるショートカットキー"
 
 msgid "Not what you wanted?"
 msgstr "思っていたものと違いますか？"
@@ -3578,7 +3578,7 @@ msgid "It repeats. What is to be deleted?"
 msgstr "繰り返しの予定です。どれを削除しますか？"
 
 msgid "Later"
-msgstr "後で"
+msgstr "スヌーズ"
 
 msgid "Morning"
 msgstr "朝"
@@ -3677,7 +3677,7 @@ msgid "When it begins"
 msgstr "開始時"
 
 msgid "When you choose “Later”"
-msgstr "「後で」を選んだとき"
+msgstr "「スヌーズ」を選んだとき"
 
 msgid "While you were away"
 msgstr "離席中の通知"
@@ -4163,7 +4163,7 @@ msgid "Move to the other side"
 msgstr "反対側へ移動"
 
 msgid "New"
-msgstr "新規"
+msgstr "新しい項目"
 
 msgid "New name"
 msgstr "新しい名前"
@@ -4283,7 +4283,7 @@ msgid "This computer"
 msgstr "このコンピューター"
 
 msgid "There already"
-msgstr "既存のもの"
+msgstr "既存の項目"
 
 msgid "There are only hidden files here"
 msgstr "隠しファイルだけがあります"
@@ -4322,7 +4322,7 @@ msgid "Try it all the same"
 msgstr "それでも試す"
 
 msgid "Two sides"
-msgstr "2画面表示"
+msgstr "2ペイン表示"
 
 msgid "Two would have the same name"
 msgstr "同じ名前が重複します"
@@ -4463,7 +4463,7 @@ msgid "Where you are"
 msgstr "位置情報"
 
 msgid "Go on without a window"
-msgstr "ウィンドウを閉じても実行を続ける"
+msgstr "バックグラウンドで実行"
 
 msgid "Let it ask again"
 msgstr "次回もう一度確認する"
@@ -4850,7 +4850,7 @@ msgid "All processors"
 msgstr "すべてのプロセッサ"
 
 msgid "In a window that is wide enough and has only one side."
-msgstr "ウィンドウの幅が十分にあり、1画面表示のときに表示します。"
+msgstr "ウィンドウの幅が十分にあり、1ペイン表示のときに表示します。"
 
 msgid "Preview beside the files"
 msgstr "ファイルの横にプレビューを表示"
@@ -4862,7 +4862,7 @@ msgid "The window has no room for the preview now"
 msgstr "ウィンドウにプレビューを表示する余裕がありません"
 
 msgid "The preview comes back when there is only one side"
-msgstr "1画面表示に戻すと、プレビューが再び表示されます"
+msgstr "1ペイン表示に戻すと、プレビューが再び表示されます"
 
 msgid "It is on another computer. The space key shows it."
 msgstr "ほかのコンピューターにあります。スペースキーで表示できます。"
@@ -5183,7 +5183,7 @@ msgid "move new computer backup export import transfer migrate"
 msgstr "移行 新しいパソコン バックアップ エクスポート インポート 引っ越し"
 
 msgid "Look, keys, bars, sets and all else that you have chosen. Not in it: passwords, accounts, networks, files, and what you have copied or used. The screens and the devices of a computer stay as they are."
-msgstr "外観、キー、タスクバー、セットなど、選んだ設定がすべて含まれます。パスワード、アカウント、ネットワーク、ファイル、コピーや使用の履歴は含まれません。移行先の画面とデバイスの設定は変わりません。"
+msgstr "外観、ショートカットキー、タスクバー、セットなど、選んだ設定がすべて含まれます。パスワード、アカウント、ネットワーク、ファイル、コピーや使用の履歴は含まれません。移行先の画面とデバイスの設定は変わりません。"
 
 msgid "To go on with them elsewhere"
 msgstr "別のコンピューターで引き続き使えます"
@@ -5438,7 +5438,7 @@ msgid "End drawing"
 msgstr "描画を終了"
 
 msgid "Draw again"
-msgstr "もう一度描く"
+msgstr "描画を再開"
 
 msgid "Marks go away by themselves"
 msgstr "描いたものを自動で消す"
@@ -5819,10 +5819,10 @@ msgid "Shelf for files, pictures and texts"
 msgstr "ファイル、画像、テキスト用のシェルフ"
 
 msgid "It comes when you pull something to this edge, and with its key"
-msgstr "この端に何かをドラッグするか、キーを押すと表示されます"
+msgstr "この端に何かをドラッグするか、ショートカットキーを押すと表示されます"
 
 msgid "Only with the key"
-msgstr "キーでのみ表示"
+msgstr "ショートカットキーでのみ表示"
 
 msgid "drag and drop tray hold temporary collect"
 msgstr "ドラッグ ドロップ トレイ 一時 置き場 収集"

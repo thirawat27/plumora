@@ -488,7 +488,7 @@ msgid "By itself in {seconds} s"
 msgstr "Otomatis dalam {seconds} dtk"
 
 msgid "Stay"
-msgstr "Tetap di sini"
+msgstr "Batal"
 
 msgid "Do it anyway"
 msgstr "Lanjutkan saja"
@@ -2212,7 +2212,7 @@ msgid "Every day between two hours"
 msgstr "Setiap hari di antara dua waktu"
 
 msgid "Below, where lines end"
-msgstr "Di kanan bawah"
+msgstr "Bawaan (kanan bawah)"
 
 msgid "As all others"
 msgstr "Sama seperti yang lain"
@@ -2922,7 +2922,7 @@ msgid "Behind the others"
 msgstr "Kirim ke belakang"
 
 msgid "Where lines end"
-msgstr "Di kanan"
+msgstr "Bawaan (kanan)"
 
 msgid "Left"
 msgstr "Kiri"
@@ -4163,7 +4163,7 @@ msgid "Move to the other side"
 msgstr "Pindahkan ke sisi lain"
 
 msgid "New"
-msgstr "Baru"
+msgstr "Berkas baru"
 
 msgid "New name"
 msgstr "Nama baru"
@@ -4283,7 +4283,7 @@ msgid "This computer"
 msgstr "Komputer ini"
 
 msgid "There already"
-msgstr "Yang sudah ada"
+msgstr "Berkas yang ada"
 
 msgid "There are only hidden files here"
 msgstr "Hanya ada file tersembunyi di sini"
@@ -5438,7 +5438,7 @@ msgid "End drawing"
 msgstr "Akhiri menggambar"
 
 msgid "Draw again"
-msgstr "Gambar lagi"
+msgstr "Lanjut menggambar"
 
 msgid "Marks go away by themselves"
 msgstr "Coretan hilang sendiri"

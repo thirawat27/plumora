@@ -488,7 +488,7 @@ msgid "By itself in {seconds} s"
 msgstr "{seconds} 秒后自动执行"
 
 msgid "Stay"
-msgstr "留下"
+msgstr "取消"
 
 msgid "Do it anyway"
 msgstr "仍然继续"
@@ -551,7 +551,7 @@ msgid "and {count} more"
 msgstr "以及另外 {count} 个"
 
 msgid "The computer does not go to sleep"
-msgstr "电脑没有进入睡眠"
+msgstr "电脑未能进入睡眠"
 
 msgid "You are still logged in"
 msgstr "你仍处于登录状态"
@@ -1030,7 +1030,7 @@ msgid "Dec"
 msgstr "12月"
 
 msgid "As before"
-msgstr "保持原样"
+msgstr "还原"
 
 msgid "Maximize"
 msgstr "最大化"
@@ -1234,7 +1234,7 @@ msgid "Shadows"
 msgstr "阴影"
 
 msgid "Use the window below the pointer"
-msgstr "激活指针所在的窗口"
+msgstr "焦点跟随指针"
 
 msgid "Bring it to the front too"
 msgstr "同时置于最前"
@@ -1447,7 +1447,7 @@ msgid "Easier to use"
 msgstr "辅助功能"
 
 msgid "More contrast"
-msgstr "更高对比度"
+msgstr "提高对比度"
 
 msgid "Nothing moves by itself"
 msgstr "减少动画"
@@ -1594,22 +1594,22 @@ msgid "Open windows where they were the last time"
 msgstr "在上次的位置打开窗口"
 
 msgid "Games show each picture at once"
-msgstr "游戏画面立即显示"
+msgstr "允许游戏关闭垂直同步"
 
 msgid "Faster, but the picture can tear"
 msgstr "延迟更低，但画面可能撕裂"
 
 msgid "Press Shift, Ctrl and Alt one after the other"
-msgstr "依次按下 Shift、Ctrl 和 Alt"
+msgstr "粘滞键（依次按 Shift、Ctrl、Alt）"
 
 msgid "Keys count only when they are held"
-msgstr "按住按键才生效"
+msgstr "慢速键（按住才生效）"
 
 msgid "Do not count a key twice"
 msgstr "忽略重复按键"
 
 msgid "Move the pointer with the numbers"
-msgstr "用数字键移动指针"
+msgstr "鼠标键（用数字键盘移动指针）"
 
 msgid "Read the screen aloud"
 msgstr "朗读屏幕内容"
@@ -2212,7 +2212,7 @@ msgid "Every day between two hours"
 msgstr "每天的固定时段"
 
 msgid "Below, where lines end"
-msgstr "底部行尾一侧"
+msgstr "默认（右下角）"
 
 msgid "As all others"
 msgstr "与其他应用相同"
@@ -2554,7 +2554,7 @@ msgid "Sleep after"
 msgstr "自动睡眠时间"
 
 msgid "Sleep on battery after"
-msgstr "使用电池时自动睡眠时间"
+msgstr "使用电池时的自动睡眠时间"
 
 msgid "Hibernate when the battery is nearly empty"
 msgstr "电池即将耗尽时休眠"
@@ -2922,7 +2922,7 @@ msgid "Behind the others"
 msgstr "置于其他窗口后面"
 
 msgid "Where lines end"
-msgstr "行尾一侧"
+msgstr "默认（右侧）"
 
 msgid "Left"
 msgstr "左侧"
@@ -3518,7 +3518,7 @@ msgid "Alarms"
 msgstr "闹钟"
 
 msgid "Alarms ring again after"
-msgstr "闹钟再次响铃间隔"
+msgstr "闹钟稍后提醒间隔"
 
 msgid "All day"
 msgstr "全天"
@@ -3578,7 +3578,7 @@ msgid "It repeats. What is to be deleted?"
 msgstr "这是重复日程。要删除哪些？"
 
 msgid "Later"
-msgstr "稍后"
+msgstr "稍后提醒"
 
 msgid "Morning"
 msgstr "早晨"
@@ -3677,7 +3677,7 @@ msgid "When it begins"
 msgstr "开始时"
 
 msgid "When you choose “Later”"
-msgstr "选择“稍后”时"
+msgstr "选择“稍后提醒”时"
 
 msgid "While you were away"
 msgstr "在你离开期间"
@@ -4163,7 +4163,7 @@ msgid "Move to the other side"
 msgstr "移到另一侧"
 
 msgid "New"
-msgstr "新建"
+msgstr "新项目"
 
 msgid "New name"
 msgstr "新名称"
@@ -4283,7 +4283,7 @@ msgid "This computer"
 msgstr "这台电脑"
 
 msgid "There already"
-msgstr "已经存在"
+msgstr "现有项目"
 
 msgid "There are only hidden files here"
 msgstr "这里只有隐藏的文件"
@@ -4463,7 +4463,7 @@ msgid "Where you are"
 msgstr "位置信息"
 
 msgid "Go on without a window"
-msgstr "关闭窗口后继续运行"
+msgstr "在后台运行"
 
 msgid "Let it ask again"
 msgstr "下次重新询问"
@@ -5438,7 +5438,7 @@ msgid "End drawing"
 msgstr "结束绘制"
 
 msgid "Draw again"
-msgstr "重新绘制"
+msgstr "继续绘制"
 
 msgid "Marks go away by themselves"
 msgstr "标注自动消失"

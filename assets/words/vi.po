@@ -488,7 +488,7 @@ msgid "By itself in {seconds} s"
 msgstr "Tự thực hiện sau {seconds} giây"
 
 msgid "Stay"
-msgstr "Ở lại"
+msgstr "Hủy"
 
 msgid "Do it anyway"
 msgstr "Vẫn tiếp tục"
@@ -2212,7 +2212,7 @@ msgid "Every day between two hours"
 msgstr "Hằng ngày trong khoảng giờ đã đặt"
 
 msgid "Below, where lines end"
-msgstr "Dưới cùng bên phải"
+msgstr "Mặc định (dưới cùng bên phải)"
 
 msgid "As all others"
 msgstr "Như các ứng dụng khác"
@@ -2922,7 +2922,7 @@ msgid "Behind the others"
 msgstr "Đưa xuống dưới cùng"
 
 msgid "Where lines end"
-msgstr "Bên phải"
+msgstr "Mặc định (bên phải)"
 
 msgid "Left"
 msgstr "Trái"
@@ -4163,7 +4163,7 @@ msgid "Move to the other side"
 msgstr "Di chuyển sang bên kia"
 
 msgid "New"
-msgstr "Mới"
+msgstr "Tệp mới"
 
 msgid "New name"
 msgstr "Tên mới"

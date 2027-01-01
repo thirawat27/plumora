@@ -488,7 +488,7 @@ msgid "By itself in {seconds} s"
 msgstr "{seconds}초 후 자동 실행"
 
 msgid "Stay"
-msgstr "돌아가기"
+msgstr "취소"
 
 msgid "Do it anyway"
 msgstr "그래도 계속"
@@ -2212,7 +2212,7 @@ msgid "Every day between two hours"
 msgstr "매일 정해진 시간 동안"
 
 msgid "Below, where lines end"
-msgstr "오른쪽 아래"
+msgstr "기본값(오른쪽 아래)"
 
 msgid "As all others"
 msgstr "다른 앱과 동일"
@@ -2922,7 +2922,7 @@ msgid "Behind the others"
 msgstr "맨 뒤로 보내기"
 
 msgid "Where lines end"
-msgstr "오른쪽"
+msgstr "기본값(오른쪽)"
 
 msgid "Left"
 msgstr "왼쪽"
@@ -4163,7 +4163,7 @@ msgid "Move to the other side"
 msgstr "반대쪽으로 이동"
 
 msgid "New"
-msgstr "새로 만들기"
+msgstr "새 파일"
 
 msgid "New name"
 msgstr "새 이름"
@@ -5438,7 +5438,7 @@ msgid "End drawing"
 msgstr "그리기 종료"
 
 msgid "Draw again"
-msgstr "다시 그리기"
+msgstr "이어서 그리기"
 
 msgid "Marks go away by themselves"
 msgstr "그린 내용 자동으로 지우기"

@@ -1,13 +1,13 @@
 [Desktop Entry]
 Name=Plumora
 Comment=The Plumora desktop
-Comment[zh_CN]=Plumora 桌面
-Comment[zh_TW]=Plumora 桌面
-Comment[ja]=Plumoraデスクトップ
 Comment[ko]=Plumora 데스크톱
 Comment[vi]=Môi trường làm việc Plumora
 Comment[id]=Desktop Plumora
 Comment[hi]=Plumora डेस्कटॉप
+Comment[zh_CN]=Plumora 桌面
+Comment[zh_TW]=Plumora 桌面
+Comment[ja]=Plumoraデスクトップ
 Exec=plumora-session
 Type=Application
 DesktopNames=Plumora

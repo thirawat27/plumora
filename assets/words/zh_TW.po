@@ -167,7 +167,7 @@ msgid "Dark mode"
 msgstr "深色模式"
 
 msgid "Night light"
-msgstr "夜間模式"
+msgstr "夜間光線"
 
 msgid "Do not disturb"
 msgstr "勿擾模式"
@@ -488,7 +488,7 @@ msgid "By itself in {seconds} s"
 msgstr "{seconds} 秒後自動執行"
 
 msgid "Stay"
-msgstr "留下"
+msgstr "取消"
 
 msgid "Do it anyway"
 msgstr "仍要繼續"
@@ -551,7 +551,7 @@ msgid "and {count} more"
 msgstr "以及另外 {count} 個"
 
 msgid "The computer does not go to sleep"
-msgstr "電腦沒有進入睡眠"
+msgstr "電腦無法進入睡眠"
 
 msgid "You are still logged in"
 msgstr "您仍在登入狀態"
@@ -1030,7 +1030,7 @@ msgid "Dec"
 msgstr "12月"
 
 msgid "As before"
-msgstr "維持原樣"
+msgstr "還原"
 
 msgid "Maximize"
 msgstr "最大化"
@@ -1234,7 +1234,7 @@ msgid "Shadows"
 msgstr "陰影"
 
 msgid "Use the window below the pointer"
-msgstr "啟用指標所在的視窗"
+msgstr "焦點跟隨指標"
 
 msgid "Bring it to the front too"
 msgstr "同時移到最前面"
@@ -1594,22 +1594,22 @@ msgid "Open windows where they were the last time"
 msgstr "在上次的位置開啟視窗"
 
 msgid "Games show each picture at once"
-msgstr "遊戲畫面立即顯示"
+msgstr "允許遊戲關閉垂直同步"
 
 msgid "Faster, but the picture can tear"
 msgstr "延遲較低，但畫面可能撕裂"
 
 msgid "Press Shift, Ctrl and Alt one after the other"
-msgstr "依序按下 Shift、Ctrl 和 Alt"
+msgstr "相黏鍵（依序按 Shift、Ctrl、Alt）"
 
 msgid "Keys count only when they are held"
-msgstr "按住按鍵才生效"
+msgstr "慢速鍵（按住才生效）"
 
 msgid "Do not count a key twice"
 msgstr "忽略重複按鍵"
 
 msgid "Move the pointer with the numbers"
-msgstr "用數字鍵移動指標"
+msgstr "滑鼠鍵（用數字鍵盤移動指標）"
 
 msgid "Read the screen aloud"
 msgstr "朗讀螢幕內容"
@@ -2212,7 +2212,7 @@ msgid "Every day between two hours"
 msgstr "每天的固定時段"
 
 msgid "Below, where lines end"
-msgstr "底部行尾一側"
+msgstr "預設（右下角）"
 
 msgid "As all others"
 msgstr "與其他應用程式相同"
@@ -2470,7 +2470,7 @@ msgid "finger touch reader login"
 msgstr "手指 觸碰 指紋辨識器 登入"
 
 msgid "usb fido passkey yubikey token unlock"
-msgstr "usb fido 通行密鑰 yubikey 權杖 解鎖"
+msgstr "usb fido 通行密鑰 密碼金鑰 yubikey 權杖 解鎖"
 
 msgid "Right index finger"
 msgstr "右手食指"
@@ -2554,7 +2554,7 @@ msgid "Sleep after"
 msgstr "自動睡眠時間"
 
 msgid "Sleep on battery after"
-msgstr "使用電池時自動睡眠時間"
+msgstr "使用電池時的自動睡眠時間"
 
 msgid "Hibernate when the battery is nearly empty"
 msgstr "電池即將耗盡時休眠"
@@ -2901,7 +2901,7 @@ msgid "The right button"
 msgstr "右鍵"
 
 msgid "The wheel rolls the window up and down"
-msgstr "捲動滾輪可捲起和展開視窗"
+msgstr "轉動滾輪可捲起和展開視窗"
 
 msgid "Where the buttons are"
 msgstr "按鈕位置"
@@ -2922,7 +2922,7 @@ msgid "Behind the others"
 msgstr "移到其他視窗後面"
 
 msgid "Where lines end"
-msgstr "行尾一側"
+msgstr "預設（右側）"
 
 msgid "Left"
 msgstr "左側"
@@ -3518,7 +3518,7 @@ msgid "Alarms"
 msgstr "鬧鐘"
 
 msgid "Alarms ring again after"
-msgstr "鬧鐘再次響鈴間隔"
+msgstr "鬧鐘稍後提醒間隔"
 
 msgid "All day"
 msgstr "整天"
@@ -3578,7 +3578,7 @@ msgid "It repeats. What is to be deleted?"
 msgstr "這是重複的行程。要刪除哪些？"
 
 msgid "Later"
-msgstr "稍後"
+msgstr "稍後提醒"
 
 msgid "Morning"
 msgstr "早晨"
@@ -3677,7 +3677,7 @@ msgid "When it begins"
 msgstr "開始時"
 
 msgid "When you choose “Later”"
-msgstr "選擇「稍後」時"
+msgstr "選擇「稍後提醒」時"
 
 msgid "While you were away"
 msgstr "在您離開期間"
@@ -4163,7 +4163,7 @@ msgid "Move to the other side"
 msgstr "移到另一側"
 
 msgid "New"
-msgstr "新增"
+msgstr "新項目"
 
 msgid "New name"
 msgstr "新名稱"
@@ -4283,7 +4283,7 @@ msgid "This computer"
 msgstr "這部電腦"
 
 msgid "There already"
-msgstr "已經存在"
+msgstr "現有項目"
 
 msgid "There are only hidden files here"
 msgstr "這裡只有隱藏的檔案"
@@ -4463,7 +4463,7 @@ msgid "Where you are"
 msgstr "位置資訊"
 
 msgid "Go on without a window"
-msgstr "關閉視窗後繼續執行"
+msgstr "在背景執行"
 
 msgid "Let it ask again"
 msgstr "下次重新詢問"
@@ -4673,16 +4673,16 @@ msgid "Safar"
 msgstr "色法爾月"
 
 msgid "Rabi I"
-msgstr "賴比月 I"
+msgstr "賴比爾·敖外魯月"
 
 msgid "Rabi II"
-msgstr "賴比月 II"
+msgstr "賴比爾·阿色尼月"
 
 msgid "Jumada I"
-msgstr "主馬達月 I"
+msgstr "主馬達·敖外魯月"
 
 msgid "Jumada II"
-msgstr "主馬達月 II"
+msgstr "主馬達·阿色尼月"
 
 msgid "Rajab"
 msgstr "賴哲卜月"
@@ -5438,7 +5438,7 @@ msgid "End drawing"
 msgstr "結束繪圖"
 
 msgid "Draw again"
-msgstr "重新繪圖"
+msgstr "繼續繪圖"
 
 msgid "Marks go away by themselves"
 msgstr "標記自動消失"
@@ -5957,10 +5957,10 @@ msgid "Write something"
 msgstr "寫點什麼"
 
 msgid "This note is not saved"
-msgstr "此便利貼尚未儲存"
+msgstr "這張便利貼尚未儲存"
 
 msgid "This note cannot be read"
-msgstr "無法讀取此便利貼"
+msgstr "無法讀取這張便利貼"
 
 msgid "Right-click the desktop to put them where you want them"
 msgstr "在桌面按右鍵，即可放到想要的位置"
