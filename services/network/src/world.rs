@@ -58,6 +58,12 @@ pub struct Heard {
     pub is_veiled: bool,
 }
 
+/// Where the network shows its own page instead. That works only without TLS, and the address goes to a browser.
+fn login(asked: &str) -> String {
+    let is_page = asked.starts_with("http://") && !asked.contains(|sign: char| sign.is_control() || sign == ' ');
+    if is_page { asked } else { "http://example.com/" }.to_string()
+}
+
 impl World {
     pub fn new(objects: HashMap<String, Interfaces>) -> Self {
         Self { objects: objects.into_iter().take(MOST).collect(), ..Self::default() }
@@ -160,14 +166,16 @@ impl World {
                 self.devices(kind).filter(|(_, device)| (PREPARES..IS_ON).contains(&device.number("State")));
             begin.any(|(_, device)| !self.is_shared(device))
         };
+        let trouble = way.as_ref().and(match manager.number("Connectivity") {
+            2 => Some(Trouble::Portal),
+            1 | 3 => Some(Trouble::NoInternet),
+            _ => None,
+        });
         Network {
             is_there: manager.0.is_some(),
             begins: way.is_none() && [CABLE, WIFI, MODEM].into_iter().any(begins),
-            trouble: way.as_ref().and(match manager.number("Connectivity") {
-                2 => Some(Trouble::Portal),
-                1 | 3 => Some(Trouble::NoInternet),
-                _ => None,
-            }),
+            trouble,
+            login: (trouble == Some(Trouble::Portal)).then(|| login(manager.word("ConnectivityCheckUri"))),
             way,
             radio: self.devices(WIFI).next().map(|_| Radio {
                 is_on: manager.flag("WirelessEnabled"),

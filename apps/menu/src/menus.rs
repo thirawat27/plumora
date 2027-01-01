@@ -32,7 +32,7 @@ impl Menus {
     fn mend(&mut self, desktop: &mut Desktop) {
         let Err(why) = self.mender.mend(desktop) else { return };
         let title = desktop.words.say("The text stays as it is").to_string();
-        let (text, icon) = (desktop.words.say(why).to_string(), "input-keyboard".into());
+        let (text, icon) = (desktop.words.say(why).to_string(), "language".into());
         desktop.act(Act::Notice(NoticeAct::Show { title, text, icon, is_urgent: false, file: None }));
     }
 

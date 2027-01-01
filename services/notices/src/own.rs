@@ -26,6 +26,7 @@ pub struct Own {
     pub icon: String,
     /// It comes also when nobody wants to be disturbed.
     pub is_urgent: bool,
+    /// One that is called [`Button::WHOLE`] is a click on the notice itself.
     pub buttons: Vec<Button>,
     /// Something else is heard for it already.
     pub is_silent: bool,
@@ -109,7 +110,9 @@ impl Tags {
 
 pub fn came(own: &Own) -> Came {
     let shown = shown(&own.title, &own.text, own.is_urgent, &own.icon);
-    let notice = Notice { buttons: own.buttons.clone(), is_silent: own.is_silent, ..shown };
+    let (whole, buttons): (Vec<_>, Vec<_>) =
+        own.buttons.iter().cloned().partition(|button| button.name == Button::WHOLE);
+    let notice = Notice { buttons, opens: !whole.is_empty(), is_silent: own.is_silent, ..shown };
     let owner = Some(HERE.into());
     Came { notice, owner, stays: Stays::UntilClosed, is_transient: false, is_resident: false }
 }

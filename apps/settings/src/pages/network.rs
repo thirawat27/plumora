@@ -1,9 +1,13 @@
 //! What connects the computer, and what could.
 
+use std::path::Path;
+
 use alovira::{ResponseExt, TextField, Ui, Widgets, icons};
+use plumora_base::complain;
 use plumora_look::link::{
     Act, Failed, Guard, Net, Network, NetworkAct, Secret, Stand, Target, Trouble, Tunnel, Way, Why,
 };
+use plumora_look::programs::open;
 use plumora_look::words::to_say;
 
 use crate::here::Here;
@@ -68,7 +72,14 @@ fn state(ui: &mut Ui, here: &mut Here, network: &Network) {
         (None, None) if network.begins => here.say("Connecting"),
         (None, None) => String::new(),
     };
-    row(ui, here, &name, &note, |_, _| ());
+    row(ui, here, &name, &note, |ui, here| {
+        if let Some(page) = &network.login
+            && ui.button(here.say("Open the login page")).clicked
+            && let Err(error) = open(Path::new(page))
+        {
+            complain!("plumora-settings: {error}");
+        }
+    });
     if let Some(radio) = network.radio {
         let name = here.say(RADIO);
         let note = if radio.is_allowed { String::new() } else { here.say("A switch at the computer keeps it off") };

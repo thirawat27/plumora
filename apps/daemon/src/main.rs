@@ -8,6 +8,7 @@ mod clips;
 mod door;
 mod hub;
 mod keeper;
+mod login;
 mod reader;
 mod reminders;
 mod tablet;
@@ -28,6 +29,7 @@ use cleaner::Cleaner;
 use clips::Clips;
 use hub::Hub;
 use keeper::Keeper;
+use login::Login;
 use plumora_base::complain;
 use plumora_bluetooth::Bluetooth;
 use plumora_calendar::Calendar;
@@ -141,7 +143,12 @@ fn run() -> Result<(), String> {
     let alarms = Alarms::start(state_folder().join("alarms"), Arc::clone(&notices), Arc::clone(&says), tell());
     let alarms = alarms.map_err(|error| error.to_string())?;
     let rings = Arc::clone(&alarms);
-    notices.on_answer(move |tag, button| rings.answer(&tag, button.as_deref()));
+    let login = Login::new(Arc::clone(&notices));
+    let opens = Arc::clone(&login);
+    notices.on_answer(move |tag, button| {
+        rings.answer(&tag, button.as_deref());
+        opens.answer(&tag, button.as_deref());
+    });
     let usage = Usage::start(state_folder().join("usage"), Arc::clone(&notices), Arc::clone(&says), tell());
     let usage = Arc::new(usage.map_err(|error| error.to_string())?);
     let counts = Arc::clone(&usage);
@@ -182,7 +189,11 @@ fn run() -> Result<(), String> {
         chimes.hear(&state);
         tells(state);
     });
-    let network = Network::start(None, tell());
+    let tells = tell();
+    let network = Network::start(None, move |state| {
+        login.hear(&state);
+        tells(state);
+    });
     let bluetooth = Bluetooth::start(None, tell());
     let player = Player::start(None, tell());
     let screen = Screen::start(Default::default(), tell());

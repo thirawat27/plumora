@@ -101,6 +101,11 @@ fn a_trouble_only_counts_where_something_is_connected() {
     let mut world = at_home();
     set(&mut world, PLACE, MANAGER, "Connectivity", 2_u32.into());
     assert_eq!(world.told().trouble, Some(Trouble::Portal));
+    assert_eq!(world.told().login.as_deref(), Some("http://example.com/"));
+    for (asked, opens) in [("http://check.example.org/a", true), ("file:///etc/passwd", false), ("http://a b", false)] {
+        set(&mut world, PLACE, MANAGER, "ConnectivityCheckUri", asked.into());
+        assert_eq!(world.told().login.as_deref() == Some(asked), opens, "{asked}");
+    }
     set(&mut world, PLACE, MANAGER, "Connectivity", 1_u32.into());
     assert_eq!(world.told().trouble, Some(Trouble::NoInternet));
     set(&mut world, RADIO, DEVICE, "State", 50_u32.into());

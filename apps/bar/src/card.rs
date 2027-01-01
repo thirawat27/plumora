@@ -38,12 +38,21 @@ const TEXT: TextStyle = TextStyle::new(13.5);
 const WORD: TextStyle = TextStyle::new(13.0).weight(Weight::Medium).max_lines(1);
 
 const WARNING: Picture = picture!("notices", "warning");
-const TIMER: Picture = picture!("notices", "timer");
-const BATTERY: Picture = picture!("notices", "battery-low");
-const ALARM: Picture = picture!("notices", "alarm");
-const EVENT: Picture = picture!("notices", "calendar");
-const REST: Picture = picture!("notices", "health");
 const OWN: Picture = picture!("notices", "info");
+
+/// What a notice of the desktop itself is about.
+fn about(icon: &str) -> Option<Picture> {
+    Some(match icon {
+        "alarm" => picture!("notices", "alarm"),
+        "battery-low" => picture!("notices", "battery-low"),
+        "calendar" => picture!("notices", "calendar"),
+        "health" => picture!("notices", "health"),
+        "language" => picture!("notices", "language"),
+        "network" => picture!("notices", "network"),
+        "timer" => picture!("notices", "timer"),
+        _ => return None,
+    })
+}
 
 /// What somebody does with it.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -237,11 +246,7 @@ impl<'a> Card<'a> {
         let is_own = notice.from.program == "plumora";
         match program(large).filter(|_| !is_own) {
             Some(icon) => show_icon(ui, place, &icon),
-            None if is_own && notice.icon.name == "timer" => show_picture(ui, place, TIMER),
-            None if is_own && notice.icon.name == "battery-low" => show_picture(ui, place, BATTERY),
-            None if is_own && notice.icon.name == "alarm" => show_picture(ui, place, ALARM),
-            None if is_own && notice.icon.name == "calendar" => show_picture(ui, place, EVENT),
-            None if is_own && notice.icon.name == "health" => show_picture(ui, place, REST),
+            None if let Some(picture) = about(&notice.icon.name).filter(|_| is_own) => show_picture(ui, place, picture),
             None if notice.weight == Urgency::Urgent => show_picture(ui, place, WARNING),
             None => show_picture(ui, place, OWN),
         }

@@ -12,6 +12,9 @@ pub struct Network {
     /// Nothing connects the computer yet, but something is about to.
     pub begins: bool,
     pub trouble: Option<Trouble>,
+    /// The page that wants something first. Any page would do, but this one is asked for already.
+    #[serde(default)]
+    pub login: Option<String>,
     /// There is none in a computer without Wi-Fi.
     pub radio: Option<Radio>,
     /// Those that can be heard, the one that is used first.
