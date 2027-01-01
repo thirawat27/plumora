@@ -123,6 +123,28 @@ keys. The keys 1 to 8 are the tools, Ctrl+Z takes the last one back, Enter saves
 is hidden is made of large squares of the picture before it is saved. Nothing takes a picture while the screens are locked, and
 a notice always says that there is one. Where the pictures go is in [the settings](settings.md).
 
+## Drawing on the screen
+
+```sh
+plumora draw      # draws on the screen that is used. The same again ends it, as Super+Alt+D does
+```
+
+Everything below the marks goes on and can be seen, so this is for videos and for showing something to others. No picture
+comes of it, but one can be taken meanwhile, with the marks on it.
+
+| Keys | What they do |
+| --- | --- |
+| 1 to 7 | Pen, marker, line, arrow, box, circle, and a light that leaves only a round part around the pointer bright |
+| Shift | Makes a circle round, a box a square, and a line level, upright or between the two |
+| Ctrl+Z, Ctrl+Y | Take the last step back, and do it again |
+| Delete | Takes all marks away. Ctrl+Z brings them back |
+| Ctrl with the arrow keys | Moves the tools. They can also be dragged by their dots |
+| Escape | Leaves the mark that is begun, or ends it all |
+
+The hourglass lets each mark go away by itself after five seconds. The arrow of the pointer gives the mouse and the keyboard
+back to the programs while the marks stay, and the button that is there then draws again. The tools can also become a small
+round button, which is out of the way in a video. When the screens are locked, the marks are gone.
+
 ## Videos of the screen
 
 ```sh
