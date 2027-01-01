@@ -79,8 +79,8 @@ impl Dispatch<Desktop, ()> for State {
                 state.windows.choice_end();
                 state.events.push(Event::Choosing);
             }
-            desktop::Event::Frames { output: screen, room, mean, longest, late, .. } => {
-                state.times.told(ScreenTimes { screen, room, mean, longest, late });
+            desktop::Event::Frames { output: screen, room, mean, longest, late, why, .. } => {
+                state.times.told(ScreenTimes { screen, room, mean, longest, late, why });
             }
             desktop::Event::FramesDone => {
                 state.times.done();

@@ -30,6 +30,8 @@ pub struct ScreenTimes {
     pub longest: u32,
     /// How many took longer than that.
     pub late: u32,
+    /// What is in the way of sending the picture of a window to the screen directly. Empty when it was sent so.
+    pub why: String,
 }
 
 impl Frame {

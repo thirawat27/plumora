@@ -51,8 +51,31 @@ fn tell_screens(out: &mut impl Write, all: &[ScreenTimes]) -> Result<(), Failure
             "screen {}, in ms: usual {mean}, slowest {longest}, and {room} until the next picture. Late: {}",
             it.screen, it.late
         )?;
+        if let Some(why) = direct(&it.why) {
+            writeln!(out, "{why}")?;
+        }
     }
     Ok(())
+}
+
+/// Whether a window that fills the screen, such as a game, goes there without being drawn again. Nothing without one.
+fn direct(why: &str) -> Option<String> {
+    let in_the_way = match why {
+        "window" => return None,
+        "" => return Some("  its window goes to the screen directly, which is the fastest way".into()),
+        "front" => "something is in front of it",
+        "parts" => "it has several pictures",
+        "small" => "its picture does not fill the screen",
+        "clear" => "it does not say that nobody can look through it",
+        "turned" => "the screen is turned, and its picture is not",
+        "pointer" => "the graphics card does not show the pointer by itself",
+        "zoom" => "something is seen larger",
+        "pictures" => "a program takes pictures of the screen",
+        "light" => "the graphics card does not do the light for the night by itself",
+        "card" => "the graphics card does not take its picture",
+        other => other,
+    };
+    Some(format!("  its window does not go to the screen directly: {in_the_way}"))
 }
 
 #[derive(Default)]
@@ -107,11 +130,21 @@ mod tests {
 
     #[test]
     fn a_screen_says_how_long_its_pictures_take() {
-        let times = ScreenTimes { screen: "DP-1".into(), room: 6944, mean: 1187, longest: 3018, late: 2 };
+        let times =
+            ScreenTimes { screen: "DP-1".into(), room: 6944, mean: 1187, longest: 3018, late: 2, why: "window".into() };
         let mut out = Vec::new();
         assert!(tell_screens(&mut out, &[times]).is_ok());
         let said = String::from_utf8(out).unwrap();
         assert_eq!(said, "screen DP-1, in ms: usual 1.1, slowest 3.0, and 6.9 until the next picture. Late: 2\n");
+    }
+
+    #[test]
+    fn a_game_hears_what_is_in_its_way() {
+        let after = |why| super::direct(why).map(|it| it.rsplit(": ").next().unwrap_or_default().to_string());
+        assert_eq!(after("window"), None);
+        assert_eq!(after("front").as_deref(), Some("something is in front of it"));
+        assert_eq!(after("a new word").as_deref(), Some("a new word"));
+        assert!(super::direct("").is_some_and(|it| !it.contains("not")));
     }
 
     #[test]

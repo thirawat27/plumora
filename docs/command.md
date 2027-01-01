@@ -415,7 +415,8 @@ second, and how long the usual and the slowest one took. The last line says what
 - `drawn`: everything else, such as handing it to the graphics card.
 
 Below it is a line for each screen, as the window manager measures it: how long it takes to put all windows together, how much
-time there is for that, and how many of its last 120 pictures were late.
+time there is for that, and how many of its last 120 pictures were late. While a window fills the screen, such as a game, another line says whether its
+pictures go there directly, which is the fastest way, and what is in the way if they do not.
 
 `plumora --json trace` writes a line for each picture as it is drawn, with the times in microseconds. Its `seen` is how long it
 then took until the window manager asked for the next picture. Once in a second comes a line for each screen, which has its name as

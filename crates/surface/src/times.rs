@@ -18,6 +18,9 @@ pub struct ScreenTimes {
     pub longest: u32,
     /// How many took longer than the room.
     pub late: u32,
+    /// What is in the way of sending the picture of a window to the screen directly, in the word of the window manager.
+    /// Empty when the last one was sent so.
+    pub why: String,
 }
 
 #[derive(Debug, Default)]

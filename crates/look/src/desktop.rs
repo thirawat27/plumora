@@ -304,6 +304,7 @@ impl Desktop {
             mean: it.mean,
             longest: it.longest,
             late: it.late,
+            why: it.why.clone(),
         };
         self.act(Act::Times(all.iter().map(told).collect()));
     }
