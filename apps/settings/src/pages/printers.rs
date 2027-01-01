@@ -6,7 +6,7 @@ use plumora_look::words::to_say;
 use crate::here::Here;
 use crate::pages::shares;
 use crate::printers::{Printer, Printers, Stand, add, cancel, go_on, place_of, read, remove, set_usual};
-use crate::rows::{card, failed, missing, one_of_said, press, row};
+use crate::rows::{card, failed, missing, one_of_said, press, press_one, row};
 use crate::service::{Service, Why};
 
 const USUAL: &str = to_say("Print on");
@@ -47,6 +47,15 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
                 });
             }
         });
+    }
+    if here.computer.new_printer.is_none() && here.computer.new_share.is_none() {
+        let names = [here.say(ADD), here.say(shares::ADD)];
+        match press_one(ui, here, &[&names[0], &names[1]]) {
+            Some(0) => here.computer.new_printer = Some(Default::default()),
+            Some(_) => here.computer.new_share = Some(Default::default()),
+            None => {}
+        }
+        return;
     }
     new_one(ui, here);
     shares::draw(ui, here);

@@ -407,6 +407,33 @@ pub fn press(ui: &mut Ui, here: &Here, name: &str) -> bool {
     })
 }
 
+/// The same with several beside each other. Says which one was clicked.
+pub fn press_one(ui: &mut Ui, here: &Here, names: &[&str]) -> Option<usize> {
+    let mut order: Vec<(usize, &str)> = names.iter().copied().enumerate().collect();
+    if here.is_mirrored {
+        order.reverse();
+    }
+    at_start(ui, here, &names.join(" "), |ui, place| {
+        ui.spacing = APART;
+        let mut left = place.map(|place| place.min.x);
+        let mut clicked = None;
+        for (number, name) in order {
+            let id = ui.name(("wide", name));
+            let used: Vec2 = ui.ctx.get(id);
+            if let (Some(place), Some(left)) = (place, &mut left) {
+                around(ui, rect(*left, place.min.y, used.x, used.y));
+                *left += used.x + APART;
+            }
+            let button = ui.button(name);
+            ui.ctx.set(id, button.rect.size());
+            if button.clicked {
+                clicked = Some(number);
+            }
+        }
+        clicked
+    })
+}
+
 /// Something beside no name, on the side where lines begin. It is told where it was in the last picture.
 pub fn at_start<R>(ui: &mut Ui, here: &Here, name: &str, one: impl FnOnce(&mut Ui, Option<Rect>) -> R) -> R {
     let id = ui.name(("start", name));

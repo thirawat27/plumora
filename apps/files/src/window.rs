@@ -121,7 +121,7 @@ impl Files {
             let files = lay.with(lay.part(0.0, lay.wide() - wide.unwrap_or(0.0)));
             self.content(ui, files, 0, desktop);
             return match wide {
-                Some(wide) => self.beside_files(ui, lay.with(lay.at_end(4.0, wide - 4.0)), desktop),
+                Some(wide) => self.beside_files(ui, lay.with(lay.at_end(8.0, wide - 4.0)), desktop),
                 None => self.aside = None,
             };
         }
