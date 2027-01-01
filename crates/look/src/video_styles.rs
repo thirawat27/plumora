@@ -20,7 +20,7 @@ const NOTE: TextStyle = TextStyle::new(12.0).max_lines(1);
 pub fn video_styles(ui: &mut Ui, words: &Words, place: Rect, now: [i64; 3]) -> Option<[i64; 3]> {
     let names: [(Icon, &str); 4] = [
         (icons::VIDEO, to_say("Balanced")),
-        (icons::SPARKLES, to_say("Sharp and smooth")),
+        (icons::SPARKLES, to_say("Very sharp")),
         (icons::FEATHER, to_say("Small files")),
         (icons::SLIDERS, to_say("Your own")),
     ];

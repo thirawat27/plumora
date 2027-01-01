@@ -17,7 +17,7 @@ pub static VIDEO_POINTER: Setting<Switch> = Setting { name: "video.pointer", kin
 
 /// How many pictures they have in a second.
 pub static VIDEO_RATE: Setting<Number> =
-    Setting { name: "video.rate", kind: Number { usual: 30, least: 5, most: 120 } };
+    Setting { name: "video.rate", kind: Number { usual: 60, least: 5, most: 120 } };
 
 /// The more, the sharper the pictures, and the larger the files.
 pub static VIDEO_QUALITY: Setting<Number> =
@@ -28,7 +28,7 @@ pub static VIDEO_SIZE: Setting<Number> =
     Setting { name: "video.size", kind: Number { usual: 100, least: 10, most: 100 } };
 
 /// Settings that go well together: the rate, the quality and the size.
-pub const VIDEO_STYLES: [[i64; 3]; 3] = [[30, 60, 100], [60, 90, 100], [20, 35, 70]];
+pub const VIDEO_STYLES: [[i64; 3]; 3] = [[60, 60, 100], [60, 90, 100], [20, 35, 70]];
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Files {
