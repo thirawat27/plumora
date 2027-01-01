@@ -46,6 +46,8 @@ pub struct Desktop {
     pub choosing: Option<Choosing>,
     /// How the keyboard writes, as far as this program has had it.
     pub typing: Typing,
+    /// The last one of the keys F1 to F12 that was pressed. Whoever needs it takes it.
+    pub function: Option<u8>,
     /// It is used with fingers and without a keyboard.
     pub is_tablet: bool,
     wishes: Vec<Asked>,
@@ -118,6 +120,7 @@ impl Desktop {
             spaces: Vec::new(),
             choosing: None,
             typing: Typing::default(),
+            function: None,
             is_tablet: false,
             wishes: Vec::new(),
             passed: Vec::new(),

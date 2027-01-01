@@ -8,7 +8,9 @@ use plumora_look::surface::CarryEvent;
 use plumora_look::{Ask, Desktop};
 
 use super::acts::Does;
-use super::carry::{Carry, carried};
+use plumora_look::carried;
+
+use super::carry::Carry;
 use super::deeds::Deed;
 use super::grid::Cell;
 use super::state::{Icons, Pull, Spot};

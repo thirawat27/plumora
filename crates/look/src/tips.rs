@@ -73,7 +73,7 @@ impl Tips {
         around: Rect,
         (text, windows): (&str, &[Small]),
     ) {
-        let is_here = |tip: &Tip| tip.button == response.id && tip.popup.on == *on;
+        let is_here = |tip: &Tip| tip.button == response.id && tip.popup.on.as_ref() == Some(on);
         let was_here = self.tip.as_ref().is_some_and(is_here);
         let now = Instant::now();
         if response.held || response.clicked {
@@ -106,7 +106,7 @@ impl Tips {
         };
         let size = inner + vec2(MARGIN, MARGIN) * 2.0;
         let size = (size.x.ceil() as u32, size.y.ceil() as u32);
-        let popup = Popup { on: on.clone(), around, side, size, takes_clicks: false };
+        let popup = Popup { on: Some(on.clone()), around, side, size, takes_clicks: false };
         if !was_here {
             self.come(now);
         }
@@ -119,7 +119,8 @@ impl Tips {
 
     /// Has to be called when a layer with such buttons is drawn: the button of the tip may be gone.
     pub fn end(&mut self, on: &Layer) {
-        if self.tip.as_ref().is_some_and(|tip| tip.popup.on == *on) && !std::mem::take(&mut self.is_told) {
+        if self.tip.as_ref().is_some_and(|tip| tip.popup.on.as_ref() == Some(on)) && !std::mem::take(&mut self.is_told)
+        {
             self.close();
         }
     }
@@ -165,7 +166,8 @@ impl Tips {
 
     /// Whether the pointer is on something that belongs to this layer.
     pub fn holds(&self, layer: &Layer) -> bool {
-        (self.is_inside || self.left.is_some()) && self.tip.as_ref().is_some_and(|tip| tip.popup.on == *layer)
+        (self.is_inside || self.left.is_some())
+            && self.tip.as_ref().is_some_and(|tip| tip.popup.on.as_ref() == Some(layer))
     }
 
     /// Says what somebody wants from a window that is shown.

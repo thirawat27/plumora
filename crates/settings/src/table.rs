@@ -3,6 +3,7 @@
 use crate::alarms::{ALARM_LATER, ALARMS};
 use crate::bars::Bars;
 use crate::fingers::*;
+use crate::folders::*;
 use crate::kinds::{Choice, Names, Number, Switch, Text};
 use crate::lock::*;
 use crate::manager::*;
@@ -216,7 +217,7 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 142] = [
+pub static ALL: [&dyn Named; 146] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -359,6 +360,10 @@ pub static ALL: [&dyn Named; 142] = [
     &REMEMBER,
     &TEARING,
     &SWITCHER,
+    &FILES_LIST,
+    &FILES_ORDER,
+    &FILES_TURNED,
+    &FILES_HIDDEN,
 ];
 
 pub fn called(name: &str) -> Option<&'static dyn Named> {

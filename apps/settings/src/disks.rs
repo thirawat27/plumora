@@ -1,16 +1,10 @@
 //! The disks, and what needs the room on them.
 
-use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::{Arc, Mutex, PoisonError};
 use std::{fs, thread};
 
-use plumora_files::size_of;
-
-/// All that is on this computer. One in the network that does not answer would hold up the page.
-const LOCAL: [&str; 3] = ["zfs", "btrfs", "bcachefs"];
-/// Of programs and installers: they are always full.
-const NO_DISKS: [&str; 3] = ["squashfs", "iso9660", "erofs"];
+use plumora_files::{Mount, mounts, size_of};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Disk {
@@ -21,43 +15,12 @@ pub struct Disk {
 }
 
 pub fn disks() -> Vec<Disk> {
-    let text = fs::read_to_string("/proc/self/mountinfo").unwrap_or_default();
-    let full = |(place, kind): (PathBuf, String)| {
+    let full = |Mount { place, kind, .. }| {
         let is = rustix::fs::statvfs(&place).ok()?;
         let (size, free) = (is.f_blocks.checked_mul(is.f_frsize)?, is.f_bfree.checked_mul(is.f_frsize)?);
         (size > 0).then(|| Disk { place, kind, size, used: size.saturating_sub(free) })
     };
-    places(&text).into_iter().filter_map(full).collect()
-}
-
-/// Where each disk is, and of what kind. One that is in several places counts at the shortest of them.
-fn places(text: &str) -> Vec<(PathBuf, String)> {
-    let mut found: HashMap<&str, (PathBuf, String)> = HashMap::new();
-    for line in text.lines() {
-        let Some((first, last)) = line.split_once(" - ") else { continue };
-        let (first, last): (Vec<_>, Vec<_>) = (first.split(' ').collect(), last.split(' ').collect());
-        let (Some(place), Some(kind), Some(from)) = (first.get(4), last.first(), last.get(1)) else { continue };
-        if NO_DISKS.contains(kind) || !(from.starts_with("/dev/") || LOCAL.contains(kind)) {
-            continue;
-        }
-        let place = PathBuf::from(plain(place));
-        let length = |place: &Path| place.as_os_str().len();
-        // Two parts of one file system have different numbers, but come from the same disk.
-        let known = found.entry(from).or_insert_with(|| (place.clone(), (*kind).to_string()));
-        if length(&place) < length(&known.0) {
-            known.0 = place;
-        }
-    }
-    let mut all: Vec<_> = found.into_values().collect();
-    all.sort();
-    all
-}
-
-/// The kernel writes a space as `\040`.
-fn plain(place: &str) -> String {
-    [("\\040", " "), ("\\011", "\t"), ("\\012", "\n"), ("\\134", "\\")]
-        .iter()
-        .fold(place.to_string(), |text, (written, is)| text.replace(written, is))
+    mounts().into_iter().filter_map(full).collect()
 }
 
 /// What the folders in the home folder need, the largest first, as far as it is counted.
@@ -100,21 +63,5 @@ impl Folders {
 
     fn lock(&self) -> std::sync::MutexGuard<'_, Counted> {
         self.0.lock().unwrap_or_else(PoisonError::into_inner)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use std::path::PathBuf;
-
-    use super::places;
-
-    #[test]
-    fn each_disk_counts_once() {
-        let text = "22 1 8:2 /root / rw - btrfs /dev/sda2 rw\n23 22 8:2 /home /home rw shared:1 - btrfs /dev/sda2 rw\n\
-                    24 22 0:5 / /proc rw - proc proc rw\n25 22 8:3 / /media/My\\040Disk rw - ext4 /dev/sdb1 rw\n\
-                    26 22 7:0 / /snap/a/1 ro - squashfs /dev/loop0 ro\n27 22 0:9 / /net rw - nfs4 host:/a rw\nnonsense\n";
-        let is = [("/", "btrfs"), ("/media/My Disk", "ext4")];
-        assert_eq!(places(text), is.map(|(place, kind)| (PathBuf::from(place), kind.to_string())));
     }
 }

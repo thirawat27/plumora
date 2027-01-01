@@ -105,6 +105,11 @@ impl Programs {
         kinds(&self.folders, &self.all, &languages)
     }
 
+    /// What another thread needs to ask for the [kind of a file](plumora_programs::kind_of).
+    pub fn of_kinds(&self) -> (Folders, Vec<String>) {
+        (self.folders.clone(), self.languages.clone())
+    }
+
     /// The one that is chosen for a kind of files, such as `image/png`.
     pub fn of_kind(&self, kind: &str) -> Option<&Program> {
         self.defaults.of_kind(kind, &self.all)

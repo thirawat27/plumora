@@ -14,7 +14,7 @@ use wayland_protocols::ext::session_lock::v1::client::ext_session_lock_v1::ExtSe
 
 use crate::board::{Board, Stroke};
 use crate::captures::{Captures, WindowPicture};
-use crate::carrying::{Carried, Carrying};
+use crate::carrying::{Brought, Carried, Carrying};
 use crate::clipboard::Clipboard;
 use crate::combination::Claim;
 use crate::contents::Contents;
@@ -331,7 +331,44 @@ impl Client {
 
     /// The same with files. Another program can put copies of them somewhere.
     pub fn copy_files(&mut self, files: Vec<PathBuf>) {
-        self.copy_contents(Contents::Files(files.into()));
+        self.copy_contents(Contents::Files(files.into(), false));
+    }
+
+    /// Whoever pastes them takes them from where they are.
+    pub fn cut_files(&mut self, files: Vec<PathBuf>) {
+        self.copy_contents(Contents::Files(files.into(), true));
+    }
+
+    /// Those that were cut here are somewhere else now.
+    pub fn end_cut(&mut self) {
+        let State { clipboard, last, .. } = &mut self.state;
+        clipboard.clear(*last);
+    }
+
+    /// From now on other programs can let go files over its layers and windows, and [`Event::Brought`] comes.
+    pub fn take_files(&mut self) {
+        self.state.carrying.takes = true;
+    }
+
+    pub fn brought(&mut self) -> Option<Brought> {
+        self.state.carrying.take()
+    }
+
+    /// Whether files are copied or cut, here or in another program.
+    pub fn has_files(&self) -> bool {
+        self.state.clipboard.has_files()
+    }
+
+    /// Asks for them. [`Event::PastedFiles`] says that they are there.
+    pub fn paste_files(&mut self, to: LayerId) {
+        if self.state.clipboard.paste_files(to) {
+            self.state.events.push(Event::PastedFiles(to));
+        }
+    }
+
+    /// With whether they were cut.
+    pub fn pasted_files(&mut self) -> Option<(Vec<PathBuf>, bool)> {
+        self.state.clipboard.take_files()
     }
 
     fn copy_contents(&mut self, contents: Contents) {
@@ -405,13 +442,17 @@ impl Client {
     /// Waits until something happens, but not longer than `until`, and not when one of the files has something to
     /// read. Then there may be no events.
     pub fn wait(&mut self, until: Option<Instant>, files: &[BorrowedFd<'_>]) -> Result<Vec<Event>, Error> {
-        let until = until.into_iter().chain(self.state.keyboard.due()).chain(self.state.clipboard.due()).min();
+        let State { keyboard, clipboard, carrying, .. } = &self.state;
+        let until = [until, keyboard.due(), clipboard.due(), carrying.due()].into_iter().flatten().min();
         // Of its own, as the state changes while this waits.
-        let pipe = self.state.clipboard.pipe().and_then(|pipe| pipe.try_clone_to_owned().ok());
-        let files: Vec<_> = files.iter().copied().chain(pipe.as_ref().map(AsFd::as_fd)).collect();
+        let pipes = [clipboard.pipe(), carrying.pipe()];
+        let pipes = pipes.map(|pipe| pipe.and_then(|pipe| pipe.try_clone_to_owned().ok()));
+        let files: Vec<_> = files.iter().copied().chain(pipes.iter().flatten().map(AsFd::as_fd)).collect();
         let mut events =
             wait(&self.connection, &mut self.queue, &mut self.state, |state| &mut state.events, until, &files)?;
-        events.extend(self.state.clipboard.read(Instant::now()).map(Event::Pasted));
+        let read = self.state.clipboard.read(Instant::now());
+        events.extend(read.map(|(id, files)| if files { Event::PastedFiles(id) } else { Event::Pasted(id) }));
+        events.extend(self.state.carrying.read(Instant::now()).map(Event::Brought));
         if self.state.keyboard.asks(Instant::now()) {
             self.connection.display().sync(&self.queue.handle(), KeyAgain::First);
         }

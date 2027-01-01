@@ -9,6 +9,7 @@ publish = false
 [dependencies]
 accesskit.workspace = true
 alovira.workspace = true
+imagesize.workspace = true
 nexaccess-unix.workspace = true
 plumora-base.workspace = true
 plumora-link.workspace = true
@@ -18,6 +19,7 @@ plumora-surface.workspace = true
 plumora-words.workspace = true
 pollster.workspace = true
 resvg = { workspace = true, features = ["raster-images"] }
+unicode-segmentation.workspace = true
 
 [lints]
 workspace = true

@@ -85,8 +85,12 @@ pub enum Event {
     Writes(bool),
     /// About files that somebody pulls away: see [`carry`](crate::Client::carry).
     Carried(LayerId, CarryEvent),
+    /// Files of another program were let go over this layer: [`brought`](crate::Client::brought) has them.
+    Brought(LayerId),
     /// The text that this layer has asked for is there: [`pasted`](crate::Client::pasted) has it.
     Pasted(LayerId),
+    /// The same with files: [`pasted_files`](crate::Client::pasted_files) has them.
+    PastedFiles(LayerId),
     /// Something about [`windows`](crate::Client::windows) is new.
     Windows,
     /// Somebody chooses a window while Alt is held, another one than before, or no longer:

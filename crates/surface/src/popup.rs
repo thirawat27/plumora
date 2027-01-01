@@ -15,7 +15,7 @@ use wayland_protocols::xdg::shell::client::xdg_surface::XdgSurface;
 use wayland_protocols::xdg::shell::client::xdg_wm_base::XdgWmBase;
 
 use crate::globals::Globals;
-use crate::layer::{LayerId, Layers};
+use crate::layer::{LayerId, Layers, SHADOW};
 use crate::target::Role;
 
 /// On which side of its place a popup opens.
@@ -40,6 +40,14 @@ pub struct Popup {
 }
 
 impl Popup {
+    /// The window manager counts from the corner of a window without its shadow.
+    fn inside(&self, layers: &Layers) -> Self {
+        let is_window = layers.target(self.on).is_some_and(|on| matches!(on.0.role, Role::Window { .. }));
+        let away = if is_window && !layers.fills(self.on) { SHADOW.cast_signed() } else { 0 };
+        let around = Area { x: self.around.x - away, y: self.around.y - away, ..self.around };
+        Self { around, ..self.clone() }
+    }
+
     fn place<S>(&self, shell: &XdgWmBase, handle: &QueueHandle<S>) -> XdgPositioner
     where
         S: Dispatch<XdgPositioner, ()> + 'static,
@@ -93,7 +101,7 @@ where
     let id = layers.next();
     let surface = globals.compositor.create_surface(handle, ());
     let of = shell.get_xdg_surface(&surface, handle, id);
-    let place = popup.place(shell, handle);
+    let place = popup.inside(layers).place(shell, handle);
     let own = of.get_popup(parent, &place, handle, id);
     if let Role::Layer(layer) = &on.0.role {
         layer.get_popup(&own);
@@ -120,7 +128,7 @@ where
     if own.version() < xdg_popup::REQ_REPOSITION_SINCE {
         return false;
     }
-    let place = popup.place(shell, handle);
+    let place = popup.inside(layers).place(shell, handle);
     own.reposition(&place, 0);
     place.destroy();
     true

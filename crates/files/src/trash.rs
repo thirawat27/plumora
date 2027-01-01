@@ -12,18 +12,21 @@ use plumora_base::escaped;
 use plumora_programs::own_folder;
 use plumora_words as words;
 
-use crate::moves::{numbered, put};
+use crate::moves::{numbered_to, put};
 
 /// More files of the same name are not looked for.
 const MOST: u32 = 100_000;
+const NOTE: &str = ".trashinfo";
+/// No file system takes a longer name.
+const LONGEST: usize = 255 - NOTE.len();
 
 /// Something in the trash, and where it was.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Trashed {
     pub from: PathBuf,
-    file: PathBuf,
+    pub(crate) file: PathBuf,
     /// Says to every program where it was.
-    info: PathBuf,
+    pub(crate) info: PathBuf,
 }
 
 /// Puts it into the trash.
@@ -74,7 +77,7 @@ fn of_disk(top: &Path, user: u32) -> io::Result<PathBuf> {
     if is_own(&own, user) { Ok(own) } else { Err(ErrorKind::PermissionDenied.into()) }
 }
 
-fn is_own(folder: &Path, user: u32) -> bool {
+pub(crate) fn is_own(folder: &Path, user: u32) -> bool {
     fs::symlink_metadata(folder).is_ok_and(|it| it.is_dir() && it.uid() == user)
 }
 
@@ -90,7 +93,8 @@ fn into(trash: &Path, path: &Path, known: &Path) -> io::Result<Trashed> {
     let time = words::now().strftime("%Y-%m-%dT%H:%M:%S").to_string();
     let text = format!("[Trash Info]\nPath={}\nDeletionDate={time}\n", escaped(known.as_os_str()));
     for number in 1..MOST {
-        let name = numbered(name, number);
+        // Its note has a longer name than the file itself.
+        let name = numbered_to(name, number, LONGEST);
         let (file, info) = (trash.join("files").join(&name), info_of(trash, &name));
         // Whoever has made this file has the name for himself.
         let mut made = match File::create_new(&info) {
@@ -114,7 +118,7 @@ fn into(trash: &Path, path: &Path, known: &Path) -> io::Result<Trashed> {
 
 pub(crate) fn info_of(trash: &Path, name: &OsStr) -> PathBuf {
     let mut name = name.to_os_string();
-    name.push(".trashinfo");
+    name.push(NOTE);
     trash.join("info").join(name)
 }
 
@@ -165,6 +169,23 @@ mod tests {
         assert_eq!(fs::read_to_string(home.join("files/a")).unwrap(), "old");
         assert_eq!(fs::read_to_string(home.join("files/a 2")).unwrap(), "new");
         assert!(!home.join("info/a.trashinfo").exists());
+    }
+
+    #[test]
+    fn the_longest_names_go_too() {
+        let disk = Disk::new("long");
+        let home = disk.path("Trash");
+        for (at, name) in ["ก".repeat(85), "a".repeat(251) + ".txt"].into_iter().enumerate() {
+            for text in ["one", "two"] {
+                fs::write(disk.path(&name), text).unwrap();
+                let gone = trash_by(&disk.path(&name), Some(&home), 1).unwrap();
+                assert!(text == "one" || at == 0 || gone.file.to_str().unwrap().ends_with("a 2.txt"));
+                if text == "two" {
+                    restore(&gone).unwrap();
+                    assert_eq!(fs::read_to_string(disk.path(&name)).unwrap(), "two");
+                }
+            }
+        }
     }
 
     #[test]

@@ -10,10 +10,11 @@ use crate::buttons::{BESIDE, BUTTON, Buttons};
 use crate::parts::{area, panel_of};
 use crate::theme::WINDOW;
 
-/// Something that opens beside a place on a layer.
+/// Something that opens beside a place on a layer, or in a window.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Popup {
-    pub on: Layer,
+    /// Nothing for the window.
+    pub on: Option<Layer>,
     pub around: Rect,
     pub side: Side,
     pub size: (u32, u32),

@@ -42,7 +42,7 @@ mod writer;
 
 pub use board::{Board, Cap, Stroke};
 pub use captures::WindowPicture;
-pub use carrying::{Carried, CarriedPicture, CarryEvent};
+pub use carrying::{Brought, Carried, CarriedPicture, CarryEvent};
 pub use client::Client;
 pub use combination::Held;
 pub use copies::{Copied, Copies, Happened};

@@ -40,6 +40,10 @@ impl Chosen {
 
     pub fn set(&mut self, names: impl IntoIterator<Item = OsString>) {
         self.names = names.into_iter().collect();
+        // The arrows do not go on from something that is no longer chosen.
+        for one in [&mut self.last, &mut self.from] {
+            one.take_if(|one| !self.names.contains(one));
+        }
     }
 
     /// As with Ctrl.

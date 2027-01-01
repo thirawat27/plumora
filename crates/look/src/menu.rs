@@ -100,16 +100,27 @@ pub enum Answer<T> {
 }
 
 impl<T: Clone> Menu<T> {
-    /// Has to come right after a click. `around` is what it must not cover.
-    pub fn new(ui: &mut Ui, (on, side): (&Layer, Side), around: Rect, items: Vec<Item<T>>) -> Self {
-        let popup = Popup { on: on.clone(), around, side, size: (0, 0), takes_clicks: true };
+    /// Has to come right after a click. It is on a layer, or on the window if there is none. `around` is what it must not cover.
+    pub fn new<'l>(
+        ui: &mut Ui,
+        (on, side): (impl Into<Option<&'l Layer>>, Side),
+        around: Rect,
+        items: Vec<Item<T>>,
+    ) -> Self {
+        let popup = Popup { on: on.into().cloned(), around, side, size: (0, 0), takes_clicks: true };
         let mut menu = Self { popup, items: Vec::new(), has_before: false, rolled: 0.0, marked: None, pointer: None };
         menu.fill(ui, items);
         menu
     }
 
     /// For a click on a place that is no button. It opens right there, and never goes out of its room.
-    pub fn at(ui: &mut Ui, on: &Layer, spot: Vec2, (room, is_from_right): (Rect, bool), items: Vec<Item<T>>) -> Self {
+    pub fn at<'l>(
+        ui: &mut Ui,
+        on: impl Into<Option<&'l Layer>>,
+        spot: Vec2,
+        (room, is_from_right): (Rect, bool),
+        items: Vec<Item<T>>,
+    ) -> Self {
         let mut menu = Self::new(ui, (on, Side::Below), room, items);
         let size = vec2(menu.popup.size.0 as f32, menu.popup.size.1 as f32) - Vec2::splat(2.0 * MARGIN);
         let left = if is_from_right { spot.x - size.x } else { spot.x };

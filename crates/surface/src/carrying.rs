@@ -2,8 +2,9 @@
 
 use std::fs::File;
 use std::io::{self, Write};
-use std::os::fd::AsFd;
+use std::os::fd::{AsFd, BorrowedFd};
 use std::path::PathBuf;
+use std::time::Instant;
 
 use rustix::fs::{MemfdFlags, memfd_create};
 use wayland_client::globals::GlobalList;
@@ -11,7 +12,7 @@ use wayland_client::protocol::wl_buffer::WlBuffer;
 use wayland_client::protocol::wl_compositor::WlCompositor;
 use wayland_client::protocol::wl_data_device::{self, WlDataDevice};
 use wayland_client::protocol::wl_data_device_manager::{DndAction, WlDataDeviceManager};
-use wayland_client::protocol::wl_data_offer::WlDataOffer;
+use wayland_client::protocol::wl_data_offer::{self, WlDataOffer};
 use wayland_client::protocol::wl_data_source::{self, WlDataSource};
 use wayland_client::protocol::wl_shm::{Format, WlShm};
 use wayland_client::protocol::wl_shm_pool::WlShmPool;
@@ -19,7 +20,8 @@ use wayland_client::protocol::wl_surface::WlSurface;
 use wayland_client::{Dispatch, Proxy, QueueHandle};
 use wayland_protocols::wp::viewporter::client::wp_viewport::WpViewport;
 
-use crate::contents::{Contents, FILES};
+use crate::coming::{Coming, Reading};
+use crate::contents::{Contents, FILES, files_in};
 use crate::globals::Globals;
 use crate::layer::LayerId;
 
@@ -55,8 +57,37 @@ pub enum CarryEvent {
     Ended,
 }
 
+/// Files of another program that somebody has let go over a layer.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Brought {
+    pub files: Vec<PathBuf>,
+    /// Where that was, in points.
+    pub at: (f32, f32),
+    /// They should go from where they are, and not only be copied.
+    pub moves: bool,
+}
+
+/// Nobody carries more files than such a list has.
+const MOST: u64 = 64 << 20;
+
+/// Files that another program still has to name.
+#[derive(Debug)]
+struct Names {
+    to: LayerId,
+    coming: Coming,
+    offer: WlDataOffer,
+    at: (f32, f32),
+    moves: bool,
+}
+
 #[derive(Debug, Default)]
 pub(crate) struct Carrying {
+    /// Whether it takes files from other programs as well.
+    pub(crate) takes: bool,
+    names: Option<Names>,
+    brought: Option<Brought>,
+    /// What the window manager has chosen for those that are over a layer.
+    moves: bool,
     memory: Option<WlShm>,
     now: Option<Way>,
     /// The layer below them.
@@ -110,7 +141,7 @@ impl Carrying {
             + Dispatch<WlBuffer, ()>
             + 'static,
     {
-        let contents = Contents::Files(carried.files.into());
+        let contents = Contents::Files(carried.files.into(), false);
         let source = manager.create_data_source(handle, ());
         contents.ways().for_each(|way| source.offer(way.into()));
         if source.version() >= 3 {
@@ -142,19 +173,23 @@ impl Carrying {
         self.over.as_ref().is_some_and(|(_, _, known)| known.as_ref() == Some(offer))
     }
 
-    /// `layer_of` knows to which layer a surface belongs.
+    /// `layer_of` knows to which layer a surface belongs, and `has_files` whether another program brings any.
     pub(crate) fn device_told(
         &mut self,
         event: &wl_data_device::Event,
+        has_files: impl Fn(&WlDataOffer) -> bool,
         layer_of: impl Fn(&WlSurface) -> Option<LayerId>,
     ) -> Option<(LayerId, CarryEvent)> {
         match event {
             wl_data_device::Event::Enter { serial, surface, x, y, id } => {
-                let layer = layer_of(surface).filter(|_| self.now.is_some());
+                let others = || self.takes && id.as_ref().is_some_and(&has_files);
+                let layer = layer_of(surface).filter(|_| self.now.is_some() || others());
+                self.moves = false;
                 if let Some(offer) = id {
                     offer.accept(*serial, layer.map(|_| FILES.into()));
                     if layer.is_some() && offer.version() >= 3 {
-                        offer.set_actions(DndAction::Move, DndAction::Move);
+                        let can = if self.now.is_some() { DndAction::Move } else { DndAction::Copy | DndAction::Move };
+                        offer.set_actions(can, DndAction::Move);
                     }
                 }
                 let at = (*x as f32, *y as f32);
@@ -173,6 +208,13 @@ impl Carrying {
             }
             wl_data_device::Event::Drop => {
                 let (layer, (x, y), offer) = self.over.take()?;
+                if let (None, Some(offer)) = (&self.now, &offer) {
+                    let (coming, end) = Coming::new(MOST).ok()?;
+                    offer.receive(FILES.into(), end.as_fd());
+                    let (offer, moves) = (offer.clone(), self.moves);
+                    self.names = Some(Names { to: layer, coming, offer, at: (x, y), moves });
+                    return Some((layer, CarryEvent::Left));
+                }
                 if let Some(offer) = offer {
                     if offer.version() >= 3 {
                         offer.finish();
@@ -183,6 +225,46 @@ impl Carrying {
             }
             _ => None,
         }
+    }
+
+    /// About what lies over a layer.
+    pub(crate) fn offer_told(&mut self, offer: &WlDataOffer, event: &wl_data_offer::Event) {
+        if let wl_data_offer::Event::Action { dnd_action } = event
+            && self.holds(offer)
+        {
+            self.moves = dnd_action.into_result().is_ok_and(|action| action == DndAction::Move);
+        }
+    }
+
+    /// Has something to read when more names have come.
+    pub(crate) fn pipe(&self) -> Option<BorrowedFd<'_>> {
+        Some(self.names.as_ref()?.coming.pipe())
+    }
+
+    pub(crate) fn due(&self) -> Option<Instant> {
+        Some(self.names.as_ref()?.coming.due())
+    }
+
+    /// Reads them, and says for whom they are when that was all.
+    pub(crate) fn read(&mut self, now: Instant) -> Option<LayerId> {
+        let read = self.names.as_mut()?.coming.read(now);
+        if read == Reading::Waiting {
+            return None;
+        }
+        let Names { to, offer, at, moves, .. } = self.names.take()?;
+        if let Reading::Done(bytes) = &read {
+            let (files, _) = files_in(bytes, FILES);
+            self.brought = Some(Brought { files, at, moves });
+            if offer.version() >= 3 {
+                offer.finish();
+            }
+        }
+        offer.destroy();
+        matches!(read, Reading::Done(_)).then_some(to)
+    }
+
+    pub(crate) fn take(&mut self) -> Option<Brought> {
+        self.brought.take()
     }
 
     /// Of the files that are on their way. Nothing if this source is something else.

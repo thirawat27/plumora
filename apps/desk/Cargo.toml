@@ -13,7 +13,6 @@ plumora-base.workspace = true
 plumora-files.workspace = true
 plumora-look.workspace = true
 rustix = { workspace = true, features = ["event", "fs", "process"] }
-unicode-segmentation.workspace = true
 
 [lints]
 workspace = true

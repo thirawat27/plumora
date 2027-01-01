@@ -238,9 +238,43 @@ const LARGEST_PHOTO: u64 = 128 << 20;
 
 /// Cut to this size, whatever kind of picture it is. Its name does not count: the one of a person is called `.face`.
 pub(crate) fn photo(path: &Path, size: (u32, u32)) -> Option<Vec<u8>> {
+    let is_seen = |pixels: &Vec<u8>| pixels.iter().skip(3).step_by(4).any(|opacity| *opacity > 0);
+    fill(&around(photo_bytes(path)?, size, "slice")?, size).filter(is_seen)
+}
+
+/// More pixels would need more memory than a file is worth that nobody has opened.
+const MOST_PIXELS: usize = 120_000_000;
+
+/// All of it, with no side longer than this, and its size then. A small one stays as it is.
+pub(crate) fn fitted(path: &Path, most: u32) -> Option<((u32, u32), Vec<u8>)> {
+    let bytes = photo_bytes(path)?;
+    // Only a drawing has no size of its own in pixels.
+    let most = match imagesize::blob_size(&bytes) {
+        Ok(size) if size.width.saturating_mul(size.height) > MOST_PIXELS => return None,
+        Ok(size) => most.min(u32::try_from(size.width.max(size.height)).ok()?.max(1)),
+        Err(_) => most,
+    };
+    let tree = around(bytes, (most, most), "meet")?;
+    let seen = tree.root().abs_bounding_box()?;
+    let long = |long: f32| (long.round() as u32).clamp(1, most);
+    let size = (long(seen.width()), long(seen.height()));
+    let mut pixels = Pixmap::new(size.0, size.1)?;
+    let (x, y) = (size.0 as f32 / seen.width(), size.1 as f32 / seen.height());
+    let place = Transform::from_scale(x, y).pre_translate(-seen.left(), -seen.top());
+    resvg::render(&tree, place, &mut pixels.as_mut());
+    let is_seen = pixels.pixels().iter().any(|pixel| pixel.alpha() > 0);
+    is_seen.then(|| (size, pixels.take_demultiplied()))
+}
+
+fn photo_bytes(path: &Path) -> Option<Vec<u8>> {
     // Another kind of file, such as a pipe, could never end.
     path.metadata().ok().filter(|it| it.is_file() && it.len() <= LARGEST_PHOTO)?;
-    let bytes = Arc::new(std::fs::read(path).ok()?);
+    std::fs::read(path).ok()
+}
+
+/// A drawing with nothing but this photo. As a part of it, it is cut or made smaller.
+fn around(bytes: Vec<u8>, (width, height): (u32, u32), how: &str) -> Option<Tree> {
+    let bytes = Arc::new(bytes);
     let look = ImageHrefResolver::default_data_resolver();
     let resolvers = Resolvers {
         image_href: ImageHrefResolver {
@@ -251,15 +285,11 @@ pub(crate) fn photo(path: &Path, size: (u32, u32)) -> Option<Vec<u8>> {
             ..ImageHrefResolver::default()
         },
     };
-    // As a part of a drawing it is cut to it.
-    let (width, height) = size;
     let around = format!(
         "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}'><image width='{width}' \
-         height='{height}' preserveAspectRatio='xMidYMid slice' href='photo'/></svg>"
+         height='{height}' preserveAspectRatio='xMidYMid {how}' href='photo'/></svg>"
     );
-    let is_seen = |pixels: &Vec<u8>| pixels.iter().skip(3).step_by(4).any(|opacity| *opacity > 0);
-    let tree = Tree::from_data(around.as_bytes(), &Options::default(), &resolvers).ok()?;
-    fill(&tree, size).filter(is_seen)
+    Tree::from_data(around.as_bytes(), &Options::default(), &resolvers).ok()
 }
 
 /// Pixels as a file, each with its red, green, blue and opacity. Nothing if there are too few of them.
@@ -347,7 +377,7 @@ mod tests {
 
     use plumora_link::Pixels;
 
-    use super::{Icon, draw, filling, paint, pixels_of, png, shrink};
+    use super::{Icon, draw, filling, fitted, paint, pixels_of, png, shrink};
 
     #[test]
     fn a_photo_fills_its_place_and_an_icon_keeps_its_shape() {
@@ -413,6 +443,23 @@ mod tests {
         let read = Pixmap::decode_png(&png((2, 1), pixels.clone()).unwrap()).unwrap();
         assert_eq!((read.width(), read.data()), (2, &[255, 0, 0, 255, 0, 100, 0, 128][..]));
         assert!(png((3, 1), pixels).is_none());
+    }
+
+    #[test]
+    fn a_photo_keeps_its_form() {
+        let path = std::env::temp_dir().join(format!("plumora-photo-{}", std::process::id()));
+        let of = |size: (u32, u32), most| {
+            let pixels = [200, 0, 0, 255].repeat((size.0 * size.1) as usize);
+            std::fs::write(&path, png(size, pixels).unwrap()).unwrap();
+            fitted(&path, most)
+        };
+        let (size, pixels) = of((400, 100), 200).unwrap();
+        assert_eq!((size, pixels.len()), ((200, 50), 200 * 50 * 4));
+        assert!(pixels.as_chunks::<4>().0.iter().all(|it| it[0] > 190 && it[3] > 250), "nothing is around it");
+        assert_eq!(of((20, 40), 200).unwrap().0, (20, 40));
+        std::fs::write(&path, "no picture").unwrap();
+        assert!(fitted(&path, 100).is_none() && fitted("/none".as_ref(), 100).is_none());
+        std::fs::remove_file(path).unwrap();
     }
 
     #[test]

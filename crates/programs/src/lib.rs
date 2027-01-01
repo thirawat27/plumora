@@ -33,7 +33,7 @@ pub use files::text_of;
 pub use folders::{Folders, home};
 pub use icons::Icons;
 pub use icons::themes;
-pub use kinds::{Kind, kinds};
+pub use kinds::{Kind, kind_of, kinds};
 pub use own::{named_folder, own_folder};
 pub use program::{Action, Program, installed};
 pub use sessions::{Session, sessions};

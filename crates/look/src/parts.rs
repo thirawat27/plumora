@@ -72,7 +72,10 @@ pub fn button(ui: &mut Ui, name: impl std::hash::Hash, place: Rect, on: bool) ->
     let color = ui.surface.fill().fade(light);
     ui.painter().fill(place, Corners::Round(ROUND), color);
     ui.focusable(&response);
-    spot(ui, &response, false);
+    // What lies below a question cannot be reached, and so not with the arrows either.
+    if ui.is_enabled() {
+        spot(ui, &response, false);
+    }
     ui.focus_ring(id, place, ROUND);
     response
 }

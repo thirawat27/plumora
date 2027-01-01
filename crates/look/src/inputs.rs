@@ -13,7 +13,7 @@ pub(crate) fn pressed(told: KeyEvent) -> impl Iterator<Item = Input> {
             (Some(Input::Modifiers(Modifiers { shift, ctrl, alt, command: ctrl })), None)
         }
         KeyEvent::Pressed { key, text } => {
-            (key.map(|key| Input::Key(key_of(key))), text.map(|text| Input::Text(text.into())))
+            (key.and_then(key_of).map(Input::Key), text.map(|text| Input::Text(text.into())))
         }
     };
     first.into_iter().chain(second)
@@ -69,8 +69,8 @@ pub(crate) fn asked(told: PointerEvent, settings: &Settings) -> Option<&'static 
 }
 
 /// The same key for Alovira. It has none for those that write nothing.
-fn key_of(key: Key) -> input::Key {
-    match key {
+fn key_of(key: Key) -> Option<input::Key> {
+    Some(match key {
         Key::Char(' ') => input::Key::Space,
         Key::Char(sign) => input::Key::Char(sign),
         Key::Enter => input::Key::Enter,
@@ -86,7 +86,8 @@ fn key_of(key: Key) -> input::Key {
         Key::End => input::Key::End,
         Key::PageUp => input::Key::PageUp,
         Key::PageDown => input::Key::PageDown,
-    }
+        Key::Function(_) => return None,
+    })
 }
 
 pub(crate) fn shape_of(cursor: Cursor) -> Shape {

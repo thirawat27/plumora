@@ -60,7 +60,7 @@ impl Role {
                 word: "files",
                 opens: &["inode/directory"],
                 category: "FileManager",
-                known: &["thunar", "org.gnome.Nautilus", "org.kde.dolphin", "nemo", "pcmanfm-qt"],
+                known: &["plumora-files", "thunar", "org.gnome.Nautilus", "org.kde.dolphin", "nemo", "pcmanfm-qt"],
             },
             Self::Browser => About {
                 word: "browser",

@@ -1,0 +1,16 @@
+[package]
+name = "plumora-deeds"
+description = "Copies, moves and removes files so that no original is ever lost, goes on after an interruption, and takes it back"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plumora-base.workspace = true
+plumora-files.workspace = true
+plumora-programs.workspace = true
+rustix = { workspace = true, features = ["fs", "process"] }
+
+[lints]
+workspace = true

@@ -3,24 +3,24 @@
 use std::cell::Cell;
 use std::time::{Duration, Instant};
 
-use alovira::Vec2;
 use alovira::context::{Command, Repaint};
-use alovira::input::{Event as Input, Touch};
+use alovira::input::Event as Input;
 use plumora_link::Frame;
 use plumora_settings::{ACCENT, BARS, BLUR, CONTRAST, DARK, FONT, READER, SIMPLE, STILL, Simple};
-use plumora_surface::{Area, Button, Client, Deed, Event, KeyEvent, Layer, LayerId, Look, PointerEvent};
+use plumora_surface::{Area, Button, Client, Deed, Event, Key, KeyEvent, LayerId, Look, PointerEvent};
 
 use crate::access::{Listener, Readers, Seen};
+use crate::asked::{do_asked, follow_popup, id_of};
 use crate::desktop::Desktop;
 use crate::graphics::Graphics;
 use crate::heard::{follow, hear, seen_in, tell};
 use crate::inputs::{asked, pointed, pressed, shape_of, touched, written};
 use crate::late::{Lateness, catching_up};
 use crate::parts::area;
-use crate::program::{Ask, Program, rests};
+use crate::program::{Program, rests};
 use crate::shown::{Of, Shown, close, enlarged};
 use crate::theme::theme;
-use crate::window::{Popup, Title, Wanted, beside_bars, fitting, framed};
+use crate::window::{Title, Wanted, beside_bars, fitting, framed};
 
 /// When a layer that could not be drawn is tried again.
 const AGAIN: Duration = Duration::from_millis(500);
@@ -46,6 +46,9 @@ pub fn run_on(client: &mut Client, program: &mut impl Program) -> Result<(), Str
     if program.follows_windows() {
         client.follow_windows();
     }
+    if program.takes_files() {
+        client.take_files();
+    }
     (stage.desktop.screens, stage.desktop.windows) = (client.screens(), client.windows());
     stage.follow(client, program);
     if let Some(mut window) = program.window(&stage.desktop) {
@@ -60,7 +63,9 @@ pub fn run_on(client: &mut Client, program: &mut impl Program) -> Result<(), Str
             break;
         }
         stage.follow(client, program);
-        stage.follow_popup(client, program);
+        if follow_popup(&mut stage.all, &stage.desktop, client, program) {
+            stage.make_stale();
+        }
         if !program.shows_windows(&stage.desktop) && !stage.all.iter().any(|shown| matches!(shown.of, Of::Popup(_))) {
             stage.desktop.watch(Vec::new());
         }
@@ -115,7 +120,7 @@ impl Stage {
         let wanted = program.layers(&self.desktop);
         let stays = |shown: &Shown| match &shown.of {
             Of::Layer(layer) => wanted.iter().any(|it| it.is_same(layer)),
-            Of::Popup(popup) => wanted.contains(&popup.on),
+            Of::Popup(popup) => popup.on.as_ref().is_none_or(|on| wanted.contains(on)),
             Of::Window(_) => true,
         };
         // The popup is the last one, and has to go before its layer.
@@ -156,53 +161,6 @@ impl Stage {
                 client.set_title(shown.id, &window.title);
                 *known = window;
             }
-        }
-    }
-
-    fn id_of(&self, layer: &Layer) -> Option<LayerId> {
-        self.all
-            .iter()
-            .find(|shown| matches!(&shown.of, Of::Layer(known) if known.is_same(layer)))
-            .map(|shown| shown.id)
-    }
-
-    /// Opens, moves or closes the popup as the program wants it.
-    fn follow_popup(&mut self, client: &mut Client, program: &mut impl Program) {
-        let wanted = program.popup();
-        let place = self.all.iter().position(|shown| matches!(shown.of, Of::Popup(_)));
-        let known = place.and_then(|place| match &self.all[place].of {
-            Of::Popup(popup) => Some(popup),
-            _ => None,
-        });
-        if known == wanted.as_ref() {
-            return;
-        }
-        let there = wanted.as_ref().and_then(|popup| {
-            let zoom = program.zoom(&popup.on, &self.desktop);
-            let (min, max) = (popup.around.min * zoom, popup.around.max * zoom);
-            let (x, y) = (min.x.round() as i32, min.y.round() as i32);
-            let around = Area::new(x, y, max.x.round() as i32 - x, max.y.round() as i32 - y);
-            let Popup { side, size, takes_clicks, .. } = *popup;
-            Some(plumora_surface::Popup { on: self.id_of(&popup.on)?, around, side, size, takes_clicks })
-        });
-        let is_beside = |known: &Popup, wanted: &Popup| {
-            known.on == wanted.on && known.side == wanted.side && known.takes_clicks == wanted.takes_clicks
-        };
-        if let (Some(place), Some(known), Some(wanted), Some(there)) = (place, known, &wanted, &there)
-            && is_beside(known, wanted)
-            && client.change_popup(self.all[place].id, there)
-        {
-            self.all[place].of = Of::Popup(wanted.clone());
-            return;
-        }
-        if let Some(place) = place {
-            let id = self.all.remove(place).id;
-            client.close(id);
-            self.make_stale();
-        }
-        match wanted.zip(there).and_then(|(popup, there)| Some((popup, client.open_popup(&there)?))) {
-            Some((popup, id)) => self.all.push(Shown::new(Of::Popup(popup), id)),
-            None => program.popup_closed(),
         }
     }
 
@@ -251,7 +209,7 @@ impl Stage {
             }
             Event::Closed(id) => {
                 let Some(place) = of(id, &mut self.all) else { return };
-                let is_on = |shown: &Shown| matches!(&shown.of, Of::Popup(popup) if self.id_of(&popup.on) == Some(id));
+                let is_on = |shown: &Shown| matches!(&shown.of, Of::Popup(popup) if id_of(&self.all, popup.on.as_ref()) == Some(id));
                 if let Some(popup) = self.all.iter().position(is_on) {
                     let id = self.all.remove(popup).id;
                     client.close(id);
@@ -287,6 +245,9 @@ impl Stage {
                 }
             }
             Event::Key(id, told) => {
+                if let KeyEvent::Pressed { key: Some(Key::Function(number)), .. } = told {
+                    self.desktop.function = Some(number);
+                }
                 if matches!(told, KeyEvent::Held(_)) {
                     self.desktop.typing = client.typing();
                 }
@@ -337,11 +298,25 @@ impl Stage {
                 self.make_stale();
             }
             Event::Carried(id, told) => {
-                if let Some(shown) = self.all.iter_mut().find(|shown| shown.id == id)
-                    && let Of::Layer(layer) = &shown.of
-                {
-                    program.carried(layer, told, &mut self.desktop);
+                if let Some(shown) = self.all.iter_mut().find(|shown| shown.id == id) {
+                    match &shown.of {
+                        Of::Layer(layer) => program.carried(layer, told, &mut self.desktop),
+                        Of::Window(_) => program.carried_in_window(told, &mut self.desktop),
+                        Of::Popup(_) => return,
+                    }
                     shown.stale = true;
+                }
+            }
+            Event::Brought(_) => {
+                if let Some(brought) = client.brought() {
+                    program.brought(brought, &mut self.desktop);
+                    self.make_stale();
+                }
+            }
+            Event::PastedFiles(_) => {
+                if let Some((files, is_cut)) = client.pasted_files() {
+                    program.pasted(files, is_cut, &mut self.desktop);
+                    self.make_stale();
                 }
             }
         }
@@ -468,19 +443,7 @@ impl Stage {
             let points = |at: Area| enlarged(Look { input: Some(vec![at]), blurred: Vec::new() }, zoom, false).input;
             let caret = painted.text_caret.and_then(|caret| points(area(caret))?.pop());
             client.write_at(shown.id, caret);
-            match program.asks() {
-                Some(Ask::Copy(files)) => client.copy_files(files),
-                Some(Ask::Carry(carried)) => {
-                    if client.carry(shown.id, carried)
-                        && let Some(view) = &mut shown.view
-                    {
-                        // As with a window that moves.
-                        view.ui.event(Input::Touch(Touch::Canceled, Vec2::ZERO));
-                        view.ui.event(Input::PointerUp);
-                    }
-                }
-                None => {}
-            }
+            do_asked(client, shown, program.asks());
             client.set_shape(shape_of(painted.cursor));
             shown.waits = true;
             let is_more = shown.go_on();

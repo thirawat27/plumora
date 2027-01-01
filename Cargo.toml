@@ -20,6 +20,7 @@ plumora-bluetooth = { path = "services/bluetooth" }
 plumora-busy = { path = "crates/busy" }
 plumora-bus = { path = "crates/bus" }
 plumora-calendar = { path = "services/calendar" }
+plumora-deeds = { path = "crates/deeds" }
 plumora-files = { path = "crates/files" }
 plumora-guests = { path = "services/guests" }
 plumora-leave = { path = "services/leave" }
@@ -40,6 +41,7 @@ plumora-words = { path = "crates/words" }
 pollster = "1.0.3"
 pulseaudio = "0.3.2"
 raw-window-handle = "0.6.2"
+imagesize = "0.15.0"
 resvg = { version = "0.51.0", default-features = false }
 rustix = "1.1.7"
 serde = { version = "1.0.230", features = ["derive"] }

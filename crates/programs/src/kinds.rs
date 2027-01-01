@@ -1,6 +1,8 @@
 //! The kinds of files that the programs open, as `shared-mime-info` knows them.
 
 use std::collections::{BTreeSet, HashMap};
+use std::io::Read;
+use std::path::Path;
 
 use plumora_base::clean;
 
@@ -51,6 +53,59 @@ pub fn kinds(folders: &Folders, programs: &[Program], languages: &[&str]) -> Vec
     kinds
 }
 
+/// What a file is by its name, or else by how it begins. The best pattern wins, and after it the longest.
+pub fn kind_of(folders: &Folders, path: &Path, languages: &[&str]) -> Kind {
+    let id = id_of(folders, path);
+    let files = folders.kinds(&format!("{id}.xml"));
+    let name = files.iter().filter_map(|file| text_of(file, LARGEST)).find_map(|text| name(&text, languages));
+    Kind { name: name.unwrap_or_else(|| id.clone()), id, endings: Vec::new() }
+}
+
+fn id_of(folders: &Folders, path: &Path) -> String {
+    let Ok(is) = path.metadata() else { return "application/octet-stream".into() };
+    if is.is_dir() {
+        return "inode/directory".into();
+    }
+    let own = path.file_name().unwrap_or_default().to_string_lossy();
+    let small = own.to_lowercase();
+    let mut best: Option<((u32, usize), String)> = None;
+    for file in folders.kinds("globs2") {
+        for line in text_of(&file, LARGEST).unwrap_or_default().lines() {
+            let mut parts = line.split(':');
+            let (Some(weight), Some(id), Some(glob)) = (parts.next(), parts.next(), parts.next()) else { continue };
+            let is_strict = parts.next().is_some_and(|flags| flags.split(',').any(|flag| flag == "cs"));
+            let Some(weight) = weight.parse().ok().filter(|_| is_file(id)) else { continue };
+            let fits = fits(if is_strict { &own } else { &small }, glob);
+            if fits && best.as_ref().is_none_or(|(known, _)| *known < (weight, glob.len())) {
+                best = Some(((weight, glob.len()), id.to_string()));
+            }
+        }
+    }
+    best.map_or_else(|| by_content(path, is.is_file()), |(_, id)| id)
+}
+
+/// Only the forms of patterns that are in use: an end, a beginning, or the whole name.
+fn fits(name: &str, glob: &str) -> bool {
+    let has = |part: &str| part.contains(['*', '[', '?']);
+    match (glob.strip_prefix('*'), glob.strip_suffix('*')) {
+        (Some(end), _) if !has(end) => name.len() > end.len() && name.ends_with(end),
+        (_, Some(begin)) if !has(begin) => name.starts_with(begin),
+        _ => name == glob,
+    }
+}
+
+fn by_content(path: &Path, is_plain: bool) -> String {
+    let mut begin = Vec::new();
+    let mut read = || std::fs::File::open(path)?.take(1024).read_to_end(&mut begin);
+    let is_read = is_plain && read().is_ok();
+    // The last letter can be cut in two.
+    let is_text = match std::str::from_utf8(&begin) {
+        Ok(_) => true,
+        Err(error) => error.error_len().is_none(),
+    };
+    if is_read && is_text && !begin.contains(&0) { "text/plain".into() } else { "application/octet-stream".into() }
+}
+
 /// The others are addresses. Nothing in it may lead to another folder.
 fn is_file(id: &str) -> bool {
     let is_plain = |sign: char| sign.is_ascii_alphanumeric() || "+-._".contains(sign);
@@ -71,7 +126,7 @@ fn name(text: &str, languages: &[&str]) -> Option<String> {
 mod tests {
     use std::fs;
 
-    use super::{Kind, is_file, kinds, name};
+    use super::{Kind, is_file, kind_of, kinds, name};
     use crate::{Folders, installed};
 
     #[test]
@@ -93,6 +148,28 @@ mod tests {
             Kind { id: id.into(), name: name.into(), endings }
         };
         assert_eq!(found, [kind("text/odd", "text/odd", &[]), kind("image/png", "ภาพ PNG", &["png"])]);
+    }
+
+    #[test]
+    fn a_file_is_known_by_its_name_or_by_how_it_begins() {
+        let data = std::env::temp_dir().join(format!("plumora-kind-of-{}", std::process::id()));
+        fs::create_dir_all(data.join("mime/text")).unwrap();
+        let globs =
+            "50:a/gz:*.gz\n50:a/tar:*.tar.gz\n50:text/c:*.c\n50:text/cc:*.C:cs\n60:a/b:makefile\n50:a/d:read*\n";
+        fs::write(data.join("mime/globs2"), globs).unwrap();
+        fs::write(data.join("mime/text/plain.xml"), "<comment>plain text</comment>").unwrap();
+        let folders = Folders::new(vec![data.clone()], None);
+        let of = |name: &str, text: &[u8]| {
+            let path = data.join(name);
+            fs::write(&path, text).unwrap();
+            kind_of(&folders, &path, &[])
+        };
+        let all = ["x.gz", "X.Tar.GZ", "a.c", "Makefile", "README"].map(|name| of(name, b"").id);
+        assert_eq!(all, ["a/gz", "a/tar", "text/c", "a/b", "a/d"]);
+        assert_eq!(of("odd", "ที่".as_bytes()).name, "plain text");
+        assert_eq!(of("bytes", &[0, 1, 255]).id, "application/octet-stream");
+        assert_eq!(kind_of(&folders, &data, &[]).id, "inode/directory");
+        fs::remove_dir_all(&data).unwrap();
     }
 
     #[test]

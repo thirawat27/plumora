@@ -31,8 +31,24 @@ fn put_slowly(from: &Path, to: &Path) -> io::Result<()> {
         return fs::rename(from, to);
     }
     // A second name is never given over another file. Then the first one goes.
-    fs::hard_link(from, to)?;
-    fs::remove_file(from)
+    match fs::hard_link(from, to) {
+        Ok(()) => fs::remove_file(from),
+        Err(error) if error.kind() == ErrorKind::AlreadyExists => Err(error),
+        Err(_) => put_over_own(from, to),
+    }
+}
+
+/// Where a file has only one name, such as on many sticks and phones. An empty file keeps the name free from others until
+/// the real one takes its place.
+fn put_over_own(from: &Path, to: &Path) -> io::Result<()> {
+    fs::symlink_metadata(from)?;
+    drop(fs::File::create_new(to)?);
+    fs::rename(from, to).inspect_err(|_| {
+        // Nobody has written into it meanwhile, or it is no longer ours.
+        if fs::symlink_metadata(to).is_ok_and(|is| is.is_file() && is.len() == 0) {
+            _ = fs::remove_file(to);
+        }
+    })
 }
 
 /// Whether a file can have this name.
@@ -42,18 +58,25 @@ pub fn is_name(name: &str) -> bool {
 
 /// `a.txt` becomes `a 2.txt`, and so on. The first one is the name itself.
 pub fn numbered(name: &OsStr, number: u32) -> OsString {
-    if number < 2 {
+    numbered_to(name, number, LONGEST)
+}
+
+/// The same with a name that is not longer than `longest` bytes.
+pub(crate) fn numbered_to(name: &OsStr, number: u32, longest: usize) -> OsString {
+    if number < 2 && name.len() <= longest {
         return name.to_os_string();
     }
     let (stem, end) = halves(name);
     // There has to be room for the number.
-    let most = LONGEST.saturating_sub(end.len() + 12);
+    let most = longest.saturating_sub(end.len() + 12);
     let stem = match stem.to_str() {
         Some(text) => OsStr::new(&text[..text.floor_char_boundary(most)]),
         None => OsStr::from_bytes(&stem.as_bytes()[..stem.len().min(most)]),
     };
     let mut all = stem.to_os_string();
-    all.push(format!(" {number}"));
+    if number > 1 {
+        all.push(format!(" {number}"));
+    }
     all.push(end);
     all
 }
@@ -88,7 +111,7 @@ mod tests {
     use std::io::ErrorKind;
     use std::os::unix::fs::symlink;
 
-    use super::{halves, is_name, make_folder, numbered, put, put_slowly};
+    use super::{halves, is_name, make_folder, numbered, put, put_over_own, put_slowly};
     use crate::testing::Disk;
 
     #[test]
@@ -118,6 +141,18 @@ mod tests {
             }
             fs::remove_dir(disk.path("folder")).unwrap();
         }
+    }
+
+    #[test]
+    fn a_file_with_one_name_replaces_nothing_either() {
+        let disk = Disk::new("one-name");
+        fs::write(disk.path("a"), "one").unwrap();
+        fs::write(disk.path("b"), "two").unwrap();
+        assert_eq!(put_over_own(&disk.path("a"), &disk.path("b")).unwrap_err().kind(), ErrorKind::AlreadyExists);
+        assert!(put_over_own(&disk.path("none"), &disk.path("c")).is_err() && !disk.path("c").exists());
+        put_over_own(&disk.path("a"), &disk.path("c")).unwrap();
+        let texts = ["b", "c"].map(|name| fs::read_to_string(disk.path(name)).unwrap());
+        assert_eq!((texts, disk.path("a").exists()), (["two".into(), "one".into()], false));
     }
 
     #[test]

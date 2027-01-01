@@ -33,6 +33,8 @@ pub enum Key {
     End,
     PageUp,
     PageDown,
+    /// F1 to F12.
+    Function(u8),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -294,6 +296,18 @@ fn key_of(sign: Keysym) -> Option<Key> {
         Keysym::End | Keysym::KP_End => Key::End,
         Keysym::Page_Up | Keysym::KP_Page_Up => Key::PageUp,
         Keysym::Page_Down | Keysym::KP_Page_Down => Key::PageDown,
+        Keysym::F1 => Key::Function(1),
+        Keysym::F2 => Key::Function(2),
+        Keysym::F3 => Key::Function(3),
+        Keysym::F4 => Key::Function(4),
+        Keysym::F5 => Key::Function(5),
+        Keysym::F6 => Key::Function(6),
+        Keysym::F7 => Key::Function(7),
+        Keysym::F8 => Key::Function(8),
+        Keysym::F9 => Key::Function(9),
+        Keysym::F10 => Key::Function(10),
+        Keysym::F11 => Key::Function(11),
+        Keysym::F12 => Key::Function(12),
         other => {
             let sign = other.key_char().filter(|sign| !sign.is_control())?;
             Key::Char(sign.to_lowercase().next().unwrap_or(sign))

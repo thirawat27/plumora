@@ -54,7 +54,9 @@ impl Dispatch<WlDataDevice, ()> for State {
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
-        if let Some((id, told)) = state.carrying.device_told(&event, |surface| state.layers.of(surface)) {
+        let has_files = |offer: &WlDataOffer| state.clipboard.brings_files(offer);
+        let told = state.carrying.device_told(&event, has_files, |surface| state.layers.of(surface));
+        if let Some((id, told)) = told {
             state.events.push(Event::Carried(id, told));
         }
         match event {
@@ -77,6 +79,7 @@ impl Dispatch<WlDataOffer, ()> for State {
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
+        state.carrying.offer_told(object, &event);
         state.clipboard.offer_told(object, event);
     }
 }

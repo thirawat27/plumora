@@ -1,6 +1,7 @@
-//! The text that somebody has copied, here or in another program.
+//! The text or the files that somebody has copied, here or in another program.
 
 use std::os::fd::{AsFd, BorrowedFd};
+use std::path::PathBuf;
 use std::time::Instant;
 
 use wayland_client::globals::GlobalList;
@@ -12,11 +13,23 @@ use wayland_client::protocol::wl_seat::WlSeat;
 use wayland_client::{Dispatch, QueueHandle};
 
 use crate::coming::{Coming, Reading};
-use crate::contents::{Contents, TEXTS};
+use crate::contents::{COPIED, Contents, FILES, TEXTS, files_in};
 use crate::layer::LayerId;
 
 /// A field takes no more, whatever another program sends.
 const MOST: u64 = 1 << 20;
+/// Nobody copies more files than such a list has.
+const MOST_FILES: u64 = 64 << 20;
+/// How files come, the best first.
+const WAYS: [&str; 2] = [COPIED, FILES];
+
+/// What another program has, and the best way in which it is a text, and files.
+#[derive(Debug)]
+struct Offer {
+    of: WlDataOffer,
+    text: Option<usize>,
+    files: Option<usize>,
+}
 
 #[derive(Debug, Default)]
 pub(crate) struct Clipboard {
@@ -24,12 +37,12 @@ pub(crate) struct Clipboard {
     device: Option<WlDataDevice>,
     /// As long as nobody has copied something else.
     own: Option<(WlDataSource, Contents)>,
-    /// With each, the best way in which it is a text.
-    offers: Vec<(WlDataOffer, Option<usize>)>,
+    offers: Vec<Offer>,
     chosen: Option<WlDataOffer>,
-    /// With the layer that wants it.
-    coming: Option<(LayerId, Coming)>,
+    /// With the layer that wants it, and the way in which files come.
+    coming: Option<(LayerId, Coming, Option<&'static str>)>,
     come: Option<String>,
+    files: Option<(Vec<PathBuf>, bool)>,
 }
 
 impl Clipboard {
@@ -67,15 +80,60 @@ impl Clipboard {
             self.come = Some(contents.text());
             return true;
         }
-        let kind = |offer: &&WlDataOffer| self.offers.iter().find(|(known, _)| known == *offer)?.1;
-        let Some((offer, kind)) = self.chosen.as_ref().and_then(|offer| Some((offer, kind(&offer)?))) else {
-            return false;
-        };
-        if let Ok((coming, end)) = Coming::new(MOST) {
-            offer.receive(TEXTS[kind].into(), end.as_fd());
-            self.coming = Some((to, coming));
+        if let Some(kind) = self.chosen().and_then(|offer| offer.text) {
+            self.ask(to, TEXTS[kind], MOST, None);
         }
         false
+    }
+
+    /// The same for files.
+    pub(crate) fn paste_files(&mut self, to: LayerId) -> bool {
+        if let Some((_, contents)) = &self.own {
+            let Contents::Files(files, is_cut) = contents else { return false };
+            self.files = Some((files.to_vec(), *is_cut));
+            return true;
+        }
+        if let Some(way) = self.chosen().and_then(|offer| offer.files) {
+            self.ask(to, WAYS[way], MOST_FILES, Some(WAYS[way]));
+        }
+        false
+    }
+
+    fn chosen(&self) -> Option<&Offer> {
+        let chosen = self.chosen.as_ref()?;
+        self.offers.iter().find(|offer| offer.of == *chosen)
+    }
+
+    fn ask(&mut self, to: LayerId, kind: &str, most: u64, files: Option<&'static str>) {
+        if let (Some(offer), Ok((coming, end))) = (&self.chosen, Coming::new(most)) {
+            offer.receive(kind.into(), end.as_fd());
+            self.coming = Some((to, coming, files));
+        }
+    }
+
+    /// Files that were cut have gone to their new place, so nobody can have them from the old one again.
+    pub(crate) fn clear(&mut self, last: Option<u32>) {
+        if let (Some(device), Some(last), Some((source, Contents::Files(_, true)))) = (&self.device, last, &self.own) {
+            device.set_selection(None, last);
+            source.destroy();
+            self.own = None;
+        }
+    }
+
+    pub(crate) fn has_files(&self) -> bool {
+        match &self.own {
+            Some((_, contents)) => matches!(contents, Contents::Files(..)),
+            None => self.chosen().is_some_and(|offer| offer.files.is_some()),
+        }
+    }
+
+    /// Whether this one, which lies over a layer, has files.
+    pub(crate) fn brings_files(&self, offer: &WlDataOffer) -> bool {
+        self.offers.iter().any(|known| known.of == *offer && known.files.is_some())
+    }
+
+    pub(crate) fn take_files(&mut self) -> Option<(Vec<PathBuf>, bool)> {
+        self.files.take()
     }
 
     pub(crate) fn take(&mut self) -> Option<String> {
@@ -91,39 +149,43 @@ impl Clipboard {
         Some(self.coming.as_ref()?.1.due())
     }
 
-    /// Reads what has come, and says for whom it is when that was all.
-    pub(crate) fn read(&mut self, now: Instant) -> Option<LayerId> {
-        let (to, coming) = self.coming.as_mut()?;
-        let (to, read) = (*to, coming.read(now));
+    /// Reads what has come, and says for whom it is when that was all, and whether it is files.
+    pub(crate) fn read(&mut self, now: Instant) -> Option<(LayerId, bool)> {
+        let (to, coming, files) = self.coming.as_mut()?;
+        let (to, files, read) = (*to, *files, coming.read(now));
         if read == Reading::Waiting {
             return None;
         }
         self.coming = None;
         let Reading::Done(bytes) = read else { return None };
-        self.come = Some(String::from_utf8_lossy(&bytes).into_owned());
-        Some(to)
+        match files {
+            Some(way) => self.files = Some(files_in(&bytes, way)),
+            None => self.come = Some(String::from_utf8_lossy(&bytes).into_owned()),
+        }
+        Some((to, files.is_some()))
     }
 
     pub(crate) fn device_told(&mut self, event: wl_data_device::Event) {
         match event {
-            wl_data_device::Event::DataOffer { id } => self.offers.push((id, None)),
+            wl_data_device::Event::DataOffer { id } => self.offers.push(Offer { of: id, text: None, files: None }),
             wl_data_device::Event::Selection { id } => {
                 if let Some(old) = std::mem::replace(&mut self.chosen, id) {
                     self.drop_offer(&old);
                 }
             }
-            // Nothing from other programs can be dropped here.
+            // Nobody here wants what it has.
             wl_data_device::Event::Enter { id: Some(offer), .. } => self.drop_offer(&offer),
             _ => {}
         }
     }
 
     pub(crate) fn offer_told(&mut self, offer: &WlDataOffer, event: wl_data_offer::Event) {
-        if let wl_data_offer::Event::Offer { mime_type } = event
-            && let Some(kind) = TEXTS.iter().position(|kind| *kind == mime_type)
-            && let Some((_, best)) = self.offers.iter_mut().find(|(known, _)| known == offer)
-        {
-            *best = Some(best.map_or(kind, |best| best.min(kind)));
+        let wl_data_offer::Event::Offer { mime_type } = event else { return };
+        let Some(known) = self.offers.iter_mut().find(|known| known.of == *offer) else { return };
+        for (best, all) in [(&mut known.text, &TEXTS[..]), (&mut known.files, &WAYS)] {
+            if let Some(way) = all.iter().position(|way| *way == mime_type) {
+                *best = Some(best.map_or(way, |best| best.min(way)));
+            }
         }
     }
 
@@ -151,7 +213,7 @@ impl Clipboard {
 
     /// Somebody else has it now, who gives it back to the window manager.
     pub(crate) fn forget(&mut self, offer: &WlDataOffer) {
-        self.offers.retain(|(known, _)| known != offer);
+        self.offers.retain(|known| known.of != *offer);
     }
 
     fn drop_offer(&mut self, offer: &WlDataOffer) {
@@ -166,18 +228,28 @@ mod tests {
     use std::io::Write;
     use std::time::Instant;
 
-    use super::{Clipboard, MOST};
+    use super::{Clipboard, MOST, MOST_FILES, WAYS};
     use crate::coming::Coming;
     use crate::layer::LayerId;
 
     #[test]
     fn a_text_is_for_the_layer_that_wants_it() {
         let (coming, end) = Coming::new(MOST).unwrap();
-        let mut clipboard = Clipboard { coming: Some((LayerId::default(), coming)), ..Clipboard::default() };
+        let mut clipboard = Clipboard { coming: Some((LayerId::default(), coming, None)), ..Clipboard::default() };
         assert_eq!(clipboard.read(Instant::now()), None);
         File::from(end).write_all("สวัสดี".as_bytes()).unwrap();
-        assert_eq!(clipboard.read(Instant::now()), Some(LayerId::default()));
+        assert_eq!(clipboard.read(Instant::now()), Some((LayerId::default(), false)));
         assert_eq!((clipboard.take().as_deref(), clipboard.take()), (Some("สวัสดี"), None));
         assert!(clipboard.pipe().is_none() && clipboard.due().is_none());
+    }
+
+    #[test]
+    fn files_say_whether_they_were_cut() {
+        let (coming, end) = Coming::new(MOST_FILES).unwrap();
+        let coming = Some((LayerId::default(), coming, Some(WAYS[0])));
+        let mut clipboard = Clipboard { coming, ..Clipboard::default() };
+        File::from(end).write_all(b"cut\nfile:///a").unwrap();
+        assert_eq!(clipboard.read(Instant::now()), Some((LayerId::default(), true)));
+        assert_eq!((clipboard.take_files(), clipboard.take()), (Some((vec!["/a".into()], true)), None));
     }
 }

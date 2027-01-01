@@ -2,9 +2,12 @@
 
 mod access;
 mod arrows;
+mod asked;
 mod backdrop;
 mod buttons;
 mod canvas;
+mod carried;
+mod chosen;
 pub mod corner;
 mod desktop;
 pub mod door;
@@ -20,9 +23,11 @@ mod late;
 mod light;
 mod mend;
 mod menu;
+mod name;
 mod opens;
 mod paper;
 mod parts;
+mod photos;
 mod pictures;
 mod previews;
 mod program;
@@ -38,6 +43,8 @@ pub use arrows::{follow_arrows, spot};
 pub use backdrop::Backdrop;
 pub use buttons::Buttons;
 pub use canvas::{Canvas, Image};
+pub use carried::carried;
+pub use chosen::Chosen;
 pub use desktop::{Desktop, hours, space_name};
 pub use door_keys::{DoorKeys, KEYBOARD};
 pub use field::Field;
@@ -46,8 +53,10 @@ pub use keypad::{ABOVE, Keypad};
 pub use light::Light;
 pub use mend::Mender;
 pub use menu::{Answer, Before, Choice, Item, Menu, arrow};
+pub use name::shortened;
 pub use opens::{open_folder, open_settings, open_tasks};
 pub use parts::{around, button, ground, panel};
+pub use photos::{Photos, Seen};
 pub use pictures::{
     Icon, PROGRAM, Picture, icon_pixels, png, portrait, show_cover, show_face, show_icon, show_picture, show_sign,
 };

@@ -67,6 +67,8 @@ impl Stroke {
             Key::End => 107,
             Key::Down => 108,
             Key::PageDown => 109,
+            Key::Function(number @ 1..=10) => 58 + u32::from(number),
+            Key::Function(number) => 76 + u32::from(number),
             Key::Delete => 111,
         };
         Some(Self { key, held: 0, layout: 0 })

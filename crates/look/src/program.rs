@@ -6,7 +6,7 @@ use std::time::Instant;
 
 use alovira::Ui;
 use plumora_link::{State, Topic};
-use plumora_surface::{Carried, CarryEvent, Client, Layer, Look, MenuWanted, OwnWindow};
+use plumora_surface::{Brought, Carried, CarryEvent, Client, Layer, Look, MenuWanted, OwnWindow};
 
 use crate::desktop::Desktop;
 use crate::window::Popup;
@@ -16,6 +16,13 @@ use crate::window::Popup;
 pub enum Ask {
     /// Copies files for other programs, as after Ctrl+C.
     Copy(Vec<PathBuf>),
+    /// Whoever pastes these takes them from where they are.
+    Cut(Vec<PathBuf>),
+    /// Those that were cut have gone to another place.
+    EndCut,
+    CopyText(String),
+    /// Files that were copied or cut anywhere come to [`pasted`](Program::pasted).
+    Paste,
     /// Lets files follow the pointer or the finger that is down.
     Carry(Carried),
 }
@@ -126,6 +133,19 @@ pub trait Program {
 
     /// About the files that it carries, or that lie over its layer.
     fn carried(&mut self, _: &Layer, _: CarryEvent, _: &mut Desktop) {}
+
+    /// The same for its window.
+    fn carried_in_window(&mut self, _: CarryEvent, _: &mut Desktop) {}
+
+    /// Whether other programs can let go files over it.
+    fn takes_files(&self) -> bool {
+        false
+    }
+
+    fn brought(&mut self, _: Brought, _: &mut Desktop) {}
+
+    /// The files that it has asked for, and whether they are to go from where they are.
+    fn pasted(&mut self, _: Vec<PathBuf>, _: bool, _: &mut Desktop) {}
 
     /// Something else that it waits for, beside the window manager and the daemon.
     fn bell(&self) -> Option<BorrowedFd<'_>> {

@@ -163,7 +163,8 @@ impl Program for Bars {
         let away = self.away.entry((screen.name.clone(), bar.edge)).or_default();
         // It stays as long as its menu is open, or its windows are looked at.
         let has_start = self.start_on.as_ref().is_some_and(|name| name.is_empty() || *name == screen.name);
-        let is_used = self.menu.as_ref().is_some_and(|menu| menu.popup().on == *layer) || self.tips.holds(layer);
+        let is_used =
+            self.menu.as_ref().is_some_and(|menu| menu.popup().on.as_ref() == Some(layer)) || self.tips.holds(layer);
         let has_panel = self.panel.as_ref().is_some_and(|it| it.screen.is_empty() || it.screen == screen.name);
         let is_used = is_used || has_start || has_panel;
         let goes = !is_used && goes(bar.hides, &screen, &desktop.windows, &desktop.spaces);
@@ -237,7 +238,7 @@ impl Program for Bars {
             Answer::Chosen(Does::Program(does)) => programs::act(does, desktop),
             Answer::Chosen(Does::Tray(does)) => {
                 let Popup { on, side, around, .. } = menu.popup();
-                if tray.act(does, Spot { on, side, around }, desktop) {
+                if on.is_some_and(|on| tray.act(does, Spot { on, side, around }, desktop)) {
                     ui.ctx.request_repaint();
                     return look;
                 }

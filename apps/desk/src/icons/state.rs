@@ -11,8 +11,9 @@ use plumora_look::programs::{Start, StartError, open};
 use plumora_look::{Ask, Desktop, Menu, open_folder, open_settings};
 
 use super::acts::Does;
+use plumora_look::Chosen;
+
 use super::carry::Carry;
-use super::chosen::Chosen;
 use super::deeds::{Deed, Failure, History};
 use super::files::{File, Kind, Order, sort};
 use super::grid::{Cell, Grid};
