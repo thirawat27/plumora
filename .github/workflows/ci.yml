@@ -65,3 +65,19 @@ jobs:
             target/plumora/${{ matrix.distribution }}/greeter
             target/plumora/${{ matrix.distribution }}/machine/pictures
           retention-days: 7
+
+  # The archive for all distributions, on a computer with ARM. Its containers need no virtual machine.
+  arm:
+    needs: code
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install 1.101.0 --profile minimal && rustup default 1.101.0
+      - run: cargo plumora machine any
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: any-arm
+          path: target/plumora/any/plumora*
+          retention-days: 7

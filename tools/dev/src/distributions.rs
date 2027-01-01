@@ -14,13 +14,16 @@ pub const ANY: Distribution = Distribution { name: "any", image: "almalinux:9" }
 pub const ALPINE: Distribution = Distribution { name: "alpine", image: "alpine:3.25" };
 
 /// Where the archive is tried: old and new, with and without systemd.
-pub const OTHERS: [&str; 5] = [
-    "almalinux:9",
-    "debian:12",
-    "opensuse/leap:16.0",
-    "ghcr.io/void-linux/void-glibc-full:latest",
-    "devuan/devuan:latest",
-];
+const OTHERS: [&str; 4] =
+    ["almalinux:9", "debian:12", "opensuse/leap:16.0", "ghcr.io/void-linux/void-glibc-full:latest"];
+/// These have no image for ARM.
+const ON_INTEL: [&str; 4] =
+    ["devuan/devuan:latest", "linuxmintd/mint22-amd64:latest", "manjarolinux/base:latest", "cachyos/cachyos:latest"];
+
+pub fn others() -> Vec<&'static str> {
+    let more = if cfg!(target_arch = "x86_64") { &ON_INTEL[..] } else { &[] };
+    [&OTHERS[..], more].concat()
+}
 
 /// Those with a package of their own.
 pub const ALL: [Distribution; 5] = [

@@ -12,13 +12,13 @@ use std::process::Command;
 #[cfg(not(unix))]
 use crate::containers::made;
 use crate::containers::{dockerfile, inside};
-use crate::distributions::{ALPINE, ANY, Distribution, OTHERS};
+use crate::distributions::{ALPINE, ANY, Distribution, others};
 use crate::package::{Package, version};
 use crate::steps::{quietly, run};
 
 pub fn tries(root: &Path, distribution: Distribution, package: &Package) -> Result<(), String> {
     if distribution == ANY {
-        return anywhere(root, package, &OTHERS);
+        return anywhere(root, package, &others());
     }
     if distribution == ALPINE {
         return anywhere(root, package, &[ALPINE.image]);

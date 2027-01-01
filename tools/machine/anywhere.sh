@@ -14,7 +14,7 @@ step() { echo "$PRETTY_NAME: $*"; }
 
 # The drivers and the few things that every computer with a desktop has, by the names that they have here.
 { case $ID in
-debian | devuan)
+debian | devuan | linuxmint)
     export DEBIAN_FRONTEND=noninteractive
     apt-get -qq update && apt-get -qq -y --no-install-recommends install dbus fonts-noto-core libegl1 libgbm1 \
         libgles2 libudev1 libvulkan1 mesa-vulkan-drivers procps xkb-data xwayland xz-utils ;;
@@ -24,6 +24,9 @@ almalinux) dnf -q -y --setopt=install_weak_deps=False install dbus-daemon dbus-t
 opensuse-leap) zypper --non-interactive install --no-recommends dbus-1 dbus-1-daemon dbus-1-tools diffutils findutils \
     google-noto-sans-fonts libgbm1 libglvnd libudev1 libvulkan1 libvulkan_lvp Mesa-dri Mesa-libEGL1 procps tar \
     xkeyboard-config xwayland xz ;;
+manjaro | cachyos) pacman-key --init && pacman-key --populate && pacman -Syu --noconfirm --needed dbus diffutils \
+    findutils libglvnd mesa noto-fonts procps-ng systemd-libs tar vulkan-icd-loader vulkan-swrast xkeyboard-config \
+    xorg-xwayland xz ;;
 void) xbps-install -Syu xbps && xbps-install -yu && xbps-install -y dbus eudev-libudev findutils libgbm libglvnd \
     mesa mesa-dri mesa-vulkan-lavapipe noto-fonts-ttf procps-ng tar vulkan-loader xkeyboard-config \
     xorg-server-xwayland xz ;;
@@ -34,8 +37,12 @@ esac; } > /tmp/log 2>&1 || fail "it cannot be made ready"
 mkdir -m 700 /tmp/given $HOME $XDG_RUNTIME_DIR
 # Nobody answers the questions of the first login here.
 mkdir -p "$HOME/.local/state/plumora"; touch "$HOME/.local/state/plumora/welcomed"
-loader=/lib64/ld-linux-x86-64.so.2
-[ "$ID" != alpine ] || loader=/lib/ld-musl-x86_64.so.1
+machine=$(uname -m)
+case $ID/$machine in
+alpine/*) loader=/lib/ld-musl-$machine.so.1 ;;
+*/aarch64) loader=/lib/ld-linux-aarch64.so.1 ;;
+*) loader=/lib64/ld-linux-x86-64.so.2 ;;
+esac
 everything() {
     find / -xdev \( -path /proc -o -path /sys -o -path /dev -o -path /tmp -o -path /run \) -prune -o -print | sort
 }
