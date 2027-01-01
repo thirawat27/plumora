@@ -3,7 +3,7 @@
 use alovira::access::{AccessNode, Role};
 use alovira::{Color, Corners, Icon, Motion, Rect, Ui, icons};
 use plumora_look::link::{Act, Bluetooth, BluetoothAct, Leave, Network, NetworkAct, NoticeStand, Radio, Trouble, Way};
-use plumora_look::settings::{DARK, QUIET};
+use plumora_look::settings::{AWAKE, DARK, QUIET};
 use plumora_look::words::to_say;
 use plumora_look::{button, ground};
 
@@ -66,6 +66,15 @@ impl Known<'_> {
             note: String::new(),
             is_on: Some(is_dark),
             does: set(DARK.name, !is_dark),
+            page: None,
+        });
+        let is_awake = settings.get(&AWAKE);
+        all.push(Tile {
+            icon: icons::COFFEE,
+            name: here.say("Stay awake"),
+            note: String::new(),
+            is_on: Some(is_awake),
+            does: set(AWAKE.name, !is_awake),
             page: None,
         });
         all.push(Tile {

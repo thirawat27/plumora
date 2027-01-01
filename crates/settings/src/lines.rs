@@ -8,7 +8,7 @@ use crate::fingers::*;
 use crate::kinds::Kind;
 use crate::lock::{LOCK_AFTER, SCREENS_OFF};
 use crate::manager::*;
-use crate::rest::{POWER_BUTTON, PowerButton, SLEEP_ON_BATTERY, SLEEP_PLUGGED_IN};
+use crate::rest::{AWAKE, POWER_BUTTON, PowerButton, SLEEP_ON_BATTERY, SLEEP_PLUGGED_IN};
 use crate::setting::Named;
 use crate::spaces::*;
 use crate::table::STILL;
@@ -121,7 +121,7 @@ fn text(settings: &Settings, own: &str) -> String {
         (&SLEEP_PLUGGED_IN, "run plumora leave sleep --plugged-in"),
     ] {
         let minutes = settings.get(setting);
-        if minutes > 0 {
+        if minutes > 0 && !settings.get(&AWAKE) {
             text.push_str(&format!("away {minutes} minutes = {does}\n"));
         }
     }
@@ -295,6 +295,12 @@ fn write(settings: &Settings, own: &[PathBuf], place: &Path) -> io::Result<()> {
 mod tests {
     use super::{PANEL, SAME, text, write};
     use crate::Settings;
+
+    #[test]
+    fn a_computer_that_stays_awake_does_nothing_alone() {
+        let text = text(&Settings::read("[power]\nawake = true\nsleep_plugged_in = 5"), "");
+        assert!(!text.contains("\naway "), "{text}");
+    }
 
     #[test]
     fn the_window_manager_hears_only_what_somebody_has_chosen() {

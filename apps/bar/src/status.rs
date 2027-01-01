@@ -6,7 +6,7 @@ use alovira::text::TextLayout;
 use alovira::{Color, Icon, Rect, Response, Sense, TextStyle, Ui, icons, rect, vec2};
 use plumora_look::link::{Battery, Device, Flow, Level, Network, Power, Sound, Stand, State, Trouble, Way};
 use plumora_look::programs::Start;
-use plumora_look::settings::BAR_PERCENT;
+use plumora_look::settings::{AWAKE, BAR_PERCENT};
 use plumora_look::words::Words;
 use plumora_look::{Desktop, layout, start};
 
@@ -51,6 +51,8 @@ enum What {
     Sound,
     /// No microphone hears anything.
     Deaf,
+    /// It neither locks nor sleeps by itself.
+    Awake,
     Battery(Battery),
 }
 
@@ -129,6 +131,9 @@ impl Status {
         if self.sound.is_deaf() {
             add(What::Deaf, SIGN);
         }
+        if desktop.settings.get(&AWAKE) {
+            add(What::Awake, SIGN);
+        }
         if let Some(battery) = self.power.battery {
             add(What::Battery(battery), BATTERY + percent.as_ref().map_or(0.0, |text| text.size.x + 4.0));
         }
@@ -177,6 +182,11 @@ impl Status {
                     let color = ui.surface.text();
                     ui.painter().icon(place.center(), shown.size, icons::MICROPHONE_OFF, color);
                     words.say("The microphones are off").to_string()
+                }
+                What::Awake => {
+                    let color = ui.surface.text();
+                    ui.painter().icon(place.center(), shown.size, icons::COFFEE, color);
+                    words.say("The computer stays awake").to_string()
                 }
                 What::Battery(battery) => {
                     let long = if rail.is_upright { BATTERY } else { place.width() };

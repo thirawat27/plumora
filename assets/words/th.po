@@ -3728,3 +3728,12 @@ msgstr "ตกลง"
 
 msgid "One moment …"
 msgstr "รอสักครู่ …"
+
+msgid "For a film or a talk. It does not lock, darken or sleep by itself"
+msgstr "สำหรับดูหนังหรือนำเสนองาน เครื่องจะไม่ล็อก ดับจอ หรือพักเอง"
+
+msgid "caffeine presentation film idle sleep"
+msgstr "กาแฟ นำเสนอ หนัง ไม่พักเครื่อง ไม่ดับจอ"
+
+msgid "The computer stays awake"
+msgstr "เครื่องจะไม่พักหรือล็อกเอง"

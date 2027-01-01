@@ -24,7 +24,7 @@ use std::process::{Command, ExitCode};
 
 use plumora_base::complain;
 use plumora_link::{Act, AlarmAct, ClipAct, MusicAct, SoundAct, TimerAct};
-use plumora_settings::{READER, TABLET};
+use plumora_settings::{AWAKE, READER, TABLET};
 
 use failure::Failure;
 
@@ -81,6 +81,7 @@ plumora <command>
   pause                    stops it for a while
   microphone               turns all microphones off, or on again
   microphone <on|off>      only does this one of both, for a key that you hold to talk
+  awake [on|off]           does not lock, darken or sleep by itself while nobody is there, or does it again
   reader [on|off]          reads the screen aloud, or stops that
   keyboard [on|off]        opens the keyboard on the screen, or closes it
   tablet <on|off|auto>     larger buttons, and a keyboard that comes by itself. `auto` is so without a real one
@@ -170,6 +171,8 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["microphone", "off"] => daemon::act(Act::Sound(SoundAct::Hear(Some(false))))?,
         ["reader"] => setting::turn(&READER)?,
         ["reader", is @ ("on" | "off")] => setting::change(READER.name, is)?,
+        ["awake"] => setting::turn(&AWAKE)?,
+        ["awake", is @ ("on" | "off")] => setting::change(AWAKE.name, is)?,
         ["keyboard"] => daemon::act(Act::Keypad(None))?,
         ["keyboard", is @ ("on" | "off")] => daemon::act(Act::Keypad(Some(*is == "on")))?,
         ["tablet", is @ ("on" | "off" | "auto")] => setting::change(TABLET.name, is)?,

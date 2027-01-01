@@ -3,7 +3,7 @@
 use alovira::{Progress, Ui};
 use plumora_look::link::{Act, Battery, Flow, Plan, PowerAct, Thing};
 use plumora_look::settings::{
-    BAR_PERCENT, LID, POWER_BUTTON, SCREENS_OFF, SLEEP_DEEP, SLEEP_ON_BATTERY, SLEEP_PLUGGED_IN,
+    AWAKE, BAR_PERCENT, LID, POWER_BUTTON, SCREENS_OFF, SLEEP_DEEP, SLEEP_ON_BATTERY, SLEEP_PLUGGED_IN,
 };
 use plumora_look::words::to_say;
 
@@ -17,13 +17,15 @@ const KEYS: &str = to_say("Light of the keyboard");
 const THINGS: &str = to_say("Batteries of other devices");
 
 const SCREENS: &str = to_say("Screens off after");
+const STAYS: &str = to_say("Stay awake");
 const ALONE: &str = to_say("Sleep after");
 const ON_BATTERY: &str = to_say("Sleep on battery after");
 const DEEP: &str = to_say("Hibernate when the battery is nearly empty");
 const SLEEPS: &str = to_say("Sleep when the lid is closed");
 const BUTTON: &str = to_say("Power button");
 
-pub const FINDS: &[&str] = &[PLAN, SCREENS, ALONE, ON_BATTERY, DEEP, SLEEPS, BUTTON, BATTERY, PERCENT, KEYS, THINGS];
+pub const FINDS: &[&str] =
+    &[PLAN, STAYS, SCREENS, ALONE, ON_BATTERY, DEEP, SLEEPS, BUTTON, BATTERY, PERCENT, KEYS, THINGS];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let power = here.computer.power.clone().unwrap_or_default();
@@ -36,6 +38,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     }
     let minutes = format!(" {}", here.say("min"));
     card(ui, here, |ui, here| {
+        switch(ui, here, STAYS, to_say("For a film or a talk. It does not lock, darken or sleep by itself"), &AWAKE);
         number(ui, here, SCREENS, to_say("When nobody uses the computer. 0 is never"), &SCREENS_OFF, &minutes);
         if power.battery.is_some() {
             number(ui, here, ON_BATTERY, "", &SLEEP_ON_BATTERY, &minutes);

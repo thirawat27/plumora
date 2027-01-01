@@ -222,6 +222,16 @@ plumora back      # what was played before it
 Super+A does the first one, and the keys for music on the keyboard do the others, also while the screen is locked. They reach
 the program that plays, or that played last. It has to speak MPRIS, as most players and browsers do.
 
+## Staying awake
+
+```sh
+plumora awake        # the computer does not lock, darken or sleep by itself, or does it again
+plumora awake on     # only does this one of both
+plumora awake off
+```
+
+A cup on the bar shows that it is on, and the control panel has a button for it. The lid and the keys do what they always do.
+
 ## Microphones
 
 ```sh

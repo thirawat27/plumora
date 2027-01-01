@@ -3728,3 +3728,12 @@ msgstr "حسنًا"
 
 msgid "One moment …"
 msgstr "لحظة من فضلك …"
+
+msgid "For a film or a talk. It does not lock, darken or sleep by itself"
+msgstr "لفيلم أو عرض تقديمي. لا يُقفل الحاسوب ولا تُطفأ شاشته ولا ينام من تلقاء نفسه"
+
+msgid "caffeine presentation film idle sleep"
+msgstr "كافيين عرض تقديمي فيلم خمول نوم"
+
+msgid "The computer stays awake"
+msgstr "يبقى الحاسوب مستيقظًا"

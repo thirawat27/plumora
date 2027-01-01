@@ -11,6 +11,9 @@ const fn minutes(usual: i64) -> Number {
 pub static SLEEP_ON_BATTERY: Setting<Number> = Setting { name: "power.sleep_on_battery", kind: minutes(20) };
 pub static SLEEP_PLUGGED_IN: Setting<Number> = Setting { name: "power.sleep_plugged_in", kind: minutes(0) };
 
+/// Nothing happens by itself when nobody uses the computer: no lock, no dark screens and no sleep.
+pub static AWAKE: Setting<Switch> = Setting { name: "power.awake", kind: Switch(false) };
+
 /// Whether it writes what is open to the disk and goes off when the battery is nearly empty while it sleeps.
 pub static SLEEP_DEEP: Setting<Switch> = Setting { name: "power.sleep_deep", kind: Switch(false) };
 

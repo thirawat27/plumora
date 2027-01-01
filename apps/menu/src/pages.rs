@@ -50,7 +50,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 142] = [
+pub const THINGS: [Thing; 143] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -277,6 +277,7 @@ pub const THINGS: [Thing; 142] = [
         to_say("lock screen password"),
     ),
     thing("lock.notices", "privacy", to_say("New notifications on locked screens"), to_say("lock screen messages")),
+    thing("power.awake", "power", to_say("Stay awake"), to_say("caffeine presentation film idle sleep")),
     thing("power.screens_off", "power", to_say("Screens off after"), to_say("display blank energy minutes")),
     thing("power.sleep_plugged_in", "power", to_say("Sleep after"), to_say("suspend idle energy minutes")),
     thing("power.sleep_on_battery", "power", to_say("Sleep on battery after"), to_say("suspend idle energy minutes")),
