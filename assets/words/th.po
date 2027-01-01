@@ -4490,3 +4490,12 @@ msgstr "สำหรับเมาส์หรือแทร็กบอลท
 
 msgid "angle degrees trackball"
 msgstr "มุม องศา เอียง แทร็กบอล"
+
+msgid "Exactly as it is set there, with small and large letters"
+msgstr "ให้ตรงกับที่ตั้งไว้ทุกตัว ทั้งตัวพิมพ์เล็กและใหญ่"
+
+msgid "Leave it empty if the network has none"
+msgstr "เว้นว่างไว้ถ้าเครือข่ายไม่มีรหัสผ่าน"
+
+msgid "wifi wireless ssid name join"
+msgstr "ไวไฟ ไร้สาย ชื่อ ซ่อน เข้าร่วม"

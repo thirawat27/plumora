@@ -11,7 +11,7 @@ use plumora_look::programs::open;
 use plumora_look::words::to_say;
 
 use crate::here::Here;
-use crate::pages::{hotspot, invite};
+use crate::pages::{hotspot, invite, veiled};
 use crate::rows::{card, missing, press, row, toggle};
 
 const RADIO: &str = to_say("Wi-Fi");
@@ -19,7 +19,8 @@ const AIRPLANE: &str = to_say("Airplane mode");
 const NETS: &str = to_say("Networks nearby");
 const VPN: &str = to_say("VPN");
 
-pub const FINDS: &[&str] = &[RADIO, AIRPLANE, NETS, VPN, hotspot::HOTSPOT, to_say("Cable"), to_say("Password")];
+pub const FINDS: &[&str] =
+    &[RADIO, AIRPLANE, NETS, VPN, hotspot::HOTSPOT, veiled::HIDDEN, to_say("Cable"), to_say("Password")];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let Some(network) = here.computer.network.clone().filter(|network| network.is_there) else {
@@ -50,6 +51,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         if press(ui, here, &search) {
             here.act(Act::Network(NetworkAct::Search));
         }
+        veiled::draw(ui, here);
     }
     hotspot::draw(ui, here, &network);
     if !network.tunnels.is_empty() {

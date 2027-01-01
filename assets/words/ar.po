@@ -4490,3 +4490,12 @@ msgstr "لفأرة أو كرة تتبع لا توضع مستقيمة"
 
 msgid "angle degrees trackball"
 msgstr "زاوية درجات ميل كرة تتبع"
+
+msgid "Exactly as it is set there, with small and large letters"
+msgstr "تمامًا كما هو مضبوط هناك، بالأحرف الصغيرة والكبيرة"
+
+msgid "Leave it empty if the network has none"
+msgstr "اتركها فارغة إن لم تكن للشبكة كلمة مرور"
+
+msgid "wifi wireless ssid name join"
+msgstr "واي فاي لاسلكي اسم مخفي انضمام"

@@ -39,6 +39,7 @@ mod swipes;
 pub mod thunder;
 mod time;
 mod usage;
+mod veiled;
 mod windows;
 
 use alovira::Ui;
@@ -328,6 +329,7 @@ mod tests {
                 ..NoticeStand::default()
             }),
             hotspot: Some(["Mine".into(), "secret".into()]),
+            veiled: Some(["Mine".into(), "secret".into()]),
             crashes: vec![crash()],
             opened_crash: Some(1),
             ..Computer::default()

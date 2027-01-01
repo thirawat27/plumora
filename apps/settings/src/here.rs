@@ -61,6 +61,8 @@ pub struct Computer {
     pub invite: Option<Invite>,
     /// The name and the password of a new hotspot.
     pub hotspot: Option<[String; 2]>,
+    /// The same of a network that hides.
+    pub veiled: Option<[String; 2]>,
     /// The layouts of keyboards that there are, and the themes by what they have.
     pub layouts: Option<Layouts>,
     pub themes: std::collections::HashMap<String, Vec<String>>,
