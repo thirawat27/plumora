@@ -2,6 +2,7 @@
 //! computer. Both come as one, if a program wants both.
 
 use std::collections::HashMap;
+use std::os::fd::OwnedFd;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread;
 
@@ -12,6 +13,7 @@ use zbus::message::Header;
 use zbus::{Connection, OwnedObjectPath, Structure, Variant, fdo};
 
 use crate::common::{Answer, FAILED, GIVEN, LEFT, Values, option, put};
+use crate::hands::Hands;
 use crate::request::{Place, until};
 
 /// Of what the portal keeps for the next time.
@@ -33,6 +35,10 @@ struct One {
     /// Until when somebody may allow it, in the numbers of the portal.
     lasts: u32,
     asked: Option<Arc<CastAsked>>,
+    /// What was allowed, once it goes on.
+    began: Option<Began>,
+    /// Goes with it.
+    hands: Option<Hands>,
 }
 
 /// So that the portal can end it.
@@ -90,7 +96,7 @@ impl Sessions {
         }
         let wanted = CastWanted { who: Some(clean(program)), ..CastWanted::default() };
         let id = handle.as_str().rsplit('/').next().unwrap_or_default().to_string();
-        self.lock().insert(handle, One { portal, wanted, lasts: 0, asked: None });
+        self.lock().insert(handle, One { portal, wanted, lasts: 0, asked: None, began: None, hands: None });
         let mut values = Values::new();
         put(&mut values, "session_id", id);
         (GIVEN, values)
@@ -159,7 +165,13 @@ impl Sessions {
             }
         });
         match until(connection, handle, &answer, move || asked.leave()).await {
-            Ok(began) => (GIVEN, given(&began, lasts, more)),
+            Ok(began) => {
+                let values = given(&began, lasts, more);
+                if let Some(one) = self.lock().get_mut(session) {
+                    one.began = Some(began);
+                }
+                (GIVEN, values)
+            }
             Err(last) => {
                 // The program may ask once more in the same session.
                 if let Some(one) = self.lock().get_mut(session) {
@@ -198,6 +210,22 @@ impl Sessions {
         asked.does(does).map_err(|error| fdo::Error::Failed(error.to_string()))
     }
 
+    /// A way for the program to do that without the bus.
+    pub fn hands(&self, header: &Header<'_>, session: &OwnedObjectPath) -> fdo::Result<OwnedFd> {
+        let failed = |why: &str| fdo::Error::Failed(why.into());
+        let asked = self.used(header, session)?;
+        let mut all = self.lock();
+        let one = all.get_mut(session).ok_or_else(|| failed("it has ended"))?;
+        let began = one.began.clone().filter(|began| began.uses.any());
+        let began = began.ok_or_else(|| failed("it may not use the computer"))?;
+        if one.hands.is_some() {
+            return Err(failed("it has that already"));
+        }
+        let (hands, other) = Hands::new(asked, began).map_err(|error| failed(&error.to_string()))?;
+        one.hands = Some(hands);
+        Ok(other)
+    }
+
     /// The one that goes on, for the portal that has begun it.
     fn used(&self, header: &Header<'_>, session: &OwnedObjectPath) -> fdo::Result<Arc<CastAsked>> {
         let all = self.lock();
@@ -216,6 +244,7 @@ fn given(began: &Began, lasts: u32, more: impl FnOnce(&Began, &mut Values)) -> V
             ("size", Variant::from((size(stream.size.0), size(stream.size.1)))),
             ("source_type", Variant::from(if stream.place.is_some() { 1_u32 } else { 2 })),
             ("id", Variant::from(stream.number.to_string())),
+            ("mapping_id", Variant::from(stream.number.to_string())),
         ]);
         if let Some(place) = stream.place {
             about.insert("position", Variant::from(place));

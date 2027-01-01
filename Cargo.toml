@@ -47,6 +47,7 @@ quick-xml = "0.41.0"
 raw-window-handle = "0.6.2"
 imagesize = "0.15.0"
 resvg = { version = "0.51.0", default-features = false }
+reis = "0.7.1"
 rustix = "1.1.7"
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 serde = { version = "1.0.230", features = ["derive"] }

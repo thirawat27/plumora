@@ -2,6 +2,7 @@
 
 use plumora_link::{Began, CastDoes, Uses};
 use zbus::message::Header;
+use zbus::wire::OwnedFd;
 use zbus::{Connection, OwnedObjectPath, fdo};
 
 use crate::common::{Answer, Values, is_from_portal, option, put};
@@ -144,6 +145,18 @@ impl RemoteDesktop {
         self.0.does(&header, &session, &CastDoes::Sign { sign: positive(sign)?, is_down: state == 1 })
     }
 
+    /// From now on everything comes through this, and not over the bus.
+    #[zbus(name = "ConnectToEIS")]
+    fn connect_to_eis(
+        &self,
+        session: OwnedObjectPath,
+        _program: &str,
+        _options: Values,
+        #[zbus(header)] header: Header<'_>,
+    ) -> fdo::Result<OwnedFd> {
+        self.0.hands(&header, &session).map(OwnedFd::from)
+    }
+
     #[zbus(property)]
     fn available_device_types(&self) -> u32 {
         KEYS | POINTER
@@ -152,7 +165,7 @@ impl RemoteDesktop {
     /// From 2 on programs can come with libei.
     #[zbus(property, name = "version")]
     fn version(&self) -> u32 {
-        1
+        2
     }
 }
 

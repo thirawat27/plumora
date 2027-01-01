@@ -2678,6 +2678,8 @@ dependencies = [
  "plumora-base",
  "plumora-bus",
  "plumora-link",
+ "reis",
+ "rustix 1.1.7",
  "serde",
  "serde_json",
  "zbus",
@@ -3066,6 +3068,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "580c875845b41ecb1564ad1ae4703044cef774145e3d7a94dc2b3fa7c97868fd"
 dependencies = [
  "bitflags 2.13.4",
+]
+
+[[package]]
+name = "reis"
+version = "0.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4b967ec6489a42067a20724f11987bb96178ea796873cbe1afd25fb93ee6f85f"
+dependencies = [
+ "enumflags2",
+ "log",
+ "rustix 1.1.7",
 ]
 
 [[package]]

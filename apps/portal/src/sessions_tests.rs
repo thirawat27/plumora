@@ -5,10 +5,12 @@ use std::time::{Duration, Instant};
 
 use futures_util::StreamExt;
 use plumora_link::{Began, CastDoes, CastSays, CastSource, CastTold, CastWanted, Remembered, SessionAct, Stream, Uses};
+use zbus::wire::OwnedFd;
 use zbus::{Connection, DynamicType, MessageStream, OwnedObjectPath, Variant};
 
 use crate::bus::NAME;
 use crate::common::{Answer, FAILED, GIVEN, LEFT, PLACE, PORTAL, Values, option};
+use crate::hands::tests::Distant;
 use crate::trying::Trying;
 
 const REQUEST: &str = "/org/freedesktop/portal/desktop/request/1_1/a";
@@ -59,7 +61,7 @@ fn hear(trying: &Trying) -> (CastWanted, CastSays) {
 
 fn began(uses: Uses, remembers: Option<Remembered>) -> CastTold {
     let streams = vec![Stream { number: 42, size: (1366, 768), place: Some((-1366, 0)) }];
-    CastTold::Began(Began { streams, uses, remembers })
+    CastTold::Began(Began { streams, uses, remembers, keys: "xkb_keymap {};".into() })
 }
 
 /// Waits for what somebody has done, and for its end, which is nothing.
@@ -176,6 +178,36 @@ fn somebody_far_away_uses_it_until_the_portal_ends_it() {
     call(&portal, (SESSION, "org.freedesktop.impl.portal.Session", "Close"), &()).unwrap();
     assert_eq!(does(&mut says, 1), None);
     assert!(notify("NotifyKeyboardKeycode", 1).is_err());
+}
+
+#[test]
+fn a_program_far_away_needs_no_bus() {
+    let trying = Trying::new("hands");
+    let portal = trying.connect(Some(PORTAL));
+    create(&portal, REMOTE).unwrap();
+    select(&portal, CAST, "SelectSources", HashMap::from([("types", Variant::from(1_u32))]));
+    let hands = |bus: &Connection| -> zbus::Result<OwnedFd> {
+        let about = (path(SESSION), WHO, Options::new());
+        call(bus, (PLACE, REMOTE, "ConnectToEIS"), &about)?.body().deserialize()
+    };
+    assert!(hands(&portal).is_err(), "nobody has allowed it");
+    let answer = start(&portal, REMOTE);
+    let (_, mut says) = hear(&trying);
+    says.say(&began(Uses { keys: true, pointer: true }, None)).unwrap();
+    answer.join().unwrap();
+    assert!(hands(&trying.connect(None)).is_err(), "it is not the portal");
+    let mut distant = Distant::new(hands(&portal).unwrap().into());
+    assert!(hands(&portal).is_err(), "one is enough");
+    let devices = distant.devices(3);
+    let map = devices.iter().find_map(|device| device.keymap()).unwrap();
+    assert_eq!(map.size, 15);
+    let expected = distant.work(&devices);
+    assert_eq!(does(&mut says, expected.len()).unwrap(), expected);
+
+    // Somebody ends it on the bar.
+    says.say(&CastTold::Left).unwrap();
+    drop(says);
+    assert!(distant.has_ended());
 }
 
 #[test]

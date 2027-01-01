@@ -3,6 +3,7 @@
 
 mod bus;
 mod common;
+mod hands;
 mod remote;
 mod request;
 mod screencast;
