@@ -5,11 +5,11 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use alovira::text::TextLayout;
-use alovira::{Corners, Id, Rect, TextStyle, Ui, rect, vec2};
+use alovira::{Id, Rect, TextStyle, Ui, rect, vec2};
 use plumora_look::settings::{SWITCHER, Switcher};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, Window, WindowId, Wish};
 use plumora_look::words::to_say;
-use plumora_look::{Desktop, button, layout, panel, show_icon, show_window, told_choice};
+use plumora_look::{Desktop, button, edged, layout, mark, show_icon, show_window, told_choice};
 
 use super::plan::{Plan, plan};
 use super::write_centered;
@@ -67,7 +67,7 @@ pub fn draw(ui: &mut Ui, desktop: &mut Desktop) -> Look {
     let Some(chosen) = windows.iter().position(|window| window.id == choosing.chosen) else { return nothing };
     let style = desktop.settings.get(&SWITCHER);
     let sheet = Sheet::new(ui.area(), style, windows.len(), desktop.words.is_from_right());
-    panel(ui, sheet.panel, CORNERS);
+    edged(ui, sheet.panel, CORNERS);
     let scale = ui.ctx.pixels_per_point();
     let shown = sheet.picture(sheet.place(0)).size() * scale;
     let shown = (shown.x.ceil() as u32, shown.y.ceil() as u32);
@@ -161,12 +161,11 @@ impl Sheet {
 
 /// Says whether it was clicked.
 fn show_one(ui: &mut Ui, sheet: &Sheet, place: Rect, (window, is_chosen): (&Window, bool), desktop: &Desktop) -> bool {
-    let response = button(ui, ("choose", window.id.0), place, is_chosen);
+    let response = button(ui, ("choose", window.id.0), place, false);
     told_choice(ui, &response, place, &title(window, desktop), is_chosen);
     let clicked = response.clicked;
     if is_chosen {
-        let accent = ui.ctx.theme.accent;
-        ui.painter().stroke(place.shrink(1.0), Corners::Round(11.0), 2.0, accent);
+        mark(ui, place);
     }
     let icon = |ui: &mut Ui, place: Rect| {
         let pixels = (place.width() * ui.ctx.pixels_per_point()).round() as u32;
