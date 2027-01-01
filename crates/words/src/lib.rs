@@ -4,6 +4,7 @@
 //! `cargo plumora check` finds every text in `say("...")`, `fill("...", ...)` and `to_say("...")` that such a file
 //! lacks. A text that stands anywhere else, as in a table, goes through `to_say`.
 
+mod calendars;
 mod dates;
 mod language;
 mod now;
@@ -11,6 +12,7 @@ mod po;
 mod usual;
 mod words;
 
+pub use calendars::{Beside, Calendar};
 pub use dates::read_time;
 pub use language::Language;
 pub use now::{at, now, zone};

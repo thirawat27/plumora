@@ -52,6 +52,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `menu.favorites` | `["browser", "files", "terminal", "editor", "store"]` | The programs that the start menu shows first, by the same names as `bar.programs` |
 | `programs.sets` | `[]` | Programs that are opened together: `["Work = firefox, org.gnome.Geary"]`. The overview makes them. A set of work is a table: `{ name = "Work", programs = ["firefox"], spaces = [2], wallpaper = "Sky", quiet = true }`, where all but the name can be missing. `ask sets` keeps how everything is now as one |
 | `time.hours` | `"usual"` | `"12"` or `"24"` hours, or `"usual"` for what your language does |
+| `time.second_calendar` | `"none"` | Another calendar beside the usual one in the control panel: `"chinese"`, `"thai"` with the Buddhist holy days, or `"islamic"` (Umm al-Qura), see [below](#second-calendar) |
 | `alarms.all` | `[]` | Alarms, such as `["07:30 mon tue wed thu fri = Work"]`, see [below](#alarms) |
 | `alarms.later` | `10` | After how many minutes an alarm rings again when you choose "Later", from 1 to 60 |
 | `language.desktop` | `"system"` | The language of all programs from the next login on, such as `"th_TH.UTF-8"`. It has to be installed |
@@ -120,6 +121,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `power.sleep_on_battery` | `20` | After how many minutes without anybody the computer sleeps while it uses its battery, up to 240. 0 is never |
 | `power.sleep_plugged_in` | `0` | The same while it is plugged in, or has no battery |
 | `power.sleep_deep` | `false` | When the battery is nearly empty while the computer sleeps, what is open goes to the disk, and it goes off. This needs a computer that can hibernate |
+| `power.before_events` | `true` | One notification if the battery will be empty before the next event of the calendar is over. It comes after the battery was used for at least five minutes, and for events that begin within four hours |
 | `power.awake` | `false` | As long as it is on, nothing happens by itself when nobody uses the computer: the screens are not locked, do not go off, and it does not sleep. For a film or a talk. The bar has a sign for it, and [`plumora awake`](command.md#staying-awake) turns it on and off |
 | `sound.events` | `true` | Short sounds for messages that pop up, for the charger, and for another volume while nothing plays. Programs that make a sound of their own can say so, and then there is only that one |
 | `power.lid` | `true` | Closing the lid does what the system is set to, which is to sleep. `false` is nothing |
@@ -307,6 +309,17 @@ stands behind the `=` is its name.
 
 An alarm rings for five minutes at the most, as loud as the computer is, and stays on the screen until you choose "Later" or
 "Stop". It cannot wake up a computer that sleeps or is off. What you have missed then is said once, when you are back.
+
+## Second calendar
+
+With `time.second_calendar` the control panel has the day of another calendar below each day, and its whole name when you open
+the day. A day that nobody has settled yet has none, because a wrong one would be worse.
+
+- `"chinese"` knows the days from 2000 to 2050, as they are published. A month begins on the day of the new moon in Beijing.
+- `"thai"` has the waxing and the waning moon, and the holy days in another color. It knows the days up to November 2028. The old
+  rules for the years after that do not agree on which of them are a day longer, so they come with later versions.
+- `"islamic"` is the Umm al-Qura calendar of Saudi Arabia, from 1420 to 1474 (1999 to 2052). Where somebody has to see the moon
+  first, a month can begin a day later.
 
 ## Calendars on the internet
 

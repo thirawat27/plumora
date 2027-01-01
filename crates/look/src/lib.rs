@@ -50,7 +50,7 @@ pub use buttons::Buttons;
 pub use canvas::{Canvas, Image};
 pub use carried::carried;
 pub use chosen::Chosen;
-pub use desktop::{Desktop, hours, space_name};
+pub use desktop::{Desktop, hours, second_calendar, space_name};
 pub use door_keys::{DoorKeys, KEYBOARD};
 pub use field::Field;
 pub use installed::{OTHER_CARD, Programs, start};

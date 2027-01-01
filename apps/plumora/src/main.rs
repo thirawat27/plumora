@@ -14,6 +14,7 @@ mod leave;
 mod looks;
 mod notices;
 mod programs;
+mod screens;
 mod sets;
 mod setting;
 mod shots;
@@ -53,6 +54,13 @@ plumora <command>
   shot <screen|window>     takes one of the whole screen or of the window that is used, at once
   shot ... --copy          only puts it on the clipboard. `--save <file>` only makes this file
   shot ... --after 5       waits so many seconds first. `--pointer` shows the pointer in it
+  screens                  shows the screens: size, rate, scale, place, and which are on
+  screens <name>           shows this one, with all sizes that it has
+  screens <name> size <size>      such as 1920x1080 or 1920x1080@60, or `best`
+  screens <name> scale <number>   how large everything is, from 1 to 4, such as 1.5
+  screens <name> turn <way>       left, right, upside-down or usual
+  screens <name> place <side> <other>   left-of, right-of, above or below the other one
+  screens <name> <on|off>  uses it or not. The last one stays on
   color                    copies the color of a point on the screen that you choose
   busy                     lists the programs that run, and what each of them needs now
   busy all                 what the programs have needed since the login: processor, most memory and disk
@@ -157,6 +165,9 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["tasks"] => window("plumora-tasks", &[])?,
         ["page", rest @ ..] => window("plumora-page", rest)?,
         ["shot", how @ ..] => shots::take(&mut out, how)?,
+        ["screens"] => screens::list(&mut out, json)?,
+        ["screens", name] => screens::one(&mut out, name, json)?,
+        ["screens", name, how @ ..] => screens::change(&mut out, name, how)?,
         ["color"] => shots::color(&mut out)?,
         ["busy"] => busy::list(&mut out, json)?,
         ["busy", "all"] => busy::sums(&mut out, json)?,

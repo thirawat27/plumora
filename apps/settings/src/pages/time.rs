@@ -3,20 +3,21 @@
 use alovira::{ResponseExt, TextField, TextStyle, Ui, Weight, Widgets, vec2};
 use jiff::civil::DateTime;
 use jiff::tz::{TimeZone, db};
-use plumora_look::settings::{BAR_DATE, BAR_EVENT, BAR_SECONDS, HOURS};
+use plumora_look::settings::{BAR_DATE, BAR_EVENT, BAR_SECONDS, HOURS, SECOND_CALENDAR, SecondCalendar};
 use plumora_look::words::{self, to_say};
 use plumora_look::{hours, layout};
 
 use crate::clock::{Clock, read, set_from_network, set_time, set_zone};
 use crate::here::Here;
 use crate::pages::{alarms, servers};
-use crate::rows::{card, choice, fact, failed, one_of_said, row, switch, toggle};
+use crate::rows::{card, choice, fact, failed, noted_choice, one_of_said, row, switch, toggle};
 use crate::service::{Service, Told, Why};
 
 const CLOCK: &str = to_say("Hours");
 const SECONDS: &str = to_say("Seconds");
 const DATE: &str = to_say("Date below the time");
 const EVENT: &str = to_say("Next event instead of the date");
+const SECOND: &str = to_say("Second calendar");
 const ZONE: &str = to_say("Time zone");
 const NETWORK: &str = to_say("Time from the internet");
 const BY_HAND: &str = to_say("Set the time");
@@ -24,7 +25,7 @@ const BY_HAND: &str = to_say("Set the time");
 const FORM: &str = "%Y-%m-%d %H:%M";
 
 pub const FINDS: &[&str] =
-    &[NETWORK, BY_HAND, ZONE, CLOCK, SECONDS, DATE, EVENT, alarms::TITLE, alarms::LATER, servers::TITLE];
+    &[NETWORK, BY_HAND, ZONE, CLOCK, SECONDS, DATE, EVENT, SECOND, alarms::TITLE, alarms::LATER, servers::TITLE];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let told = here.computer.clock.get_or_insert_with(|| Service::new(read)).look(ui);
@@ -59,8 +60,28 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         switch(ui, here, DATE, "", &BAR_DATE);
         switch(ui, here, EVENT, to_say("Those of today, from your calendar"), &BAR_EVENT);
     });
+    second(ui, here);
     alarms::draw(ui, here);
     servers::draw(ui, here);
+}
+
+/// What stands beside the days in the control panel.
+fn second(ui: &mut Ui, here: &mut Here) {
+    here.part(ui, to_say("Calendar of the control panel"));
+    card(ui, here, |ui, here| {
+        let names = [
+            to_say("None"),
+            to_say("Chinese lunar"),
+            to_say("Thai lunar, with the holy days"),
+            to_say("Islamic (Umm al-Qura)"),
+        ];
+        let note = match here.desktop.settings.get(&SECOND_CALENDAR) {
+            SecondCalendar::Nothing | SecondCalendar::Chinese => to_say("Small, below each day"),
+            SecondCalendar::Thai => to_say("Its days are known until November 2028"),
+            SecondCalendar::Islamic => to_say("Where the moon has to be seen first, a month can begin later"),
+        };
+        noted_choice(ui, here, SECOND, note, &SECOND_CALENDAR, &names);
+    });
 }
 
 /// The clock of the whole computer.

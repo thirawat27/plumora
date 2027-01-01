@@ -176,7 +176,7 @@ impl Form {
             gives = gives.or(chosen);
         }
         self.is_new = false;
-        if head(ui, here, area, &title, 120.0) { Some(Gives::Leave) } else { gives }
+        if head(ui, here, area, (&title, ""), 120.0) { Some(Gives::Leave) } else { gives }
     }
 
     fn ask(&mut self, ui: &mut Ui, here: &Here, area: Rect) -> Option<Gives> {

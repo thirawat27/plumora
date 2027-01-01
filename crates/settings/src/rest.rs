@@ -20,6 +20,9 @@ pub static AWAKE: Setting<Switch> = Setting { name: "power.awake", kind: Switch(
 /// Whether it writes what is open to the disk and goes off when the battery is nearly empty while it sleeps.
 pub static SLEEP_DEEP: Setting<Switch> = Setting { name: "power.sleep_deep", kind: Switch(false) };
 
+/// Whether somebody hears that the battery will be empty before the next event of the day is over.
+pub static BEFORE_EVENTS: Setting<Switch> = Setting { name: "power.before_events", kind: Switch(true) };
+
 /// Whether closing the lid does what the system is set to, which is to sleep, or nothing.
 pub static LID: Setting<Switch> = Setting { name: "power.lid", kind: Switch(true) };
 

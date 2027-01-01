@@ -20,8 +20,12 @@ Some pages need a service that most distributions have anyway. Without it that p
 | Drives in the file manager | UDisks2 |
 | Sleep, restart and shut down | logind or elogind |
 | Printers | CUPS |
+| Printers that Windows shares | `smbspool` of Samba, in the package `smbclient` or `samba-client` |
 | The time and its zone | Nothing. It uses systemd, and does without it on OpenRC, runit and System V |
 | A firewall | firewalld or ufw |
+
+Windows can ask who prints on a printer that it shares. Plumora does not keep that name and password: the window for printing asks
+for them. A program whose window does not ask leaves the document waiting, and the page "Printers" shows it.
 
 ## Install it
 

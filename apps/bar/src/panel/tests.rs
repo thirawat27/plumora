@@ -257,3 +257,17 @@ fn a_day_shows_what_is_planned_and_escape_goes_back_one_by_one() {
     }
     assert!(seen.key(Key::Escape));
 }
+
+#[test]
+fn another_calendar_has_its_place_below_the_days() {
+    for (language, name) in [("en", "chinese"), ("th", "thai"), ("ar", "islamic")] {
+        for size in [(1366.0, 768.0), (800.0, 480.0)] {
+            let mut seen = Seen::new(language, size).full().known(3);
+            let usual = seen.place();
+            seen.desktop.settings = Settings::read(&format!("[time]\nsecond_calendar = \"{name}\"\n"));
+            let place = seen.place();
+            assert!(place.height >= usual.height, "{name} {size:?}");
+            assert!(place.y >= 0 && place.y + place.height <= size.1 as i32, "{name} {size:?}");
+        }
+    }
+}

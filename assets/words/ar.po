@@ -4655,3 +4655,150 @@ msgstr "{name} لا يسمح بالتقويم بكلمة مرور"
 
 msgid "Enter the address of the server"
 msgstr "إدخال عنوان الخادم"
+
+msgid "Muharram"
+msgstr "محرم"
+
+msgid "Safar"
+msgstr "صفر"
+
+msgid "Rabi I"
+msgstr "ربيع الأول"
+
+msgid "Rabi II"
+msgstr "ربيع الآخر"
+
+msgid "Jumada I"
+msgstr "جمادى الأولى"
+
+msgid "Jumada II"
+msgstr "جمادى الآخرة"
+
+msgid "Rajab"
+msgstr "رجب"
+
+msgid "Shaban"
+msgstr "شعبان"
+
+msgid "Ramadan"
+msgstr "رمضان"
+
+msgid "Shawwal"
+msgstr "شوال"
+
+msgid "Dhu al-Qadah"
+msgstr "ذو القعدة"
+
+msgid "Dhu al-Hijjah"
+msgstr "ذو الحجة"
+
+msgid "{day} {month} {year} AH"
+msgstr "{day} {month} {year} هـ"
+
+msgid "Chinese New Year"
+msgstr "رأس السنة الصينية"
+
+msgid "Day {day} of Chinese month {month}"
+msgstr "اليوم {day} من الشهر الصيني {month}"
+
+msgid "Day {day} of the second Chinese month {month}"
+msgstr "اليوم {day} من الشهر الصيني {month} المكرر"
+
+msgid "wax {day}"
+msgstr "متزايد {day}"
+
+msgid "wane {day}"
+msgstr "متناقص {day}"
+
+msgid "Waxing {day}, month {month}"
+msgstr "القمر المتزايد {day}، الشهر {month}"
+
+msgid "Waning {day}, month {month}"
+msgstr "القمر المتناقص {day}، الشهر {month}"
+
+msgid "Makha Bucha"
+msgstr "ماكا بوشا"
+
+msgid "Visakha Bucha"
+msgstr "فيساكا بوشا"
+
+msgid "Asalha Bucha"
+msgstr "أسالها بوشا"
+
+msgid "Buddhist holy day"
+msgstr "يوم بوذي مقدس"
+
+msgid "Second calendar"
+msgstr "تقويم ثانٍ"
+
+msgid "Calendar of the control panel"
+msgstr "تقويم لوحة التحكم"
+
+msgid "Chinese lunar"
+msgstr "الصيني القمري"
+
+msgid "Thai lunar, with the holy days"
+msgstr "التايلاندي القمري مع الأيام المقدسة"
+
+msgid "Islamic (Umm al-Qura)"
+msgstr "الهجري (أم القرى)"
+
+msgid "Small, below each day"
+msgstr "بخط صغير تحت كل يوم"
+
+msgid "Its days are known until November 2028"
+msgstr "أيامه معروفة حتى نوفمبر 2028"
+
+msgid "Where the moon has to be seen first, a month can begin later"
+msgstr "قد يبدأ الشهر لاحقًا حيث تجب رؤية الهلال أولًا"
+
+msgid "lunar moon chinese thai buddhist holy days islamic hijri"
+msgstr "قمري هجري صيني تايلاندي بوذي إسلامي"
+
+msgid "Add a printer that Windows shares"
+msgstr "إضافة طابعة يشاركها Windows"
+
+msgid "print paper windows samba smb network shared"
+msgstr "طباعة ورق مشاركة شبكة windows samba smb"
+
+msgid "This needs Samba. Install the package “smbclient” or “samba-client”, and come back."
+msgstr "يتطلب هذا Samba. ثبّت الحزمة “smbclient” أو “samba-client” ثم عد إلى هنا."
+
+msgid "Computer"
+msgstr "الحاسوب"
+
+msgid "The name under which Windows shares it"
+msgstr "الاسم الذي يشاركها Windows به"
+
+msgid "Windows asks who prints"
+msgstr "يسأل Windows عمّن يطبع"
+
+msgid "The name and the password are asked for when you print"
+msgstr "يُطلب الاسم وكلمة المرور عند الطباعة"
+
+msgid "What it understands"
+msgstr "ما تفهمه الطابعة"
+
+msgid "Most office printers know PCL"
+msgstr "معظم طابعات المكاتب تعرف PCL"
+
+msgid "Say when it will not last for an event"
+msgstr "التنبيه عندما لا تكفي لموعد"
+
+msgid "The next one of today in your calendar"
+msgstr "الموعد التالي اليوم في تقويمك"
+
+msgid "Say when the battery will not last for an event"
+msgstr "التنبيه عندما لا تكفي البطارية لموعد"
+
+msgid "charge calendar meeting warning empty plug"
+msgstr "شحن تقويم اجتماع تحذير فارغة قابس"
+
+msgid "The battery will not last for “{event}” at {time}"
+msgstr "لن تكفي البطارية لـ“{event}” في {time}"
+
+msgid "The battery will be empty before “{event}” ends at {time}"
+msgstr "ستفرغ البطارية قبل أن ينتهي “{event}” في {time}"
+
+msgid "Plug it in now."
+msgstr "اشحنها الآن."

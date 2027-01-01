@@ -4655,3 +4655,150 @@ msgstr "{name} ไม่ให้ต่อปฏิทินด้วยรห�
 
 msgid "Enter the address of the server"
 msgstr "ใส่ที่อยู่เซิร์ฟเวอร์เอง"
+
+msgid "Muharram"
+msgstr "มุฮัรรอม"
+
+msgid "Safar"
+msgstr "ซอฟัร"
+
+msgid "Rabi I"
+msgstr "รอบีอุลเอาวัล"
+
+msgid "Rabi II"
+msgstr "รอบีอุษษานี"
+
+msgid "Jumada I"
+msgstr "ญุมาดัลอูลา"
+
+msgid "Jumada II"
+msgstr "ญุมาดัษษานียะฮ์"
+
+msgid "Rajab"
+msgstr "เราะญับ"
+
+msgid "Shaban"
+msgstr "ชะอ์บาน"
+
+msgid "Ramadan"
+msgstr "เราะมะฎอน"
+
+msgid "Shawwal"
+msgstr "เชาวาล"
+
+msgid "Dhu al-Qadah"
+msgstr "ซุลเกาะอ์ดะฮ์"
+
+msgid "Dhu al-Hijjah"
+msgstr "ซุลฮิจญะฮ์"
+
+msgid "{day} {month} {year} AH"
+msgstr "{day} {month} ฮ.ศ. {year}"
+
+msgid "Chinese New Year"
+msgstr "วันตรุษจีน"
+
+msgid "Day {day} of Chinese month {month}"
+msgstr "วันที่ {day} เดือน {month} ของจีน"
+
+msgid "Day {day} of the second Chinese month {month}"
+msgstr "วันที่ {day} เดือน {month} ที่ซ้ำของจีน"
+
+msgid "wax {day}"
+msgstr "ขึ้น {day}"
+
+msgid "wane {day}"
+msgstr "แรม {day}"
+
+msgid "Waxing {day}, month {month}"
+msgstr "ขึ้น {day} ค่ำ เดือน {month}"
+
+msgid "Waning {day}, month {month}"
+msgstr "แรม {day} ค่ำ เดือน {month}"
+
+msgid "Makha Bucha"
+msgstr "วันมาฆบูชา"
+
+msgid "Visakha Bucha"
+msgstr "วันวิสาขบูชา"
+
+msgid "Asalha Bucha"
+msgstr "วันอาสาฬหบูชา"
+
+msgid "Buddhist holy day"
+msgstr "วันพระ"
+
+msgid "Second calendar"
+msgstr "ปฏิทินที่สอง"
+
+msgid "Calendar of the control panel"
+msgstr "ปฏิทินในแผงควบคุม"
+
+msgid "Chinese lunar"
+msgstr "จันทรคติจีน"
+
+msgid "Thai lunar, with the holy days"
+msgstr "จันทรคติไทยพร้อมวันพระ"
+
+msgid "Islamic (Umm al-Qura)"
+msgstr "อิสลาม (อุมมุลกุรอ)"
+
+msgid "Small, below each day"
+msgstr "ตัวเล็กใต้แต่ละวัน"
+
+msgid "Its days are known until November 2028"
+msgstr "รู้วันแน่นอนถึงเดือนพฤศจิกายน 2571"
+
+msgid "Where the moon has to be seen first, a month can begin later"
+msgstr "ที่ใดต้องดูดวงจันทร์ก่อน เดือนอาจเริ่มช้ากว่านี้"
+
+msgid "lunar moon chinese thai buddhist holy days islamic hijri"
+msgstr "จันทรคติ วันพระ จีน ตรุษจีน อิสลาม ฮิจเราะห์ ข้างขึ้นข้างแรม"
+
+msgid "Add a printer that Windows shares"
+msgstr "เพิ่มเครื่องพิมพ์ที่แชร์จาก Windows"
+
+msgid "print paper windows samba smb network shared"
+msgstr "พิมพ์ กระดาษ แชร์ เครือข่าย windows samba smb"
+
+msgid "This needs Samba. Install the package “smbclient” or “samba-client”, and come back."
+msgstr "ต้องมี Samba ก่อน ติดตั้งแพ็กเกจ “smbclient” หรือ “samba-client” แล้วกลับมาใหม่"
+
+msgid "Computer"
+msgstr "คอมพิวเตอร์"
+
+msgid "The name under which Windows shares it"
+msgstr "ชื่อที่ Windows ใช้แชร์เครื่องพิมพ์นี้"
+
+msgid "Windows asks who prints"
+msgstr "Windows ถามว่าใครเป็นผู้พิมพ์"
+
+msgid "The name and the password are asked for when you print"
+msgstr "จะถามชื่อและรหัสผ่านตอนสั่งพิมพ์"
+
+msgid "What it understands"
+msgstr "ภาษาที่เครื่องพิมพ์เข้าใจ"
+
+msgid "Most office printers know PCL"
+msgstr "เครื่องพิมพ์สำนักงานส่วนใหญ่รู้จัก PCL"
+
+msgid "Say when it will not last for an event"
+msgstr "บอกเมื่อแบตจะไม่พอสำหรับนัด"
+
+msgid "The next one of today in your calendar"
+msgstr "นัดถัดไปของวันนี้ในปฏิทินของคุณ"
+
+msgid "Say when the battery will not last for an event"
+msgstr "บอกเมื่อแบตเตอรี่จะไม่พอสำหรับนัด"
+
+msgid "charge calendar meeting warning empty plug"
+msgstr "ชาร์จ ปฏิทิน นัด ประชุม เตือน แบตหมด เสียบปลั๊ก"
+
+msgid "The battery will not last for “{event}” at {time}"
+msgstr "แบตเตอรี่จะไม่พอสำหรับ “{event}” เวลา {time}"
+
+msgid "The battery will be empty before “{event}” ends at {time}"
+msgstr "แบตเตอรี่จะหมดก่อน “{event}” จบเวลา {time}"
+
+msgid "Plug it in now."
+msgstr "เสียบชาร์จตอนนี้เลย"

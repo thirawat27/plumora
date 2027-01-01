@@ -51,7 +51,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 156] = [
+pub const THINGS: [Thing; 159] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -76,6 +76,12 @@ pub const THINGS: [Thing; 156] = [
     thing("bar.date", "time", to_say("Date on the bar"), to_say("day calendar clock")),
     thing("bar.event", "time", to_say("Next event on the bar"), to_say("calendar appointment clock")),
     thing("bar.percent", "power", to_say("Battery in percent"), to_say("charge number bar")),
+    thing(
+        "power.before_events",
+        "power",
+        to_say("Say when the battery will not last for an event"),
+        to_say("charge calendar meeting warning empty plug"),
+    ),
     thing("menu.favorites", "bar", to_say("Favorites of the start menu"), to_say("pinned apps launcher")),
     thing("alarms.all", "time", to_say("Alarms"), to_say("alarm clock wake up ring morning")),
     thing("alarms.later", "time", to_say("Alarms ring again after"), to_say("alarm snooze later minutes")),
@@ -93,6 +99,12 @@ pub const THINGS: [Thing; 156] = [
         to_say("screen time rest eyes health minutes"),
     ),
     thing("time.hours", "time", to_say("12 or 24 hours"), to_say("clock format am pm")),
+    thing(
+        "time.second_calendar",
+        "time",
+        to_say("Second calendar"),
+        to_say("lunar moon chinese thai buddhist holy days islamic hijri"),
+    ),
     thing("", "display", to_say("Brightness"), to_say("screen light darker brighter")),
     thing("", "sound", to_say("Volume"), to_say("loud quiet mute audio")),
     thing("", "sound", to_say("Speakers and headphones"), to_say("output audio device")),
@@ -279,6 +291,12 @@ pub const THINGS: [Thing; 156] = [
     thing("", "network", to_say("Hidden network"), to_say("wifi wireless ssid name join")),
     thing("", "network", to_say("Hotspot"), to_say("share internet tethering")),
     thing("", "printers", to_say("Add a printer"), to_say("print paper")),
+    thing(
+        "",
+        "printers",
+        to_say("Add a printer that Windows shares"),
+        to_say("print paper windows samba smb network shared"),
+    ),
     thing("", "people", to_say("User account"), to_say("name password login")),
     thing("", "people", to_say("Fingerprints"), to_say("finger touch reader login")),
     thing("", "people", to_say("Picture of the account"), to_say("photo face avatar")),

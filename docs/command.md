@@ -119,6 +119,24 @@ keys. The keys 1 to 8 are the tools, Ctrl+Z takes the last one back, Enter saves
 is hidden is made of large squares of the picture before it is saved. Nothing takes a picture while the screens are locked, and
 a notice always says that there is one. Where the pictures go is in [the settings](settings.md).
 
+## Screens
+
+```sh
+plumora screens                              # what each screen shows now
+plumora screens DP-1                         # this one, with all sizes that it has
+plumora screens DP-1 size 1920x1080@60       # without the rate the fastest one. `best` is what it was made for
+plumora screens DP-1 scale 1.5               # how large everything is, from 1 to 4
+plumora screens DP-1 turn left               # left, right, upside-down or usual
+plumora screens HDMI-A-1 place right-of DP-1 # or left-of, above or below. The others make room
+plumora screens HDMI-A-1 off                 # the last screen that is on stays so
+```
+
+It is the same as on the page "Display" of the settings, and is kept in `screens.all`. In a terminal you have 15 seconds to press
+Enter, or it goes back: so nobody is left with a screen that shows nothing. In a script it counts at once.
+
+`plumora --json screens` has an object in each line, with `name`, `about`, `on`, `size`, `rate`, `scale`, `turn`, `place` in
+points and `sizes`, which are all that it has.
+
 ## Files and folders
 
 ```sh

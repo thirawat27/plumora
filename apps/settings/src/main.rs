@@ -26,6 +26,7 @@ mod printers;
 mod rights;
 mod rows;
 mod service;
+mod shares;
 mod side;
 mod small;
 mod thunder;

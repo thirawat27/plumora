@@ -4,9 +4,6 @@ use std::path::{Path, PathBuf};
 
 use plumora_look::programs::own_folder;
 
-/// What the page of the screens writes by itself. Everything else that somebody has written of a screen stays.
-const WRITTEN: [&str; 11] = ["on", "off", "yes", "no", "true", "false", "size", "rate", "scale", "turn", "place"];
-
 /// What the computer has, which does not change while somebody looks at the page.
 pub struct Known {
     /// Of each screen by its name.
@@ -28,14 +25,6 @@ impl Known {
     pub fn is_of<'a>(&self, screens: impl Iterator<Item = &'a str>) -> bool {
         self.hdr.iter().map(|(screen, _)| screen.as_str()).eq(screens)
     }
-}
-
-/// The parts of the line of a screen that the page does not write by itself.
-pub fn kept(line: &str) -> impl Iterator<Item = &str> {
-    line.split(',').map(str::trim).filter(|part| {
-        let word = part.split_whitespace().next().unwrap_or_default();
-        !word.is_empty() && !WRITTEN.iter().any(|it| it.eq_ignore_ascii_case(word))
-    })
 }
 
 pub fn part<'a>(line: &'a str, word: &str) -> Option<&'a str> {
@@ -120,13 +109,11 @@ fn says_hdr(edid: &[u8]) -> bool {
 mod tests {
     use std::path::PathBuf;
 
-    use super::{has_hdr, kept, part, profiles, says_hdr, with};
+    use super::{has_hdr, part, profiles, says_hdr, with};
 
     #[test]
     fn what_somebody_has_written_by_hand_stays() {
         let line = "on, size 1920x1080, margin 0 0 40 0, HDR on, profile /a b/c.icc, adaptive fullscreen";
-        let all: Vec<&str> = kept(line).collect();
-        assert_eq!(all, ["margin 0 0 40 0", "HDR on", "profile /a b/c.icc", "adaptive fullscreen"]);
         assert_eq!((part(line, "hdr"), part(line, "profile")), (Some("on"), Some("/a b/c.icc")));
         assert_eq!(with("scale 2, hdr on", "hdr", None), "scale 2");
         assert_eq!(with("profile /a.icc, scale 2", "profile", Some("/b.icc")), "scale 2, profile /b.icc");

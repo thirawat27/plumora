@@ -5,22 +5,32 @@ use alovira::{Color, Corners, Rect, ResponseExt, TextStyle, Ui, Weight, icons, v
 use jiff::civil::{Date, Weekday};
 use jiff::{ToSpan, ZonedDateTime};
 use plumora_look::words::to_say;
-use plumora_look::{button, ground};
+use plumora_look::{button, ground, second_calendar};
 
 use super::here::{Here, PAD, SMALL};
 
 const HEAD: f32 = 44.0;
 const DAYS: f32 = 22.0;
 const DAY: f32 = 29.0;
+/// With another calendar below each of them.
+const DAY_WITH_TWO: f32 = 38.0;
 const WEEKS: usize = 6;
 pub const CELLS: usize = 7 * WEEKS;
-/// A month never has more weeks, so nothing moves when another one is shown.
-pub const HIGH: f32 = HEAD + DAYS + WEEKS as f32 * DAY + PAD;
 
 const TITLE: TextStyle = TextStyle::new(14.5).weight(Weight::Semibold).max_lines(1);
 const NAME: TextStyle = TextStyle::new(11.5).weight(Weight::Medium).max_lines(1);
 const NUMBER: TextStyle = TextStyle::new(13.0).max_lines(1);
+const BESIDE: TextStyle = TextStyle::new(9.5).weight(Weight::Medium).max_lines(1);
 const TODAY: TextStyle = TextStyle::new(13.0).weight(Weight::Bold).max_lines(1);
+
+/// A month never has more weeks, so nothing moves when another one is shown.
+pub fn high(here: &Here) -> f32 {
+    HEAD + DAYS + WEEKS as f32 * day_high(here) + PAD
+}
+
+fn day_high(here: &Here) -> f32 {
+    if second_calendar(&here.desktop.settings).is_some() { DAY_WITH_TWO } else { DAY }
+}
 
 #[derive(Default)]
 pub struct Month {
@@ -90,26 +100,43 @@ impl Month {
         }
         let mut day = first_cell(month, first);
         let mut chosen = None;
+        let (high, second) = (day_high(here), second_calendar(&here.desktop.settings));
         for (at, planned) in marks.iter().copied().enumerate() {
-            let place = cell(at % 7, HEAD + DAYS + (at / 7) as f32 * DAY, DAY);
+            let place = cell(at % 7, HEAD + DAYS + (at / 7) as f32 * high, high);
             let number = day.day().to_string();
-            let around = Rect::from_center_size(place.center(), vec2(34.0, DAY - 3.0));
+            let around = Rect::from_center_size(
+                place.center(),
+                vec2(if second.is_some() { wide - 2.0 } else { 34.0 }, high - 3.0),
+            );
             let response = button(ui, ("day", at), around, false);
             if response.clicked {
                 chosen = Some(day);
             }
+            let beside = second.and_then(|second| here.desktop.words.beside(day, second));
             ui.describe(|| {
                 let count = here.desktop.words.fill("{number} planned", &[("number", &planned.to_string())]);
-                let count = if planned > 0 { count } else { String::new() };
-                AccessNode::new(response.id, Role::Button, around, here.desktop.words.long_date(day)).value(count)
+                let about = [beside.as_ref().map(|beside| beside.long.clone()), (planned > 0).then_some(count)];
+                let about = about.into_iter().flatten().collect::<Vec<_>>().join(", ");
+                AccessNode::new(response.id, Role::Button, around, here.desktop.words.long_date(day)).value(about)
             });
+            // The number leaves room for the other calendar.
+            let upper = if second.is_some() { here.place(place, 0.0, 2.0, wide, 18.0) } else { place };
             if day == today {
                 let accent = ui.ctx.theme.accent;
                 ui.painter().fill(around, Corners::Round(10.0), accent);
-                here.text_in(ui, place, &number, &TODAY, Color::WHITE);
+                here.text_in(ui, upper, &number, &TODAY, Color::WHITE);
             } else {
                 let ink = if day.month() == month.month() { ink } else { quiet.fade(0.55) };
-                here.text_in(ui, place, &number, &NUMBER, ink);
+                here.text_in(ui, upper, &number, &NUMBER, ink);
+            }
+            if let Some(beside) = beside {
+                let ink = match (day == today, beside.is_holy) {
+                    (true, _) => Color::WHITE,
+                    (false, true) => ui.ctx.theme.accent,
+                    (false, false) => quiet,
+                };
+                let ink = if day.month() == month.month() { ink } else { ink.fade(0.55) };
+                here.text_in(ui, here.place(place, 2.0, 18.0, wide - 4.0, 12.0), &beside.short, &BESIDE, ink);
             }
             // One, or some of them.
             let count = planned.min(3);

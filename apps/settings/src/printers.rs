@@ -111,9 +111,15 @@ pub fn add(name: &str, address: &str) -> Result<(), Why> {
     if !answers(&place) {
         return Err(Why::Silent(address.trim().to_string()));
     }
+    keep(name, &["-v", &place, "-m", "everywhere"])
+}
+
+/// A new one of this name, with what CUPS has to know of it.
+pub fn keep(name: &str, about: &[&str]) -> Result<(), Why> {
     let taken = read()?;
     let id = free_id(name, |id| taken.all.iter().any(|printer| printer.id == id));
-    with_rights("lpadmin", &["-p", &id, "-D", name, "-E", "-v", &place, "-m", "everywhere"]).inspect_err(|why| {
+    let words = [&["-p", id.as_str(), "-D", name, "-E"], about].concat();
+    with_rights("lpadmin", &words).inspect_err(|why| {
         // CUPS keeps one that it could not ask, too, and that prints nothing.
         if *why != Why::NotAllowed && run("lpstat", &["-p", &id]).is_ok() {
             let _ = remove(&id);
@@ -123,9 +129,11 @@ pub fn add(name: &str, address: &str) -> Result<(), Why> {
 
 /// Whether something is there. What only CUPS can find is left to it.
 fn answers(place: &str) -> bool {
-    let Some(at) = host_of(place) else {
-        return true;
-    };
+    host_of(place).is_none_or(|at| answers_at(&at))
+}
+
+/// At a name in the network, and the number of a door.
+pub fn answers_at(at: &str) -> bool {
     match at.to_socket_addrs() {
         Ok(mut all) => all.any(|one| TcpStream::connect_timeout(&one, PATIENCE).is_ok()),
         Err(_) => true,
