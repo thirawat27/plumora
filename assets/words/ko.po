@@ -5934,3 +5934,51 @@ msgstr "위쪽 작업 표시줄"
 
 msgid "Thin bar at the top"
 msgstr "위쪽 얇은 작업 표시줄"
+
+msgid "Things on the desktop"
+msgstr "바탕 화면 위젯"
+
+msgid "Calendar"
+msgstr "캘린더"
+
+msgid "Next events"
+msgstr "다음 일정"
+
+msgid "Note"
+msgstr "메모"
+
+msgid "New note"
+msgstr "새 메모"
+
+msgid "Nothing is playing"
+msgstr "재생 중인 항목 없음"
+
+msgid "Write something"
+msgstr "메모를 입력하세요"
+
+msgid "This note is not saved"
+msgstr "이 메모는 저장되지 않았습니다"
+
+msgid "This note cannot be read"
+msgstr "이 메모를 읽을 수 없습니다"
+
+msgid "Right-click the desktop to put them where you want them"
+msgstr "바탕 화면을 오른쪽 클릭하면 원하는 곳에 놓을 수 있습니다"
+
+msgid "The month, with today in it"
+msgstr "오늘이 표시된 한 달 달력"
+
+msgid "What is planned in your calendar"
+msgstr "캘린더에 있는 일정"
+
+msgid "What is playing, with its buttons"
+msgstr "재생 중인 항목과 제어 버튼"
+
+msgid "How busy the processor, the memory and the disk are"
+msgstr "프로세서, 메모리, 디스크 사용량"
+
+msgid "You write on it right there, and its text is kept when it goes"
+msgstr "바로 입력할 수 있고, 제거해도 내용은 남습니다"
+
+msgid "widgets calendar notes music processor memory events"
+msgstr "위젯 캘린더 달력 메모 음악 프로세서 메모리 일정"

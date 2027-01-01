@@ -5934,3 +5934,51 @@ msgstr "顶部任务栏"
 
 msgid "Thin bar at the top"
 msgstr "顶部细任务栏"
+
+msgid "Things on the desktop"
+msgstr "桌面小组件"
+
+msgid "Calendar"
+msgstr "日历"
+
+msgid "Next events"
+msgstr "接下来的日程"
+
+msgid "Note"
+msgstr "便签"
+
+msgid "New note"
+msgstr "新建便签"
+
+msgid "Nothing is playing"
+msgstr "没有正在播放的内容"
+
+msgid "Write something"
+msgstr "写点什么"
+
+msgid "This note is not saved"
+msgstr "此便签未保存"
+
+msgid "This note cannot be read"
+msgstr "无法读取此便签"
+
+msgid "Right-click the desktop to put them where you want them"
+msgstr "右键点击桌面，即可放到想要的位置"
+
+msgid "The month, with today in it"
+msgstr "显示整月并标出今天"
+
+msgid "What is planned in your calendar"
+msgstr "日历中的安排"
+
+msgid "What is playing, with its buttons"
+msgstr "正在播放的内容和控制按钮"
+
+msgid "How busy the processor, the memory and the disk are"
+msgstr "处理器、内存和磁盘的使用情况"
+
+msgid "You write on it right there, and its text is kept when it goes"
+msgstr "直接在上面书写，移除后内容仍会保留"
+
+msgid "widgets calendar notes music processor memory events"
+msgstr "小组件 桌面 日历 便签 便笺 音乐 处理器 内存 日程"

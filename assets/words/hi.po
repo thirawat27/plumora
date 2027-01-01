@@ -5934,3 +5934,51 @@ msgstr "ऊपर टास्कबार"
 
 msgid "Thin bar at the top"
 msgstr "ऊपर पतला टास्कबार"
+
+msgid "Things on the desktop"
+msgstr "डेस्कटॉप विजेट"
+
+msgid "Calendar"
+msgstr "कैलेंडर"
+
+msgid "Next events"
+msgstr "अगले इवेंट"
+
+msgid "Note"
+msgstr "नोट"
+
+msgid "New note"
+msgstr "नया नोट"
+
+msgid "Nothing is playing"
+msgstr "कुछ नहीं चल रहा"
+
+msgid "Write something"
+msgstr "कुछ लिखें"
+
+msgid "This note is not saved"
+msgstr "यह नोट सेव नहीं हुआ है"
+
+msgid "This note cannot be read"
+msgstr "यह नोट पढ़ा नहीं जा सका"
+
+msgid "Right-click the desktop to put them where you want them"
+msgstr "डेस्कटॉप पर राइट-क्लिक करके इन्हें मनचाही जगह रखें"
+
+msgid "The month, with today in it"
+msgstr "पूरा महीना, आज की तारीख के साथ"
+
+msgid "What is planned in your calendar"
+msgstr "आपके कैलेंडर में जो तय है"
+
+msgid "What is playing, with its buttons"
+msgstr "जो चल रहा है, उसके बटन के साथ"
+
+msgid "How busy the processor, the memory and the disk are"
+msgstr "प्रोसेसर, मेमोरी और डिस्क कितने व्यस्त हैं"
+
+msgid "You write on it right there, and its text is kept when it goes"
+msgstr "सीधे इसी पर लिखें; हटाने पर भी टेक्स्ट बना रहता है"
+
+msgid "widgets calendar notes music processor memory events"
+msgstr "विजेट कैलेंडर नोट संगीत म्यूज़िक प्रोसेसर मेमोरी इवेंट"

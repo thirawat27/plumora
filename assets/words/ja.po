@@ -5934,3 +5934,51 @@ msgstr "上のタスクバー"
 
 msgid "Thin bar at the top"
 msgstr "上の細いタスクバー"
+
+msgid "Things on the desktop"
+msgstr "デスクトップウィジェット"
+
+msgid "Calendar"
+msgstr "カレンダー"
+
+msgid "Next events"
+msgstr "次の予定"
+
+msgid "Note"
+msgstr "メモ"
+
+msgid "New note"
+msgstr "新しいメモ"
+
+msgid "Nothing is playing"
+msgstr "再生中のものはありません"
+
+msgid "Write something"
+msgstr "何か書いてください"
+
+msgid "This note is not saved"
+msgstr "このメモは保存されていません"
+
+msgid "This note cannot be read"
+msgstr "このメモは読み込めません"
+
+msgid "Right-click the desktop to put them where you want them"
+msgstr "デスクトップを右クリックすると、好きな場所に置けます"
+
+msgid "The month, with today in it"
+msgstr "今日がわかる1か月分のカレンダー"
+
+msgid "What is planned in your calendar"
+msgstr "カレンダーの予定"
+
+msgid "What is playing, with its buttons"
+msgstr "再生中の曲と操作ボタン"
+
+msgid "How busy the processor, the memory and the disk are"
+msgstr "プロセッサ、メモリ、ディスクの使用状況"
+
+msgid "You write on it right there, and its text is kept when it goes"
+msgstr "その場で書き込めます。取り除いても内容は残ります"
+
+msgid "widgets calendar notes music processor memory events"
+msgstr "ウィジェット カレンダー メモ 付箋 音楽 プロセッサ メモリ 予定"

@@ -5934,3 +5934,51 @@ msgstr "Bilah tugas di atas"
 
 msgid "Thin bar at the top"
 msgstr "Bilah tugas tipis di atas"
+
+msgid "Things on the desktop"
+msgstr "Widget desktop"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Next events"
+msgstr "Acara berikutnya"
+
+msgid "Note"
+msgstr "Catatan"
+
+msgid "New note"
+msgstr "Catatan baru"
+
+msgid "Nothing is playing"
+msgstr "Tidak ada yang diputar"
+
+msgid "Write something"
+msgstr "Tulis sesuatu"
+
+msgid "This note is not saved"
+msgstr "Catatan ini belum tersimpan"
+
+msgid "This note cannot be read"
+msgstr "Catatan ini tidak dapat dibaca"
+
+msgid "Right-click the desktop to put them where you want them"
+msgstr "Klik kanan desktop untuk menaruhnya di tempat yang Anda mau"
+
+msgid "The month, with today in it"
+msgstr "Sebulan penuh dengan tanda hari ini"
+
+msgid "What is planned in your calendar"
+msgstr "Rencana di kalender Anda"
+
+msgid "What is playing, with its buttons"
+msgstr "Yang sedang diputar beserta tombolnya"
+
+msgid "How busy the processor, the memory and the disk are"
+msgstr "Seberapa sibuk prosesor, memori, dan disk"
+
+msgid "You write on it right there, and its text is kept when it goes"
+msgstr "Tulis langsung di atasnya; isinya tetap disimpan saat dihapus dari desktop"
+
+msgid "widgets calendar notes music processor memory events"
+msgstr "widget kalender catatan musik prosesor memori acara"

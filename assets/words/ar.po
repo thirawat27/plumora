@@ -5927,6 +5927,7 @@ msgstr "شريط في الأعلى"
 
 msgid "Thin bar at the top"
 msgstr "شريط رفيع في الأعلى"
+
 msgid "Things on the desktop"
 msgstr "أشياء سطح المكتب"
 

@@ -5934,3 +5934,51 @@ msgstr "Thanh tác vụ ở trên cùng"
 
 msgid "Thin bar at the top"
 msgstr "Thanh tác vụ mỏng ở trên cùng"
+
+msgid "Things on the desktop"
+msgstr "Tiện ích trên màn hình"
+
+msgid "Calendar"
+msgstr "Lịch"
+
+msgid "Next events"
+msgstr "Sự kiện sắp tới"
+
+msgid "Note"
+msgstr "Ghi chú"
+
+msgid "New note"
+msgstr "Ghi chú mới"
+
+msgid "Nothing is playing"
+msgstr "Không phát gì"
+
+msgid "Write something"
+msgstr "Viết gì đó"
+
+msgid "This note is not saved"
+msgstr "Ghi chú này chưa được lưu"
+
+msgid "This note cannot be read"
+msgstr "Không đọc được ghi chú này"
+
+msgid "Right-click the desktop to put them where you want them"
+msgstr "Nhấp chuột phải vào màn hình nền để đặt vào chỗ bạn muốn"
+
+msgid "The month, with today in it"
+msgstr "Cả tháng, có đánh dấu hôm nay"
+
+msgid "What is planned in your calendar"
+msgstr "Những việc đã lên lịch của bạn"
+
+msgid "What is playing, with its buttons"
+msgstr "Nội dung đang phát, kèm nút điều khiển"
+
+msgid "How busy the processor, the memory and the disk are"
+msgstr "Mức sử dụng bộ xử lý, bộ nhớ và ổ đĩa"
+
+msgid "You write on it right there, and its text is kept when it goes"
+msgstr "Viết trực tiếp lên đó, nội dung vẫn được giữ khi gỡ bỏ"
+
+msgid "widgets calendar notes music processor memory events"
+msgstr "tiện ích widget lịch ghi chú nhạc bộ xử lý bộ nhớ sự kiện"

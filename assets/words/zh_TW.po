@@ -5934,3 +5934,51 @@ msgstr "頂端工作列"
 
 msgid "Thin bar at the top"
 msgstr "頂端細工作列"
+
+msgid "Things on the desktop"
+msgstr "桌面小工具"
+
+msgid "Calendar"
+msgstr "行事曆"
+
+msgid "Next events"
+msgstr "接下來的行程"
+
+msgid "Note"
+msgstr "便利貼"
+
+msgid "New note"
+msgstr "新增便利貼"
+
+msgid "Nothing is playing"
+msgstr "沒有正在播放的內容"
+
+msgid "Write something"
+msgstr "寫點什麼"
+
+msgid "This note is not saved"
+msgstr "此便利貼尚未儲存"
+
+msgid "This note cannot be read"
+msgstr "無法讀取此便利貼"
+
+msgid "Right-click the desktop to put them where you want them"
+msgstr "在桌面按右鍵，即可放到想要的位置"
+
+msgid "The month, with today in it"
+msgstr "顯示整個月並標出今天"
+
+msgid "What is planned in your calendar"
+msgstr "行事曆中的安排"
+
+msgid "What is playing, with its buttons"
+msgstr "正在播放的內容與控制按鈕"
+
+msgid "How busy the processor, the memory and the disk are"
+msgstr "處理器、記憶體和磁碟的使用情況"
+
+msgid "You write on it right there, and its text is kept when it goes"
+msgstr "直接在上面書寫，移除後內容仍會保留"
+
+msgid "widgets calendar notes music processor memory events"
+msgstr "小工具 桌面 行事曆 便利貼 便條 音樂 處理器 記憶體 行程"

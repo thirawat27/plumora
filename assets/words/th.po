@@ -5927,6 +5927,7 @@ msgstr "แถบด้านบน"
 
 msgid "Thin bar at the top"
 msgstr "แถบบางด้านบน"
+
 msgid "Things on the desktop"
 msgstr "สิ่งของบนเดสก์ท็อป"
 
