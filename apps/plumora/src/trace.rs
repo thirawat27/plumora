@@ -72,6 +72,7 @@ fn direct(why: &str) -> Option<String> {
         "zoom" => "something is seen larger",
         "pictures" => "a program takes pictures of the screen",
         "light" => "the graphics card does not do the light for the night by itself",
+        "colors" => "the screen has HDR or a color profile, so its colors have to be changed",
         "card" => "the graphics card does not take its picture",
         other => other,
     };
