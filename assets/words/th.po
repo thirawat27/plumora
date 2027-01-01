@@ -4655,3 +4655,75 @@ msgstr "{name} ไม่ให้ต่อปฏิทินด้วยรห�
 
 msgid "Enter the address of the server"
 msgstr "ใส่ที่อยู่เซิร์ฟเวอร์เอง"
+
+msgid "Muharram"
+msgstr "มุฮัรรอม"
+
+msgid "Safar"
+msgstr "ซอฟัร"
+
+msgid "Rabi I"
+msgstr "รอบีอุลเอาวัล"
+
+msgid "Rabi II"
+msgstr "รอบีอุษษานี"
+
+msgid "Jumada I"
+msgstr "ญุมาดัลอูลา"
+
+msgid "Jumada II"
+msgstr "ญุมาดัษษานียะฮ์"
+
+msgid "Rajab"
+msgstr "เราะญับ"
+
+msgid "Shaban"
+msgstr "ชะอ์บาน"
+
+msgid "Ramadan"
+msgstr "เราะมะฎอน"
+
+msgid "Shawwal"
+msgstr "เชาวาล"
+
+msgid "Dhu al-Qadah"
+msgstr "ซุลเกาะอ์ดะฮ์"
+
+msgid "Dhu al-Hijjah"
+msgstr "ซุลฮิจญะฮ์"
+
+msgid "{day} {month} {year} AH"
+msgstr "{day} {month} ฮ.ศ. {year}"
+
+msgid "Chinese New Year"
+msgstr "วันตรุษจีน"
+
+msgid "Day {day} of Chinese month {month}"
+msgstr "วันที่ {day} เดือน {month} ของจีน"
+
+msgid "Day {day} of the second Chinese month {month}"
+msgstr "วันที่ {day} เดือน {month} ที่ซ้ำของจีน"
+
+msgid "wax {day}"
+msgstr "ขึ้น {day}"
+
+msgid "wane {day}"
+msgstr "แรม {day}"
+
+msgid "Waxing {day}, month {month}"
+msgstr "ขึ้น {day} ค่ำ เดือน {month}"
+
+msgid "Waning {day}, month {month}"
+msgstr "แรม {day} ค่ำ เดือน {month}"
+
+msgid "Makha Bucha"
+msgstr "วันมาฆบูชา"
+
+msgid "Visakha Bucha"
+msgstr "วันวิสาขบูชา"
+
+msgid "Asalha Bucha"
+msgstr "วันอาสาฬหบูชา"
+
+msgid "Buddhist holy day"
+msgstr "วันพระ"

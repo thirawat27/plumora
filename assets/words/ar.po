@@ -4655,3 +4655,75 @@ msgstr "{name} لا يسمح بالتقويم بكلمة مرور"
 
 msgid "Enter the address of the server"
 msgstr "إدخال عنوان الخادم"
+
+msgid "Muharram"
+msgstr "محرم"
+
+msgid "Safar"
+msgstr "صفر"
+
+msgid "Rabi I"
+msgstr "ربيع الأول"
+
+msgid "Rabi II"
+msgstr "ربيع الآخر"
+
+msgid "Jumada I"
+msgstr "جمادى الأولى"
+
+msgid "Jumada II"
+msgstr "جمادى الآخرة"
+
+msgid "Rajab"
+msgstr "رجب"
+
+msgid "Shaban"
+msgstr "شعبان"
+
+msgid "Ramadan"
+msgstr "رمضان"
+
+msgid "Shawwal"
+msgstr "شوال"
+
+msgid "Dhu al-Qadah"
+msgstr "ذو القعدة"
+
+msgid "Dhu al-Hijjah"
+msgstr "ذو الحجة"
+
+msgid "{day} {month} {year} AH"
+msgstr "{day} {month} {year} هـ"
+
+msgid "Chinese New Year"
+msgstr "رأس السنة الصينية"
+
+msgid "Day {day} of Chinese month {month}"
+msgstr "اليوم {day} من الشهر الصيني {month}"
+
+msgid "Day {day} of the second Chinese month {month}"
+msgstr "اليوم {day} من الشهر الصيني {month} المكرر"
+
+msgid "wax {day}"
+msgstr "متزايد {day}"
+
+msgid "wane {day}"
+msgstr "متناقص {day}"
+
+msgid "Waxing {day}, month {month}"
+msgstr "القمر المتزايد {day}، الشهر {month}"
+
+msgid "Waning {day}, month {month}"
+msgstr "القمر المتناقص {day}، الشهر {month}"
+
+msgid "Makha Bucha"
+msgstr "ماكا بوشا"
+
+msgid "Visakha Bucha"
+msgstr "فيساكا بوشا"
+
+msgid "Asalha Bucha"
+msgstr "أسالها بوشا"
+
+msgid "Buddhist holy day"
+msgstr "يوم بوذي مقدس"
