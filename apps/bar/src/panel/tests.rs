@@ -1,3 +1,5 @@
+use std::time::Instant;
+
 use alovira::context::Viewport;
 use alovira::input::{Event, Key};
 use alovira::text::TextEngine;
@@ -101,6 +103,8 @@ fn whole(look: &Look) -> Area {
 #[test]
 fn it_waits_a_moment_for_what_it_has_to_know() {
     let mut seen = Seen::new("en", (1366.0, 768.0));
+    // Getting the letters ready can take longer than the moment itself.
+    seen.panel.began = Instant::now();
     assert!(seen.draw(Vec::new()).0.blurred.is_empty());
     let mut seen = seen.known(0);
     assert!(!seen.draw(Vec::new()).0.blurred.is_empty());
