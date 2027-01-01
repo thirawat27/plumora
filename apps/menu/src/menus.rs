@@ -188,7 +188,7 @@ impl Program for Menus {
             return look;
         }
         if layer.name == switcher::NAME {
-            return switcher::draw(ui, desktop);
+            return switcher::draw(ui, layer.screen, desktop);
         }
         let look = self.launcher.draw(layer, ui, desktop);
         match self.launcher.goes() {

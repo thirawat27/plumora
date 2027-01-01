@@ -1,18 +1,21 @@
 //! The windows from which somebody chooses while Alt is held. The window manager has the keys, and says which one is
 //! chosen.
 
+use std::cell::RefCell;
+use std::rc::Rc;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use alovira::text::TextLayout;
-use alovira::{Id, Rect, TextStyle, Ui, rect, vec2};
+use alovira::{Corners, Id, Rect, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::settings::{SWITCHER, Switcher};
-use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, Window, WindowId, Wish};
+use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Window, WindowId, Wish};
 use plumora_look::words::to_say;
 use plumora_look::{Desktop, button, edged, layout, mark, show_icon, show_window, told_choice};
 
 use super::plan::{Plan, plan};
 use super::write_centered;
+use crate::veil::Veil;
 
 pub const NAME: &str = "plumora-switcher";
 
@@ -20,6 +23,10 @@ pub const NAME: &str = "plumora-switcher";
 const WAIT: Duration = Duration::from_millis(120);
 
 const TITLE: TextStyle = TextStyle::new(13.5).max_lines(1);
+/// Of the window that gets the keyboard when Alt goes up.
+const CHOSEN: TextStyle = TITLE.weight(Weight::Bold);
+/// So much is seen of the others, so that the eye goes to the chosen one.
+const OTHERS: f32 = 0.6;
 const CORNERS: f32 = 18.0;
 /// Between the panel and what is in it, and between that and the edges of the screen.
 const PADDING: f32 = 12.0;
@@ -43,7 +50,8 @@ pub fn layers(desktop: &Desktop) -> Vec<Layer> {
             depth: Depth::Overlay,
             edges: Edges { top: true, bottom: true, left: true, right: true },
             size: (0, 0),
-            keeps: 0,
+            // Also over the bar, which nobody can use meanwhile.
+            keeps: -1,
             // The window manager keeps them while Alt is held.
             keys: Keys::Never,
         }
@@ -51,7 +59,7 @@ pub fn layers(desktop: &Desktop) -> Vec<Layer> {
     chosen.map(layer).into_iter().collect()
 }
 
-pub fn draw(ui: &mut Ui, desktop: &mut Desktop) -> Look {
+pub fn draw(ui: &mut Ui, screen: ScreenId, desktop: &mut Desktop) -> Look {
     let nothing = Look { input: Some(Vec::new()), blurred: Vec::new() };
     let Some(choosing) = desktop.choosing.clone() else { return nothing };
     // The layer is a new one each time, and so is what it remembers.
@@ -67,6 +75,11 @@ pub fn draw(ui: &mut Ui, desktop: &mut Desktop) -> Look {
     let Some(chosen) = windows.iter().position(|window| window.id == choosing.chosen) else { return nothing };
     let style = desktop.settings.get(&SWITCHER);
     let sheet = Sheet::new(ui.area(), style, windows.len(), desktop.words.is_from_right());
+    // Nothing but the panel is to be looked at.
+    let id = Id::new("what lies behind the windows to choose from");
+    let veil = ui.ctx.get::<Rc<RefCell<Veil>>>(id);
+    ui.ctx.set(id, veil.clone());
+    veil.borrow_mut().draw(ui, screen, desktop);
     edged(ui, sheet.panel, CORNERS);
     let scale = ui.ctx.pixels_per_point();
     let shown = sheet.picture(sheet.place(0)).size() * scale;
@@ -76,7 +89,9 @@ pub fn draw(ui: &mut Ui, desktop: &mut Desktop) -> Look {
     let mut wanted = None;
     let first = sheet.first(chosen);
     for (number, window) in windows.iter().enumerate().skip(first).take(sheet.fit) {
-        if show_one(ui, &sheet, sheet.place(number - first), (window, number == chosen), desktop) {
+        let (place, is_chosen) = (sheet.place(number - first), number == chosen);
+        let seen = if is_chosen { 1.0 } else { OTHERS };
+        if ui.faded(seen, |ui| show_one(ui, &sheet, place, (window, is_chosen), desktop)) {
             wanted = Some(window.id);
         }
     }
@@ -167,6 +182,8 @@ fn show_one(ui: &mut Ui, sheet: &Sheet, place: Rect, (window, is_chosen): (&Wind
     let clicked = response.clicked;
     if is_chosen {
         mark(ui, place);
+        let accent = ui.ctx.theme.accent;
+        ui.painter().stroke(place, Corners::Round(12.0), 3.0, accent);
     }
     let icon = |ui: &mut Ui, place: Rect| {
         let pixels = (place.width() * ui.ctx.pixels_per_point()).round() as u32;
@@ -181,7 +198,12 @@ fn show_one(ui: &mut Ui, sheet: &Sheet, place: Rect, (window, is_chosen): (&Wind
         _ => rect(place.min.x + INNER, place.min.y + INNER / 2.0, place.width() - 2.0 * INNER, HEAD),
     };
     let size = if sheet.style == Switcher::Names { 24.0 } else { ICON };
-    let line = layout(ui, &title(window, desktop), &TITLE, Some((head.width() - size - 8.0).max(1.0)));
+    let line = layout(
+        ui,
+        &title(window, desktop),
+        if is_chosen { &CHOSEN } else { &TITLE },
+        Some((head.width() - size - 8.0).max(1.0)),
+    );
     icon(ui, rect(along(head, 0.0, size, sheet.is_mirrored), head.center().y - size / 2.0, size, size));
     write(ui, head, size + 8.0, &line, sheet.is_mirrored);
     if sheet.style == Switcher::Pictures {
