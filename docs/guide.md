@@ -14,6 +14,7 @@ Some pages need a service that most distributions have anyway. Without it that p
 | For | It needs |
 | --- | --- |
 | Wi-Fi, cables and VPNs | NetworkManager. Programs such as iwd or ConnMan alone are not enough |
+| Wi-Fi with a code | `zbarcam` and `zbarimg` of ZBar, in the package `zbar-tools` or `zbar` |
 | Bluetooth | BlueZ |
 | Sound | PipeWire or PulseAudio |
 | The battery | UPower |

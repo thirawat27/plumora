@@ -4879,3 +4879,69 @@ msgstr "كلّ منها"
 
 msgid "Left out, as it is unknown or not for this computer: {names}"
 msgstr "تُرك لأنه غير معروف أو ليس لهذا الحاسوب: {names}"
+
+msgid "Join with a code"
+msgstr "الانضمام برمز"
+
+msgid "wifi wireless qr scan camera picture zbar"
+msgstr "واي فاي لاسلكي رمز مسح كاميرا صورة"
+
+msgid "It needs the programs zbarcam and zbarimg of ZBar, which are not there"
+msgstr "يحتاج إلى البرنامجين zbarcam وzbarimg من ZBar، وهما غير موجودين"
+
+msgid "The camera needs the program zbarcam of ZBar, which is not there"
+msgstr "تحتاج الكاميرا إلى البرنامج zbarcam من ZBar، وهو غير موجود"
+
+msgid "There is no camera, but a picture of the code will do"
+msgstr "لا توجد كاميرا، لكن صورة للرمز تكفي"
+
+msgid "From a phone that shares its Wi-Fi, a router or a card"
+msgstr "من هاتف يشارك شبكته أو من موجّه أو بطاقة"
+
+msgid "Scan a code"
+msgstr "مسح رمز"
+
+msgid "From a picture"
+msgstr "من صورة"
+
+msgid "Hold the code before the camera"
+msgstr "أمسك الرمز أمام الكاميرا"
+
+msgid "Near enough to fill half of the picture, and still"
+msgstr "قريبًا بما يملأ نصف الصورة، ومن دون حركة"
+
+msgid "Looking at the picture"
+msgstr "يُفحص في الصورة"
+
+msgid "Picture of the code"
+msgstr "صورة الرمز"
+
+msgid "With a password, which is in the code. It hides its name"
+msgstr "بكلمة مرور موجودة في الرمز. وهي تخفي اسمها"
+
+msgid "With a password, which is in the code"
+msgstr "بكلمة مرور موجودة في الرمز"
+
+msgid "This code is not for a Wi-Fi network"
+msgstr "هذا الرمز ليس لشبكة Wi-Fi"
+
+msgid "The code is broken: its name or its password cannot be right"
+msgstr "الرمز تالف: لا يمكن أن يكون الاسم أو كلمة المرور صحيحًا"
+
+msgid "This network needs an account, which cannot be in a code"
+msgstr "تحتاج هذه الشبكة إلى حساب، ولا يمكن وضعه في رمز"
+
+msgid "No code can be seen in it"
+msgstr "لا يظهر فيها رمز"
+
+msgid "The camera does not open. Another program may use it"
+msgstr "لا تُفتح الكاميرا. ربما يستعملها برنامج آخر"
+
+msgid "The picture cannot be read"
+msgstr "لا يمكن قراءة الصورة"
+
+msgid "No code came, so it has stopped"
+msgstr "لم يظهر رمز، فتوقف"
+
+msgid "Read the code"
+msgstr "قراءة الرمز"

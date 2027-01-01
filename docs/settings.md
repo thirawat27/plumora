@@ -359,6 +359,19 @@ The page "Bluetooth" also shows the phones and computers that KDE Connect knows,
 needs KDE Connect on both. The page "Privacy and security" shows what hangs on Thunderbolt and USB4, by `bolt`, and which of it
 may reach the computer. Both are kept by those programs and not in this file.
 
+## Wi-Fi with a code
+
+The page "Network" joins a network whose code is on a phone, a router or a card: "Scan a code" looks through the camera, and
+"From a picture" reads one out of a file. It shows the name of the network and asks before it joins. This needs ZBar, and the page
+says so where it is not there.
+
+- The password goes from ZBar to the page and from there to NetworkManager. It stands in no list of processes, no file and no
+  message, and ZBar does not tell it to other programs, which it would do otherwise.
+- The camera goes off as soon as there is a code, after two minutes, and when the page is no longer seen.
+- Networks with WEP and those of companies, which need an account, are not joined like that.
+
+"Show a code" beside a network that you know does the opposite: a phone joins with it.
+
 ## What programs may do
 
 The bar shows a sign as long as a program listens to a microphone or has a camera open, and says which one. The page "Privacy

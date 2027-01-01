@@ -26,6 +26,7 @@ mod plain_clock;
 mod printers;
 mod rights;
 mod rows;
+mod scan;
 mod service;
 mod shares;
 mod side;

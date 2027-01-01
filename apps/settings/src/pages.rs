@@ -31,6 +31,7 @@ mod privacy;
 mod problems;
 mod programs;
 pub mod rights;
+mod scan;
 mod servers;
 mod sets;
 mod shares;

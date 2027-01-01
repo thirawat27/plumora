@@ -4879,3 +4879,69 @@ msgstr "แต่ละรายการ"
 
 msgid "Left out, as it is unknown or not for this computer: {names}"
 msgstr "ข้ามไป เพราะไม่รู้จักหรือไม่ใช่ของเครื่องนี้: {names}"
+
+msgid "Join with a code"
+msgstr "ต่อด้วยโค้ด"
+
+msgid "wifi wireless qr scan camera picture zbar"
+msgstr "ไวไฟ ไร้สาย คิวอาร์ สแกน กล้อง รูปภาพ"
+
+msgid "It needs the programs zbarcam and zbarimg of ZBar, which are not there"
+msgstr "ต้องใช้โปรแกรม zbarcam และ zbarimg ของ ZBar ซึ่งยังไม่มีในเครื่อง"
+
+msgid "The camera needs the program zbarcam of ZBar, which is not there"
+msgstr "กล้องต้องใช้โปรแกรม zbarcam ของ ZBar ซึ่งยังไม่มีในเครื่อง"
+
+msgid "There is no camera, but a picture of the code will do"
+msgstr "ไม่มีกล้อง แต่ใช้รูปของโค้ดแทนได้"
+
+msgid "From a phone that shares its Wi-Fi, a router or a card"
+msgstr "จากมือถือที่แชร์ Wi-Fi เราเตอร์ หรือบัตร"
+
+msgid "Scan a code"
+msgstr "สแกนโค้ด"
+
+msgid "From a picture"
+msgstr "จากรูป"
+
+msgid "Hold the code before the camera"
+msgstr "ถือโค้ดไว้หน้ากล้อง"
+
+msgid "Near enough to fill half of the picture, and still"
+msgstr "ใกล้พอให้เต็มครึ่งภาพ และถือให้นิ่ง"
+
+msgid "Looking at the picture"
+msgstr "กำลังดูรูป"
+
+msgid "Picture of the code"
+msgstr "รูปของโค้ด"
+
+msgid "With a password, which is in the code. It hides its name"
+msgstr "มีรหัสผ่านอยู่ในโค้ดแล้ว เครือข่ายนี้ซ่อนชื่อ"
+
+msgid "With a password, which is in the code"
+msgstr "มีรหัสผ่านอยู่ในโค้ดแล้ว"
+
+msgid "This code is not for a Wi-Fi network"
+msgstr "โค้ดนี้ไม่ใช่ของเครือข่าย Wi-Fi"
+
+msgid "The code is broken: its name or its password cannot be right"
+msgstr "โค้ดเสีย: ชื่อหรือรหัสผ่านเป็นไปไม่ได้"
+
+msgid "This network needs an account, which cannot be in a code"
+msgstr "เครือข่ายนี้ต้องใช้บัญชี ซึ่งใส่ในโค้ดไม่ได้"
+
+msgid "No code can be seen in it"
+msgstr "ไม่เห็นโค้ดในรูป"
+
+msgid "The camera does not open. Another program may use it"
+msgstr "เปิดกล้องไม่ได้ อาจมีโปรแกรมอื่นใช้อยู่"
+
+msgid "The picture cannot be read"
+msgstr "อ่านรูปไม่ได้"
+
+msgid "No code came, so it has stopped"
+msgstr "ไม่พบโค้ด จึงหยุดแล้ว"
+
+msgid "Read the code"
+msgstr "อ่านโค้ด"
