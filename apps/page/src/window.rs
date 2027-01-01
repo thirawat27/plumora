@@ -5,13 +5,13 @@ use std::os::fd::BorrowedFd;
 use alovira::access::{AccessNode, Role};
 use alovira::input::Key;
 use alovira::text::{TextEngine, TextLayout};
-use alovira::{
-    Button, Icon, Progress, Rect, ResponseExt, Scroll, Spinner, TextField, TextStyle, Ui, Weight, rect, vec2,
-};
+use alovira::{Button, Icon, Progress, Rect, ResponseExt, Spinner, TextField, TextStyle, Ui, Weight, rect, vec2};
 use plumora_base::Heard;
 use plumora_look::surface::OwnWindow;
 use plumora_look::words::to_say;
-use plumora_look::{Buttons, Desktop, Field, Program, around, button, follow_arrows, layout, told_heading, told_text};
+use plumora_look::{
+    Buttons, Desktop, Field, Program, around, button, follow_arrows, layout, rolls, told_heading, told_text,
+};
 
 use crate::wanted::{Kind, Step, Wanted, shown};
 
@@ -240,8 +240,9 @@ impl Sheet<'_, '_> {
             return;
         }
         let name = self.ui.name("long");
-        self.ui.at(name, line, |ui| {
-            Scroll::vertical().show(ui, |ui| {
+        let (area, scroll) = rolls(line, 0.75 * PAD);
+        self.ui.at(name, area, |ui| {
+            scroll.show(ui, |ui| {
                 let place = ui.allocate(vec2(wide, laid.size.y));
                 ui.painter().text(vec2(at, place.min.y), &laid, ink);
             });
@@ -274,14 +275,15 @@ impl Sheet<'_, '_> {
         }
         let is_mirrored = self.desktop.words.is_from_right();
         let (id, mut clicked) = (self.ui.name("choices"), None);
-        self.ui.at(id, place, |ui| {
+        let (area, scroll) = rolls(place, 0.75 * PAD);
+        let scroll = || scroll.clone();
+        self.ui.at(id, area, |ui| {
             ui.spacing = 0.0;
-            let scroll = Scroll::vertical().id("choices");
             if let Some(at) = moved {
-                let (now, top) = (scroll.offset(ui), at as f32 * ROW);
-                scroll.scroll_to(ui, vec2(now.x, now.y.clamp((top + ROW - place.height()).max(0.0), top)));
+                let (now, top) = (scroll().offset(ui), at as f32 * ROW);
+                scroll().scroll_to(ui, vec2(now.x, now.y.clamp((top + ROW - place.height()).max(0.0), top)));
             }
-            scroll.show_rows(ui, ROW, choices.len(), |ui, seen| {
+            scroll().show_rows(ui, ROW, choices.len(), |ui, seen| {
                 for at in seen {
                     if row(ui, at, &choices[at], chosen[at], many, is_mirrored) {
                         clicked = Some(at);

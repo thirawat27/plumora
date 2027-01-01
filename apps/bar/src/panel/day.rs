@@ -1,10 +1,10 @@
 //! What is planned on one day.
 
 use alovira::access::{AccessNode, Role};
-use alovira::{Color, Corners, Icon, Rect, Scroll, TextStyle, Ui, Weight, icons, vec2};
+use alovira::{Color, Corners, Icon, Rect, TextStyle, Ui, Weight, icons, vec2};
 use jiff::civil::Date;
 use plumora_look::link::Happening;
-use plumora_look::{button, ground, hours, layout};
+use plumora_look::{button, ground, hours, layout, rolls};
 
 use super::here::{Here, NAME, NOTE, PAD, SMALL};
 
@@ -76,8 +76,9 @@ pub fn show(
         here.text_in(ui, list, &here.say("Nothing is planned"), &NAME, quiet);
     }
     let id = ui.name(("planned", day));
-    ui.at(id, list, |ui| {
-        Scroll::vertical().id("planned").height(list.height()).content_width(list.width()).show(ui, |ui| {
+    let (around, scroll) = rolls(list, 0.8 * PAD);
+    ui.at(id, around, |ui| {
+        scroll.id("planned").show(ui, |ui| {
             ui.spacing = 0.0;
             for (number, it) in planned.iter().enumerate() {
                 let place = ui.allocate(vec2(ui.available_width(), ROW));
