@@ -4837,3 +4837,15 @@ msgstr "มีผลจนกว่าจะปิดโปรแกรม"
 
 msgid "All processors"
 msgstr "ทุกหน่วยประมวลผล"
+
+msgid "Open the closed window again"
+msgstr "เปิดหน้าต่างที่เพิ่งปิดกลับมา"
+
+msgid "Open again: {name}"
+msgstr "เปิดกลับมา: {name}"
+
+msgid "No window was closed yet"
+msgstr "ยังไม่มีหน้าต่างที่ถูกปิด"
+
+msgid "reopen closed window again undo restore"
+msgstr "เปิดใหม่ เปิดกลับมา หน้าต่างที่ปิด เผลอปิด ย้อนกลับ คืน"

@@ -4837,3 +4837,15 @@ msgstr "حتى ينتهي البرنامج"
 
 msgid "All processors"
 msgstr "كل المعالجات"
+
+msgid "Open the closed window again"
+msgstr "إعادة فتح النافذة المغلقة"
+
+msgid "Open again: {name}"
+msgstr "إعادة فتح: {name}"
+
+msgid "No window was closed yet"
+msgstr "لم تُغلق أي نافذة بعد"
+
+msgid "reopen closed window again undo restore"
+msgstr "إعادة فتح النافذة المغلقة تراجع استعادة"

@@ -1,6 +1,9 @@
 //! The row at the bottom of the overview: the sets of programs, and the button that makes one of the windows above it.
 
+use std::sync::Arc;
+
 use alovira::input::Key;
+use alovira::text::TextLayout;
 use alovira::{Icon, Rect, TextStyle, Ui, rect, vec2};
 use plumora_look::words::{Words, to_say};
 use plumora_look::{Field, button, edged, layout, told};
@@ -20,6 +23,8 @@ const LETTERS: usize = 40;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Act {
     Open(String),
+    /// The window that was closed last.
+    Reopen,
     Forget(String),
     /// Somebody begins to write a name.
     Name,
@@ -52,23 +57,33 @@ fn places(row: Rect, wide: &[f32], end: f32, is_mirrored: bool) -> Vec<Rect> {
 pub fn show(
     ui: &mut Ui,
     row: Rect,
-    (sets, can_keep): (&[String], bool),
+    (sets, can_keep, again): (&[String], bool, Option<&str>),
     naming: Option<&mut Field>,
     words: &Words,
 ) -> Option<Act> {
     let is_mirrored = words.is_from_right();
     let texts: Vec<_> = sets.iter().map(|name| layout(ui, name, &NAME, Some(LONGEST))).collect();
     let new = layout(ui, words.say(to_say("Keep these programs as a set")), &NAME, None);
-    let wide: Vec<f32> = texts.iter().map(|text| (text.size.x + PAD + CROSS + 10.0).ceil()).collect();
+    let again = again.map(|name| words.fill("Open again: {name}", &[("name", name)]));
+    let again = again.map(|text| layout(ui, &text, &NAME, Some(LONGEST)));
+    let with_icon = |wide: f32| (wide + 2.0 * PAD + 22.0).ceil();
+    let first = again.iter().map(|text| with_icon(text.size.x));
+    let wide: Vec<f32> = first.chain(texts.iter().map(|text| (text.size.x + PAD + CROSS + 10.0).ceil())).collect();
     let end = match (&naming, can_keep) {
         (Some(_), _) => FIELD.min(row.width()),
-        (None, true) => (new.size.x + 2.0 * PAD + 22.0).ceil().min(row.width()),
+        (None, true) => with_icon(new.size.x).min(row.width()),
         (None, false) => 0.0,
     };
     let places = places(row, &wide, end, is_mirrored);
     let mut act = None;
-    let count = places.len() - usize::from(end > 0.0);
-    for ((name, text), place) in sets.iter().zip(&texts).zip(&places[..count]) {
+    let mut others = &places[..places.len() - usize::from(end > 0.0)];
+    if let (Some(text), Some((place, rest))) = (&again, others.split_first()) {
+        others = rest;
+        if with_text(ui, "again", *place, (Icon::Undo, text), is_mirrored) {
+            act = Some(Act::Reopen);
+        }
+    }
+    for ((name, text), place) in sets.iter().zip(&texts).zip(others) {
         edged(ui, *place, HIGH / 2.0);
         let whole = button(ui, ("set", name), *place, false);
         told(ui, &whole, *place, name);
@@ -89,8 +104,8 @@ pub fn show(
         }
     }
     let Some(place) = places.last().filter(|_| end > 0.0) else { return act };
-    edged(ui, *place, HIGH / 2.0);
     if let Some(field) = naming {
+        edged(ui, *place, HIGH / 2.0);
         if ui.ctx.input.take_key(Key::Escape) {
             return Some(Act::Stop);
         }
@@ -101,17 +116,23 @@ pub fn show(
         field.show(ui, *place, words.say(to_say("Name of the set, then Enter")), is_mirrored);
         return act;
     }
-    let keep = button(ui, "keep", *place, false);
-    told(ui, &keep, *place, new.text());
-    if keep.clicked {
+    if with_text(ui, "keep", *place, (Icon::Plus, &new), is_mirrored) {
         act = Some(Act::Name);
     }
+    act
+}
+
+/// A button with an icon before its words. Says whether somebody has clicked it.
+fn with_text(ui: &mut Ui, id: &str, place: Rect, (icon, text): (Icon, &Arc<TextLayout>), is_mirrored: bool) -> bool {
+    edged(ui, place, HIGH / 2.0);
+    let response = button(ui, id, place, false);
+    told(ui, &response, place, text.text());
     let ink = ui.surface.text();
     let along = |from: f32, wide: f32| if is_mirrored { place.max.x - from - wide } else { place.min.x + from };
-    ui.painter().icon(vec2(along(PAD, 14.0) + 7.0, place.center().y), 14.0, Icon::Plus, ink);
-    let at = vec2(along(PAD + 22.0, new.size.x).round(), (place.center().y - new.size.y / 2.0).round());
-    ui.painter().text(at, &new, ink);
-    act
+    ui.painter().icon(vec2(along(PAD, 14.0) + 7.0, place.center().y), 14.0, icon, ink);
+    let at = vec2(along(PAD + 22.0, text.size.x).round(), (place.center().y - text.size.y / 2.0).round());
+    ui.painter().text(at, text, ink);
+    response.clicked
 }
 
 #[cfg(test)]

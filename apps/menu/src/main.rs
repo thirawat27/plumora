@@ -5,6 +5,7 @@ mod disk;
 mod entries;
 mod files;
 mod found;
+mod gone;
 mod grid;
 mod keys;
 mod kinds;

@@ -1,7 +1,7 @@
 //! Sets of work: the panel on which somebody chooses one, and what happens until all of it is there. The windows that
 //! do not belong to it are asked to close, as at leaving, and nothing is ever closed against a question.
 
-mod place;
+pub mod place;
 mod view;
 
 use std::time::Instant;

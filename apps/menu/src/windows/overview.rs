@@ -16,6 +16,8 @@ use super::overview_view as view;
 use super::plan::{Way, go};
 use super::sheet::{Does, Goal, Pull, Seen, Sheet};
 use super::shelf;
+use crate::entries::Goes;
+use crate::gone::Gone;
 use crate::sets::{forget_set, keep_set, open_set, programs_of};
 use crate::used::Used;
 use crate::veil::Veil;
@@ -29,8 +31,8 @@ const FAR: f32 = 8.0;
 pub struct Overview {
     open: Option<Open>,
     closed: Option<Instant>,
-    /// A set of work that somebody has chosen on the shelf.
-    goes: Option<WorkAct>,
+    /// A set of work, or a closed window, that somebody has chosen on the shelf.
+    goes: Option<Goes>,
 }
 
 struct Open {
@@ -61,7 +63,7 @@ impl Overview {
     }
 
     /// What comes after it, once.
-    pub fn goes(&mut self) -> Option<WorkAct> {
+    pub fn goes(&mut self) -> Option<Goes> {
         self.goes.take()
     }
 
@@ -108,7 +110,8 @@ impl Overview {
         screens.into_iter().map(layer).collect()
     }
 
-    pub fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
+    /// `last` is the window that was closed last.
+    pub fn draw(&mut self, layer: &Layer, ui: &mut Ui, last: Option<&Gone>, desktop: &mut Desktop) -> Look {
         let all = ui.area();
         let whole = Area::new(0, 0, all.width().round() as i32, all.height().round() as i32);
         let Some(open) = &mut self.open else { return Look { input: Some(Vec::new()), blurred: Vec::new() } };
@@ -117,7 +120,9 @@ impl Overview {
         let mut seen = Seen::new(layer.screen, desktop);
         let sets: Vec<String> = desktop.settings.get(&PROGRAM_SETS).into_iter().map(|set| set.name).collect();
         let programs = programs_of(&seen.windows, desktop);
-        let has_shelf = !sets.is_empty() || !programs.is_empty();
+        let again = last.and_then(|gone| desktop.programs.all().iter().find(|program| program.id == gone.program));
+        let again = again.map(|program| program.name.clone());
+        let has_shelf = again.is_some() || !sets.is_empty() || !programs.is_empty();
         let sheet = Sheet::new(all, &seen, has_shelf, desktop.words.is_from_right());
         // Whoever writes a name has all keys.
         let is_free = has_keys && open.naming.is_none();
@@ -154,9 +159,13 @@ impl Overview {
         desktop.watch(sizes);
         let naming = if has_keys { open.naming.as_mut() } else { None };
         let act = sheet.shelf.and_then(|row| {
-            ui.faded(there, |ui| shelf::show(ui, row, (&sets, !programs.is_empty()), naming, &desktop.words))
+            let shown = (sets.as_slice(), !programs.is_empty(), again.as_deref());
+            ui.faded(there, |ui| shelf::show(ui, row, shown, naming, &desktop.words))
         });
-        if let Some(act) = act {
+        if let (Some(shelf::Act::Reopen), Some(gone)) = (&act, last) {
+            self.goes = Some(Goes::Reopen(gone.clone()));
+            self.close();
+        } else if let Some(act) = act {
             self.shelve(act, layer.screen, &programs, desktop);
             ui.ctx.request_repaint();
         } else if let Some(does) = does {
@@ -174,9 +183,9 @@ impl Overview {
             shelf::Act::Name => (open.naming, open.screen) = (Some(shelf::new_field()), Some(screen)),
             shelf::Act::Keep(name) => keep_set(&name, programs, desktop),
             shelf::Act::Forget(name) => forget_set(&name, desktop),
-            shelf::Act::Stop => {}
+            shelf::Act::Stop | shelf::Act::Reopen => {}
             shelf::Act::Open(name) if is_of_work(&name, desktop) => {
-                self.goes = Some(WorkAct::Switch(name));
+                self.goes = Some(Goes::Work(WorkAct::Switch(name)));
                 self.close();
             }
             shelf::Act::Open(name) => {

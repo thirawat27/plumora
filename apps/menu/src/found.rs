@@ -10,8 +10,9 @@ use plumora_look::surface::Window;
 use plumora_look::words::{Words, to_say};
 use plumora_search::{Field, Query, answer};
 
-use crate::entries::{Entry, Sign, What, of_all_sets, of_file_at, of_program, of_set};
+use crate::entries::{Entry, Sign, What, of_all_sets, of_file_at, of_gone, of_program, of_set};
 use crate::files::File;
+use crate::gone::Gone;
 use crate::leave::choices;
 use crate::leave_view::KINDS;
 use crate::pages::{PAGES, THINGS, called};
@@ -26,6 +27,8 @@ const MOST_PAGES: usize = 5;
 const MOST_SETS: usize = 5;
 /// What people may write for the panel with all sets.
 const WORDS: &str = to_say("switch activity save session workspace");
+/// The same for the windows that were closed.
+const CLOSED: &str = to_say("reopen closed window again undo restore");
 /// For each time that somebody has started a program, up to ten times.
 const USED: u32 = 80;
 
@@ -47,6 +50,14 @@ pub fn find(text: &str, desktop: &Desktop, used: &Used, files: &[File], home: Op
         Entry { what: What::Copy(answer.number), sign: Sign::Picture(ANSWER), title, about }
     });
     answer.into_iter().chain(all.into_iter().map(|(_, entry)| entry)).collect()
+}
+
+/// The windows that were closed, the last one first. They come after all others, as something that is there is mostly
+/// what somebody looks for.
+pub fn reopens(text: &str, closed: &[Gone], desktop: &Desktop) -> Vec<Entry> {
+    let query = Query::new(text);
+    let fits = [Field::new(desktop.words.say(CLOSED), 60), Field::new(CLOSED, 55)];
+    if query.rank(&fits).is_none() { Vec::new() } else { closed.iter().filter_map(|it| of_gone(it, desktop)).collect() }
 }
 
 /// The ways to leave come last: nobody is to press Enter for one of them by mistake.
