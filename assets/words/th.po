@@ -4428,8 +4428,8 @@ msgstr "ดาวน์โหลด"
 msgid "How folders look"
 msgstr "หน้าตาของโฟลเดอร์"
 
-msgid "files folders hidden list sort order"
-msgstr "ไฟล์ โฟลเดอร์ ซ่อน รายการ เรียง ลำดับ"
+msgid "files folders hidden list sort order preview"
+msgstr "ไฟล์ โฟลเดอร์ ซ่อน รายการ เรียง ลำดับ ดูตัวอย่าง"
 
 msgid "Folder"
 msgstr "โฟลเดอร์"
@@ -4691,3 +4691,21 @@ msgstr "มีผลจนกว่าจะปิดโปรแกรม"
 
 msgid "All processors"
 msgstr "ทุกหน่วยประมวลผล"
+
+msgid "In a window that is wide enough and has only one side."
+msgstr "เมื่อหน้าต่างกว้างพอและมีฝั่งเดียว"
+
+msgid "Preview beside the files"
+msgstr "ตัวอย่างข้างรายการไฟล์"
+
+msgid "Choose a file to see here what is in it"
+msgstr "เลือกไฟล์เพื่อดูเนื้อหาที่นี่"
+
+msgid "The window has no room for the preview now"
+msgstr "ตอนนี้หน้าต่างไม่มีที่พอสำหรับตัวอย่าง"
+
+msgid "The preview comes back when there is only one side"
+msgstr "ตัวอย่างจะกลับมาเมื่อเหลือฝั่งเดียว"
+
+msgid "It is on another computer. The space key shows it."
+msgstr "ไฟล์นี้อยู่ในคอมพิวเตอร์เครื่องอื่น กด Space เพื่อดู"

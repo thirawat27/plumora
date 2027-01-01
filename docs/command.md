@@ -139,6 +139,7 @@ where it was: the next window asks. Old files are never replaced without a quest
 | F2 | Another name; for several files all at once |
 | Ctrl+L, Ctrl+F | Type a path, or look for a file in this folder |
 | Space | A look at the file without opening it |
+| F7 | Shows what is in the chosen file beside the files, as long as the window is wide enough and has one side |
 | Ctrl+H | Hidden files |
 | Alt+Left, Alt+Right, Alt+Up | Back, on, and to the folder around this one |
 | Delete, Shift+Delete | Into the trash, or away for good after a question |

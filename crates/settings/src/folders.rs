@@ -32,3 +32,6 @@ pub static FILES_TURNED: Setting<Switch> = Setting { name: "files.turned", kind:
 
 /// Whether files are shown whose names begin with a dot.
 pub static FILES_HIDDEN: Setting<Switch> = Setting { name: "files.hidden", kind: Switch(false) };
+
+/// Whether what is chosen is shown beside the files.
+pub static FILES_PREVIEW: Setting<Switch> = Setting { name: "files.preview", kind: Switch(false) };

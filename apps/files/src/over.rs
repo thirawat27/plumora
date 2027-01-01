@@ -162,8 +162,19 @@ pub enum Inside {
 
 pub struct Preview {
     pub entry: Entry,
+    pub shows_hidden: bool,
     pub is_picture: bool,
     pub inside: Ahead<Inside>,
+}
+
+/// What stands beside the files.
+pub struct Aside {
+    pub entry: Entry,
+    pub shows_hidden: bool,
+    /// When somebody came to it.
+    pub since: f64,
+    /// It is read only when somebody stays there.
+    pub preview: Option<Preview>,
 }
 
 /// The beginning of a text, or nothing if it is none.
@@ -199,7 +210,7 @@ impl Preview {
         let inside = Ahead::new(bell, move |tell| {
             tell(if is_picture { Inside::Nothing } else { inside(path, is_folder, shows_hidden) });
         });
-        Self { entry, is_picture, inside }
+        Self { entry, shows_hidden, is_picture, inside }
     }
 }
 

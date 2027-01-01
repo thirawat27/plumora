@@ -146,6 +146,7 @@ impl Files {
             Does::Turn => view.is_turned = !view.is_turned,
             Does::AsList(is) => view.is_list = is,
             Does::Hidden => view.shows_hidden = !view.shows_hidden,
+            Does::Aside => view.has_preview = self.turn_aside(desktop),
             Does::Side => self.shows_side = !self.shows_side,
             Does::TwoSides => {
                 let tab = &mut self.tabs[self.at];

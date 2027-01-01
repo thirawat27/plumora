@@ -37,6 +37,8 @@ pub enum Does {
     Turn,
     AsList(bool),
     Hidden,
+    /// The preview beside the files.
+    Aside,
     Side,
     TwoSides,
     OtherSide,

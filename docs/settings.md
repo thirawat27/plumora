@@ -103,6 +103,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `files.order` | `"name"` | What comes first in a folder: `"name"`, `"time"` with the last one first, `"size"` with the largest first, or `"kind"` |
 | `files.turned` | `false` | The other way round |
 | `files.hidden` | `false` | Shows files whose names begin with a dot as well |
+| `files.preview` | `false` | Shows what is in the chosen file beside the files, in a window that is wide enough and has only one side |
 | `crashes.tell` | `true` | Tells you when a program ends by itself, and keeps what is known of it on this computer, for the page "Problems" and `plumora crashes`. Without it nothing is kept |
 | `notices.quiet` | `false` | Do not disturb: messages are only kept, and only urgent ones pop up |
 | `notices.quiet_hours` | `false` | The same every day between the two hours below |

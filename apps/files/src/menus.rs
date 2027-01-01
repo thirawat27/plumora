@@ -155,6 +155,7 @@ impl Facts<'_> {
             Item::Line,
             check(to_say("Two sides"), self.has_two_sides, Does::TwoSides),
             check(to_say("Hidden files"), self.view.shows_hidden, Does::Hidden),
+            check(to_say("Preview beside the files"), self.view.has_preview, Does::Aside),
             Item::Line,
             only_if(self.one(to_say("Undo"), Does::Undo), self.can_undo),
             only_if(self.one(to_say("Redo"), Does::Redo), self.can_redo),

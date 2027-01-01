@@ -21,6 +21,8 @@ pub struct View {
     pub order: Order,
     pub is_turned: bool,
     pub shows_hidden: bool,
+    /// What is chosen is shown beside the files.
+    pub has_preview: bool,
 }
 
 /// What somebody does with the button or the finger that is down.
@@ -273,7 +275,8 @@ mod tests {
     use crate::entry::Place;
     use crate::testing::Disk;
 
-    const VIEW: View = View { is_list: false, order: Order::Name, is_turned: false, shows_hidden: false };
+    const VIEW: View =
+        View { is_list: false, order: Order::Name, is_turned: false, shows_hidden: false, has_preview: false };
 
     fn until(pane: &mut Pane, is: impl Fn(&Pane) -> bool) {
         let begun = Instant::now();

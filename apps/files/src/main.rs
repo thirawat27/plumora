@@ -2,6 +2,7 @@
 
 mod acts;
 mod ahead;
+mod aside;
 mod bell;
 mod commands;
 mod dialogs;

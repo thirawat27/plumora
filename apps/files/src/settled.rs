@@ -2,7 +2,9 @@
 
 use plumora_look::Desktop;
 use plumora_look::link::Act;
-use plumora_look::settings::{FILES_HIDDEN, FILES_LIST, FILES_ORDER, FILES_TURNED, Kind, Setting, Settings};
+use plumora_look::settings::{
+    FILES_HIDDEN, FILES_LIST, FILES_ORDER, FILES_PREVIEW, FILES_TURNED, Kind, Setting, Settings,
+};
 
 use crate::pane::View;
 
@@ -12,6 +14,7 @@ pub fn view(settings: &Settings) -> View {
         order: settings.get(&FILES_ORDER),
         is_turned: settings.get(&FILES_TURNED),
         shows_hidden: settings.get(&FILES_HIDDEN),
+        has_preview: settings.get(&FILES_PREVIEW),
     }
 }
 
@@ -21,6 +24,7 @@ pub fn set_view(view: View, desktop: &mut Desktop) {
     keep(&FILES_ORDER, (view.order, old.order), FILES_ORDER.kind.name(&view.order).into(), desktop);
     keep(&FILES_TURNED, (view.is_turned, old.is_turned), view.is_turned.to_string(), desktop);
     keep(&FILES_HIDDEN, (view.shows_hidden, old.shows_hidden), view.shows_hidden.to_string(), desktop);
+    keep(&FILES_PREVIEW, (view.has_preview, old.has_preview), view.has_preview.to_string(), desktop);
 }
 
 /// It counts at once, and without the daemon only as long as the window is open.

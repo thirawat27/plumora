@@ -3,7 +3,7 @@
 mod about;
 mod asked;
 mod commands;
-mod preview;
+pub mod preview;
 mod renames;
 mod with;
 

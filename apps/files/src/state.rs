@@ -15,7 +15,7 @@ use crate::does::Does;
 use crate::drives::{self, Drives, World};
 use crate::entry::Place;
 use crate::notice::Notice;
-use crate::over::Dialog;
+use crate::over::{Aside, Dialog};
 use crate::pane::{Pane, View};
 use crate::shortcuts::{Shortcut, shortcuts};
 use crate::work::Works;
@@ -71,6 +71,7 @@ pub struct Files {
     /// It hangs on the button for more.
     pub has_more: bool,
     pub dialog: Option<Dialog>,
+    pub aside: Option<Aside>,
     /// The answer to a question counts for all others as well.
     pub for_all: bool,
     /// Jobs that were interrupted some time.
@@ -116,6 +117,7 @@ impl Files {
             menu: None,
             has_more: false,
             dialog: None,
+            aside: None,
             for_all: false,
             left,
             typing: None,

@@ -79,6 +79,15 @@ impl Files {
         if sign(ui, square(until), view.0, view.1, (false, true)).clicked {
             does = Some(Does::AsList(!is_list));
         }
+        // Where there is no room for it, there is more for the path.
+        if self.wide_of_aside().is_some() {
+            until -= BUTTON + GAP;
+            let (is_on, can) = (self.view.has_preview, self.other().is_none());
+            let text = words.say("Preview beside the files");
+            if sign(ui, square(until), Icon::Eye, text, (is_on && can, can)).clicked {
+                does = Some(Does::Aside);
+            }
+        }
         until -= BUTTON + GAP;
         let searches = matches!(self.typing, Some(Typing::Search(..)));
         if sign(ui, square(until), Icon::Search, words.say("Find in this folder"), (searches, true)).clicked {
