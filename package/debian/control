@@ -5,6 +5,7 @@ Maintainer: Thirawat27 <96830223+thirawat27@users.noreply.github.com>
 Installed-Size: @size@
 Depends: @libraries@, dbus, fonts-noto-core, libpam-systemd, libvulkan1, libwayland-client0, mesa-vulkan-drivers | vulkan-icd, polkitd, xkb-data, xwayland
 Recommends: fonts-noto-color-emoji, gstreamer1.0-plugins-bad, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-tools, pipewire, wireplumber, zbar-tools
+Suggests: libpam-u2f, pamu2fcfg
 Section: x11
 Priority: optional
 Homepage: https://github.com/thirawat27/plumora

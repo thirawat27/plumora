@@ -16,7 +16,8 @@ optdepends=('noto-fonts-emoji: emoji in color'
     'gst-plugins-base: videos of the screen'
     'gst-plugins-good: videos of the screen'
     'gst-plugins-bad: videos of the screen as MP4'
-    'zbar: join a Wi-Fi with a code')
+    'zbar: join a Wi-Fi with a code'
+    'pam-u2f: unlock with a security key')
 options=(!strip !debug)
 
 package() {
