@@ -2623,6 +2623,7 @@ dependencies = [
  "alovira",
  "jiff",
  "plumora-base",
+ "plumora-files",
  "plumora-look",
  "plumora-search",
 ]
@@ -2750,6 +2751,16 @@ version = "1.0.0-alpha.0"
 dependencies = [
  "plumora-base",
  "toml_edit",
+]
+
+[[package]]
+name = "plumora-shortcut"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "alovira",
+ "plumora-base",
+ "plumora-files",
+ "plumora-look",
 ]
 
 [[package]]

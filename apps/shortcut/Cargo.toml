@@ -1,0 +1,16 @@
+[package]
+name = "plumora-shortcut"
+description = "Makes a shortcut on the desktop, and changes one"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+alovira.workspace = true
+plumora-base.workspace = true
+plumora-files.workspace = true
+plumora-look.workspace = true
+
+[lints]
+workspace = true
