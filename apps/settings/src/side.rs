@@ -2,7 +2,7 @@
 
 use alovira::access::{AccessNode, Role};
 use alovira::{Motion, Scroll, TextField, TextStyle, Ui, Weight, rect, vec2};
-use plumora_look::{Desktop, around, button, layout, show_picture};
+use plumora_look::{Desktop, around, button, layout, rolls, show_picture};
 
 use crate::find::find;
 use crate::pages::PAGES;
@@ -26,6 +26,9 @@ pub struct Side {
     shown: Option<usize>,
 }
 
+/// Free at the sides of the list, on its ground.
+const BESIDE: f32 = 10.0;
+
 /// Which page to open, and which row on it is looked for.
 type Chosen = Option<(usize, Option<&'static str>)>;
 
@@ -36,9 +39,15 @@ pub fn show(ui: &mut Ui, side: &mut Side, open: usize, desktop: &Desktop) -> Cho
     around(ui, rect(place.x, place.y, wide, SEARCH));
     ui.add(TextField::new(hint, &mut side.wanted).search().width(wide));
     ui.space(4.0);
+    let place = ui.cursor();
+    let (area, scroll) = rolls(rect(place.x, place.y, wide, ui.available_height()), BESIDE);
+    let name = ui.name("pages");
+    ui.at(name, area, |ui| pages(ui, side, open, &scroll, desktop)).inner
+}
+
+fn pages(ui: &mut Ui, side: &mut Side, open: usize, scroll: &Scroll, desktop: &Desktop) -> Chosen {
     ui.spacing = BETWEEN;
     let mut chosen = None;
-    let scroll = Scroll::vertical();
     // It may have been opened from elsewhere.
     if side.wanted.trim().is_empty() && side.shown != Some(open) {
         if side.is_drawn {
@@ -50,7 +59,7 @@ pub fn show(ui: &mut Ui, side: &mut Side, open: usize, desktop: &Desktop) -> Cho
             ui.ctx.request_repaint();
         }
     }
-    scroll.show(ui, |ui| {
+    scroll.clone().show(ui, |ui| {
         if side.wanted.trim().is_empty() {
             chosen = all(ui, open, desktop);
             return;

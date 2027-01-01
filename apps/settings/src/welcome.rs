@@ -1,12 +1,12 @@
 //! The first time that somebody is here: a few questions one after the other, and none that needs an answer. Everything is
 //! as in the settings, and counts at once.
 
-use alovira::{Button, Motion, Scroll, TextStyle, Ui, Weight, rect, vec2};
+use alovira::{Button, Motion, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::link::{Act, Leave, State, Topic};
 use plumora_look::settings::LANGUAGE;
 use plumora_look::surface::OwnWindow;
 use plumora_look::words::to_say;
-use plumora_look::{Desktop, Program, layout};
+use plumora_look::{Desktop, Program, layout, rolls};
 
 use crate::here::{Computer, Here};
 use crate::pages::{keyboard, language, network, personalize};
@@ -131,8 +131,9 @@ impl Program for Welcome {
             line(ui, &here.say(step.note), &TextStyle::new(14.5), is_mirrored);
         });
         let name = ui.name(("step", self.step));
-        ui.at(name, part(TOP, whole.height() - TOP - FOOT), |ui| {
-            Scroll::vertical().show(ui, |ui| {
+        let (area, scroll) = rolls(part(TOP, whole.height() - TOP - FOOT), 0.75 * AROUND);
+        ui.at(name, area, |ui| {
+            scroll.show(ui, |ui| {
                 (step.draw)(ui, &mut here);
                 ui.space(8.0);
             });

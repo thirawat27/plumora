@@ -1,9 +1,9 @@
 //! The window: the pages at its side, and the open one.
 
-use alovira::{Rect, Scroll, Ui, vec2};
+use alovira::{Rect, Ui, vec2};
 use plumora_look::link::{Act, State, Topic};
 use plumora_look::surface::OwnWindow;
-use plumora_look::{Buttons, Desktop, Program, ground, turn};
+use plumora_look::{Buttons, Desktop, Program, ground, rolls, turn};
 
 use crate::here::{Computer, Here};
 use crate::pages::{PAGES, called};
@@ -126,10 +126,12 @@ impl Program for Control {
         });
         let name = ui.name(("page", open));
         turn(ui, "turn", open, |ui| {
-            ui.at(name, part(from, from + wide, TOP, 0.0), |ui| {
-                Scroll::vertical().show(ui, |ui| {
+            // The corners of the window are round, and the bar ends before them.
+            let (area, scroll) = rolls(part(from, from + wide, TOP, INSET), PAGE);
+            ui.at(name, area, |ui| {
+                scroll.show(ui, |ui| {
                     (page_of.draw)(ui, &mut here);
-                    ui.space(AROUND);
+                    ui.space(AROUND - INSET);
                 });
             });
         });
