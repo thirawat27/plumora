@@ -4493,7 +4493,7 @@ msgid "Turned in the hand"
 msgstr "Angle de rotation"
 
 msgid "For a mouse or a trackball that does not lie straight"
-msgstr "Pour une souris ou un trackball qui n’est pas droit"
+msgstr "Si la souris ou le trackball est incliné"
 
 msgid "angle degrees trackball"
 msgstr "angle degrés trackball"
