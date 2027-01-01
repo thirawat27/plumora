@@ -12,7 +12,9 @@ use plumora_look::surface::{Depth, Edges, Keys, Layer, Look, ScreenId};
 use plumora_look::words::to_say;
 use plumora_look::{Desktop, Program, panel, rise, told};
 
-use crate::bar::{self, BETWEEN, Bar, Does, HIGH, Item, ONE, PAD, Stand, THICK, Tool, ink, item, show_tip, with_keys};
+use crate::bar::{
+    self, BETWEEN, Bar, Does, HIGH, Item, ONE, PAD, Stand, THICK, Tool, by_number, ink, item, show_tip, with_keys,
+};
 use crate::draw::{Onto, color, draw};
 use crate::ink::Ink;
 use crate::marks::Mark;
@@ -37,6 +39,8 @@ const LIGHT: [f32; 3] = [80.0, 130.0, 210.0];
 const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.62);
 /// Between the bar and the edge of the screen, where the bar of the desktop may be.
 const AWAY: f32 = 72.0;
+/// It always stays so far away from the edge.
+const LEAST: f32 = 8.0;
 /// How far the arrow keys move it.
 const STEP: f32 = 32.0;
 /// From the end of the bar to the middle of the button that folds it. Only the one that closes it comes after it.
@@ -178,7 +182,8 @@ impl Live {
         ui.masked(around, |ui| ui.painter().fill(all, Corners::Sharp, DIM.fade(there)));
     }
 
-    fn follow_keys(&mut self, ui: &mut Ui, now: Instant) {
+    fn follow_keys(&mut self, ui: &mut Ui, desktop: &mut Desktop, now: Instant) {
+        let number = desktop.number.take();
         let input = &mut ui.ctx.input;
         self.is_even = input.modifiers.shift;
         let mut does = None;
@@ -194,10 +199,8 @@ impl Live {
         if input.take_key(Key::Delete) || input.take_key(Key::Backspace) {
             does = Some(Does::Clear);
         }
-        for ((tool, ..), digit) in ALL.iter().zip('1'..='9') {
-            if input.take_key(Key::Char(digit)) {
-                does = Some(Does::Tool(*tool));
-            }
+        if let Some(tool) = by_number(&ALL, input, number) {
+            does = Some(Does::Tool(tool));
         }
         if let Some(does) = does {
             self.act(does, now);
@@ -258,13 +261,13 @@ impl Live {
             (does, response) = self.show_folded(ui, place, desktop);
         } else {
             let bar = self.bar(desktop, ui.ctx.theme.accent);
-            let size = bar.size(ui);
+            let size = bar.size(ui, all.width() - 2.0 * LEAST);
             place = lies(self.spot, size, FOLDS, is_mirrored, all);
             (does, response) = bar.show_on(ui, place, desktop, Sense::Drag);
         }
         let end = if self.is_folded { 0.5 * HIGH } else { FOLDS };
         let x = if is_mirrored { place.min.x + end } else { place.max.x - end };
-        self.seen = vec2(x, place.center().y);
+        self.seen = vec2(x, place.max.y - 0.5 * HIGH);
         if response.hovered && !self.is_folded {
             ui.ctx.set_cursor(Cursor::Grab);
         }
@@ -324,12 +327,11 @@ impl Live {
     }
 }
 
-/// Where the tools are on the screen. `end` is how far the spot lies from their end.
+/// Where the tools are on the screen. `end` is how far the spot lies from their end. It is on the last line.
 fn lies(spot: Option<Vec2>, size: Vec2, end: f32, is_mirrored: bool, all: Rect) -> Rect {
-    const LEAST: f32 = 8.0;
     let (left, top) = match spot {
         None => (all.center().x - 0.5 * size.x, all.max.y - size.y - AWAY),
-        Some(spot) => (if is_mirrored { spot.x - end } else { spot.x + end - size.x }, spot.y - 0.5 * size.y),
+        Some(spot) => (if is_mirrored { spot.x - end } else { spot.x + end - size.x }, spot.y + 0.5 * HIGH - size.y),
     };
     let within = |at: f32, from: f32, to: f32| at.min(to - LEAST).max(from + LEAST).round();
     rect(within(left, all.min.x, all.max.x - size.x), within(top, all.min.y, all.max.y - size.y), size.x, size.y)
@@ -369,7 +371,7 @@ impl Program for Live {
             return Look { input: self.is_used.then(Vec::new), ..Look::default() };
         }
         if layer.keys == Keys::Always {
-            self.follow_keys(ui, now);
+            self.follow_keys(ui, desktop, now);
         }
         let look = rise(ui, |ui| {
             let place = self.show_tools(ui, desktop, now);

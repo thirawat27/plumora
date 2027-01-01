@@ -81,6 +81,8 @@ pub(crate) struct Keyboard {
     is_asked: bool,
     /// What was pressed last, with what was held.
     last: Option<String>,
+    /// The number on that key, if it was pressed alone.
+    number: Option<u8>,
     /// The window that gets all keys.
     pub(crate) claim: Option<(LayerId, Claim)>,
     /// The key with the logo is held, and nothing was pressed after it.
@@ -165,6 +167,7 @@ impl Keyboard {
                     self.held = self.pace.map(|(wait, _)| (key, Instant::now() + wait));
                 }
                 self.last = combination(layout.held(), layout.plain(key));
+                self.number = layout.number(key);
                 layout.pressed(key)
             }
             _ => return None,
@@ -184,6 +187,11 @@ impl Keyboard {
     /// Such as `super+shift+left`. Nothing for a key that only counts together with others.
     pub(crate) fn last(&self) -> Option<&str> {
         self.last.as_deref()
+    }
+
+    /// From 1 to 9, whatever that key writes in the layout.
+    pub(crate) fn number(&self) -> Option<u8> {
+        self.number
     }
 
     /// When the key that is held comes again.
@@ -247,8 +255,34 @@ impl Layout {
         let text = self.now.key_get_utf8(code(key)).chars().next().filter(|sign| !sign.is_control());
         let held = self.held();
         // Together with these it is no text.
-        let text = text.filter(|_| !held.ctrl && !held.alt && !held.logo);
-        KeyEvent::Pressed { key: key_of(self.now.key_get_one_sym(code(key))), text }
+        let is_command = held.ctrl || held.alt || held.logo;
+        let text = text.filter(|_| !is_command);
+        let latin = if is_command { self.latin(key) } else { None };
+        KeyEvent::Pressed { key: latin.or_else(|| key_of(self.now.key_get_one_sym(code(key)))), text }
+    }
+
+    /// Where the layout writes no Latin letters, a shortcut is meant as another one writes it: the C of Ctrl+C is where
+    /// Thai has another sign. Without such a layout it is the place on an American keyboard.
+    fn latin(&self, key: u32) -> Option<Key> {
+        let sign = |layout| self.keys.key_get_syms_by_level(code(key), layout, 0).first().copied().and_then(key_of);
+        let now = self.now.key_get_layout(code(key));
+        if !matches!(sign(now), Some(Key::Char(sign)) if !sign.is_ascii()) {
+            return None;
+        }
+        let others = (0..self.keys.num_layouts_for_key(code(key))).filter_map(sign);
+        let mut others = others.filter(|key| matches!(key, Key::Char(sign) if sign.is_ascii()));
+        others.next().or_else(|| by_place(key).map(Key::Char))
+    }
+
+    /// The number that stands on the key in the row above the letters. Many layouts write something else with it.
+    fn number(&self, key: u32) -> Option<u8> {
+        let held = self.held();
+        let is_alone = !(held.ctrl || held.alt || held.logo);
+        by_place(key)
+            .filter(|_| is_alone)
+            .and_then(|sign| sign.to_digit(10))
+            .filter(|number| *number > 0)
+            .map(|it| it as u8)
     }
 
     /// What the key means in the first layout, without Shift. The window manager looks for it there as well.
@@ -274,6 +308,12 @@ impl Layout {
             logo: is_held(xkb::MOD_NAME_LOGO),
         }
     }
+}
+
+/// What an American keyboard writes there, as far as it is a letter or a number.
+fn by_place(key: u32) -> Option<char> {
+    const ROWS: [(u32, &str); 4] = [(2, "1234567890"), (16, "qwertyuiop"), (30, "asdfghjkl"), (44, "zxcvbnm")];
+    ROWS.iter().find_map(|(first, row)| row.chars().nth(key.checked_sub(*first)? as usize))
 }
 
 /// The kernel and XKB count from different numbers.
@@ -351,6 +391,29 @@ mod tests {
         assert_eq!(both.pressed(a), pressed(Some(Key::Char('a')), None));
         both.now.update_mask(0, 0, 0, 0, 0, 1);
         assert_eq!(both.pressed(a), pressed(Some(Key::Char('ฟ')), Some('ฟ')));
+    }
+
+    #[test]
+    fn shortcuts_are_the_same_in_a_layout_without_latin_letters() {
+        const Z: u32 = 44;
+        const ONE: u32 = 2;
+        for (name, group) in [("us,th", 1), ("th,us", 0), ("th", 0), ("us", 0)] {
+            let mut keys = layout(name);
+            let [shift, ctrl] = ["Shift", "Control"].map(|name| 1 << keys.keys.mod_get_index(name));
+            keys.now.update_mask(0, 0, 0, 0, 0, group);
+            assert_eq!(keys.number(ONE), Some(1), "{name}");
+            assert_eq!(keys.number(Z), None);
+            for held in [ctrl, ctrl | shift] {
+                keys.now.update_mask(held, 0, 0, 0, 0, group);
+                assert_eq!(keys.pressed(Z), KeyEvent::Pressed { key: Some(Key::Char('z')), text: None }, "{name}");
+                assert_eq!(keys.number(ONE), None, "it is a shortcut");
+            }
+            assert_eq!(keys.pressed(KEYS[4]), KeyEvent::Pressed { key: Some(Key::Down), text: None });
+        }
+        // Where the letters are Latin, they count and not their place.
+        let mut german = layout("de,th");
+        german.now.update_mask(1 << german.keys.mod_get_index("Control"), 0, 0, 0, 0, 0);
+        assert_eq!(german.pressed(Z), KeyEvent::Pressed { key: Some(Key::Char('y')), text: None });
     }
 
     #[test]

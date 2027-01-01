@@ -90,10 +90,12 @@ impl Layer {
         (self.name, self.screen) == (other.name, other.screen)
     }
 
-    /// Whether one can become the other while it is there. One that takes the keyboard by itself does so as it opens.
+    /// Whether one can become the other while it is there. One that waits for a click does not take the keyboard by
+    /// itself before it is opened anew.
     pub fn is_same(&self, other: &Self) -> bool {
-        self == other
-            || ![self.keys, other.keys].contains(&Keys::Always) && Self { keys: other.keys, ..self.clone() } == *other
+        let keys = [self.keys, other.keys];
+        let stays = self.keys == other.keys || keys.contains(&Keys::Never) || !keys.contains(&Keys::Always);
+        stays && Self { keys: other.keys, ..self.clone() } == *other
     }
 }
 
@@ -366,5 +368,22 @@ impl Layers {
         let Some(shown) = self.all.get_mut(&id) else { return false };
         let scale = scale.max(1);
         std::mem::replace(&mut shown.scale, scale) != scale && shown.size.is_some()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Depth, Edges, Keys, Layer, ScreenId};
+
+    #[test]
+    fn a_layer_gives_the_keyboard_away_and_stays() {
+        let layer = |keys| {
+            let (edges, screen) = (Edges { top: true, bottom: false, left: false, right: false }, ScreenId::default());
+            Layer { name: "tools", screen, depth: Depth::Overlay, edges, size: (10, 10), keeps: 0, keys }
+        };
+        let [never, clicked, always] = [Keys::Never, Keys::Clicked, Keys::Always].map(layer);
+        assert!(always.is_same(&never) && never.is_same(&always) && never.is_same(&clicked));
+        assert!(!clicked.is_same(&always) && !always.is_same(&clicked));
+        assert!(!never.is_same(&Layer { size: (20, 10), ..never.clone() }));
     }
 }

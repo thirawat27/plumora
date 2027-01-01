@@ -343,6 +343,11 @@ impl Client {
         self.state.keyboard.last()
     }
 
+    /// The number on the key that was pressed last, from 1 to 9, also where the layout writes something else with it.
+    pub fn number(&self) -> Option<u8> {
+        self.state.keyboard.number()
+    }
+
     /// For every program, until somebody copies something else or this program ends. Only after a click or a key.
     pub fn copy(&mut self, text: &str) {
         self.copy_contents(Contents::Text(text.into()));

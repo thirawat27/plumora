@@ -1,6 +1,6 @@
 //! What can be turned on and off below the pictures, and the details of a video.
 
-use alovira::{Icon, Rect, TextStyle, Toggle, Ui, icons, rect, vec2};
+use alovira::{Icon, Rect, TextStyle, Toggle, Ui, Vec2, icons, rect, vec2};
 use plumora_look::link::Uses;
 use plumora_look::settings::{
     Choice, Kind, Number, Setting, VIDEO_AFTER, VIDEO_FILES, VIDEO_QUALITY, VIDEO_RATE, VIDEO_SIZE,
@@ -11,7 +11,13 @@ use plumora_look::{RULED_HIGH, arrow, button, layout_line, one_of, ruled, told};
 use crate::chosen::Chosen;
 use crate::details::Details;
 
-const LINE: f32 = 46.0;
+/// How high a line is, and on a low screen.
+const LINE: [f32; 2] = [46.0, 40.0];
+/// The same for one with numbers below its slider.
+const RULED: [f32; 2] = [RULED_HIGH + 8.0, RULED_HIGH + 2.0];
+/// A switch, and buttons beside each other.
+const SWITCH: Vec2 = Vec2 { x: 52.0, y: 28.0 };
+const BUTTONS: f32 = 38.0;
 const TEXT: TextStyle = TextStyle::new(14.0).max_lines(1);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -34,9 +40,9 @@ pub enum Line {
 }
 
 impl Line {
-    /// One with numbers below its slider needs more room.
-    pub fn high(self) -> f32 {
-        if matches!(self, Self::Rate | Self::Quality | Self::Size | Self::After) { RULED_HIGH + 8.0 } else { LINE }
+    pub fn high(self, is_low: bool) -> f32 {
+        let is_ruled = matches!(self, Self::Rate | Self::Quality | Self::Size | Self::After);
+        (if is_ruled { RULED } else { LINE })[usize::from(is_low)]
     }
 }
 
@@ -167,10 +173,10 @@ fn number(
 }
 
 fn switch(ui: &mut Ui, (place, words): (Rect, &Words), name: &str, is: &mut bool) -> bool {
-    let (wide, before) = (48.0, *is);
-    let left = if words.is_from_right() { place.min.x } else { place.max.x - wide };
+    let before = *is;
+    let left = if words.is_from_right() { place.min.x } else { place.max.x - SWITCH.x };
     let (id, accent) = (ui.name(("line", name)), ui.ctx.theme.accent);
-    ui.at(id, rect(left, place.min.y + 9.0, wide, LINE - 18.0), |ui| {
+    ui.at(id, Rect::from_min_size(vec2(left, place.center().y - 0.5 * SWITCH.y), SWITCH), |ui| {
         ui.add(Toggle::new(words.say(name), is).hide_label().tint(accent).scale(0.86));
     });
     *is != before
@@ -192,7 +198,7 @@ fn choice<T: Copy + PartialEq + 'static>(
     let used: f32 = ui.ctx.get(id);
     let free = (0.72 * place.width()).max(used);
     let left = if words.is_from_right() { place.min.x } else { place.max.x - used };
-    let placed = ui.at(id.with("controls"), rect(left, place.min.y + 4.0, free, LINE - 8.0), |ui| {
+    let placed = ui.at(id.with("controls"), rect(left, place.center().y - 0.5 * BUTTONS, free, BUTTONS), |ui| {
         ui.row(|ui| {
             if one_of(ui, words, words.say(name), &mut at, names) {
                 *now = all[at].1;

@@ -2001,7 +2001,7 @@ msgid "Nothing answers at {address}. The printer may be off, or the address wron
 msgstr "ไม่มีอะไรตอบที่ {address} เครื่องพิมพ์อาจปิดอยู่ หรือที่อยู่ไม่ถูก"
 
 msgid "Privacy and security"
-msgstr "ความเป็นส่วนตัวและความปลอดภัย"
+msgstr "ส่วนตัวและความปลอดภัย"
 
 msgid "Security"
 msgstr "ความปลอดภัย"
