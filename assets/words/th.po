@@ -4754,3 +4754,30 @@ msgstr "ที่ใดต้องดูดวงจันทร์ก่อน
 
 msgid "lunar moon chinese thai buddhist holy days islamic hijri"
 msgstr "จันทรคติ วันพระ จีน ตรุษจีน อิสลาม ฮิจเราะห์ ข้างขึ้นข้างแรม"
+
+msgid "Add a printer that Windows shares"
+msgstr "เพิ่มเครื่องพิมพ์ที่แชร์จาก Windows"
+
+msgid "print paper windows samba smb network shared"
+msgstr "พิมพ์ กระดาษ แชร์ เครือข่าย windows samba smb"
+
+msgid "This needs Samba. Install the package “smbclient” or “samba-client”, and come back."
+msgstr "ต้องมี Samba ก่อน ติดตั้งแพ็กเกจ “smbclient” หรือ “samba-client” แล้วกลับมาใหม่"
+
+msgid "Computer"
+msgstr "คอมพิวเตอร์"
+
+msgid "The name under which Windows shares it"
+msgstr "ชื่อที่ Windows ใช้แชร์เครื่องพิมพ์นี้"
+
+msgid "Windows asks who prints"
+msgstr "Windows ถามว่าใครเป็นผู้พิมพ์"
+
+msgid "The name and the password are asked for when you print"
+msgstr "จะถามชื่อและรหัสผ่านตอนสั่งพิมพ์"
+
+msgid "What it understands"
+msgstr "ภาษาที่เครื่องพิมพ์เข้าใจ"
+
+msgid "Most office printers know PCL"
+msgstr "เครื่องพิมพ์สำนักงานส่วนใหญ่รู้จัก PCL"

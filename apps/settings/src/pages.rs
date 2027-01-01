@@ -32,6 +32,7 @@ mod programs;
 pub mod rights;
 mod servers;
 mod sets;
+mod shares;
 mod shortcuts;
 mod shots;
 mod sound;

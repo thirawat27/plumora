@@ -4,6 +4,7 @@ use alovira::{Icon, ResponseExt, TextField, Ui, Widgets};
 use plumora_look::words::to_say;
 
 use crate::here::Here;
+use crate::pages::shares;
 use crate::printers::{Printer, Printers, Stand, add, cancel, go_on, place_of, read, remove, set_usual};
 use crate::rows::{card, failed, missing, one_of_said, press, row};
 use crate::service::{Service, Why};
@@ -13,7 +14,7 @@ const ADD: &str = to_say("Add a printer");
 const WAITING: &str = to_say("Waiting to be printed");
 const FIELD: f32 = 220.0;
 
-pub const FINDS: &[&str] = &[USUAL, ADD, WAITING, to_say("Printer")];
+pub const FINDS: &[&str] = &[USUAL, ADD, shares::ADD, WAITING, to_say("Printer")];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let told = here.computer.printers.get_or_insert_with(|| Service::new(read)).look(ui);
@@ -48,6 +49,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         });
     }
     new_one(ui, here);
+    shares::draw(ui, here);
 }
 
 fn change(here: &Here, job: impl FnOnce() -> Result<(), Why> + Send + 'static) {

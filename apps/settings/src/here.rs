@@ -23,6 +23,7 @@ use crate::phones::Phone;
 use crate::printers::Printers;
 use crate::rights::Rights;
 use crate::service::Service;
+use crate::shares::Share;
 use crate::thunder::Thing;
 use crate::tint;
 
@@ -134,6 +135,8 @@ pub struct Computer {
     pub printers: Option<Service<Printers>>,
     /// The name and the address of a new one.
     pub new_printer: Option<[String; 2]>,
+    /// The name of one that Windows shares, and where it is.
+    pub new_share: Option<(String, Share)>,
     /// The languages that are installed: their names for the system, and for people.
     pub languages: Option<Vec<(String, String)>>,
     /// The one before somebody has chosen another in the welcome.
