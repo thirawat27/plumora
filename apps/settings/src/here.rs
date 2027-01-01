@@ -18,10 +18,12 @@ use crate::edited::Entries;
 use crate::fingers::{Fingers, Learning};
 use crate::firewall::Firewall;
 use crate::invite::Invite;
+use crate::moving::Moving;
 use crate::people::{Form, Person};
 use crate::phones::Phone;
 use crate::printers::Printers;
 use crate::rights::Rights;
+use crate::scan::{Found, Reader, Unread};
 use crate::service::Service;
 use crate::shares::Share;
 use crate::thunder::Thing;
@@ -47,6 +49,23 @@ pub struct Asked {
     pub keys: Option<String>,
 }
 
+/// How far somebody is who joins a network with its code.
+#[derive(Default)]
+pub enum Scan {
+    #[default]
+    No,
+    Reads {
+        reader: Reader,
+        is_camera: bool,
+    },
+    /// Where the picture is, as far as somebody has typed it.
+    Picture(String),
+    /// Somebody is asked first.
+    Found(Found),
+    /// Why there is no network, and whether it came from the camera.
+    Not(Unread, bool),
+}
+
 /// Nothing of that what the daemon has not told yet.
 #[derive(Default)]
 pub struct Computer {
@@ -69,6 +88,7 @@ pub struct Computer {
     pub hotspot: Option<[String; 2]>,
     /// The same of a network that hides.
     pub veiled: Option<[String; 2]>,
+    pub scan: Scan,
     /// The layouts of keyboards that there are, and the themes by what they have.
     pub layouts: Option<Layouts>,
     pub themes: std::collections::HashMap<String, Vec<String>>,
@@ -141,6 +161,8 @@ pub struct Computer {
     pub languages: Option<Vec<(String, String)>>,
     /// The one before somebody has chosen another in the welcome.
     pub language_before: Option<String>,
+    /// The file with all settings that somebody writes or opens.
+    pub moving: Option<Moving>,
     pub about: Option<Vec<(&'static str, String)>>,
 }
 

@@ -32,7 +32,7 @@ pub fn as_json(value: &Value) -> serde_json::Value {
 }
 
 /// As it is typed.
-fn plain(value: &Value) -> String {
+pub fn plain(value: &Value) -> String {
     // Names have commas between them, and everything else is as in the file.
     let names = value.as_array().and_then(|all| all.iter().map(Value::as_str).collect::<Option<Vec<_>>>());
     match (value.as_str(), names) {

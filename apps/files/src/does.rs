@@ -63,6 +63,10 @@ pub enum Does {
     Command(usize),
     Commands,
     Terminal,
+    /// What is chosen goes to a phone.
+    Send,
+    /// Files of a phone come into the downloads.
+    Receive,
     /// Another menu in the place of this one.
     Menu(Which),
     /// Of a drive, by its id.

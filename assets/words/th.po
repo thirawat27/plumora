@@ -4802,6 +4802,7 @@ msgstr "แบตเตอรี่จะหมดก่อน “{event}” จ
 
 msgid "Plug it in now."
 msgstr "เสียบชาร์จตอนนี้เลย"
+
 msgid "New event: {title}"
 msgstr "กิจกรรมใหม่: {title}"
 
@@ -4975,6 +4976,7 @@ msgstr "ในโฟลเดอร์วิดีโอของคุณ ห�
 
 msgid "You can also choose it for each of them"
 msgstr "เลือกแยกแต่ละครั้งได้ด้วย"
+
 msgid "It has ended."
 msgstr "จบการทำงานไปแล้ว"
 
@@ -5157,3 +5159,183 @@ msgstr "มากเท่าที่มีที่ว่าง"
 
 msgid "{days} d {hours} h"
 msgstr "{days} วัน {hours} ชม."
+
+msgid "To another computer"
+msgstr "ไปเครื่องอื่น"
+
+msgid "What you have chosen as a file"
+msgstr "สิ่งที่คุณเลือกไว้เป็นไฟล์เดียว"
+
+msgid "move new computer backup export import transfer migrate"
+msgstr "ย้าย เครื่องใหม่ สำรอง ส่งออก นำเข้า โอน"
+
+msgid "Look, keys, bars, sets and all else that you have chosen. Not in it: passwords, accounts, networks, files, and what you have copied or used. The screens and the devices of a computer stay as they are."
+msgstr "มีหน้าตา คีย์ลัด แถบ ชุดงาน และทุกอย่างที่คุณเลือกไว้ ไม่มีรหัสผ่าน บัญชี เครือข่าย ไฟล์ สิ่งที่คัดลอก และประวัติการใช้ จอและอุปกรณ์ของแต่ละเครื่องคงเดิม"
+
+msgid "To go on with them elsewhere"
+msgstr "เพื่อใช้ต่อในเครื่องอื่น"
+
+msgid "It is all here now"
+msgstr "มาครบแล้ว"
+
+msgid "It is saved without this: {names}"
+msgstr "บันทึกแล้ว ยกเว้น {names}"
+
+msgid "It is as it was before"
+msgstr "กลับเป็นเหมือนเดิมแล้ว"
+
+msgid "Some keys in this file run a command. Take them only if the file is from you."
+msgstr "บางคีย์ลัดในไฟล์นี้สั่งรันคำสั่ง นำเข้าเฉพาะเมื่อเป็นไฟล์ของคุณเอง"
+
+msgid "Everything is like that already"
+msgstr "ทุกอย่างเป็นแบบนี้อยู่แล้ว"
+
+msgid "You can go back afterwards"
+msgstr "ย้อนกลับได้ภายหลัง"
+
+msgid "Also the keys that run a command"
+msgstr "รวมคีย์ลัดที่สั่งรันคำสั่ง"
+
+msgid "Each of them"
+msgstr "แต่ละรายการ"
+
+msgid "Left out, as it is unknown or not for this computer: {names}"
+msgstr "ข้ามไป เพราะไม่รู้จักหรือไม่ใช่ของเครื่องนี้: {names}"
+
+msgid "Join with a code"
+msgstr "ต่อด้วยโค้ด"
+
+msgid "wifi wireless qr scan camera picture zbar"
+msgstr "ไวไฟ ไร้สาย คิวอาร์ สแกน กล้อง รูปภาพ"
+
+msgid "It needs the programs zbarcam and zbarimg of ZBar, which are not there"
+msgstr "ต้องใช้โปรแกรม zbarcam และ zbarimg ของ ZBar ซึ่งยังไม่มีในเครื่อง"
+
+msgid "The camera needs the program zbarcam of ZBar, which is not there"
+msgstr "กล้องต้องใช้โปรแกรม zbarcam ของ ZBar ซึ่งยังไม่มีในเครื่อง"
+
+msgid "There is no camera, but a picture of the code will do"
+msgstr "ไม่มีกล้อง แต่ใช้รูปของโค้ดแทนได้"
+
+msgid "From a phone that shares its Wi-Fi, a router or a card"
+msgstr "จากมือถือที่แชร์ Wi-Fi เราเตอร์ หรือบัตร"
+
+msgid "Scan a code"
+msgstr "สแกนโค้ด"
+
+msgid "From a picture"
+msgstr "จากรูป"
+
+msgid "Hold the code before the camera"
+msgstr "ถือโค้ดไว้หน้ากล้อง"
+
+msgid "Near enough to fill half of the picture, and still"
+msgstr "ใกล้พอให้เต็มครึ่งภาพ และถือให้นิ่ง"
+
+msgid "Looking at the picture"
+msgstr "กำลังดูรูป"
+
+msgid "Picture of the code"
+msgstr "รูปของโค้ด"
+
+msgid "With a password, which is in the code. It hides its name"
+msgstr "มีรหัสผ่านอยู่ในโค้ดแล้ว เครือข่ายนี้ซ่อนชื่อ"
+
+msgid "With a password, which is in the code"
+msgstr "มีรหัสผ่านอยู่ในโค้ดแล้ว"
+
+msgid "This code is not for a Wi-Fi network"
+msgstr "โค้ดนี้ไม่ใช่ของเครือข่าย Wi-Fi"
+
+msgid "The code is broken: its name or its password cannot be right"
+msgstr "โค้ดเสีย: ชื่อหรือรหัสผ่านเป็นไปไม่ได้"
+
+msgid "This network needs an account, which cannot be in a code"
+msgstr "เครือข่ายนี้ต้องใช้บัญชี ซึ่งใส่ในโค้ดไม่ได้"
+
+msgid "No code can be seen in it"
+msgstr "ไม่เห็นโค้ดในรูป"
+
+msgid "The camera does not open. Another program may use it"
+msgstr "เปิดกล้องไม่ได้ อาจมีโปรแกรมอื่นใช้อยู่"
+
+msgid "The picture cannot be read"
+msgstr "อ่านรูปไม่ได้"
+
+msgid "No code came, so it has stopped"
+msgstr "ไม่พบโค้ด จึงหยุดแล้ว"
+
+msgid "Read the code"
+msgstr "อ่านโค้ด"
+
+msgid "Send to a phone"
+msgstr "ส่งไปยังโทรศัพท์"
+
+msgid "Get files from a phone"
+msgstr "รับไฟล์จากโทรศัพท์"
+
+msgid "This computer is in no network. Connect it to the Wi-Fi of the phone first."
+msgstr "เครื่องนี้ไม่ได้อยู่ในเครือข่ายใด เชื่อมต่อ Wi-Fi เดียวกับโทรศัพท์ก่อน"
+
+msgid "No address could be opened for the phone."
+msgstr "เปิดที่อยู่สำหรับโทรศัพท์ไม่ได้"
+
+msgid "Send files to the computer"
+msgstr "ส่งไฟล์ไปยังคอมพิวเตอร์"
+
+msgid "They come into its folder for downloads."
+msgstr "ไฟล์จะไปอยู่ในโฟลเดอร์ดาวน์โหลดของเครื่อง"
+
+msgid "Files from the computer"
+msgstr "ไฟล์จากคอมพิวเตอร์"
+
+msgid "Tap a button to keep the file."
+msgstr "แตะปุ่มเพื่อเก็บไฟล์"
+
+msgid "Download"
+msgstr "ดาวน์โหลด"
+
+msgid "Choose files"
+msgstr "เลือกไฟล์"
+
+msgid "Sent"
+msgstr "ส่งแล้ว"
+
+msgid "Failed"
+msgstr "ไม่สำเร็จ"
+
+msgid "“{name}” did not come through. Try it again."
+msgstr "“{name}” ส่งไม่สำเร็จ ลองใหม่อีกครั้ง"
+
+msgid "{done} of {count} files are on the phone."
+msgstr "อยู่ในโทรศัพท์แล้ว {done} จาก {count} ไฟล์"
+
+msgid "“{name}” is in your downloads."
+msgstr "“{name}” อยู่ในโฟลเดอร์ดาวน์โหลดแล้ว"
+
+msgid "{count} files"
+msgstr "{count} ไฟล์"
+
+msgid "The time is over. Nobody has used the address."
+msgstr "หมดเวลาแล้ว ไม่มีใครใช้ที่อยู่นี้"
+
+msgid "This is over. The address no longer works."
+msgstr "สิ้นสุดแล้ว ที่อยู่นี้ใช้ไม่ได้อีก"
+
+msgid "The last files are still on their way. Leave the window open."
+msgstr "ไฟล์สุดท้ายยังส่งไม่เสร็จ เปิดหน้าต่างนี้ไว้ก่อน"
+
+msgid "The code with the address for the phone"
+msgstr "รหัสที่มีที่อยู่สำหรับโทรศัพท์"
+
+msgid "Point the camera of the phone at the code. The phone has to be in the same network."
+msgstr "ส่องกล้องของโทรศัพท์ไปที่รหัส โทรศัพท์ต้องอยู่ในเครือข่ายเดียวกัน"
+
+msgid "It is not encrypted: others in this network could read along, so only use it in your own. The address ends with this window, or after ten minutes."
+msgstr "การส่งนี้ไม่ได้เข้ารหัส คนอื่นในเครือข่ายอาจอ่านได้ จึงควรใช้ในเครือข่ายของตัวเองเท่านั้น ที่อยู่จะใช้ไม่ได้เมื่อปิดหน้าต่างนี้หรือครบสิบนาที"
+
+msgid "If the phone finds nothing, a firewall on this computer may block port {port}, or the Wi-Fi keeps its devices apart."
+msgstr "ถ้าโทรศัพท์เปิดไม่ได้ ไฟร์วอลล์ในเครื่องนี้อาจปิดกั้นพอร์ต {port} หรือ Wi-Fi แยกอุปกรณ์ออกจากกัน"
+
+msgid "Copy the address"
+msgstr "คัดลอกที่อยู่"

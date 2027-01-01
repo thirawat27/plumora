@@ -123,6 +123,9 @@ impl Facts<'_> {
         if !self.is_found && ARCHIVES.iter().any(|(kind, _)| self.tools.packs(*kind).is_some()) {
             all.push(self.more(to_say("Pack"), Which::Pack));
         }
+        if !self.is_folder {
+            all.push(self.one(to_say("Send to a phone"), Does::Send));
+        }
         all.push(self.more(to_say("Own commands"), Which::Commands));
         all.extend([Item::Line, self.one(to_say("Move to the trash"), Does::Trash), Item::Line]);
         all.push(self.one(to_say("Properties"), Does::About));
@@ -161,6 +164,7 @@ impl Facts<'_> {
             only_if(self.one(to_say("Redo"), Does::Redo), self.can_redo),
             Item::Line,
             self.one(to_say("Connect to another computer"), Does::Connect),
+            self.one(to_say("Get files from a phone"), Does::Receive),
             self.one(to_say("Change the commands"), Does::Commands),
         ]
     }

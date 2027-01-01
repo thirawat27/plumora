@@ -4802,6 +4802,7 @@ msgstr "ستفرغ البطارية قبل أن ينتهي “{event}” في {t
 
 msgid "Plug it in now."
 msgstr "اشحنها الآن."
+
 msgid "New event: {title}"
 msgstr "حدث جديد: {title}"
 
@@ -4975,6 +4976,7 @@ msgstr "في مجلد الفيديو، أو مسار كامل مثل ‎~/Films"
 
 msgid "You can also choose it for each of them"
 msgstr "يمكنك أيضًا اختيار ذلك لكل منها"
+
 msgid "It has ended."
 msgstr "لقد انتهت."
 
@@ -5157,3 +5159,183 @@ msgstr "بقدر ما يتسع المكان"
 
 msgid "{days} d {hours} h"
 msgstr "{days} ي {hours} س"
+
+msgid "To another computer"
+msgstr "إلى حاسوب آخر"
+
+msgid "What you have chosen as a file"
+msgstr "ما اخترته في ملف واحد"
+
+msgid "move new computer backup export import transfer migrate"
+msgstr "نقل حاسوب جديد نسخة احتياطية تصدير استيراد"
+
+msgid "Look, keys, bars, sets and all else that you have chosen. Not in it: passwords, accounts, networks, files, and what you have copied or used. The screens and the devices of a computer stay as they are."
+msgstr "فيه المظهر والمفاتيح والأشرطة والمجموعات وكل ما اخترته. وليس فيه كلمات المرور ولا الحسابات ولا الشبكات ولا الملفات ولا ما نسخته أو استعملته. وتبقى شاشات الحاسوب وأجهزته كما هي."
+
+msgid "To go on with them elsewhere"
+msgstr "لتتابع بها في مكان آخر"
+
+msgid "It is all here now"
+msgstr "صار كل شيء هنا الآن"
+
+msgid "It is saved without this: {names}"
+msgstr "حُفظ من دون هذا: {names}"
+
+msgid "It is as it was before"
+msgstr "عاد كما كان من قبل"
+
+msgid "Some keys in this file run a command. Take them only if the file is from you."
+msgstr "بعض المفاتيح في هذا الملف تشغّل أمرًا. خذها فقط إن كان الملف منك."
+
+msgid "Everything is like that already"
+msgstr "كل شيء كذلك بالفعل"
+
+msgid "You can go back afterwards"
+msgstr "يمكنك الرجوع بعد ذلك"
+
+msgid "Also the keys that run a command"
+msgstr "والمفاتيح التي تشغّل أمرًا أيضًا"
+
+msgid "Each of them"
+msgstr "كلّ منها"
+
+msgid "Left out, as it is unknown or not for this computer: {names}"
+msgstr "تُرك لأنه غير معروف أو ليس لهذا الحاسوب: {names}"
+
+msgid "Join with a code"
+msgstr "الانضمام برمز"
+
+msgid "wifi wireless qr scan camera picture zbar"
+msgstr "واي فاي لاسلكي رمز مسح كاميرا صورة"
+
+msgid "It needs the programs zbarcam and zbarimg of ZBar, which are not there"
+msgstr "يحتاج إلى البرنامجين zbarcam وzbarimg من ZBar، وهما غير موجودين"
+
+msgid "The camera needs the program zbarcam of ZBar, which is not there"
+msgstr "تحتاج الكاميرا إلى البرنامج zbarcam من ZBar، وهو غير موجود"
+
+msgid "There is no camera, but a picture of the code will do"
+msgstr "لا توجد كاميرا، لكن صورة للرمز تكفي"
+
+msgid "From a phone that shares its Wi-Fi, a router or a card"
+msgstr "من هاتف يشارك شبكته أو من موجّه أو بطاقة"
+
+msgid "Scan a code"
+msgstr "مسح رمز"
+
+msgid "From a picture"
+msgstr "من صورة"
+
+msgid "Hold the code before the camera"
+msgstr "أمسك الرمز أمام الكاميرا"
+
+msgid "Near enough to fill half of the picture, and still"
+msgstr "قريبًا بما يملأ نصف الصورة، ومن دون حركة"
+
+msgid "Looking at the picture"
+msgstr "يُفحص في الصورة"
+
+msgid "Picture of the code"
+msgstr "صورة الرمز"
+
+msgid "With a password, which is in the code. It hides its name"
+msgstr "بكلمة مرور موجودة في الرمز. وهي تخفي اسمها"
+
+msgid "With a password, which is in the code"
+msgstr "بكلمة مرور موجودة في الرمز"
+
+msgid "This code is not for a Wi-Fi network"
+msgstr "هذا الرمز ليس لشبكة Wi-Fi"
+
+msgid "The code is broken: its name or its password cannot be right"
+msgstr "الرمز تالف: لا يمكن أن يكون الاسم أو كلمة المرور صحيحًا"
+
+msgid "This network needs an account, which cannot be in a code"
+msgstr "تحتاج هذه الشبكة إلى حساب، ولا يمكن وضعه في رمز"
+
+msgid "No code can be seen in it"
+msgstr "لا يظهر فيها رمز"
+
+msgid "The camera does not open. Another program may use it"
+msgstr "لا تُفتح الكاميرا. ربما يستعملها برنامج آخر"
+
+msgid "The picture cannot be read"
+msgstr "لا يمكن قراءة الصورة"
+
+msgid "No code came, so it has stopped"
+msgstr "لم يظهر رمز، فتوقف"
+
+msgid "Read the code"
+msgstr "قراءة الرمز"
+
+msgid "Send to a phone"
+msgstr "إرسال إلى هاتف"
+
+msgid "Get files from a phone"
+msgstr "استلام ملفات من هاتف"
+
+msgid "This computer is in no network. Connect it to the Wi-Fi of the phone first."
+msgstr "هذا الحاسوب غير متصل بأي شبكة. صِله أولًا بشبكة Wi-Fi التي يستخدمها الهاتف."
+
+msgid "No address could be opened for the phone."
+msgstr "تعذّر فتح عنوان للهاتف."
+
+msgid "Send files to the computer"
+msgstr "إرسال ملفات إلى الحاسوب"
+
+msgid "They come into its folder for downloads."
+msgstr "ستصل إلى مجلد التنزيلات فيه."
+
+msgid "Files from the computer"
+msgstr "ملفات من الحاسوب"
+
+msgid "Tap a button to keep the file."
+msgstr "اضغط زرًا لحفظ الملف."
+
+msgid "Download"
+msgstr "تنزيل"
+
+msgid "Choose files"
+msgstr "اختيار ملفات"
+
+msgid "Sent"
+msgstr "أُرسل"
+
+msgid "Failed"
+msgstr "فشل"
+
+msgid "“{name}” did not come through. Try it again."
+msgstr "لم يصل «{name}». حاول مرة أخرى."
+
+msgid "{done} of {count} files are on the phone."
+msgstr "وصل إلى الهاتف {done} من {count} من الملفات."
+
+msgid "“{name}” is in your downloads."
+msgstr "«{name}» في مجلد التنزيلات."
+
+msgid "{count} files"
+msgstr "عدد الملفات: {count}"
+
+msgid "The time is over. Nobody has used the address."
+msgstr "انتهى الوقت ولم يستخدم أحد العنوان."
+
+msgid "This is over. The address no longer works."
+msgstr "انتهى هذا. لم يعد العنوان يعمل."
+
+msgid "The last files are still on their way. Leave the window open."
+msgstr "ما زالت آخر الملفات في الطريق. اترك النافذة مفتوحة."
+
+msgid "The code with the address for the phone"
+msgstr "الرمز الذي يحمل العنوان للهاتف"
+
+msgid "Point the camera of the phone at the code. The phone has to be in the same network."
+msgstr "وجّه كاميرا الهاتف إلى الرمز. يجب أن يكون الهاتف في الشبكة نفسها."
+
+msgid "It is not encrypted: others in this network could read along, so only use it in your own. The address ends with this window, or after ten minutes."
+msgstr "هذا غير مشفّر: قد يقرؤه آخرون في هذه الشبكة، فلا تستخدمه إلا في شبكتك. ينتهي العنوان مع هذه النافذة أو بعد عشر دقائق."
+
+msgid "If the phone finds nothing, a firewall on this computer may block port {port}, or the Wi-Fi keeps its devices apart."
+msgstr "إذا لم يجد الهاتف شيئًا فقد يحجب جدار الحماية في هذا الحاسوب المنفذ {port}، أو أن شبكة Wi-Fi تعزل أجهزتها."
+
+msgid "Copy the address"
+msgstr "نسخ العنوان"

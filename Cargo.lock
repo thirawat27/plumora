@@ -2714,6 +2714,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "plumora-send"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "alovira",
+ "plumora-base",
+ "plumora-files",
+ "plumora-look",
+ "rustix 1.1.7",
+]
+
+[[package]]
 name = "plumora-session"
 version = "1.0.0-alpha.0"
 dependencies = [

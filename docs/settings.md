@@ -364,6 +364,19 @@ The page "Bluetooth" also shows the phones and computers that KDE Connect knows,
 needs KDE Connect on both. The page "Privacy and security" shows what hangs on Thunderbolt and USB4, by `bolt`, and which of it
 may reach the computer. Both are kept by those programs and not in this file.
 
+## Wi-Fi with a code
+
+The page "Network" joins a network whose code is on a phone, a router or a card: "Scan a code" looks through the camera, and
+"From a picture" reads one out of a file. It shows the name of the network and asks before it joins. This needs ZBar, and the page
+says so where it is not there.
+
+- The password goes from ZBar to the page and from there to NetworkManager. It stands in no list of processes, no file and no
+  message, and ZBar does not tell it to other programs, which it would do otherwise.
+- The camera goes off as soon as there is a code, after two minutes, and when the page is no longer seen.
+- Networks with WEP and those of companies, which need an account, are not joined like that.
+
+"Show a code" beside a network that you know does the opposite: a phone joins with it.
+
 ## What programs may do
 
 The bar shows a sign as long as a program listens to a microphone or has a camera open, and says which one. The page "Privacy
@@ -404,6 +417,19 @@ program, on the bar and in the start menu, opens it with the other one. Programs
 makes a desktop look like that. The settings can do the same on the page "Personalize". Such a file changes only the look:
 colors, wallpaper, icons, font, pointer, bars, and the gap, the corners and the shadows of windows. Everything else in it
 does not count, so a file from somebody else can do no harm.
+
+## To another computer
+
+`plumora move save my.move` writes all that you have chosen into one file: the look with its wallpaper, the keys, the bars, the
+sets of programs with their pictures, and every other setting. On the other computer `plumora move show my.move` shows what would
+change, `plumora move open my.move` changes it, and `plumora move back` makes it as it was. The page "About" does the same.
+
+- What belongs to the computer does not come along: its screens, its pens, how its mouse is turned, the tablet mode, whether it
+  draws less, and its languages. A bar that was only on one screen is then on all.
+- No password is in the file, nor an account, a network, something that you have copied, or a list of what you have used. Files
+  and programs are not in it either, and neither are the lines that you have written yourself for the window manager.
+- Keys that run a command stay away unless you want them, because a file from somebody else could do anything with them. They
+  are shown first. Only open a file that you trust.
 
 ## Icons on the desktop
 

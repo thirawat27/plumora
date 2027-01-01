@@ -14,6 +14,7 @@ Some pages need a service that most distributions have anyway. Without it that p
 | For | It needs |
 | --- | --- |
 | Wi-Fi, cables and VPNs | NetworkManager. Programs such as iwd or ConnMan alone are not enough |
+| Wi-Fi with a code | `zbarcam` and `zbarimg` of ZBar, in the package `zbar-tools` or `zbar` |
 | Bluetooth | BlueZ |
 | Sound | PipeWire or PulseAudio |
 | The battery | UPower |
@@ -83,6 +84,9 @@ the settings. `plumora welcome` opens the window again.
 | Ctrl+Alt+Delete | Log out, sleep, restart or shut down |
 
 The page "Shortcuts" in the settings has all of them, and can make them like those of Windows, macOS or GNOME in one go.
+Files go to a phone and come from it with a code for its camera: "Send to a phone" stands in the menu of every file. What
+that means for others in the same network is told [with the command](command.md#to-and-from-a-phone).
+
 Whatever can be set is also [in one file](settings.md), and scripts use [the command](command.md).
 
 ## When something is wrong

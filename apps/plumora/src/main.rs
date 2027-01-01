@@ -12,6 +12,7 @@ mod events;
 mod failure;
 mod leave;
 mod looks;
+mod moving;
 mod notices;
 mod programs;
 mod record;
@@ -93,6 +94,8 @@ plumora <command>
                            adds those of a server with CalDAV that is not found by an email address
   calendar remove <number> takes the calendars of this account away from here. On the server they stay
   calendar sync            looks at once whether a server has something new
+  send <file>...           shows a code with which a phone in the same network gets these files. Not encrypted
+  receive                  the same the other way round: files of the phone come into the folder for downloads
   page ask <title> [text]  asks yes or no in a window, and ends with 0 or 1. For scripts
   page tell <title> [text]     only tells it
   page write <title> [text]    asks for a line, and writes it. `page secret` does not show it
@@ -100,6 +103,10 @@ plumora <command>
   page wait <title>        shows how far a script is, which writes a number up to 100 or what it does now
   look save <file>         writes how the desktop looks into one file, with the wallpaper
   look open <file>         makes the desktop look like that
+  move save <file>         writes all that you have chosen into one file, for another computer. No password is in it
+  move show <file>         shows what such a file would change here
+  move open <file>         changes it. `--commands` also takes the keys that run a command
+  move back                makes it as it was before
   sets                     shows the sets of programs that are opened together
   sets open <name>         opens all programs of this one
   sets keep <name> <program>...   makes one, or changes it
@@ -168,6 +175,8 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["welcome"] => window("plumora-settings", &["--welcome"])?,
         ["files", rest @ ..] => window("plumora-files", rest)?,
         ["tasks"] => window("plumora-tasks", &[])?,
+        ["send", files @ ..] => window("plumora-send", &[&["give"], files].concat())?,
+        ["receive"] => window("plumora-send", &["take"])?,
         ["page", rest @ ..] => window("plumora-page", rest)?,
         ["shot", how @ ..] => shots::take(&mut out, how)?,
         ["record", how @ ..] => record::take(&mut out, how)?,
@@ -232,6 +241,11 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["back"] => daemon::act(Act::Music(MusicAct::Back))?,
         ["look", "save", file] => looks::save(file)?,
         ["look", "open", file] => looks::open(file)?,
+        ["move", "save", file] => moving::save(file)?,
+        ["move", "show", file] => moving::show(&mut out, file, json)?,
+        ["move", "open", file] => moving::open(&mut out, file, false)?,
+        ["move", "open", file, "--commands"] => moving::open(&mut out, file, true)?,
+        ["move", "back"] => moving::back()?,
         ["sets"] => sets::list(&mut out, json)?,
         ["sets", "open", name] => sets::open(name)?,
         ["sets", "choose"] => sets::choose()?,

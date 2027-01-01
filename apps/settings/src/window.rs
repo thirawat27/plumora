@@ -5,7 +5,7 @@ use plumora_look::link::{Act, State, Topic};
 use plumora_look::surface::OwnWindow;
 use plumora_look::{Buttons, Desktop, Program, ground, rolls, turn};
 
-use crate::here::{Computer, Here};
+use crate::here::{Computer, Here, Scan};
 use crate::pages::{PAGES, called};
 use crate::side::{self, Side};
 
@@ -111,6 +111,8 @@ impl Program for Control {
         if let Some((page, mark)) = chosen {
             (self.page, self.mark) = (page, mark);
             self.computer.keys = None;
+            // The camera goes off with its page.
+            self.computer.scan = Scan::No;
         }
         let Self { page: open, computer, mark, .. } = self;
         let page_of = &PAGES[*open];

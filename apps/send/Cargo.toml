@@ -1,0 +1,17 @@
+[package]
+name = "plumora-send"
+description = "Gives files to a phone in the same network, and takes some from it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+alovira.workspace = true
+plumora-base.workspace = true
+plumora-files.workspace = true
+plumora-look.workspace = true
+rustix = { workspace = true, features = ["fs"] }
+
+[lints]
+workspace = true

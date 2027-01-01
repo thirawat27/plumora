@@ -19,6 +19,8 @@ impl Home {
         command
             .env("XDG_CONFIG_HOME", &self.0)
             .env("XDG_RUNTIME_DIR", &self.0)
+            .env("XDG_STATE_HOME", self.0.join("state"))
+            .env("XDG_DATA_HOME", self.0.join("data"))
             .env_remove("WAYLAND_SOCKET")
             .args(words.split_whitespace());
         let ended = command.output().unwrap();
@@ -68,6 +70,32 @@ fn sets_of_programs_are_kept() {
     assert_eq!((home.run("sets open Work").0, home.run("sets forget Work").0, home.run("sets keep Work").0), (2, 2, 2));
     assert_eq!(home.run("sets keep Lost no.such.program"), is(""));
     assert_eq!(home.run("sets open Lost").0, 1);
+}
+
+#[test]
+fn all_settings_go_to_another_computer_and_back() {
+    let (old, new) = (Home::new("old"), Home::new("new"));
+    for words in ["look.dark on", "windows.gap 3", "bar.date off"] {
+        assert_eq!(old.run(&format!("setting {words}")).0, 0);
+    }
+    let text = "\n[keyboard]\nkeys = [\"super+b = run foot\"]\n";
+    let place = old.0.join("plumora/settings.toml");
+    fs::write(&place, fs::read_to_string(&place).unwrap() + text).unwrap();
+    let file = old.0.join("all").display().to_string();
+    assert_eq!(old.run(&format!("move save {file}")), (0, String::new()));
+    assert_eq!(new.run("setting windows.corners 5").0, 0);
+    let (code, said) = new.run(&format!("move show {file}"));
+    assert!(code == 0 && said.contains("look.dark") && said.contains("false -> true"), "{said}");
+    assert!(said.contains("super+b runs `run foot`") && !said.contains("screens"), "{said}");
+    assert_eq!(new.run("setting look.dark").1, "false");
+    assert!(new.run(&format!("move open {file}")).1.starts_with("4 settings"));
+    assert_eq!((new.run("setting look.dark").1, new.run("setting windows.corners").1), ("true".into(), "12".into()));
+    assert_eq!(new.run("setting keyboard.keys").1, "");
+    assert_eq!(new.run(&format!("move open {file} --commands")).0, 0);
+    assert_eq!(new.run("setting keyboard.keys").1, "super+b = run foot");
+    assert_eq!(new.run("move back"), (0, String::new()));
+    assert_eq!((new.run("setting keyboard.keys").1, new.run("move back").0), (String::new(), 1));
+    assert_eq!(new.run("move open /nowhere").0, 1);
 }
 
 #[test]
