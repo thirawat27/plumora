@@ -4781,3 +4781,12 @@ msgstr "ما تفهمه الطابعة"
 
 msgid "Most office printers know PCL"
 msgstr "معظم طابعات المكاتب تعرف PCL"
+
+msgid "The battery will not last for “{event}” at {time}"
+msgstr "لن تكفي البطارية لـ“{event}” في {time}"
+
+msgid "The battery will be empty before “{event}” ends at {time}"
+msgstr "ستفرغ البطارية قبل أن ينتهي “{event}” في {time}"
+
+msgid "Plug it in now."
+msgstr "اشحنها الآن."

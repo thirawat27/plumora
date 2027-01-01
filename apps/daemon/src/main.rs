@@ -11,6 +11,7 @@ mod crashes;
 mod door;
 mod hub;
 mod keeper;
+mod lasts;
 mod login;
 mod reader;
 mod reminders;
@@ -37,6 +38,7 @@ use clips::Clips;
 use crashes::{Crashes, Opens};
 use hub::Hub;
 use keeper::Keeper;
+use lasts::Lasts;
 use login::Login;
 use plumora_base::complain;
 use plumora_bluetooth::Bluetooth;
@@ -188,6 +190,8 @@ fn run() -> Result<(), String> {
     let breaks = Arc::clone(&crashes);
     camera::start(tell());
     let tells = tell();
+    let lasts = Arc::new(Lasts::new(Arc::clone(&notices), Arc::clone(&says)));
+    let before = Arc::clone(&lasts);
     let tablets = Tablets::start(move |is| tells(State::Tablet(is)));
     let follow = move |settings: &Settings| {
         own.2.store(settings.get(&LOCK_SLEEP), Ordering::Relaxed);
@@ -196,6 +200,7 @@ fn run() -> Result<(), String> {
         rings.follow(settings);
         counts.follow(settings);
         breaks.follow(settings);
+        before.follow(settings);
         own.1.set_most(settings.get(&CLIPS) as usize);
         leaves.sleep_deep(settings.get(&SLEEP_DEEP));
         cleaner.set(ways::old(settings));
@@ -208,11 +213,16 @@ fn run() -> Result<(), String> {
     };
     let keeper = Keeper::start(Settings::place()?, Arc::clone(&hub), Box::new(follow));
     alarms.begin(Arc::clone(&keeper));
-    let calendar = start_calendar(&notices, &says, tell());
+    let (comes, tells) = (Arc::clone(&lasts), tell());
+    let calendar = start_calendar(&notices, &says, move |state| {
+        comes.hear(&state);
+        tells(state);
+    });
     let signs = Signs::start(None, tell());
     let (warner, heard, tells) = (Warner::new(Arc::clone(&notices)), Arc::clone(&chimes), tell());
     let power = Power::start(None, move |state| {
         warner.hear(&state);
+        lasts.hear(&state);
         heard.hear(&state);
         tells(state);
     });

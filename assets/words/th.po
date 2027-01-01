@@ -4781,3 +4781,12 @@ msgstr "ภาษาที่เครื่องพิมพ์เข้าใ
 
 msgid "Most office printers know PCL"
 msgstr "เครื่องพิมพ์สำนักงานส่วนใหญ่รู้จัก PCL"
+
+msgid "The battery will not last for “{event}” at {time}"
+msgstr "แบตเตอรี่จะไม่พอสำหรับ “{event}” เวลา {time}"
+
+msgid "The battery will be empty before “{event}” ends at {time}"
+msgstr "แบตเตอรี่จะหมดก่อน “{event}” จบเวลา {time}"
+
+msgid "Plug it in now."
+msgstr "เสียบชาร์จตอนนี้เลย"
