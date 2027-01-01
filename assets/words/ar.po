@@ -5432,3 +5432,32 @@ msgstr "إطارات في الثانية"
 
 msgid "See it larger: Super and + or −"
 msgstr "للتكبير: Super مع + أو −"
+msgid "Circle"
+msgstr "دائرة"
+
+msgid "Light around the pointer"
+msgstr "ضوء حول المؤشر"
+
+msgid "Take all marks away"
+msgstr "إزالة كل العلامات"
+
+msgid "Make the tools small"
+msgstr "تصغير الأدوات"
+
+msgid "End drawing"
+msgstr "إنهاء الرسم"
+
+msgid "Draw again"
+msgstr "الرسم مجددًا"
+
+msgid "Marks go away by themselves"
+msgstr "تختفي العلامات من تلقاء نفسها"
+
+msgid "Use the computer, and keep the marks"
+msgstr "استخدام الحاسوب مع إبقاء العلامات"
+
+msgid "Show the tools"
+msgstr "إظهار الأدوات"
+
+msgid "Draw on the screen: begin and end"
+msgstr "الرسم على الشاشة: البدء والإنهاء"

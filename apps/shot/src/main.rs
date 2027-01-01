@@ -1,4 +1,5 @@
-//! `plumora-shot`: a picture of the screen, which somebody chooses, draws on and saves in one step, or a color from it.
+//! `plumora-shot`: a picture of the screen, which somebody chooses, draws on and saves in one step, or a color from it. Or
+//! somebody draws on the screen itself, while everything goes on.
 //! The session starts it, because the window manager shows the screens to nobody else.
 
 mod area;
@@ -6,7 +7,9 @@ mod bar;
 mod color;
 mod draw;
 mod frame;
+mod ink;
 mod later;
+mod live;
 mod marks;
 mod picture;
 mod question;
@@ -26,6 +29,7 @@ const HELP: &str = "\
 plumora-shot
 
 Takes a picture of the screen for the session. `plumora shot` asks for one, and `plumora color` for a color.
+With `plumora draw` somebody draws on the screen itself.
 
   --help      shows this
   --version   shows the version";

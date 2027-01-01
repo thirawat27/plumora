@@ -13,6 +13,7 @@ use plumora_look::{Desktop, png, run_on, theme, words};
 use crate::color::{Pick, said};
 use crate::draw::finished;
 use crate::later::Later;
+use crate::live::Live;
 use crate::picture::Picture;
 use crate::question::Question;
 use crate::save;
@@ -100,6 +101,10 @@ impl Work {
                     return self.finish(&picture, End::Finish);
                 }
                 ShotWhat::Color => return self.color(),
+                ShotWhat::Draw => {
+                    run_on(&mut self.client, &mut Live::new(self.screen)?)?;
+                    return Ok((ShotDone::Left, None));
+                }
                 ShotWhat::Choose | ShotWhat::ChooseWindow => match self.choose()? {
                     Ok(done) => return Ok(done),
                     Err(seconds) => after = seconds,

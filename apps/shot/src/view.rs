@@ -10,7 +10,7 @@ use plumora_look::surface::{Keys, Layer, Look, WindowId};
 use plumora_look::{Desktop, Field, Program};
 
 use crate::area::{Grip, between, grip, moved, pulled};
-use crate::bar::{self, Bar, COLORS, Does, Stand, THICK, TOOLS, Tool, beside};
+use crate::bar::{self, Bar, Does, Stand, THICK, TOOLS, Tool, beside, ink};
 use crate::draw::{LETTERS, Onto, draw};
 use crate::frame;
 use crate::marks::{Mark, Marks, Shape};
@@ -250,15 +250,9 @@ impl View {
 
     /// Something is drawn from here on.
     fn begin(&mut self, ui: &Ui, number: usize, at: Vec2, onto: Onto) -> Option<Drag> {
-        let color = COLORS[self.stand.color].unwrap_or_else(|| frame::parts(ui.ctx.theme.accent));
+        let color = ink(self.stand.color, ui.ctx.theme.accent);
         let thick = THICK[self.stand.thick] / onto.scale;
         let shape = match self.stand.tool {
-            Tool::Choose => return None,
-            Tool::Pen => Shape::Pen(vec![at]),
-            Tool::Line => Shape::Line(at, at),
-            Tool::Arrow => Shape::Arrow(at, at),
-            Tool::Box => Shape::Box(at, at),
-            Tool::Marker => Shape::Marker(at, at),
             Tool::Hide => {
                 let start = (at.x as i32, at.y as i32);
                 let none = between(start, start, start);
@@ -272,6 +266,7 @@ impl View {
                 self.typed = Some(Typed { at: start, color, thick, field });
                 return None;
             }
+            tool => tool.shape(at)?,
         };
         Some(Drag::Draw(Mark { shape, color, thick }, (at.x.round() as i32, at.y.round() as i32)))
     }
@@ -298,6 +293,8 @@ impl View {
             Does::Finish => self.end = Some(End::Finish),
             Does::Leave => self.end = Some(End::Left),
             Does::Later(seconds) => self.end = Some(End::Later(seconds)),
+            // Only for the screen itself.
+            Does::Clear | Does::Fade | Does::Use | Does::Fold | Does::Move => {}
         }
     }
 
@@ -356,12 +353,6 @@ impl View {
 /// The pointer is here now.
 fn go_on(mark: &mut Mark, from: (i32, i32), at: Vec2, picture: &Picture, points: f32) {
     match &mut mark.shape {
-        Shape::Pen(all) => {
-            if all.last().is_none_or(|last| last.distance(at) >= 1.5) {
-                all.push(at);
-            }
-        }
-        Shape::Line(_, to) | Shape::Arrow(_, to) | Shape::Box(_, to) | Shape::Marker(_, to) => *to = at,
         Shape::Hidden(hidden) => {
             let size = (picture.size.0.cast_signed(), picture.size.1.cast_signed());
             let area = between(from, (at.x.round() as i32, at.y.round() as i32), size);
@@ -369,7 +360,7 @@ fn go_on(mark: &mut Mark, from: (i32, i32), at: Vec2, picture: &Picture, points:
                 *hidden = picture.hidden(area, (SQUARE / points).ceil() as i32);
             }
         }
-        Shape::Text(..) => {}
+        shape => shape.go_on(at),
     }
 }
 

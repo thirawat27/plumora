@@ -1,4 +1,4 @@
-//! Pictures of the screen, and colors from it.
+//! Pictures of the screen, colors from it, and drawing on it.
 
 use std::io::Write;
 use std::path::{Path, absolute};
@@ -16,6 +16,14 @@ pub fn take(out: &mut impl Write, words: &[&str]) -> Result<(), Failure> {
 
 pub fn color(out: &mut impl Write) -> Result<(), Failure> {
     ask(out, ShotWanted { what: ShotWhat::Color, ..ShotWanted::default() })
+}
+
+/// Until somebody ends it, here or with the same again.
+pub fn draw() -> Result<(), Failure> {
+    let place = plumora_link::own_session().map_err(Failure::Failed)?;
+    let wanted = ShotWanted { what: ShotWhat::Draw, ..ShotWanted::default() };
+    let done = ask_shot(&place, wanted);
+    done.map(drop).map_err(|error| Failure::Failed(format!("nobody can draw on the screen: {error}")))
 }
 
 fn read(words: &[&str]) -> Result<ShotWanted, Failure> {

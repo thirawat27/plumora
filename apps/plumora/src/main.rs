@@ -69,6 +69,7 @@ plumora <command>
   screens <name> turn <way>       left, right, upside-down or usual
   screens <name> place <side> <other>   left-of, right-of, above or below the other one
   screens <name> <on|off>  uses it or not. The last one stays on
+  draw                     draws on the screen while everything goes on. The same again ends it
   color                    copies the color of a point on the screen that you choose
   busy                     lists the programs that run, and what each of them needs now
   busy all                 what the programs have needed since the login: processor, most memory and disk
@@ -185,6 +186,7 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["screens"] => screens::list(&mut out, json)?,
         ["screens", name] => screens::one(&mut out, name, json)?,
         ["screens", name, how @ ..] => screens::change(&mut out, name, how)?,
+        ["draw"] => shots::draw()?,
         ["color"] => shots::color(&mut out)?,
         ["busy"] => busy::list(&mut out, json)?,
         ["busy", "all"] => busy::sums(&mut out, json)?,

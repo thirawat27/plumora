@@ -30,7 +30,7 @@ pub fn listen(
     let (listener, place) = opened
         .map_err(|error| {
             plumora_base::complain!(
-                "plumora-session: `plumora leave`, `lock`, `restart`, `shot` and `record` do not work: {error}"
+                "plumora-session: `plumora leave`, `lock`, `restart`, `shot`, `draw` and `record` do not work: {error}"
             )
         })
         .ok()?;

@@ -1,4 +1,4 @@
-//! Pictures of the screen, and colors from it. The session takes the wish, because the window manager gives them only to
+//! Pictures of the screen, colors from it, and what somebody draws on it. The session takes the wish, because the window manager gives them only to
 //! the programs that the session starts.
 
 use std::path::PathBuf;
@@ -39,6 +39,8 @@ pub enum ShotWhat {
     Window,
     /// The color of a point, and no picture.
     Color,
+    /// Somebody draws on the screen itself, and everything below goes on. It gives no picture. The same again ends it.
+    Draw,
 }
 
 /// Where it goes.

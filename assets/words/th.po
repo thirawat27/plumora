@@ -5432,3 +5432,32 @@ msgstr "เฟรมต่อวินาที"
 
 msgid "See it larger: Super and + or −"
 msgstr "ขยายภาพ: กด Super กับ + หรือ −"
+msgid "Circle"
+msgstr "วงกลม"
+
+msgid "Light around the pointer"
+msgstr "แสงรอบตัวชี้"
+
+msgid "Take all marks away"
+msgstr "ลบรอยวาดทั้งหมด"
+
+msgid "Make the tools small"
+msgstr "ย่อเครื่องมือ"
+
+msgid "End drawing"
+msgstr "เลิกวาด"
+
+msgid "Draw again"
+msgstr "วาดต่อ"
+
+msgid "Marks go away by themselves"
+msgstr "รอยวาดหายไปเอง"
+
+msgid "Use the computer, and keep the marks"
+msgstr "ใช้คอมพิวเตอร์ต่อ โดยเก็บรอยวาดไว้"
+
+msgid "Show the tools"
+msgstr "แสดงเครื่องมือ"
+
+msgid "Draw on the screen: begin and end"
+msgstr "วาดบนหน้าจอ: เริ่มและเลิก"
