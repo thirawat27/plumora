@@ -6,6 +6,7 @@ mod door;
 mod hub;
 mod keeper;
 mod reader;
+mod tablet;
 mod timers;
 mod ways;
 
@@ -30,11 +31,12 @@ use plumora_player::Player;
 use plumora_power::Power;
 use plumora_programs::own_folder;
 use plumora_screen::Screen;
-use plumora_settings::{CLIPS, LID, LOCK_SLEEP, READER, SLEEP_DEEP, Settings};
+use plumora_settings::{CLIPS, LID, LOCK_SLEEP, READER, SLEEP_DEEP, Settings, TABLET};
 use plumora_signs::Signs;
 use plumora_sound::Sound;
 use plumora_words::{Language, Words, to_say};
 use reader::Reader;
+use tablet::Tablets;
 use timers::Timers;
 
 /// Then it ends when nobody holds the other side of its input any more, which is how the session takes it along.
@@ -91,6 +93,8 @@ fn run() -> Result<(), String> {
     }
     let own = (Arc::clone(&notices), Arc::clone(&clips), Arc::clone(&sleep_locks));
     let (leaves, buttons, cleaner) = (Arc::clone(&leaving), Buttons::start(None), Cleaner::start());
+    let tells = tell();
+    let tablets = Tablets::start(move |is| tells(State::Tablet(is)));
     let follow = move |settings: &Settings| {
         own.2.store(settings.get(&LOCK_SLEEP), Ordering::Relaxed);
         own.0.set_ways(ways::ways(settings));
@@ -99,6 +103,7 @@ fn run() -> Result<(), String> {
         cleaner.set(ways::old(settings));
         guests.set(ways::look(settings), settings.get(&READER));
         reader.set(settings.get(&READER));
+        tablets.set(settings.get(&TABLET));
         // The window manager hears the button, and the system the lid.
         buttons.set(Own { power: true, lid: !settings.get(&LID) });
     };
@@ -160,6 +165,7 @@ fn run() -> Result<(), String> {
         Act::Leave(leave) => heard(&State::Leave(leave)),
         Act::Leaving(does) => leaving.act(does),
         Act::Panel => heard(&State::Panel),
+        Act::Keypad(is) => heard(&State::Keypad(is)),
     };
     hub.serve(&listener, act).map_err(|error| error.to_string())
 }

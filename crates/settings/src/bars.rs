@@ -81,6 +81,12 @@ impl Bar {
         self.screen.as_ref().is_none_or(|only| only == screen)
     }
 
+    /// Large enough for fingers.
+    #[must_use]
+    pub fn for_fingers(self) -> Self {
+        Self { size: self.size.max(FOR_FINGERS), ..self }
+    }
+
     /// How much larger everything on it is than usual.
     pub fn zoom(&self) -> f32 {
         self.size as f32 / SIZE.usual as f32
@@ -90,6 +96,7 @@ impl Bar {
 const EDGE: Choice<Edge> =
     Choice(&[("bottom", Edge::Bottom), ("top", Edge::Top), ("left", Edge::Left), ("right", Edge::Right)]);
 const HIDES: Choice<Hides> = Choice(&[("never", Hides::Never), ("unused", Hides::Unused), ("covered", Hides::Covered)]);
+const FOR_FINGERS: i64 = 68;
 const SIZE: Number = Number { usual: 56, least: 44, most: 88 };
 const PART: Choice<Part> = Choice(&[
     ("start", Part::Start),

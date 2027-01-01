@@ -76,6 +76,36 @@ pub static CONTRAST: Setting<Switch> = Setting { name: "look.contrast", kind: Sw
 /// A program reads aloud what is on the screen.
 pub static READER: Setting<Switch> = Setting { name: "access.reader", kind: Switch(false) };
 
+/// When there is a keyboard on the screen.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ScreenKeys {
+    /// It comes where somebody begins to write, but only on a tablet.
+    Tablet,
+    Always,
+    /// Only when somebody asks for it.
+    Never,
+}
+
+pub static SCREEN_KEYS: Setting<Choice<ScreenKeys>> = Setting {
+    name: "access.screen_keys",
+    kind: Choice(&[("tablet", ScreenKeys::Tablet), ("always", ScreenKeys::Always), ("never", ScreenKeys::Never)]),
+};
+
+/// Whether the computer is used with fingers and without a keyboard.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Tablet {
+    /// As long as there is a screen for fingers and no keyboard.
+    Auto,
+    On,
+    Off,
+}
+
+/// Then the buttons are larger, and a keyboard comes on the screen.
+pub static TABLET: Setting<Choice<Tablet>> = Setting {
+    name: "access.tablet",
+    kind: Choice(&[("auto", Tablet::Auto), ("on", Tablet::On), ("off", Tablet::Off)]),
+};
+
 /// Everything is at its place at once, and nothing glides there.
 pub static STILL: Setting<Switch> = Setting { name: "look.still", kind: Switch(false) };
 
@@ -181,13 +211,15 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 129] = [
+pub static ALL: [&dyn Named; 131] = [
     &DARK,
     &ACCENT,
     &BLUR,
     &SIMPLE,
     &CONTRAST,
     &READER,
+    &SCREEN_KEYS,
+    &TABLET,
     &STILL,
     &CLIPS,
     &WALLPAPER,

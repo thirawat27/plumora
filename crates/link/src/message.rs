@@ -80,6 +80,8 @@ pub enum Act {
     Leaving(LeaveAct),
     /// Opens the control panel, or closes it. It fails when there is no bar.
     Panel,
+    /// Opens the keyboard on the screen, closes it, or does whatever it is not now. It fails when there is no bar.
+    Keypad(Option<bool>),
 }
 
 /// From the daemon.
@@ -121,6 +123,8 @@ pub enum Topic {
     Ways,
     Music,
     Panel,
+    Keypad,
+    Tablet,
 }
 
 /// How something is, always all of it.
@@ -163,6 +167,10 @@ pub enum State {
     Music(Option<Music>),
     /// Somebody wants to open the control panel, or to close it.
     Panel,
+    /// The same with the keyboard on the screen.
+    Keypad(Option<bool>),
+    /// Whether the computer is used with fingers and without a keyboard.
+    Tablet(bool),
 }
 
 impl State {
@@ -191,6 +199,8 @@ impl State {
             Self::Ways(_) => Topic::Ways,
             Self::Music(_) => Topic::Music,
             Self::Panel => Topic::Panel,
+            Self::Keypad(_) => Topic::Keypad,
+            Self::Tablet(_) => Topic::Tablet,
         }
     }
 }

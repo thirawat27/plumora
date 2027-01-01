@@ -61,7 +61,7 @@ static SAME: [(&dyn Named, &str); 40] = [
 /// Keys and fingers that do something which the window manager does not know, or does without a desktop. Everybody can
 /// write other lines for them. Music listens behind a locked screen and beside the open panel too. That one and the
 /// overview close with the keys that open them.
-const OF_OURS: [(&str, &str); 18] = [
+const OF_OURS: [(&str, &str); 19] = [
     ("key alt+f2", "ask run"),
     ("key super+v", "ask clips"),
     ("key super+.", "ask emoji"),
@@ -71,6 +71,7 @@ const OF_OURS: [(&str, &str); 18] = [
     ("key super+equal", "zoom in"),
     ("key super+minus", "zoom out"),
     ("key super+ctrl+return locked always", READ_ALOUD),
+    ("key super+ctrl+o locked", KEYPAD),
     ("key super+tab always", OVERVIEW),
     ("key XF86TouchpadToggle", "touchpad"),
     ("swipe 3 up", "ask overview open"),
@@ -89,6 +90,8 @@ pub const OVERVIEW: &str = "ask overview";
 pub const PANEL: &str = "run plumora panel";
 /// Begins or ends reading aloud, also behind the locked screens.
 pub const READ_ALOUD: &str = "run plumora reader";
+/// Opens and closes the keyboard on the screen.
+pub const KEYPAD: &str = "run plumora keyboard";
 /// The microphones hear as long as somebody holds the key.
 pub const TALK: &str = "run plumora microphone on";
 const HUSH: &str = "run plumora microphone off";
@@ -222,12 +225,10 @@ pub fn chosen_lines(settings: &Settings) -> String {
             line(&format!("key {keys} release always"), HUSH);
         }
     }
-    let layouts = settings.get(&LAYOUTS);
+    let (layouts, variants) = layouts(settings);
     if !layouts.is_empty() {
-        let parts: Vec<_> = layouts.iter().map(|name| name.split_once('(').unwrap_or((name, ""))).collect();
-        let joined = |all: Vec<&str>| all.join(",");
-        line("keyboard layout", &joined(parts.iter().map(|(layout, _)| layout.trim()).collect()));
-        line("keyboard variant", &joined(parts.iter().map(|(_, variant)| variant.trim_end_matches(')')).collect()));
+        line("keyboard layout", &layouts);
+        line("keyboard variant", &variants);
     }
     let caps = match settings.get(&CAPS) {
         Caps::Usual => return text,
@@ -237,6 +238,15 @@ pub fn chosen_lines(settings: &Settings) -> String {
     };
     line("keyboard options", caps);
     text
+}
+
+/// The layouts of the keyboard and their variants, as XKB knows them. Empty when nobody has chosen any.
+pub fn layouts(settings: &Settings) -> (String, String) {
+    let layouts = settings.get(&LAYOUTS);
+    let parts = layouts.iter().map(|name| name.split_once('(').unwrap_or((name, "")));
+    let (layouts, variants): (Vec<_>, Vec<_>) =
+        parts.map(|(layout, variant)| (layout.trim(), variant.trim_end_matches(')'))).unzip();
+    (layouts.join(","), variants.join(","))
 }
 
 /// In the words of the window manager.
