@@ -1,7 +1,7 @@
 //! What is on or off.
 
 use alovira::access::{AccessNode, Role};
-use alovira::{Color, Corners, Icon, Motion, Rect, Ui, icons};
+use alovira::{Color, Corners, Icon, Motion, Rect, TextStyle, Ui, icons};
 use plumora_base::inputs::{INPUTS, is_tablet, takes_fingers};
 use plumora_look::link::{Act, Bluetooth, BluetoothAct, Leave, Network, NetworkAct, NoticeStand, Radio, Trouble, Way};
 use plumora_look::settings::{AWAKE, DARK, QUIET, TABLET, Tablet};
@@ -14,6 +14,8 @@ const HIGH: f32 = 56.0;
 const GAP: f32 = 8.0;
 const SIGN: f32 = 34.0;
 const MORE: f32 = 26.0;
+/// A name without a note has room for two lines, which some languages need.
+const ALONE: TextStyle = NAME.max_lines(2);
 
 struct Tile {
     icon: Icon,
@@ -179,7 +181,8 @@ impl Tile {
             let quiet = ui.surface.secondary();
             here.text(ui, note, &self.note, &NOTE, quiet);
         }
-        here.text(ui, line, &self.name, &NAME, ink);
+        let style = if self.note.is_empty() { &ALONE } else { &NAME };
+        here.text(ui, line, &self.name, style, ink);
         if let Some(page) = self.page {
             here.more(ui, here.place(place, place.width() - MORE - 3.0, 11.0, MORE, 34.0), page);
         }
