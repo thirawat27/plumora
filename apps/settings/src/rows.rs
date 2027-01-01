@@ -252,7 +252,7 @@ pub fn number(ui: &mut Ui, here: &mut Here, name: &'static str, note: &str, sett
     row(ui, here, &name, &note, |ui, here| {
         back(ui, here, setting);
         let mut to = now;
-        if ui.add(Slider::new(name.as_str(), &mut to, least..=most).width(SLIDER)).changed && to != now {
+        if plumora_look::ruled(ui, &name, &mut to, (least..=most, ""), SLIDER) {
             here.set_written(setting.name, to.to_string());
         }
         amount(ui, &format!("{now}{unit}"));
