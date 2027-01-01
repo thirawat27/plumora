@@ -1,27 +1,10 @@
-//! The disks, and what needs the room on them.
+//! What needs the room on the disks.
 
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, PoisonError};
 use std::{fs, thread};
 
-use plumora_files::{Mount, mounts, size_of};
-
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Disk {
-    pub place: PathBuf,
-    pub kind: String,
-    pub size: u64,
-    pub used: u64,
-}
-
-pub fn disks() -> Vec<Disk> {
-    let full = |Mount { place, kind, .. }| {
-        let is = rustix::fs::statvfs(&place).ok()?;
-        let (size, free) = (is.f_blocks.checked_mul(is.f_frsize)?, is.f_bfree.checked_mul(is.f_frsize)?);
-        (size > 0).then(|| Disk { place, kind, size, used: size.saturating_sub(free) })
-    };
-    mounts().into_iter().filter_map(full).collect()
-}
+use plumora_files::size_of;
 
 /// What the folders in the home folder need, the largest first, as far as it is counted.
 #[derive(Clone, Default)]

@@ -1,12 +1,12 @@
 //! How full the disks are, and with what.
 
 use alovira::{Color, Corners, TextStyle, Ui, Widgets, rect, vec2};
-use plumora_files::shown;
+use plumora_files::{Disk, disks, shown};
 use plumora_look::layout;
 use plumora_look::programs::{Role, Start, Target};
 use plumora_look::words::to_say;
 
-use crate::disks::{Disk, Folders, disks};
+use crate::disks::Folders;
 use crate::here::Here;
 use crate::pages::{busy, cleaning};
 use crate::rows::{amount, card, row};

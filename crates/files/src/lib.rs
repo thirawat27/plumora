@@ -1,5 +1,6 @@
 //! What several programs do with files: they get other names and places, they go into the trash, and old ones go for good.
 
+mod disks;
 mod ears;
 mod lying;
 mod mounts;
@@ -11,6 +12,7 @@ mod size;
 mod testing;
 mod trash;
 
+pub use disks::{Disk, disks};
 pub use ears::Ears;
 pub use lying::{Lying, lying, trashes};
 pub use mounts::{Mount, distant, mounts};
