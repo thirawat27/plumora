@@ -98,6 +98,7 @@ pub(crate) fn shape_of(cursor: Cursor) -> Shape {
         Cursor::ResizeVertical => Shape::Higher,
         Cursor::ResizeDiagonal => Shape::Falling,
         Cursor::ResizeAntiDiagonal => Shape::Rising,
+        Cursor::Crosshair => Shape::Cross,
         _ => Shape::Arrow,
     }
 }

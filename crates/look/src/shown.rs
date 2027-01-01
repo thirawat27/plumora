@@ -4,7 +4,7 @@ use std::time::Instant;
 
 use alovira::input::{Event as Input, Touch};
 use plumora_link::Frame;
-use plumora_surface::{Area, KeyEvent, Layer, LayerId, Look, OwnWindow};
+use plumora_surface::{Area, Client, KeyEvent, Layer, LayerId, Look, OwnWindow};
 use plumora_words::to_say;
 
 use crate::access::Listener;
@@ -45,6 +45,15 @@ pub(crate) struct Shown {
     /// would never be seen on a slow computer.
     is_up: bool,
     later: Vec<Input>,
+}
+
+/// The newest first. What draws on each has to go before it.
+pub(crate) fn close(all: Vec<Shown>, client: &mut Client) {
+    for shown in all.into_iter().rev() {
+        let id = shown.id;
+        drop(shown);
+        client.close(id);
+    }
 }
 
 impl Shown {

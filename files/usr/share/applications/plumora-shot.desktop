@@ -1,0 +1,34 @@
+[Desktop Entry]
+Name=Screenshot
+Name[th]=ภาพหน้าจอ
+Name[ar]=لقطة شاشة
+Comment=Take a picture of the screen, draw on it, and save or copy it
+Comment[th]=จับภาพหน้าจอ วาดลงบนภาพ แล้วบันทึกหรือคัดลอก
+Comment[ar]=التقط صورة للشاشة وارسم عليها ثم احفظها أو انسخها
+Keywords=picture;capture;print;snip;color;
+Keywords[th]=แคปหน้าจอ;จับภาพ;ปริ้นสกรีน;ภาพหน้าจอ;สี;
+Keywords[ar]=صورة;التقاط;طباعة;قص;لون;
+Exec=plumora shot
+Icon=applets-screenshooter
+Type=Application
+Categories=Utility;
+OnlyShowIn=Plumora;
+Actions=screen;window;color;
+
+[Desktop Action screen]
+Name=Whole screen
+Name[th]=ทั้งหน้าจอ
+Name[ar]=الشاشة كلها
+Exec=plumora shot screen --after 3
+
+[Desktop Action window]
+Name=Window
+Name[th]=หน้าต่าง
+Name[ar]=نافذة
+Exec=plumora shot window --after 3
+
+[Desktop Action color]
+Name=Copy a color
+Name[th]=คัดลอกสี
+Name[ar]=نسخ لون
+Exec=plumora color

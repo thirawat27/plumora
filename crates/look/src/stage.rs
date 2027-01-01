@@ -17,8 +17,8 @@ use crate::heard::{follow, hear, seen_in, tell};
 use crate::inputs::{asked, pointed, pressed, shape_of, touched, written};
 use crate::late::{Lateness, catching_up};
 use crate::parts::area;
-use crate::program::{Ask, Program};
-use crate::shown::{Of, Shown, enlarged};
+use crate::program::{Ask, Program, rests};
+use crate::shown::{Of, Shown, close, enlarged};
 use crate::theme::theme;
 use crate::window::{Popup, Title, Wanted, beside_bars, fitting, framed};
 
@@ -27,7 +27,11 @@ const AGAIN: Duration = Duration::from_millis(500);
 
 /// Runs until the window manager ends, somebody closes the window, or the program rests.
 pub fn run(program: &mut impl Program) -> Result<(), String> {
-    let mut client = Client::connect().map_err(|error| error.to_string())?;
+    run_on(&mut Client::connect().map_err(|error| error.to_string())?, program)
+}
+
+/// The same with a connection that goes on after it. Nothing of the program is on the screens then.
+pub fn run_on(client: &mut Client, program: &mut impl Program) -> Result<(), String> {
     let mut stage = Stage {
         graphics: Graphics::new(),
         all: Vec::new(),
@@ -42,18 +46,21 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
     if program.follows_windows() {
         client.follow_windows();
     }
-    stage.desktop.screens = client.screens();
-    stage.follow(&mut client, program);
+    (stage.desktop.screens, stage.desktop.windows) = (client.screens(), client.windows());
+    stage.follow(client, program);
     if let Some(mut window) = program.window(&stage.desktop) {
         window.size = fitting(&window, &beside_bars(&stage.desktop.screens, &stage.desktop.settings.get(&BARS)));
         let id = client.open_window(&window).ok_or("the window manager has no windows")?;
         stage.all.push(Shown::new(Of::Window(window), id));
     }
-    while !stage.ended {
-        stage.follow_title(&mut client, program);
-        stage.draw(&mut client, program)?;
-        stage.follow(&mut client, program);
-        stage.follow_popup(&mut client, program);
+    while !stage.ended && !program.is_done() {
+        stage.follow_title(client, program);
+        stage.draw(client, program)?;
+        if program.is_done() {
+            break;
+        }
+        stage.follow(client, program);
+        stage.follow_popup(client, program);
         if !program.shows_windows(&stage.desktop) && !stage.all.iter().any(|shown| matches!(shown.of, Of::Popup(_))) {
             stage.desktop.watch(Vec::new());
         }
@@ -61,13 +68,9 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
             client.claim_keys(shown.id, program.wants_keys());
         }
         stage.desktop.follow(program.topics());
-        stage.desktop.tell(&mut client);
+        stage.desktop.tell(client);
         let due = stage.all.iter().filter(|shown| !shown.waits).filter_map(|shown| shown.due);
-        // What was copied in it would go with it.
-        let rests = |client: &Client, desktop: &Desktop, program: &mut _| {
-            Program::rests(program, desktop).filter(|_| !client.has_copied())
-        };
-        let due = due.chain(stage.desktop.due()).chain(rests(&client, &stage.desktop, program)).min();
+        let due = due.chain(stage.desktop.due()).chain(rests(client, &stage.desktop, program)).min();
         follow(&mut stage.readers, stage.desktop.settings.get(&READER), &mut stage.all);
         let files = stage.desktop.files().into_iter().chain(program.bell());
         let files: Vec<_> = files.chain(stage.readers.as_ref().map(Readers::bell)).collect();
@@ -77,22 +80,23 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
             return Err("another program has locked the screens".to_string());
         }
         for event in events {
-            stage.take(&mut client, program, event);
+            stage.take(client, program, event);
         }
         if stage.readers.as_ref().is_some_and(|readers| hear(readers, &mut stage.all)) {
             stage.make_stale();
         }
         stage.look_at_time(Instant::now());
-        stage.hear(&mut client, program);
+        stage.hear(client, program);
         if program.listen(&mut stage.desktop) {
-            stage.follow(&mut client, program);
+            stage.follow(client, program);
             stage.make_stale();
         }
         if stage.desktop.unlocks {
             return client.unlock().map_err(|error| error.to_string());
         }
-        stage.ended |= rests(&client, &stage.desktop, program).is_some_and(|rests| rests <= Instant::now());
+        stage.ended |= rests(client, &stage.desktop, program).is_some_and(|rests| rests <= Instant::now());
     }
+    close(stage.all, client);
     Ok(())
 }
 

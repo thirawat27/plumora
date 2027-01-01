@@ -6,7 +6,7 @@ use std::time::Instant;
 
 use alovira::Ui;
 use plumora_link::{State, Topic};
-use plumora_surface::{Carried, CarryEvent, Layer, Look, MenuWanted, OwnWindow};
+use plumora_surface::{Carried, CarryEvent, Client, Layer, Look, MenuWanted, OwnWindow};
 
 use crate::desktop::Desktop;
 use crate::window::Popup;
@@ -96,6 +96,11 @@ pub trait Program {
         None
     }
 
+    /// Whether somebody is done with it.
+    fn is_done(&self) -> bool {
+        false
+    }
+
     /// Somebody wants the menu of a window. Many hear it, and one of them shows it.
     fn ask_for_window_menu(&mut self, _: MenuWanted, _: &mut Desktop) {}
 
@@ -128,4 +133,9 @@ pub trait Program {
     fn listen(&mut self, _: &mut Desktop) -> bool {
         false
     }
+}
+
+/// When it rests. What was copied in it would go with it.
+pub(crate) fn rests(client: &Client, desktop: &Desktop, program: &mut impl Program) -> Option<Instant> {
+    program.rests(desktop).filter(|_| !client.has_copied())
 }

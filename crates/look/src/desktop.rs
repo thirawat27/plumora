@@ -294,7 +294,8 @@ impl Desktop {
         let title = self.words.say("Panels are not see-through any more").to_string();
         let text =
             self.words.say("This computer is faster like that. The settings can undo it on the page Personalize.");
-        let show = NoticeAct::Show { title, text: text.to_string(), is_urgent: false, icon: String::new() };
+        let (text, icon) = (text.to_string(), String::new());
+        let show = NoticeAct::Show { title, text, is_urgent: false, icon, file: None };
         self.act(Act::Notice(show));
     }
 
