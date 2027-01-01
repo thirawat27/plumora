@@ -1,11 +1,11 @@
 //! Draws the overview: the workspaces in a row at the top, and below them the windows of the one that is seen.
 
-use alovira::{Color, Corners, Cursor, Icon, Motion, Rect, Sense, TextStyle, Ui, Weight, rect, vec2};
+use alovira::{Color, Corners, Cursor, Icon, Rect, Sense, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::surface::{ScreenId, Window, WindowId};
 use plumora_look::words::to_say;
 use plumora_look::{
-    CALLS, Desktop, Picture, button, layout, panel, picture, show_icon, show_picture, show_window, space_name, told,
-    told_choice,
+    CALLS, Desktop, Picture, button, edge, layout, panel, picture, show_icon, show_picture, show_window, space_name,
+    told, told_choice,
 };
 
 use super::plan::plan;
@@ -13,8 +13,6 @@ use super::sheet::{Does, Goal, HEAD, INNER, LINE, Pull, Seen, Sheet, pulled};
 use super::write_centered;
 
 const SCREEN: Picture = picture!("icons", "display");
-/// Above the wallpaper.
-const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.35);
 const TITLE: TextStyle = TextStyle::new(13.5).max_lines(1);
 const NAME: TextStyle = TextStyle::new(12.5).max_lines(1);
 const LARGE: TextStyle = TextStyle::new(20.0).weight(Weight::Bold).max_lines(1);
@@ -35,8 +33,6 @@ pub fn draw(
 ) -> Shown {
     let mut shown = Shown { does: None, sizes: Vec::new() };
     let id = ui.name("ground");
-    let light = ui.ctx.animate(id.with("light"), 1.0, Motion::SMOOTH);
-    ui.painter().fill(sheet.all, 0.0, DIM.fade(light));
     if ui.interact(id, sheet.all, Sense::Click).clicked {
         shown.does = Some(Does::Close);
     }
@@ -97,7 +93,7 @@ fn card(ui: &mut Ui, place: Rect, strip: Rect, (chosen, light): (Option<Color>, 
     ui.painter().fill(rect(place.min.x, line - 0.5, place.width(), 1.0), 0.0, color.fade(0.5));
     let (wide, line) = match chosen {
         Some(color) => (3.0, color),
-        None => (1.5, if is_dark { Color::WHITE.fade(0.4) } else { accent.fade(0.6) }),
+        None => (1.5, edge(ui)),
     };
     ui.painter().stroke(place, Corners::Round(CORNERS), wide, line);
 }

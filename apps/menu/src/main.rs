@@ -20,6 +20,7 @@ mod sets;
 mod shots;
 mod timers;
 mod used;
+mod veil;
 mod view;
 mod windows;
 mod work;

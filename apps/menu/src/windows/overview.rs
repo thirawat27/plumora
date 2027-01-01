@@ -9,7 +9,7 @@ use alovira::input::Key;
 use plumora_look::link::WorkAct;
 use plumora_look::settings::PROGRAM_SETS;
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Space, Window, WindowId, Wish};
-use plumora_look::{Backdrop, Desktop, Field};
+use plumora_look::{Desktop, Field};
 
 use super::order::make_room;
 use super::overview_view as view;
@@ -18,6 +18,7 @@ use super::sheet::{Does, Goal, Pull, Seen, Sheet};
 use super::shelf;
 use crate::sets::{forget_set, keep_set, open_set, programs_of};
 use crate::used::Used;
+use crate::veil::Veil;
 
 pub const NAME: &str = "plumora-overview";
 
@@ -43,8 +44,7 @@ struct Open {
     next: Option<(ScreenId, u32)>,
     /// The name of a new set of programs, while somebody writes it.
     naming: Option<Field>,
-    /// The wallpaper as through frosted glass, so that the windows behind do not disturb those that are shown.
-    backdrops: HashMap<ScreenId, Backdrop>,
+    veil: Veil,
 }
 
 impl Overview {
@@ -79,7 +79,7 @@ impl Overview {
                     sizes: HashMap::new(),
                     next: None,
                     naming: None,
-                    backdrops: HashMap::new(),
+                    veil: Veil::default(),
                 });
             }
             ("overview open", true) => {}
@@ -127,9 +127,7 @@ impl Overview {
             pull.is_far |= (pull.at - pull.from).length() > FAR;
         }
         let pull = open.pull.filter(|pull| pull.screen == layer.screen);
-        let backdrop = open.backdrops.entry(layer.screen).or_insert_with(Backdrop::above);
-        backdrop.show(ui, &desktop.settings);
-        seen.paper = backdrop.image();
+        seen.paper = open.veil.draw(ui, layer.screen, desktop);
         let shown = view::draw(ui, (&sheet, &seen), (open.marked, pull), desktop);
         does = shown.does.or(does);
         for (window, size) in shown.sizes {
