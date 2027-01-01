@@ -29,6 +29,7 @@ type Comes = ((u32, u32), Pixels, Light);
 #[derive(Default)]
 pub struct Backdrop {
     is_soft: bool,
+    is_above: bool,
     wanted: Option<(Paper, (u32, u32))>,
     comes: Option<Receiver<Comes>>,
     light: Light,
@@ -42,6 +43,11 @@ impl Backdrop {
     /// One that nobody looks at: it lies behind something else, and is seen as through frosted glass.
     pub fn soft() -> Self {
         Self { is_soft: true, ..Self::default() }
+    }
+
+    /// A soft one that comes above windows. They are seen until it is ready.
+    pub fn above() -> Self {
+        Self { is_soft: true, is_above: true, ..Self::default() }
     }
 
     /// The wallpaper that somebody has chosen, in all of the area. Says how light it is.
@@ -62,10 +68,17 @@ impl Backdrop {
         &self.light
     }
 
+    /// What was shown last, to show it small as well.
+    pub fn image(&self) -> Option<ImageId> {
+        self.image
+    }
+
     fn draw(&mut self, ui: &mut Ui, paper: Paper, size: (u32, u32), dark: bool) {
         let place = ui.area();
         let ground = ground(&paper, dark);
-        ui.painter().fill(place, 0.0, ground);
+        if !self.is_above || matches!(paper, Paper::Color(_)) {
+            ui.painter().fill(place, 0.0, ground);
+        }
         let wanted = Some((paper, size));
         if self.wanted != wanted {
             self.wanted.clone_from(&wanted);
@@ -91,11 +104,11 @@ impl Backdrop {
             None => {}
         }
         let id = ui.name(("comes", self.count));
-        // The first one is there at once.
+        // The first one is there at once, if it hides nothing.
         let begins = ui.name("begins");
         let is_new = ui.ctx.get::<u32>(begins) != self.count;
         ui.ctx.set(begins, self.count);
-        if is_new && self.old.is_some() {
+        if is_new && (self.old.is_some() || self.is_above) {
             ui.ctx.animate(id, 0.0, Motion::SMOOTH);
         }
         let there = ui.ctx.animate(id, 1.0, Motion::SMOOTH);

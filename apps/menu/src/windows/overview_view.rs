@@ -13,7 +13,8 @@ use super::sheet::{Does, Goal, HEAD, INNER, LINE, Pull, Seen, Sheet, pulled};
 use super::write_centered;
 
 const SCREEN: Picture = picture!("icons", "display");
-const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.6);
+/// Above the wallpaper.
+const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.35);
 const TITLE: TextStyle = TextStyle::new(13.5).max_lines(1);
 const NAME: TextStyle = TextStyle::new(12.5).max_lines(1);
 const LARGE: TextStyle = TextStyle::new(20.0).weight(Weight::Bold).max_lines(1);
@@ -77,6 +78,30 @@ fn pixels(ui: &Ui, place: Rect) -> (u32, u32) {
     (size.x.ceil().max(1.0) as u32, size.y.ceil().max(1.0) as u32)
 }
 
+/// A card, with a colored strip for its name and a line between both. The one that is meant has a strong edge.
+fn card(ui: &mut Ui, place: Rect, strip: Rect, (chosen, light): (Option<Color>, f32)) {
+    panel(ui, place, CORNERS);
+    let fill = ui.surface.fill().fade(light);
+    ui.painter().fill(place, CORNERS, fill);
+    let (accent, is_dark) = (ui.ctx.theme.accent, ui.ctx.theme.dark);
+    let color = chosen.unwrap_or(accent);
+    let is_above = strip.min.y <= place.min.y;
+    let corners = if is_above { [CORNERS, CORNERS, 0.0, 0.0] } else { [0.0, 0.0, CORNERS, CORNERS] };
+    let tint = match (chosen.is_some(), is_dark) {
+        (true, _) => 0.36,
+        (false, true) => 0.2,
+        (false, false) => 0.13,
+    };
+    ui.painter().fill(strip, Corners::Each(corners), color.fade(tint));
+    let line = if is_above { strip.max.y } else { strip.min.y };
+    ui.painter().fill(rect(place.min.x, line - 0.5, place.width(), 1.0), 0.0, color.fade(0.5));
+    let (wide, line) = match chosen {
+        Some(color) => (3.0, color),
+        None => (1.5, if is_dark { Color::WHITE.fade(0.4) } else { accent.fade(0.6) }),
+    };
+    ui.painter().stroke(place, Corners::Round(CORNERS), wide, line);
+}
+
 fn cross(ui: &mut Ui, name: (&str, u32), place: Rect, words: &str) -> bool {
     let response = button(ui, name, place, false);
     told(ui, &response, place, words);
@@ -96,15 +121,9 @@ fn show_one(
 ) {
     let id = ui.name(("window", window.id.0));
     let response = ui.interact(id, place, Sense::Drag);
-    panel(ui, place, CORNERS);
-    if response.hovered {
-        let light = ui.surface.fill().fade(0.6);
-        ui.painter().fill(place, CORNERS, light);
-    }
-    if is_marked {
-        let accent = ui.ctx.theme.accent;
-        ui.painter().stroke(place, Corners::Round(CORNERS), 2.5, accent);
-    }
+    let strip = rect(place.min.x, place.min.y, place.width(), HEAD);
+    let chosen = is_marked.then_some(ui.ctx.theme.accent);
+    card(ui, place, strip, (chosen, if response.hovered { 0.6 } else { 0.0 }));
     let head = rect(place.min.x + INNER, place.min.y, place.width() - 2.0 * INNER, HEAD);
     let along = |from: f32, wide: f32| if sheet.is_mirrored { head.max.x - from - wide } else { head.min.x + from };
     let middle = head.center().y;
@@ -120,7 +139,7 @@ fn show_one(
     let text = layout(ui, &name, &TITLE, Some((head.width() - size - CROSS - 18.0).max(1.0)));
     let ink = ui.surface.text();
     ui.painter().text(vec2(along(size + 10.0, text.size.x).round(), (middle - text.size.y / 2.0).round()), &text, ink);
-    let picture = rect(head.min.x, head.max.y, head.width(), (place.max.y - INNER - head.max.y).max(1.0));
+    let picture = rect(head.min.x, head.max.y + INNER, head.width(), (place.max.y - 2.0 * INNER - head.max.y).max(1.0));
     show_window(ui, picture, (window.id, &window.program), 64.0, desktop);
     shown.sizes.push((window.id, pixels(ui, picture)));
     let end = rect(along(head.width() - CROSS, CROSS), middle - CROSS / 2.0, CROSS, CROSS);
@@ -147,7 +166,6 @@ fn show_space(
     let is_goal = goal == Some(Goal::Space(space.number));
     let id = ui.name(("workspace", space.id.0));
     let response = ui.interact(id, place, Sense::Click);
-    panel(ui, place, CORNERS);
     let light = if is_goal {
         1.0
     } else if response.hovered {
@@ -155,13 +173,17 @@ fn show_space(
     } else {
         0.0
     };
-    let light = ui.surface.fill().fade(light);
-    ui.painter().fill(place, CORNERS, light);
-    if space.active || is_goal || space.calls {
-        let line = if space.calls && !space.active { CALLS } else { ui.ctx.theme.accent };
-        ui.painter().stroke(place, Corners::Round(CORNERS), 2.5, line);
+    let accent = ui.ctx.theme.accent;
+    let chosen = (space.active || is_goal).then_some(accent).or(space.calls.then_some(CALLS));
+    card(ui, place, rect(place.min.x, place.max.y - LINE, place.width(), LINE), (chosen, light));
+    if let Some(paper) = seen.paper {
+        // Inside of the edge.
+        let inner = place.shrink(if chosen.is_some() { 1.5 } else { 0.75 });
+        let inner = rect(inner.min.x, inner.min.y, inner.width(), place.max.y - LINE - 0.5 - inner.min.y);
+        let round = CORNERS - 1.0;
+        ui.painter().image(inner, Corners::Each([round, round, 0.0, 0.0]), paper);
     }
-    let room = rect(place.min.x + 6.0, place.min.y + 6.0, place.width() - 12.0, place.height() - LINE - 6.0);
+    let room = rect(place.min.x + 6.0, place.min.y + 6.0, place.width() - 12.0, place.height() - LINE - 12.0);
     let shape = vec2(room.width(), room.height());
     let plan = plan(shape, windows.len().max(1), (shape, 0.0), 4.0);
     for (at, window) in windows.iter().enumerate() {
@@ -208,17 +230,15 @@ fn show_beside(ui: &mut Ui, (sheet, seen): (&Sheet, &Seen), goal: Option<Goal>, 
     if let Some(place) = sheet.add {
         let response = button(ui, "add", place, goal == Some(Goal::Between(seen.spaces.len() as u32 + 1)));
         told(ui, &response, place, desktop.words.say("New workspace"));
-        ui.painter().stroke(place, Corners::Round(CORNERS), 1.5, Color::WHITE.fade(0.45));
+        ui.painter().stroke(place, Corners::Round(CORNERS), 1.5, Color::WHITE.fade(0.8));
         ui.painter().icon(place.center(), 22.0, Icon::Plus, Color::WHITE);
         if response.clicked {
             shown.does = Some(Does::Add);
         }
     }
     for (screen, place) in seen.others.iter().zip(&sheet.others) {
-        panel(ui, *place, CORNERS);
-        if goal == Some(Goal::Screen(screen.id)) {
-            ui.painter().stroke(*place, Corners::Round(CORNERS), 2.5, accent);
-        }
+        let chosen = (goal == Some(Goal::Screen(screen.id))).then_some(accent);
+        card(ui, *place, rect(place.min.x, place.max.y - LINE, place.width(), LINE), (chosen, 0.0));
         let size = (place.height() * 0.4).min(place.width() * 0.6);
         let middle = place.center() - vec2(0.0, LINE / 2.0);
         show_picture(ui, Rect::from_center_size(middle, vec2(size, size)), SCREEN);

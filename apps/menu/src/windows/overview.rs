@@ -9,7 +9,7 @@ use alovira::input::Key;
 use plumora_look::link::WorkAct;
 use plumora_look::settings::PROGRAM_SETS;
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Space, Window, WindowId, Wish};
-use plumora_look::{Desktop, Field};
+use plumora_look::{Backdrop, Desktop, Field};
 
 use super::order::make_room;
 use super::overview_view as view;
@@ -43,6 +43,8 @@ struct Open {
     next: Option<(ScreenId, u32)>,
     /// The name of a new set of programs, while somebody writes it.
     naming: Option<Field>,
+    /// The wallpaper as through frosted glass, so that the windows behind do not disturb those that are shown.
+    backdrops: HashMap<ScreenId, Backdrop>,
 }
 
 impl Overview {
@@ -70,7 +72,15 @@ impl Overview {
             ("overview" | "overview open", false) => {
                 let screen = desktop.used_screen().or(desktop.screens.first()).map(|screen| screen.id);
                 let marked = desktop.windows.iter().find(|window| window.active).map(|window| window.id);
-                self.open = Some(Open { screen, marked, pull: None, sizes: HashMap::new(), next: None, naming: None });
+                self.open = Some(Open {
+                    screen,
+                    marked,
+                    pull: None,
+                    sizes: HashMap::new(),
+                    next: None,
+                    naming: None,
+                    backdrops: HashMap::new(),
+                });
             }
             ("overview open", true) => {}
             _ => return false,
@@ -104,7 +114,7 @@ impl Overview {
         let Some(open) = &mut self.open else { return Look { input: Some(Vec::new()), blurred: Vec::new() } };
         open.follow(desktop);
         let has_keys = layer.keys == Keys::Always;
-        let seen = Seen::new(layer.screen, desktop);
+        let mut seen = Seen::new(layer.screen, desktop);
         let sets: Vec<String> = desktop.settings.get(&PROGRAM_SETS).into_iter().map(|set| set.name).collect();
         let programs = programs_of(&seen.windows, desktop);
         let has_shelf = !sets.is_empty() || !programs.is_empty();
@@ -117,6 +127,9 @@ impl Overview {
             pull.is_far |= (pull.at - pull.from).length() > FAR;
         }
         let pull = open.pull.filter(|pull| pull.screen == layer.screen);
+        let backdrop = open.backdrops.entry(layer.screen).or_insert_with(Backdrop::above);
+        backdrop.show(ui, &desktop.settings);
+        seen.paper = backdrop.image();
         let shown = view::draw(ui, (&sheet, &seen), (open.marked, pull), desktop);
         does = shown.does.or(does);
         for (window, size) in shown.sizes {

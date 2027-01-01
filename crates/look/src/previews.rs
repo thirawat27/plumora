@@ -108,6 +108,9 @@ pub fn show_window(ui: &mut Ui, room: Rect, (window, program): (WindowId, &str),
             let place = within(room, size);
             let corners = corners_of(place.width() * ui.ctx.pixels_per_point() / whole);
             ui.painter().image(place, corners, image);
+            // A white window on a white card has no edge of its own.
+            let line = ui.surface.text().fade(0.2);
+            ui.painter().stroke(place, corners, 1.0, line);
         }
         None => {
             let size = icon.min(room.width()).min(room.height());

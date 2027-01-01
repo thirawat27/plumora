@@ -1,7 +1,7 @@
 //! The row at the bottom of the overview: the sets of programs, and the button that makes one of the windows above it.
 
 use alovira::input::Key;
-use alovira::{Corners, Icon, Rect, TextStyle, Ui, rect, vec2};
+use alovira::{Color, Corners, Icon, Rect, TextStyle, Ui, rect, vec2};
 use plumora_look::words::{Words, to_say};
 use plumora_look::{Field, button, layout, panel, told};
 
@@ -49,6 +49,13 @@ fn places(row: Rect, wide: &[f32], end: f32, is_mirrored: bool) -> Vec<Rect> {
     .collect()
 }
 
+/// With a line around it, like the cards above.
+fn edged(ui: &mut Ui, place: Rect) {
+    panel(ui, place, HIGH / 2.0);
+    let line = if ui.ctx.theme.dark { Color::WHITE.fade(0.4) } else { ui.ctx.theme.accent.fade(0.6) };
+    ui.painter().stroke(place, Corners::Round(HIGH / 2.0), 1.5, line);
+}
+
 pub fn show(
     ui: &mut Ui,
     row: Rect,
@@ -69,7 +76,7 @@ pub fn show(
     let mut act = None;
     let count = places.len() - usize::from(end > 0.0);
     for ((name, text), place) in sets.iter().zip(&texts).zip(&places[..count]) {
-        panel(ui, *place, HIGH / 2.0);
+        edged(ui, *place);
         let whole = button(ui, ("set", name), *place, false);
         told(ui, &whole, *place, name);
         let along = |from: f32, wide: f32| if is_mirrored { place.max.x - from - wide } else { place.min.x + from };
@@ -89,7 +96,7 @@ pub fn show(
         }
     }
     let Some(place) = places.last().filter(|_| end > 0.0) else { return act };
-    panel(ui, *place, HIGH / 2.0);
+    edged(ui, *place);
     if let Some(field) = naming {
         if ui.ctx.input.take_key(Key::Escape) {
             return Some(Act::Stop);

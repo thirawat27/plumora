@@ -1,6 +1,6 @@
 //! What the overview shows on a screen, where all of it is, and where a window can be let go.
 
-use alovira::{Rect, Vec2, rect, vec2};
+use alovira::{ImageId, Rect, Vec2, rect, vec2};
 use plumora_look::Desktop;
 use plumora_look::surface::{Screen, ScreenId, Space, SpaceId, Window, WindowId};
 
@@ -66,6 +66,8 @@ pub struct Seen {
     /// The windows of all workspaces, one after the other.
     pub all: Vec<Vec<Window>>,
     pub others: Vec<Screen>,
+    /// The wallpaper, for the ground of the small workspaces.
+    pub paper: Option<ImageId>,
 }
 
 impl Seen {
@@ -83,7 +85,7 @@ impl Seen {
         let active = spaces.iter().position(|space| space.active);
         let windows = active.and_then(|active| all.get(active)).cloned().unwrap_or_default();
         let others = desktop.screens.iter().filter(|it| it.id != screen).cloned().collect();
-        Self { screen, name, spaces, windows, all, others }
+        Self { screen, name, spaces, windows, all, others, paper: None }
     }
 
     /// Whether there can be one more workspace.
@@ -207,6 +209,7 @@ mod tests {
             all: vec![windows.clone(); spaces as usize],
             windows,
             others: vec![other; others],
+            paper: None,
         }
     }
 
