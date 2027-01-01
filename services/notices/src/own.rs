@@ -27,6 +27,8 @@ pub struct Own {
     /// It comes also when nobody wants to be disturbed.
     pub is_urgent: bool,
     pub buttons: Vec<Button>,
+    /// Something else is heard for it already.
+    pub is_silent: bool,
 }
 
 /// More do not wait until there is a bus.
@@ -107,7 +109,7 @@ impl Tags {
 
 pub fn came(own: &Own) -> Came {
     let shown = shown(&own.title, &own.text, own.is_urgent, &own.icon);
-    let notice = Notice { buttons: own.buttons.clone(), ..shown };
+    let notice = Notice { buttons: own.buttons.clone(), is_silent: own.is_silent, ..shown };
     let owner = Some(HERE.into());
     Came { notice, owner, stays: Stays::UntilClosed, is_transient: false, is_resident: false }
 }
@@ -118,7 +120,8 @@ pub fn plain_one(title: &str, text: &str, is_urgent: bool, icon: &str, file: Opt
     let file = file.filter(|file| file.is_absolute());
     let drawn = |file: &str| Drawn { name: file.into(), ..Drawn::default() };
     let picture = file.as_ref().and_then(|file| file.to_str()).map(drawn);
-    let notice = Notice { picture, file, ..shown(title, text, is_urgent, icon) };
+    // Somebody has just done what gives a file, and knows.
+    let notice = Notice { picture, is_silent: file.is_some(), file, ..shown(title, text, is_urgent, icon) };
     Came { notice, owner: None, stays, is_transient: false, is_resident: false }
 }
 

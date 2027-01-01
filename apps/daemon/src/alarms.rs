@@ -250,6 +250,8 @@ impl Alarms {
                 title,
                 text,
                 is_urgent: true,
+                // Its own tune is heard, if somebody wants one.
+                is_silent: true,
                 buttons,
                 ..icon()
             });

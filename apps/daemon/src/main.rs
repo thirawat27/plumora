@@ -1,6 +1,8 @@
 //! `plumora-daemon`: keeps the settings, and tells the parts of the desktop how everything is. It shows nothing itself.
 
 mod alarms;
+mod battery;
+mod chimes;
 mod cleaner;
 mod clips;
 mod door;
@@ -20,6 +22,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::{env, io, thread};
 
 use alarms::Alarms;
+use battery::Warner;
+use chimes::Chimes;
 use cleaner::Cleaner;
 use clips::Clips;
 use hub::Hub;
@@ -36,7 +40,7 @@ use plumora_player::Player;
 use plumora_power::Power;
 use plumora_programs::own_folder;
 use plumora_screen::Screen;
-use plumora_settings::{CLIPS, LID, LOCK_SLEEP, READER, SLEEP_DEEP, Settings, TABLET};
+use plumora_settings::{CLIPS, LID, LOCK_SLEEP, READER, SLEEP_DEEP, SOUND_EVENTS, Settings, TABLET};
 use plumora_signs::Signs;
 use plumora_sound::Sound;
 use plumora_words::{Language, Words, to_say};
@@ -97,7 +101,14 @@ fn run() -> Result<(), String> {
         move |state| hub.tell(state)
     };
     let clock = || plumora_words::now().hour() as u8;
-    let notices = Arc::new(Notices::start(None, Box::new(clock), tell()));
+    let chimes = Arc::new(Chimes::start());
+    let heard = Arc::clone(&chimes);
+    let tells = tell();
+    let popups = move |state| {
+        heard.hear(&state);
+        tells(state);
+    };
+    let notices = Arc::new(Notices::start(None, Box::new(clock), popups));
     // Beside the socket, which is in the memory of the computer too.
     let clips = Arc::new(Clips::start(place.with_extension("clips"), 0, tell()));
     let sleep_locks = Arc::new(AtomicBool::new(true));
@@ -137,6 +148,7 @@ fn run() -> Result<(), String> {
     let own = (Arc::clone(&notices), Arc::clone(&clips), Arc::clone(&sleep_locks), Arc::clone(&says));
     let rings = Arc::clone(&alarms);
     let (leaves, buttons, cleaner) = (Arc::clone(&leaving), Buttons::start(None), Cleaner::start());
+    let sounds = Arc::clone(&chimes);
     let tells = tell();
     let tablets = Tablets::start(move |is| tells(State::Tablet(is)));
     let follow = move |settings: &Settings| {
@@ -151,6 +163,7 @@ fn run() -> Result<(), String> {
         guests.set(ways::look(settings), settings.get(&READER));
         reader.set(settings.get(&READER));
         tablets.set(settings.get(&TABLET));
+        sounds.set(settings.get(&SOUND_EVENTS));
         // The window manager hears the button, and the system the lid.
         buttons.set(Own { power: true, lid: !settings.get(&LID) });
     };
@@ -158,8 +171,17 @@ fn run() -> Result<(), String> {
     alarms.begin(Arc::clone(&keeper));
     let calendar = start_calendar(&notices, &says, tell());
     let signs = Signs::start(None, tell());
-    let power = Power::start(None, tell());
-    let sound = Sound::start(None, tell());
+    let (warner, heard, tells) = (Warner::new(Arc::clone(&notices)), Arc::clone(&chimes), tell());
+    let power = Power::start(None, move |state| {
+        warner.hear(&state);
+        heard.hear(&state);
+        tells(state);
+    });
+    let tells = tell();
+    let sound = Sound::start(None, move |state| {
+        chimes.hear(&state);
+        tells(state);
+    });
     let network = Network::start(None, tell());
     let bluetooth = Bluetooth::start(None, tell());
     let player = Player::start(None, tell());

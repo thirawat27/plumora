@@ -3752,3 +3752,18 @@ msgstr "มีภาษาของแป้นพิมพ์แค่ภาษ
 
 msgid "The marked text cannot be typed with one of your keyboard layouts."
 msgstr "ข้อความที่เลือกพิมพ์ด้วยภาษาเดียวของแป้นพิมพ์ไม่ได้"
+
+msgid "Sounds of the desktop"
+msgstr "เสียงของเดสก์ท็อป"
+
+msgid "For messages, the charger and another volume"
+msgstr "เมื่อมีข้อความ เสียบหรือถอดสายชาร์จ และปรับระดับเสียง"
+
+msgid "message notification charger beep"
+msgstr "ข้อความ แจ้งเตือน สายชาร์จ เสียงเตือน"
+
+msgid "The battery is at {level} %"
+msgstr "แบตเตอรี่เหลือ {level}%"
+
+msgid "Plug the computer in, or save what is open."
+msgstr "เสียบสายชาร์จ หรือบันทึกงานที่เปิดอยู่"

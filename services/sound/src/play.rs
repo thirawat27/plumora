@@ -1,7 +1,8 @@
-//! Plays a tune again and again until somebody has heard it.
+//! Plays a tune again and again until somebody has heard it, or something short once.
 
+use std::ffi::CStr;
 use std::io::ErrorKind;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
@@ -15,7 +16,7 @@ use pulseaudio::protocol::{
 };
 
 use crate::server::{Result, Server};
-use crate::tune::{RATE, Tune, loud};
+use crate::tune::{Chime, RATE, Tune, loud};
 
 /// So much is sent before it is heard. More would still be heard after the end.
 const AHEAD: u32 = RATE / 4 * 2;
@@ -32,7 +33,9 @@ impl Playing {
         thread::spawn(move || {
             let until = Instant::now() + long;
             let is_over = || shared.load(Ordering::Relaxed) || Instant::now() >= until;
-            let done = Server::reach(socket.as_deref()).and_then(|server| play(server, tune, &is_over));
+            let round = tune.round();
+            let sample = |at: u64| round[(at % round.len() as u64) as usize] * loud(at) * 0.8;
+            let done = Server::reach(socket.as_deref()).and_then(|server| play(server, ALARM, &sample, &is_over));
             if let Err(error) = done {
                 complain!("plumora-daemon: an alarm rings, and nobody can hear it: {error}");
             }
@@ -47,11 +50,29 @@ impl Drop for Playing {
     }
 }
 
-fn play(mut server: Server, tune: Tune, is_over: &dyn Fn() -> bool) -> Result<()> {
+/// What it is called in lists of all that plays, and what it is for.
+type Name = (&'static CStr, &'static CStr);
+
+const ALARM: Name = (c"Alarm", c"alarm");
+const EVENT: Name = (c"Plumora", c"event");
+/// After the last sample, until it has come out of the speakers.
+const REST: Duration = Duration::from_millis(400);
+
+/// Comes back when it is over. It is softer than music.
+pub fn play_once(socket: Option<&Path>, chime: Chime) -> std::result::Result<(), String> {
+    let samples = chime.samples();
+    let until = Instant::now() + Duration::from_secs_f32(samples.len() as f32 / RATE as f32) + REST;
+    let sample = |at: u64| samples.get(at as usize).copied().unwrap_or_default() * 0.4;
+    Server::reach(socket)
+        .and_then(|server| play(server, EVENT, &sample, &|| Instant::now() >= until))
+        .map_err(|error| error.to_string())
+}
+
+fn play(mut server: Server, name: Name, sample: &dyn Fn(u64) -> f32, is_over: &dyn Fn() -> bool) -> Result<()> {
     let mut props = Props::new();
-    props.set(Prop::MediaName, c"Alarm");
+    props.set(Prop::MediaName, name.0);
     // Servers know by this that calls and music have to wait, if they do that.
-    props.set(Prop::MediaRole, c"alarm");
+    props.set(Prop::MediaRole, name.1);
     let stream: CreatePlaybackStreamReply = server.ask(&Command::CreatePlaybackStream(PlaybackStreamParams {
         sample_spec: SampleSpec { format: SampleFormat::S16Le, channels: 1, sample_rate: RATE },
         channel_map: ChannelMap::mono(),
@@ -61,13 +82,10 @@ fn play(mut server: Server, tune: Tune, is_over: &dyn Fn() -> bool) -> Result<()
         props,
         ..PlaybackStreamParams::default()
     }))?;
-    let (round, mut sent) = (tune.round(), 0_u64);
+    let mut sent = 0_u64;
     let mut send = |server: &mut Server, bytes: u32| {
         let count = u64::from(bytes / 2);
-        let sample = |at: u64| {
-            let sample = round[(at % round.len() as u64) as usize] * loud(at) * 0.8;
-            ((sample * f32::from(i16::MAX)) as i16).to_le_bytes()
-        };
+        let sample = |at: u64| ((sample(at) * f32::from(i16::MAX)) as i16).to_le_bytes();
         let all: Vec<u8> = (sent..sent + count).flat_map(sample).collect();
         sent += count;
         server.give(stream.channel, &all)

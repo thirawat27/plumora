@@ -116,6 +116,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `power.sleep_plugged_in` | `0` | The same while it is plugged in, or has no battery |
 | `power.sleep_deep` | `false` | When the battery is nearly empty while the computer sleeps, what is open goes to the disk, and it goes off. This needs a computer that can hibernate |
 | `power.awake` | `false` | As long as it is on, nothing happens by itself when nobody uses the computer: the screens are not locked, do not go off, and it does not sleep. For a film or a talk. The bar has a sign for it, and [`plumora awake`](command.md#staying-awake) turns it on and off |
+| `sound.events` | `true` | Short sounds for messages that pop up, for the charger, and for another volume while nothing plays. Programs that make a sound of their own can say so, and then there is only that one |
 | `power.lid` | `true` | Closing the lid does what the system is set to, which is to sleep. `false` is nothing |
 | `power.button` | `"ask"` | What the button does that switches the computer on: `"ask"` for the panel with all ways to leave, `"sleep"`, `"off"` or `"nothing"` |
 | `clean.trash` | `0` | What is in the trash for more days than this goes for good, up to 180. 0 is never |

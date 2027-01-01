@@ -3752,3 +3752,18 @@ msgstr "يوجد تخطيط واحد فقط للوحة المفاتيح. أضف 
 
 msgid "The marked text cannot be typed with one of your keyboard layouts."
 msgstr "لا يمكن كتابة النص المحدد بأحد تخطيطات لوحة مفاتيحك."
+
+msgid "Sounds of the desktop"
+msgstr "أصوات سطح المكتب"
+
+msgid "For messages, the charger and another volume"
+msgstr "للرسائل والشاحن وعند تغيير مستوى الصوت"
+
+msgid "message notification charger beep"
+msgstr "رسالة إشعار شاحن صفير"
+
+msgid "The battery is at {level} %"
+msgstr "البطارية عند {level}٪"
+
+msgid "Plug the computer in, or save what is open."
+msgstr "صِل الجهاز بالشاحن أو احفظ ما هو مفتوح."

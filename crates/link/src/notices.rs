@@ -32,6 +32,9 @@ pub struct Notice {
     /// Of one of the desktop itself: a file that a click opens, or its folder.
     #[serde(default)]
     pub file: Option<PathBuf>,
+    /// It comes without a sound, such as when its program has one of its own.
+    #[serde(default)]
+    pub is_silent: bool,
 }
 
 /// Who has sent it.

@@ -85,6 +85,7 @@ impl Told<'_> {
             buttons,
             opens: self.pairs().any(|(name, _)| name == Button::WHOLE),
             reply,
+            is_silent: self.is("suppress-sound") || weight == Weight::Light,
             ..Notice::default()
         };
         let stays = match (weight, u64::try_from(self.stays)) {

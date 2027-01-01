@@ -71,3 +71,9 @@ fn a_tune_is_played_as_long_as_somebody_wants_it() {
     assert!(plays.try_recv().is_err());
     fs::remove_file(place).unwrap();
 }
+
+#[test]
+fn without_a_server_it_says_why() {
+    let place = env::temp_dir().join(format!("plumora-no-sound-{}", process::id()));
+    assert!(plumora_sound::play_once(Some(&place), plumora_sound::Chime::Message).is_err());
+}

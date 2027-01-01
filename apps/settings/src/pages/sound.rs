@@ -2,18 +2,20 @@
 
 use alovira::{Icon, ResponseExt, Ui, Widgets, icons};
 use plumora_look::link::{Act, Device, Level, Sound, SoundAct, Source};
+use plumora_look::settings::SOUND_EVENTS;
 use plumora_look::words::to_say;
 
 use crate::here::Here;
-use crate::rows::{amount, card, missing, one_of_said, percent, row, slider};
+use crate::rows::{amount, card, missing, one_of_said, percent, row, slider, switch};
 
 const PLAY: &str = to_say("Play on");
 const LOUD: &str = to_say("Volume");
 const HEAR: &str = to_say("Hear with");
 const HEARS: &str = to_say("Sensitivity");
 const PROGRAMS: &str = to_say("Programs");
+const EVENTS: &str = to_say("Sounds of the desktop");
 
-pub const FINDS: &[&str] = &[PLAY, LOUD, HEAR, HEARS, PROGRAMS, to_say("Microphone"), to_say("Speaker")];
+pub const FINDS: &[&str] = &[PLAY, LOUD, HEAR, HEARS, PROGRAMS, EVENTS, to_say("Microphone"), to_say("Speaker")];
 
 /// More is louder than a device can do well.
 const MOST: u32 = 150;
@@ -41,6 +43,9 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         let text = here.fill("Listens now: {programs}", &[("programs", &listeners.join(", "))]);
         here.note(ui, &text);
     }
+    card(ui, here, |ui, here| {
+        switch(ui, here, EVENTS, to_say("For messages, the charger and another volume"), &SOUND_EVENTS);
+    });
     if !players.is_empty() {
         let heading = here.say(PROGRAMS);
         here.heading(ui, &heading);

@@ -12,9 +12,9 @@ use std::sync::mpsc::{Sender, channel};
 use std::thread;
 
 use keeper::Event;
-pub use play::Playing;
+pub use play::{Playing, play_once};
 use plumora_link::{SoundAct, State};
-pub use tune::Tune;
+pub use tune::{Chime, Tune};
 
 pub struct Sound(Sender<Event>);
 
