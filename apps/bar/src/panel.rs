@@ -169,15 +169,16 @@ impl Panel {
         let is_wide = room(free).width() >= 3.0 * PAD + WIDE + WIDTH;
         let controls: f32 = self.parts(here, status).iter().map(|(_, high)| high + GAP).sum::<f32>() - GAP;
         // Where there is little to change, the calendar has its place below it.
-        let is_low = controls + GAP + month::HIGH + 2.0 * PAD <= LOW.min(room(free).height()) && kept.is_some();
+        let month = month::high(here);
+        let is_low = controls + GAP + month + 2.0 * PAD <= LOW.min(room(free).height()) && kept.is_some();
         let list = kept.as_ref().map_or(0.0, |kept| kept::HEAD + kept.high() + GAP);
         let (wide, high) = if is_wide {
             // Many of them would only leave an empty place below what can be changed.
             let list = list.min(kept::HEAD + MOST + GAP);
-            let high = if is_low { controls + GAP + month::HIGH } else { controls.max(month::HIGH + list) };
+            let high = if is_low { controls + GAP + month } else { controls.max(month + list) };
             (3.0 * PAD + WIDE + WIDTH, high)
         } else {
-            (2.0 * PAD + WIDTH, controls + GAP + month::HIGH + list)
+            (2.0 * PAD + WIDTH, controls + GAP + month + list)
         };
         let size = (wide, (high + 2.0 * PAD).ceil());
         let whole = place(free, bars, here.is_mirrored, size, (&[Part::Clock, Part::Status], 2));
@@ -201,7 +202,7 @@ impl Panel {
         ui.painter().fill(line, 0.0, color);
         let column = here.place(whole, 2.0 * PAD + WIDE, 0.0, WIDTH, whole.height());
         let rest = column.height() - 2.0 * PAD - kept::HEAD;
-        let beside = rest - GAP - month::HIGH;
+        let beside = rest - GAP - month;
         match kept {
             Some(kept) if is_low => {
                 kept.show_head(ui, here, here.place(column, 0.0, PAD, WIDTH, kept::HEAD));
@@ -213,8 +214,8 @@ impl Panel {
                 kept.show_head(ui, here, here.place(column, 0.0, PAD, WIDTH, kept::HEAD));
                 let list = here.place(column, 0.0, PAD + kept::HEAD, WIDTH, beside);
                 kept.show_scrolled(ui, here, list, &mut self.reply);
-                let month = here.place(column, 0.0, whole.height() - PAD - month::HIGH, WIDTH, month::HIGH);
-                self.plans.show(ui, here, month);
+                let plans = here.place(column, 0.0, whole.height() - PAD - month, WIDTH, month);
+                self.plans.show(ui, here, plans);
             }
             kept => scrolled(ui, "rest", column, |ui| self.show_rest(ui, here, kept)),
         }
@@ -266,7 +267,7 @@ impl Panel {
 
     /// The calendar, and below it the notices.
     fn show_rest(&mut self, ui: &mut Ui, here: &mut Here, kept: Option<Kept<'_>>) {
-        let area = ui.allocate(vec2(ui.available_width(), month::HIGH));
+        let area = ui.allocate(vec2(ui.available_width(), month::high(here)));
         self.plans.show(ui, here, area);
         ui.space(GAP);
         if let Some(kept) = kept {

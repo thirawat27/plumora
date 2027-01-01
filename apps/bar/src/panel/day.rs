@@ -4,7 +4,7 @@ use alovira::access::{AccessNode, Role};
 use alovira::{Color, Corners, Icon, Rect, Scroll, TextStyle, Ui, Weight, icons, vec2};
 use jiff::civil::Date;
 use plumora_look::link::Happening;
-use plumora_look::{button, ground, hours, layout};
+use plumora_look::{button, ground, hours, layout, second_calendar, told_text};
 
 use super::here::{Here, NAME, NOTE, PAD, SMALL};
 
@@ -32,13 +32,20 @@ pub enum Asks {
     Back,
 }
 
-/// A button to go back, and a title. Says whether it was clicked.
-pub fn head(ui: &mut Ui, here: &Here, area: Rect, title: &str, room: f32) -> bool {
+/// A button to go back, and a title, with a smaller line below it if there is one. Says whether it was clicked.
+pub fn head(ui: &mut Ui, here: &Here, area: Rect, (title, about): (&str, &str), room: f32) -> bool {
     let icon = if here.is_mirrored { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT };
     let is_left = here.sign(ui, here.place(area, PAD - 4.0, 5.0, SMALL, SMALL), icon, &here.say("Back"));
     let ink = ui.surface.text();
     let from = PAD + SMALL;
-    here.text(ui, here.place(area, from, 5.0, area.width() - from - PAD - room, SMALL), title, &TITLE, ink);
+    let wide = area.width() - from - PAD - room;
+    let (top, high) = if about.is_empty() { (5.0, SMALL) } else { (4.0, 20.0) };
+    here.text(ui, here.place(area, from, top, wide, high), title, &TITLE, ink);
+    if !about.is_empty() {
+        let (place, quiet) = (here.place(area, from, 23.0, wide, 17.0), ui.surface.secondary());
+        here.text(ui, place, about, &NOTE, quiet);
+        told_text(ui, "about", place, about);
+    }
     is_left
 }
 
@@ -64,7 +71,9 @@ pub fn show(
 ) -> Option<Asks> {
     ground(ui, area);
     let title = here.desktop.words.long_date(day);
-    let mut asks = head(ui, here, area, &title, SMALL).then_some(Asks::Leave);
+    let beside = second_calendar(&here.desktop.settings).and_then(|second| here.desktop.words.beside(day, second));
+    let about = beside.map_or_else(String::new, |beside| beside.long);
+    let mut asks = head(ui, here, area, (&title, &about), SMALL).then_some(Asks::Leave);
     let new = here.place(area, area.width() - PAD + 4.0 - SMALL, 5.0, SMALL, SMALL);
     if here.sign(ui, new, Icon::Plus, &here.say("New event")) {
         asks = Some(Asks::New);
