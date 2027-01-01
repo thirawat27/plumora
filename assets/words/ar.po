@@ -5912,3 +5912,6 @@ msgstr "ضع على سطح المكتب"
 
 msgid "Remove from the desktop"
 msgstr "أزل من سطح المكتب"
+
+msgid "Write a name, or where it is"
+msgstr "اكتب اسمًا أو مكان الملف"

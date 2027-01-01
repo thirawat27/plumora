@@ -6,11 +6,14 @@ use alovira::context::Viewport;
 use alovira::input::{Event, Key};
 use alovira::text::TextEngine;
 use alovira::{Context, Ui, vec2};
+use plumora_look::files::FOLDER;
+use plumora_look::programs::Program;
 use plumora_look::words::{Language, Words};
-use plumora_look::{Desktop, Program};
+use plumora_look::{Desktop, Icon, Program as _};
 
 use super::{SIZE, Window};
 use crate::form::Kind;
+use crate::list::{One, What};
 
 /// A window without a screen.
 struct Seen {
@@ -54,10 +57,11 @@ fn nothing_lies_over_something_else_in_any_language() {
             window.form.turn(kind);
             seen.draw(&mut window, Vec::new());
             let all = seen.draw(&mut window, Vec::new());
-            let of = |role: Role| all.iter().filter(move |node| node.role == role).collect::<Vec<_>>();
-            assert_eq!(of(Role::TextInput).len(), 2, "{language}: {all:?}");
-            let foot = of(Role::Button).iter().map(|node| node.rect.min.y).fold(0.0, f32::max);
-            for field in of(Role::TextInput) {
+            let of = |roles: &[Role]| all.iter().filter(|node| roles.contains(&node.role)).collect::<Vec<_>>();
+            let fields = of(&[Role::TextInput, Role::SearchInput]);
+            assert_eq!(fields.len(), 2, "{language}: {all:?}");
+            let foot = of(&[Role::Button]).iter().map(|node| node.rect.min.y).fold(0.0, f32::max);
+            for field in fields {
                 assert!(field.rect.max.y < foot, "{language}: {all:?}");
                 assert!(field.rect.min.x >= 0.0 && field.rect.max.x <= SIZE.0 as f32, "{language}: {all:?}");
             }
@@ -88,6 +92,25 @@ fn a_page_comes_onto_the_desktop_with_the_enter_key() {
     let mut all = fs::read_dir(&folder).unwrap();
     let text = fs::read_to_string(all.next().unwrap().unwrap().path()).unwrap();
     assert!(window.is_done() && all.next().is_none() && text.contains("https://example.org/b"), "{text}");
+    fs::remove_dir_all(folder).unwrap();
+}
+
+#[test]
+fn the_enter_key_takes_the_first_program_and_then_adds_it() {
+    let (folder, mut seen) = (folder("program"), Seen::new("en"));
+    fs::create_dir_all(folder.join("Desktop")).unwrap();
+    let text = "[Desktop Entry]\nType=Application\nName=Web\nExec=sh\n";
+    fs::write(folder.join("web.desktop"), text).unwrap();
+    let program = Program::read(&folder.join("web.desktop"), &[]).unwrap();
+    let mut window = Window::new(folder.join("Desktop"));
+    seen.draw(&mut window, Vec::new());
+    window.form.to = "we".into();
+    let one = One { what: What::Program(Box::new(program)), title: "Web".into(), icon: Icon::Drawing(FOLDER) };
+    window.list = ("program 26 we".into(), vec![one]);
+    seen.draw(&mut window, vec![Event::Key(Key::Enter)]);
+    assert!(!window.is_done() && window.form.name == "Web");
+    seen.draw(&mut window, vec![Event::Key(Key::Enter)]);
+    assert!(window.is_done() && folder.join("Desktop/web.desktop").exists());
     fs::remove_dir_all(folder).unwrap();
 }
 

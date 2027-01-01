@@ -5912,3 +5912,6 @@ msgstr "วางบนเดสก์ท็อป"
 
 msgid "Remove from the desktop"
 msgstr "เอาออกจากเดสก์ท็อป"
+
+msgid "Write a name, or where it is"
+msgstr "พิมพ์ชื่อไฟล์ หรือตำแหน่งที่อยู่"

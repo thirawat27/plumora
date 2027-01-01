@@ -1,49 +1,27 @@
-//! The window itself: what the shortcut opens, its name and its icon, and below them a list to choose from.
+//! The window itself: what the shortcut opens, a list to choose it from, its name and its icon.
 
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
 use alovira::input::Key;
-use alovira::{Button, Rect, TextField, TextStyle, Ui, Weight, rect, vec2};
+use alovira::{Ui, rect};
 use plumora_base::complain;
 use plumora_look::files::{FOLDER, of_file};
 use plumora_look::programs::Role;
 use plumora_look::surface::OwnWindow;
 use plumora_look::words::to_say;
-use plumora_look::{
-    Buttons, Desktop, Icon, around, button, layout, one_of, rolls, show_icon, told_choice, told_heading, told_text,
-};
+use plumora_look::{Desktop, Icon, one_of};
 
 use crate::form::{Form, Kind, path};
 use crate::list::{One, What, files, icon, icons, programs};
+use crate::sheet::{End, FIELD, FOOT, GAP, LABEL, LARGE, Looks, PAD, SMALL, Sheet, TOP};
 
 const NAME: &str = "plumora-shortcut";
 const SIZE: (u32, u32) = (480, 640);
-const PAD: f32 = 22.0;
-const TOP: f32 = 20.0;
-const GAP: f32 = 12.0;
-const FOOT: f32 = 74.0;
-const FIELD: f32 = 36.0;
-const LABEL: f32 = 20.0;
-const ROW: f32 = 40.0;
-const SMALL: f32 = 26.0;
-/// Of the icon that somebody can change.
-const LARGE: f32 = 68.0;
-/// Of the icons to choose from.
-const CELL: f32 = 72.0;
+/// Without a list to choose from.
+const SMALL_SIZE: (u32, u32) = (480, 400);
 const LONGEST: usize = 2000;
 const LONGEST_NAME: usize = 120;
-
-const TITLE: TextStyle = TextStyle::new(18.0).weight(Weight::Semibold).max_lines(2);
-const LINE: TextStyle = TextStyle::new(14.0).max_lines(1);
-const STRONG: TextStyle = TextStyle::new(13.0).weight(Weight::Medium).max_lines(1);
-const NOTE: TextStyle = TextStyle::new(12.5).max_lines(2);
-
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum End {
-    Yes,
-    No,
-}
 
 #[cfg(test)]
 #[path = "window_tests.rs"]
@@ -108,7 +86,17 @@ impl Window {
         }
     }
 
+    fn is_small(&self) -> bool {
+        self.wanted.is_some() && !self.wanted.as_ref().is_some_and(|file| file.is_symlink())
+    }
+
+    /// With the first of the list, if nobody has chosen one.
     fn finish(&mut self) {
+        let can_choose =
+            self.form.kind == Kind::Program && !self.form.to.trim().is_empty() && self.form.lacks().is_some();
+        if let Some(What::Program(program)) = self.list.1.first().filter(|_| can_choose).map(|one| &one.what) {
+            return self.form.choose(&program.clone());
+        }
         if self.form.lacks().is_some() {
             return;
         }
@@ -133,14 +121,15 @@ impl Window {
             return icon(&self.form.icon, desktop, pixels);
         }
         let path = path(&self.form.to);
-        Icon::Drawing(if path.is_dir() { FOLDER } else { of_file(&path) })
+        Icon::Drawing(if self.form.to.trim().is_empty() || path.is_dir() { FOLDER } else { of_file(&path) })
     }
 }
 
 impl plumora_look::Program for Window {
     fn window(&self, desktop: &Desktop) -> Option<OwnWindow> {
         let title = desktop.words.say(self.title()).to_string();
-        Some(OwnWindow { program: NAME, title, size: SIZE, least: (380, 460) })
+        let size = if self.is_small() { SMALL_SIZE } else { SIZE };
+        Some(OwnWindow { program: NAME, title, size, least: (400, 320) })
     }
 
     fn is_done(&self) -> bool {
@@ -150,13 +139,13 @@ impl plumora_look::Program for Window {
     fn draw_window(&mut self, ui: &mut Ui, desktop: &mut Desktop) {
         self.begin(desktop);
         let whole = ui.area();
-        let mut sheet = Sheet { ui, desktop, whole, y: whole.min.y + TOP };
+        let mut sheet = Sheet { ui, desktop, whole, y: whole.min.y + TOP, end: whole.max.y - FOOT };
         let title = self.title();
         sheet.title(desktop_say(sheet.desktop, title));
         let (enter, escape) = (sheet.ui.ctx.input.take_key(Key::Enter), sheet.ui.ctx.input.take_key(Key::Escape));
         if self.seeks_icon.is_some() {
             self.show_icons(&mut sheet);
-            let is_over = sheet.foot(None, to_say("Back"), false).is_some();
+            let is_over = sheet.foot(None, to_say("Back"), None).is_some();
             if is_over || escape {
                 self.seeks_icon = None;
                 sheet.ui.ctx.request_repaint();
@@ -165,8 +154,9 @@ impl plumora_look::Program for Window {
         }
         self.show_form(&mut sheet);
         let yes = if self.form.old.is_some() { to_say("Save") } else { to_say("Add") };
-        let lacks = self.form.lacks();
-        let end = sheet.foot(Some(yes), to_say("Cancel"), lacks.is_none());
+        let wrong = self.wrong.map(|wrong| (wrong, true));
+        let note = wrong.or_else(|| self.form.lacks().map(|lacks| (lacks, false)));
+        let end = sheet.foot(Some(yes), to_say("Cancel"), note);
         match end.or(escape.then_some(End::No)).or(enter.then_some(End::Yes)) {
             Some(End::Yes) => self.finish(),
             Some(End::No) => self.is_done = true,
@@ -193,17 +183,34 @@ impl Window {
                 (self.wrong, self.is_ready) = (None, false);
             }
         }
-        let goal = match self.form.kind {
-            Kind::Program if is_new => to_say("Look for a program"),
-            Kind::Program => to_say("Command"),
-            Kind::File => to_say("Where it is"),
-            Kind::Page => to_say("Address"),
+        let (kind, has_list) =
+            (self.form.kind, self.form.kind == Kind::File || self.form.kind == Kind::Program && is_new);
+        let (label, example, looks) = match kind {
+            Kind::Program if is_new => (None, to_say("Look for a program"), Looks::Search),
+            Kind::Program => (Some(to_say("Command")), "", Looks::Plain),
+            Kind::File => (None, to_say("Write a name, or where it is"), Looks::Plain),
+            Kind::Page => (Some(to_say("Address")), "example.com", Looks::Plain),
         };
-        if sheet.field("to", goal, &mut self.form.to, LONGEST, !self.is_ready && is_new) {
+        let place = (sheet.whole.min.x + PAD, sheet.whole.width() - 2.0 * PAD);
+        let is_first = !self.is_ready && is_new;
+        if sheet.field(place, ("to", looks), (label, example), &mut self.form.to, LONGEST, is_first) {
             (self.form.program, self.wrong) = (None, None);
             self.form.follow();
         }
-        sheet.y += 2.0;
+        if has_list {
+            // What comes out of it stands below the list.
+            sheet.end = sheet.whole.max.y - FOOT - LARGE - GAP;
+            match kind {
+                Kind::File => self.show_list(sheet, "file", |to, _, _| files(to, false)),
+                _ => self.show_list(sheet, "program", programs),
+            }
+            sheet.y = sheet.end + 0.5 * GAP;
+        }
+        self.show_result(sheet, !self.is_ready && !is_new);
+    }
+
+    /// The icon and the name that stand on the desktop then.
+    fn show_result(&mut self, sheet: &mut Sheet, is_first: bool) {
         let head = sheet.line(LARGE);
         let (is_mirrored, can_choose) = (sheet.desktop.words.is_from_right(), self.form.kind != Kind::File);
         let left = if is_mirrored { head.max.x - LARGE } else { head.min.x };
@@ -212,24 +219,14 @@ impl Window {
             self.seeks_icon = Some(String::new());
         }
         let beside = LARGE + 14.0;
-        let from = if is_mirrored { head.min.x } else { head.min.x + beside };
-        let after = sheet.y;
+        let place = (if is_mirrored { head.min.x } else { head.min.x + beside }, head.width() - beside);
+        let (after, name) = (sheet.y, (Some(to_say("Name")), ""));
         sheet.y = head.min.y + 0.5 * (LARGE - LABEL - FIELD);
-        let place = (from, head.width() - beside);
-        if sheet.field_in(place, "name", to_say("Name"), &mut self.form.name, LONGEST_NAME, !self.is_ready && !is_new) {
+        if sheet.field(place, ("name", Looks::Plain), name, &mut self.form.name, LONGEST_NAME, is_first) {
             // An empty one follows again.
             (self.form.has_own_name, self.wrong) = (!self.form.name.is_empty(), None);
         }
         sheet.y = after;
-        let lacks = self.form.lacks();
-        if let Some(note) = self.wrong.or(lacks) {
-            sheet.note(note, self.wrong.is_some());
-        }
-        match self.form.kind {
-            Kind::Program if is_new => self.show_list(sheet, "program", programs),
-            Kind::File => self.show_list(sheet, "file", |to, _, _| files(to, false)),
-            _ => {}
-        }
     }
 
     fn show_list(&mut self, sheet: &mut Sheet, kind: &str, find: impl FnOnce(&str, &Desktop, u32) -> Vec<One>) {
@@ -260,7 +257,9 @@ impl Window {
     fn show_icons(&mut self, sheet: &mut Sheet) {
         let Some(mut sought) = self.seeks_icon.take() else { return };
         let is_first = !self.list.0.starts_with("icon ");
-        sheet.field("icon", to_say("Look for an icon, or write where a picture is"), &mut sought, LONGEST, is_first);
+        let place = (sheet.whole.min.x + PAD, sheet.whole.width() - 2.0 * PAD);
+        let example = to_say("Look for an icon, or write where a picture is");
+        sheet.field(place, ("icon", Looks::Search), (None, example), &mut sought, LONGEST, is_first);
         let pixels = (44.0 * sheet.ui.ctx.pixels_per_point()).round() as u32;
         let key = format!("icon {pixels} {sought}");
         if self.list.0 != key {
@@ -286,194 +285,4 @@ impl Window {
 
 fn desktop_say<'a>(desktop: &'a Desktop, text: &'a str) -> &'a str {
     desktop.words.say(text)
-}
-
-struct Sheet<'a, 'b> {
-    ui: &'a mut Ui<'b>,
-    desktop: &'a Desktop,
-    whole: Rect,
-    /// How far it is drawn.
-    y: f32,
-}
-
-impl Sheet<'_, '_> {
-    /// All that follows is drawn below it.
-    fn line(&mut self, high: f32) -> Rect {
-        let line = rect(self.whole.min.x + PAD, self.y, self.whole.width() - 2.0 * PAD, high);
-        self.y += high + GAP;
-        line
-    }
-
-    fn text(&mut self, line: Rect, text: &str, style: &TextStyle, is_strong: bool) -> f32 {
-        let laid = layout(self.ui, text, style, Some(line.width()));
-        let left = if self.desktop.words.is_from_right() { line.max.x - laid.size.x } else { line.min.x };
-        let ink = if is_strong { self.ui.surface.text() } else { self.ui.surface.secondary() };
-        self.ui.painter().text(vec2(left, line.min.y), &laid, ink);
-        laid.size.y
-    }
-
-    fn title(&mut self, title: &str) {
-        let (left, right) = Buttons::of(&self.desktop.settings, &self.desktop.words).room();
-        let from = self.whole.min.x + PAD.max(left + GAP);
-        let line = rect(from, self.y, self.whole.max.x - PAD.max(right + GAP) - from, 44.0);
-        told_heading(self.ui, "title", line, title);
-        self.y += (self.text(line, title, &TITLE, true) + GAP).max(44.0);
-    }
-
-    fn note(&mut self, note: &'static str, is_wrong: bool) {
-        let note = self.desktop.words.say(note);
-        let line = rect(self.whole.min.x + PAD, self.y, self.whole.width() - 2.0 * PAD, 34.0);
-        told_text(self.ui, "note", line, note);
-        self.y += self.text(line, note, &NOTE, is_wrong) + GAP;
-    }
-
-    fn field(&mut self, id: &str, label: &'static str, text: &mut String, longest: usize, is_first: bool) -> bool {
-        let place = (self.whole.min.x + PAD, self.whole.width() - 2.0 * PAD);
-        self.field_in(place, id, label, text, longest, is_first)
-    }
-
-    /// Says whether something else stands in it now.
-    fn field_in(
-        &mut self,
-        (left, wide): (f32, f32),
-        id: &str,
-        label: &'static str,
-        text: &mut String,
-        longest: usize,
-        is_first: bool,
-    ) -> bool {
-        let label = self.desktop.words.say(label);
-        self.text(rect(left, self.y, wide, LABEL), label, &STRONG, false);
-        let line = rect(left, self.y + LABEL, wide, FIELD);
-        self.y += LABEL + FIELD + GAP;
-        around(self.ui, line);
-        let (id, before) = (self.ui.name(id), text.clone());
-        let field = TextField::new(label, text).width(wide).max_length(longest);
-        let response = self.ui.at(id, line, |ui| ui.add(field));
-        if is_first {
-            self.ui.ctx.set_focus(Some(response.inner.id));
-        }
-        *text != before
-    }
-
-    /// Says whether somebody wants another one.
-    fn large_icon(&mut self, place: Rect, icon: &Icon, can_choose: bool) -> bool {
-        let fill = self.ui.surface.fill().fade(0.75);
-        self.ui.painter().fill(place, 16.0, fill);
-        let response = can_choose.then(|| button(self.ui, "icon", place, false));
-        show_icon(self.ui, Rect::from_center_size(place.center(), vec2(48.0, 48.0)), icon);
-        let Some(response) = response else { return false };
-        let sign = Rect::from_center_size(place.max - vec2(11.0, 11.0), vec2(20.0, 20.0));
-        let accent = self.ui.ctx.theme.accent;
-        self.ui.painter().fill(sign, 10.0, accent);
-        self.ui.painter().icon(sign.center(), 12.0, alovira::Icon::Pencil, alovira::Color::WHITE);
-        plumora_look::told(self.ui, &response, place, self.desktop.words.say("Choose an icon"));
-        response.clicked
-    }
-
-    /// The room that is left above the buttons.
-    fn rest(&self) -> Rect {
-        let foot = self.whole.max.y - FOOT;
-        rect(self.whole.min.x + PAD, self.y, self.whole.width() - 2.0 * PAD, (foot - self.y).max(ROW))
-    }
-
-    /// Says which one was pressed.
-    fn rows(&mut self, all: &[One], chosen: Option<usize>) -> Option<usize> {
-        let place = self.rest();
-        if all.is_empty() {
-            self.note(to_say("Nothing found"), false);
-            return None;
-        }
-        let (is_mirrored, mut pressed) = (self.desktop.words.is_from_right(), None);
-        let (id, (area, scroll)) = (self.ui.name("rows"), rolls(place, 0.75 * PAD));
-        self.ui.at(id, area, |ui| {
-            ui.spacing = 0.0;
-            scroll.show_rows(ui, ROW, all.len(), |ui, seen| {
-                for at in seen {
-                    if row(ui, at, &all[at], chosen == Some(at), is_mirrored) {
-                        pressed = Some(at);
-                    }
-                }
-            });
-        });
-        pressed
-    }
-
-    fn cells(&mut self, all: &[One], chosen: &str) -> Option<usize> {
-        let place = self.rest();
-        let in_line = ((place.width() / CELL) as usize).max(1);
-        let wide = place.width() / in_line as f32;
-        let mut pressed = None;
-        let (id, (area, scroll)) = (self.ui.name("cells"), rolls(place, 0.75 * PAD));
-        self.ui.at(id, area, |ui| {
-            ui.spacing = 0.0;
-            scroll.show_rows(ui, CELL, all.len().div_ceil(in_line), |ui, seen| {
-                for line in seen {
-                    let whole = ui.allocate(vec2(ui.available_width(), CELL));
-                    for (number, one) in all.iter().enumerate().skip(line * in_line).take(in_line) {
-                        let left = whole.min.x + (number - line * in_line) as f32 * wide;
-                        let cell = rect(left, whole.min.y, wide, CELL).shrink(3.0);
-                        let is = matches!(&one.what, What::Icon(name) if name == chosen);
-                        if is {
-                            let accent = ui.ctx.theme.accent.fade(0.2);
-                            ui.painter().fill(cell, 14.0, accent);
-                        }
-                        let response = button(ui, ("cell", number), cell, false);
-                        show_icon(ui, Rect::from_center_size(cell.center(), vec2(44.0, 44.0)), &one.icon);
-                        told_choice(ui, &response, cell, &one.title, is);
-                        if response.clicked {
-                            pressed = Some(number);
-                        }
-                    }
-                }
-            });
-        });
-        pressed
-    }
-
-    /// The buttons. `yes` can only be pressed when nothing is missing.
-    fn foot(&mut self, yes: Option<&'static str>, no: &'static str, can: bool) -> Option<End> {
-        let (is_mirrored, mut from, mut end) = (self.desktop.words.is_from_right(), PAD, None);
-        for (is, name) in [(End::Yes, yes), (End::No, Some(no))] {
-            let Some(name) = name.map(|name| self.desktop.words.say(name)) else { continue };
-            let most = 0.5 * (self.whole.width() - 2.0 * PAD - 10.0);
-            let wide = (layout(self.ui, name, &LINE, None).size.x + 36.0).clamp(96.0, most);
-            let left = if is_mirrored { self.whole.min.x + from } else { self.whole.max.x - from - wide };
-            from += wide + 10.0;
-            let place = rect(left, self.whole.max.y - PAD - FIELD, wide, FIELD);
-            let (id, button) = (self.ui.name(("button", is == End::Yes)), Button::new(name).width(wide));
-            let button = if is == End::Yes { button.prominent() } else { button };
-            if is == End::No {
-                around(self.ui, place);
-            }
-            let is_on = can || is == End::No;
-            if self.ui.at(id, place, |ui| ui.enabled(is_on, |ui| ui.add(button))).inner.clicked {
-                end = Some(is);
-            }
-        }
-        end
-    }
-}
-
-fn row(ui: &mut Ui, at: usize, one: &One, is: bool, is_mirrored: bool) -> bool {
-    let place = ui.allocate(vec2(ui.available_width(), ROW)).expand2(vec2(0.0, -1.0));
-    if is {
-        let color = ui.ctx.theme.accent.fade(if ui.ctx.theme.dark { 0.45 } else { 0.14 });
-        ui.painter().fill(place, 10.0, color);
-    }
-    let response = button(ui, ("row", at), place, false);
-    let middle = if is_mirrored { place.max.x - 24.0 } else { place.min.x + 24.0 };
-    show_icon(ui, Rect::from_center_size(vec2(middle, place.center().y), vec2(SMALL, SMALL)), &one.icon);
-    let goes_in = matches!(one.what, What::Path(_, true));
-    let text = layout(ui, &one.title, &LINE, Some(place.width() - 48.0 - if goes_in { 36.0 } else { 12.0 }));
-    let left = if is_mirrored { place.max.x - 48.0 - text.size.x } else { place.min.x + 48.0 };
-    let ink = ui.surface.text();
-    ui.painter().text(vec2(left, place.center().y - 0.5 * text.size.y), &text, ink);
-    if goes_in {
-        let (x, quiet) = (if is_mirrored { place.min.x + 18.0 } else { place.max.x - 18.0 }, ui.surface.secondary());
-        let arrow = if is_mirrored { alovira::Icon::ChevronLeft } else { alovira::Icon::ChevronRight };
-        ui.painter().icon(vec2(x, place.center().y), 15.0, arrow, quiet);
-    }
-    told_choice(ui, &response, place, &one.title, is);
-    response.clicked
 }

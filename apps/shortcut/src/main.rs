@@ -2,6 +2,7 @@
 
 mod form;
 mod list;
+mod sheet;
 mod window;
 
 use std::path::{Path, PathBuf};
