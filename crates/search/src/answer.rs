@@ -35,6 +35,10 @@ fn in_units(text: &str) -> Option<Answer> {
     let places = text.char_indices().map(|(place, _)| place).skip(1);
     // The sum is as long as it can be, or `2x4 m` would be two of something.
     let (number, rest) = places.filter_map(|place| Some((work_out(&text[..place])?.0, &text[place..]))).last()?;
+    // Nobody who begins to type `pictures` wants to know how warm π °C are.
+    if !text.contains(char::is_numeric) && !text[..text.len() - rest.len()].ends_with(' ') && !rest.starts_with(' ') {
+        return None;
+    }
     let (from, to) = units(rest.trim())?;
     let number = change(number, from, to)?;
     Some(Answer { number: write(short(number)), unit: Some(to.sign) })
@@ -99,6 +103,7 @@ mod tests {
             ("100 °F", "37.77778 °C"),
             ("-40 c to f", "-40 °F"),
             ("0 K", "-273.15 °C"),
+            ("pi m in cm", "314.1593 cm"),
             ("1 GiB in MB", "1073.742 MB"),
             ("2*3 km in m", "6000 m"),
             ("1,500 m = km", "1.5 km"),
@@ -122,6 +127,11 @@ mod tests {
             "5 km in kg",
             "5 firefox",
             "km in mi",
+            "pi",
+            "pic",
+            "pin",
+            "pig",
+            "pim",
             "-300 c",
             "5 km in",
             "in in in",
