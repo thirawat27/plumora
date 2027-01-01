@@ -66,11 +66,16 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
   your computer until you copy them.
 - **Other programs** of GTK and Qt get the colors, the font and the icons of the desktop, and one file keeps your look.
 - **A welcome** at the first login: language, keyboard, network and look, and all of it can be skipped.
-- **The command** [`plumora`](docs/command.md) for scripts and keys.
+- **Easier to use**: a screen reader, a magnifier, a large pointer, a keyboard on the screen, sticky and slow keys, and text
+  read aloud that you have marked.
+- **Words in the wrong layout** are mended with Super+Ctrl+Space, such as Thai that was typed with the English keys.
+- **The command** [`plumora`](docs/command.md) for scripts and keys, with windows in which a script asks something.
 - **Icons, cursors and wallpapers** of one kind, light and dark.
 - **A file manager** with tabs, two sides, the trash, archives and a look at a file with Space. What you do can be undone,
   a copy that was cut off goes on where it was, and no old file is replaced without a question.
 - **English, Thai and Arabic.**
+
+How to install, use and remove it is in [the guide](docs/guide.md).
 
 More is still to come. What is done, what is next and why is in [the plan](docs/PLAN.md), in Thai.
 
@@ -86,8 +91,9 @@ cargo plumora machine debian    # installs it in a virtual machine, uses it ther
 ```
 
 Instead of `debian` it can be `ubuntu`, `fedora`, `arch` or `opensuse`. `any` is an archive with an installer for every other
-distribution with glibc 2.34 or newer, and `alpine` is for those with musl. Those two are tried in containers. The virtual machine needs QEMU, on Windows that of WSL. The CI does
-the same for every change. [The plan](docs/PLAN.md) has the folders of the source, and which part may use which.
+distribution with glibc 2.34 or newer, and `alpine` is for those with musl. Those two are tried in containers, the archive in
+those of AlmaLinux, Debian 12, Leap, Void, Devuan, Linux Mint, Manjaro and CachyOS, and on ARM. The virtual machine needs
+QEMU, on Windows that of WSL. The CI does the same for every change. [The plan](docs/PLAN.md) has the folders of the source, and which part may use which.
 
 The web page is in `web`. `sh web/make.sh <folder>` puts it together with the pictures and icons.
 
