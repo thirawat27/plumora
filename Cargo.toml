@@ -14,7 +14,7 @@ alovira = { version = "0.14.0", features = ["icons", "unstable"] }
 base64 = "0.23.1"
 bitflags = "2.13.4"
 futures-util = { version = "0.3", default-features = false }
-jiff = "1.1.1"
+jiff = "1.2.0"
 libc = "0.2.192"
 plumora-base = { path = "crates/base" }
 plumora-bluetooth = { path = "services/bluetooth" }
