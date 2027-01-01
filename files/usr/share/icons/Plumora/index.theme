@@ -4,6 +4,10 @@ Comment=The icons of Plumora. Programs with a logo of their own keep it.
 Comment[zh_CN]=Plumora 的图标。自带标志的应用会保留原有标志。
 Comment[zh_TW]=Plumora 的圖示。自備標誌的應用程式會保留原有標誌。
 Comment[ja]=Plumoraのアイコンです。独自のロゴを持つアプリはそのまま表示されます。
+Comment[ko]=Plumora 아이콘입니다. 자체 로고가 있는 앱은 그대로 유지됩니다.
+Comment[vi]=Biểu tượng của Plumora. Ứng dụng có logo riêng vẫn giữ logo của mình.
+Comment[id]=Ikon Plumora. Aplikasi yang punya logo sendiri tetap memakai logonya.
+Comment[hi]=Plumora के आइकॉन। जिन ऐप का अपना लोगो है, उनका लोगो वही रहता है।
 Inherits=hicolor,Papirus-Light,Adwaita
 Directories=scalable/apps,scalable/places,scalable/status,scalable/mimetypes,scalable/devices
 
