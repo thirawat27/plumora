@@ -78,6 +78,8 @@ impl Dispatch<Desktop, ()> for State {
                 state.windows.choice_end();
                 state.events.push(Event::Choosing);
             }
+            // Only whoever asks for them gets these, from version 2 on.
+            desktop::Event::Frames { .. } | desktop::Event::FramesDone => {}
         }
     }
 

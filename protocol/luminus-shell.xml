@@ -161,7 +161,7 @@
     </event>
   </interface>
 
-  <interface name="luminus_desktop_v1" version="1">
+  <interface name="luminus_desktop_v1" version="2">
     <description summary="what the desktop shows of windows">
       Whoever binds this hears of all windows, and shows what the window manager itself cannot draw: the menu of a window,
       and the windows that somebody chooses from while Alt is held. Several programs may bind it at the same time. Each of
@@ -170,6 +170,12 @@
 
     <request name="destroy" type="destructor">
       <description summary="hears of nothing new">The windows that it knows have to be destroyed on their own.</description>
+    </request>
+
+    <request name="get_frames" since="2">
+      <description summary="asks how long pictures take">
+        A frames event comes for each screen, and then frames_done. This is only how it is now, so ask again for more.
+      </description>
     </request>
 
     <event name="window">
@@ -213,6 +219,29 @@
         "overview".
       </description>
       <arg name="action" type="string"/>
+    </event>
+
+    <event name="frames" since="2">
+      <description summary="how long the pictures of a screen take">
+        All times are in microseconds. The mean, the longest and the late ones are of the last 120 pictures. A picture is
+        late when it took longer than the room, which is the time from one picture to the next.
+
+        The last argument is empty when the last picture was that of a window, which went to the screen directly. If not,
+        it is one word for what is in the way, such as "pointer". More of them may come, so expect one that you do not
+        know. They are in docs/scripts.md of Luminus.
+      </description>
+      <arg name="output" type="string" summary="the name of the screen, as in wl_output"/>
+      <arg name="drawn" type="uint" summary="how many pictures there were. It begins at 0 again after the largest number"/>
+      <arg name="room" type="uint"/>
+      <arg name="last" type="uint"/>
+      <arg name="mean" type="uint"/>
+      <arg name="longest" type="uint"/>
+      <arg name="late" type="uint" summary="how many pictures were late"/>
+      <arg name="why" type="string"/>
+    </event>
+
+    <event name="frames_done" since="2">
+      <description summary="that were all screens"/>
     </event>
   </interface>
 
