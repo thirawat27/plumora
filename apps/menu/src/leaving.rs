@@ -3,18 +3,19 @@
 use std::time::Instant;
 
 use alovira::input::Key;
-use alovira::{Color, Rect, Ui};
+use alovira::{Rect, Ui};
 use plumora_look::link::{
     Act, CrashAct, Leave, LeaveAct, NotLeft, SessionAct, State, Ways, WhyNot, ask_session, own_session,
 };
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Wish};
-use plumora_look::{Desktop, panel};
+use plumora_look::{Desktop, edged};
 
 use crate::leave::{Does, Stage, Step, choices, way};
 use crate::leave_view::{self as view, CORNERS, Sheet};
+use crate::veil::Veil;
 
 pub const NAME: &str = "plumora-leave";
-pub const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.45);
+pub const DIM: alovira::Color = alovira::Color::rgba(0.0, 0.0, 0.0, 0.45);
 
 #[derive(Default)]
 pub struct Leaving {
@@ -33,8 +34,9 @@ struct Open {
     stage: Stage,
     /// By the arrow keys, counted over everything that can be chosen now.
     marked: usize,
-    /// Of the panel, as it was drawn the last time.
+    /// Of the edged, as it was drawn the last time.
     high: f32,
+    veil: Veil,
 }
 
 impl Leaving {
@@ -50,7 +52,7 @@ impl Leaving {
         desktop.act(Act::Leaving(LeaveAct::Look(self.look)));
         let marked = marked.and_then(|leave| choices(&self.ways).iter().position(|it| *it == leave)).unwrap_or(0);
         let screen = screen.or(desktop.used_screen().or(desktop.screens.first()).map(|screen| screen.id));
-        self.open = Some(Open { screen, stage: Stage::Choose, marked, high: 0.0 });
+        self.open = Some(Open { screen, stage: Stage::Choose, marked, high: 0.0, veil: Veil::default() });
     }
 
     /// Begins with it at once.
@@ -147,7 +149,9 @@ impl Leaving {
 
     pub fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
         let all = ui.area();
-        ui.painter().fill(all, 0.0, DIM);
+        if let Some(open) = &mut self.open {
+            open.veil.draw(ui, layer.screen, desktop);
+        }
         if layer.keys == Keys::Never {
             if ui.ctx.input.pressed && self.open.as_ref().is_some_and(|open| open.stage == Stage::Choose) {
                 self.close();
@@ -204,7 +208,7 @@ impl Open {
         if is_outside && self.stage == Stage::Choose {
             does = Some(Does::Stay);
         }
-        panel(ui, place, CORNERS);
+        edged(ui, place, CORNERS);
         let mut sheet = Sheet::new(ui, desktop, place);
         let clicked = sheet.show(&self.stage, &all, self.marked);
         let high = sheet.high();
