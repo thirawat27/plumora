@@ -51,7 +51,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 159] = [
+pub const THINGS: [Thing; 163] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -273,6 +273,25 @@ pub const THINGS: [Thing; 159] = [
     thing("shot.folder", "shortcuts", to_say("Folder for pictures of the screen"), to_say("screenshot save print")),
     thing("shot.pointer", "shortcuts", to_say("The pointer is in pictures of the screen"), to_say("screenshot cursor")),
     thing("shot.copy", "shortcuts", to_say("Saved ones can be pasted, too"), to_say("screenshot clipboard copy")),
+    thing("video.folder", "shortcuts", to_say("Folder for videos of the screen"), to_say("recording record film save")),
+    thing(
+        "video.sound",
+        "shortcuts",
+        to_say("Videos have what the computer plays in them"),
+        to_say("recording record audio"),
+    ),
+    thing(
+        "video.microphone",
+        "shortcuts",
+        to_say("Videos have the microphone in them"),
+        to_say("recording record voice"),
+    ),
+    thing(
+        "video.pointer",
+        "shortcuts",
+        to_say("The pointer is in videos of the screen"),
+        to_say("recording record cursor"),
+    ),
     thing("language.desktop", "language", to_say("Language"), ""),
     thing("language.formats", "language", to_say("Dates, numbers and money as in"), ""),
     thing("", "time", to_say("Time zone"), ""),

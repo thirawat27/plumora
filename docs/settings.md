@@ -40,6 +40,10 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `shot.folder` | `"Screenshots"` | Where pictures of the screen are kept: a folder in the one for your pictures, or a whole path. The usual one is called as your language says it |
 | `shot.pointer` | `false` | The pointer is in pictures of the screen |
 | `shot.copy` | `true` | A picture of the screen that is saved can also be pasted |
+| `video.folder` | `"Screen recordings"` | Where videos of the screen are kept: a folder in the one for your videos, or a whole path. The usual one is called as your language says it |
+| `video.sound` | `true` | What the computer plays is in videos of the screen |
+| `video.microphone` | `false` | The microphone is in videos of the screen |
+| `video.pointer` | `true` | The pointer is in videos of the screen |
 | `bar.all` | one bar below | Which bars there are, see [below](#bars) |
 | `bar.programs` | `["files", "browser", "terminal", "editor", "store"]` | The programs that are always on the bar, see [below](#programs-on-the-bar) |
 | `bar.titles` | `false` | Shows the titles of the windows beside their icons, as long as there is room |

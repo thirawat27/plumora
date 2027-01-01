@@ -14,6 +14,7 @@ use crate::setting::{Named, Setting};
 use crate::shots::*;
 use crate::spaces::*;
 use crate::titles::*;
+use crate::videos::*;
 
 /// Light or dark.
 pub static DARK: Setting<Switch> = Setting { name: "look.dark", kind: Switch(false) };
@@ -236,7 +237,7 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 150] = [
+pub static ALL: [&dyn Named; 154] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -250,6 +251,10 @@ pub static ALL: [&dyn Named; 150] = [
     &SHOT_FOLDER,
     &SHOT_POINTER,
     &SHOT_COPY,
+    &VIDEO_FOLDER,
+    &VIDEO_SOUND,
+    &VIDEO_MICROPHONE,
+    &VIDEO_POINTER,
     &WALLPAPER,
     &ICONS,
     &FONT,

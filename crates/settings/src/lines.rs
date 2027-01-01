@@ -62,7 +62,7 @@ static SAME: [(&dyn Named, &str); 41] = [
 /// Keys and fingers that do something which the window manager does not know, or does without a desktop. Everybody can
 /// write other lines for them. Music listens behind a locked screen and beside the open panel too. That one and the
 /// overview close with the keys that open them.
-const OF_OURS: [(&str, &str); 23] = [
+const OF_OURS: [(&str, &str); 24] = [
     ("key alt+f2", "ask run"),
     ("key super+v", "ask clips"),
     ("key super+.", "ask emoji"),
@@ -77,6 +77,7 @@ const OF_OURS: [(&str, &str); 23] = [
     ("key print", "run plumora shot"),
     ("key shift+print", "ask shot screen"),
     ("key alt+print", "ask shot window"),
+    ("key super+alt+r", RECORD),
     ("key super+tab always", OVERVIEW),
     ("key XF86TouchpadToggle", "touchpad"),
     ("swipe 3 up", "ask overview open"),
@@ -90,6 +91,9 @@ const OF_OURS: [(&str, &str); 23] = [
 
 /// Opens and closes the overview.
 pub const OVERVIEW: &str = "ask overview";
+
+/// Begins and ends a video of the screen.
+pub const RECORD: &str = "run plumora record";
 
 /// Opens and closes the control panel.
 pub const PANEL: &str = "run plumora panel";
