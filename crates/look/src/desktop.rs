@@ -59,6 +59,8 @@ pub struct Desktop {
     pub typing: Typing,
     /// The last one of the keys F1 to F12 that was pressed. Whoever needs it takes it.
     pub function: Option<u8>,
+    /// Whether the middle button was pressed since the last picture of the layer that is drawn now.
+    pub middle: bool,
     /// It is used with fingers and without a keyboard.
     pub is_tablet: bool,
     wishes: Vec<Asked>,
@@ -138,6 +140,7 @@ impl Desktop {
             choosing: None,
             typing: Typing::default(),
             function: None,
+            middle: false,
             is_tablet: false,
             wishes: Vec::new(),
             passed: Vec::new(),

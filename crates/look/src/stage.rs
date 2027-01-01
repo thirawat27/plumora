@@ -419,7 +419,10 @@ impl Stage {
                 |ui| {
                     let begin = begin.map(|_| Instant::now());
                     look.set(match &shown.of {
-                        Of::Layer(layer) => program.draw(layer, ui, &mut self.desktop),
+                        Of::Layer(layer) => {
+                            self.desktop.middle = std::mem::take(&mut shown.middle);
+                            program.draw(layer, ui, &mut self.desktop)
+                        }
                         Of::Popup(_) => rise(ui, |ui| program.draw_popup(ui, &mut self.desktop)),
                         Of::Window(_) => {
                             let title = Title::new(&self.desktop.settings, &self.desktop.words, fills);
