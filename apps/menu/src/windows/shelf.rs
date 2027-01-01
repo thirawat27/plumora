@@ -1,9 +1,9 @@
 //! The row at the bottom of the overview: the sets of programs, and the button that makes one of the windows above it.
 
 use alovira::input::Key;
-use alovira::{Color, Corners, Icon, Rect, TextStyle, Ui, rect, vec2};
+use alovira::{Icon, Rect, TextStyle, Ui, rect, vec2};
 use plumora_look::words::{Words, to_say};
-use plumora_look::{Field, button, layout, panel, told};
+use plumora_look::{Field, button, edged, layout, told};
 
 const NAME: TextStyle = TextStyle::new(13.5).max_lines(1);
 pub const HIGH: f32 = 36.0;
@@ -49,13 +49,6 @@ fn places(row: Rect, wide: &[f32], end: f32, is_mirrored: bool) -> Vec<Rect> {
     .collect()
 }
 
-/// With a line around it, like the cards above.
-fn edged(ui: &mut Ui, place: Rect) {
-    panel(ui, place, HIGH / 2.0);
-    let line = if ui.ctx.theme.dark { Color::WHITE.fade(0.4) } else { ui.ctx.theme.accent.fade(0.6) };
-    ui.painter().stroke(place, Corners::Round(HIGH / 2.0), 1.5, line);
-}
-
 pub fn show(
     ui: &mut Ui,
     row: Rect,
@@ -76,7 +69,7 @@ pub fn show(
     let mut act = None;
     let count = places.len() - usize::from(end > 0.0);
     for ((name, text), place) in sets.iter().zip(&texts).zip(&places[..count]) {
-        edged(ui, *place);
+        edged(ui, *place, HIGH / 2.0);
         let whole = button(ui, ("set", name), *place, false);
         told(ui, &whole, *place, name);
         let along = |from: f32, wide: f32| if is_mirrored { place.max.x - from - wide } else { place.min.x + from };
@@ -96,7 +89,7 @@ pub fn show(
         }
     }
     let Some(place) = places.last().filter(|_| end > 0.0) else { return act };
-    edged(ui, *place);
+    edged(ui, *place, HIGH / 2.0);
     if let Some(field) = naming {
         if ui.ctx.input.take_key(Key::Escape) {
             return Some(Act::Stop);
@@ -118,8 +111,6 @@ pub fn show(
     ui.painter().icon(vec2(along(PAD, 14.0) + 7.0, place.center().y), 14.0, Icon::Plus, ink);
     let at = vec2(along(PAD + 22.0, new.size.x).round(), (place.center().y - new.size.y / 2.0).round());
     ui.painter().text(at, &new, ink);
-    let line = ui.surface.fill();
-    ui.painter().stroke(*place, Corners::Capsule, 1.0, line);
     act
 }
 
