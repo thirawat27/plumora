@@ -5,6 +5,7 @@ mod away;
 mod badges;
 mod bars;
 mod card;
+mod casts;
 mod clock;
 mod entries;
 mod keys;

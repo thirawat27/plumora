@@ -6,7 +6,7 @@ use std::time::Instant;
 use alovira::{Motion, Rect, Response, Ui, vec2};
 use plumora_base::complain;
 use plumora_look::corner;
-use plumora_look::link::{Act, Badge, Happening, State, Topic};
+use plumora_look::link::{Act, Badge, CastAct, Happening, State, Topic};
 use plumora_look::settings::{Bar, Edge, Hides, Part, USAGE_COUNT};
 use plumora_look::surface::{Depth, Keys, Layer, Look, Screen, WindowId, Wish};
 use plumora_look::{
@@ -14,6 +14,7 @@ use plumora_look::{
 };
 
 use crate::away::{Away, goes};
+use crate::casts::Casts;
 use crate::keys::{self, Typing};
 use crate::notices::{self, Notices};
 use crate::order::Order;
@@ -38,6 +39,7 @@ const GROUP: f32 = 16.0;
 pub enum Does {
     Program(programs::Does),
     Tray(tray::Does),
+    Cast(CastAct),
 }
 
 #[derive(Default)]
@@ -72,6 +74,7 @@ struct Signs {
     badges: Vec<Badge>,
     /// The next events, for the clock.
     coming: Vec<Happening>,
+    casts: Casts,
     status: Status,
     typing: Typing,
 }
@@ -244,6 +247,7 @@ impl Program for Bars {
         match answer {
             Answer::Open => return look,
             Answer::Closed => tray.close(),
+            Answer::Chosen(Does::Cast(does)) => drop(desktop.act(Act::Cast(does))),
             Answer::Chosen(Does::Program(does)) => programs::act(does, desktop),
             Answer::Chosen(Does::Tray(does)) => {
                 let Popup { on, side, around, .. } = menu.popup();
@@ -281,6 +285,7 @@ impl Program for Bars {
                     self.menu = None;
                 }
             }
+            State::Casts(casts) => self.signs.casts.hear(casts),
             State::Coming(coming) => self.signs.coming = coming,
             State::Badges(badges) => self.signs.badges = badges,
             State::Raise(program) => self.raised = Some(program),
@@ -307,7 +312,7 @@ impl Program for Bars {
     }
 }
 
-const USUAL: [Topic; 14] = [
+const USUAL: [Topic; 15] = [
     Topic::Signs,
     Topic::SignMenu,
     Topic::Badges,
@@ -322,6 +327,7 @@ const USUAL: [Topic; 14] = [
     Topic::Coming,
     Topic::Camera,
     Topic::Airplane,
+    Topic::Casts,
 ];
 
 const WITH_PANEL: [Topic; USUAL.len() + panel::TOPICS.len()] = {
@@ -382,6 +388,7 @@ fn show_parts(
     let clock = clock::Shown::new(ui, desktop, rail, lines, &signs.coming);
     let status = signs.status.measure(ui, rail, lines, desktop);
     let typing = if signs.typing.has_button(desktop) { BUTTON } else { 0.0 };
+    let casts = signs.casts.long(rail);
     let mut row: Option<Row> = None;
     let placed = arrange(&bar.parts, rail.long(), |part, most| match part {
         Part::Start => START,
@@ -389,7 +396,7 @@ fn show_parts(
         Part::Line | Part::Space => GROUP,
         Part::Workspaces => spaces::long(screen.id, desktop),
         Part::Tray => signs.tray.long(ui, rail) + typing,
-        Part::Status => status.long(rail),
+        Part::Status => casts + status.long(rail),
         Part::Clock => clock.long(),
         Part::Programs => row.insert(windows::row(ui, order, screen, desktop, (most, rail.is_upright))).long(),
     });
@@ -434,11 +441,15 @@ fn show_parts(
                 }
             }
             Part::Status => {
-                if has_panel && long > 0.0 {
+                if let Some(place) = signs.casts.show(ui, teller, start, desktop) {
+                    menu = Some((spot(teller, place), all(signs.casts.menu(desktop), Does::Cast)));
+                }
+                if has_panel && long > casts {
                     let light = ui.surface.fill();
+                    let place = rail.place(start + casts, long - casts);
                     ui.painter().fill(place, 12.0, light);
                 }
-                opens.join(signs.status.show(ui, teller, &status, start, desktop));
+                opens.join(signs.status.show(ui, teller, &status, start + casts, desktop));
                 if let Some(Placed { part: Part::Clock, start: next, .. }) = placed.get(number + 1) {
                     line(ui, rail, (start + long + next) / 2.0);
                 }

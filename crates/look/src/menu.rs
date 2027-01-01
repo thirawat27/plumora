@@ -32,6 +32,8 @@ const HIGHEST: f32 = 480.0;
 #[derive(Clone, Debug, PartialEq)]
 pub enum Before {
     Icon(Icon),
+    /// A drawing in the color of the text.
+    Sign(alovira::Icon),
     /// Whether it is on.
     Check(bool),
     /// One of several, of which one is on.
@@ -265,6 +267,7 @@ fn show_choice<T>(ui: &mut Ui, row: Rect, choice: &Choice<T>, has_before: bool, 
     let square = rect(place(0.0, ICON), row.center().y - ICON / 2.0, ICON, ICON);
     match &choice.before {
         Some(Before::Icon(icon)) => show_icon(ui, square, icon),
+        Some(Before::Sign(sign)) => ui.painter().icon(square.center(), 18.0, *sign, color),
         Some(Before::Check(is_on)) => show_check(ui, square, *is_on, color),
         Some(Before::Radio(is_on)) => {
             let ring = Rect::from_center_size(square.center(), vec2(14.0, 14.0));

@@ -75,6 +75,7 @@ impl Hub {
         listener: &UnixListener,
         act: impl Fn(Act) -> Result<(), String> + Send + Sync + 'static,
     ) -> io::Result<()> {
+        self.look_for_casts();
         let act = Arc::new(act);
         for socket in listener.incoming() {
             let (hub, act) = (Arc::clone(self), Arc::clone(&act));
