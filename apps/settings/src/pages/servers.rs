@@ -15,6 +15,10 @@ const KIND: &str = to_say("Service");
 const ADDRESS: &str = to_say("Address");
 const NAME: &str = to_say("User name");
 const PASSWORD: &str = to_say("Password");
+const ABOUT: &str = to_say(
+    "Those of Nextcloud, iCloud, Fastmail and others with CalDAV can be here as well. \
+     You can read and change them without the internet too.",
+);
 const FIELD: f32 = 260.0;
 /// What they are called, and where they are. The first one is wherever somebody has it.
 const KINDS: [(&str, &str); 3] =
@@ -28,22 +32,24 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         for account in &accounts.all {
             ui.keyed(&account.id, |ui| one(ui, here, account));
         }
-        if !accounts.all.is_empty() {
-            new_ones(ui, here, &accounts);
-        }
-        if here.computer.new_account.is_some() {
-            form(ui, here);
-        } else if accounts.all.is_empty() {
-            let text = here.say("Those of Nextcloud, iCloud, Fastmail and others with CalDAV can be here as well. You can read and change them without the internet too.");
+        if accounts.all.is_empty() {
+            let text = here.say(ABOUT);
             ui.space(10.0);
             here.note(ui, &text);
             ui.space(10.0);
+        } else {
+            new_ones(ui, here, &accounts);
         }
     });
     let name = here.say("Add an account");
-    ui.space(12.0);
-    if here.computer.new_account.is_none() && press(ui, here, &name) {
-        here.computer.new_account = Some(New::default());
+    if here.computer.new_account.is_some() {
+        here.heading(ui, &name);
+        card(ui, here, form);
+    } else {
+        ui.space(12.0);
+        if press(ui, here, &name) {
+            here.computer.new_account = Some(New::default());
+        }
     }
 }
 
@@ -72,7 +78,7 @@ fn one(ui: &mut Ui, here: &mut Here, account: &Account) {
     if here.computer.leaving_account.as_ref() == Some(&account.id) {
         leave(ui, here, account);
     }
-    if account.is_forgotten {
+    if account.is_forgotten && account.stand != AccountStand::Password {
         let text = here.say("No keyring: the password is asked for again after the next login");
         here.note(ui, &text);
         ui.space(8.0);
