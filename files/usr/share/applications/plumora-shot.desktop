@@ -2,12 +2,21 @@
 Name=Screenshot
 Name[th]=ภาพหน้าจอ
 Name[ar]=لقطة شاشة
+Name[zh_CN]=截图
+Name[zh_TW]=螢幕截圖
+Name[ja]=スクリーンショット
 Comment=Take a picture of the screen, draw on it, and save or copy it
 Comment[th]=จับภาพหน้าจอ วาดลงบนภาพ แล้วบันทึกหรือคัดลอก
 Comment[ar]=التقط صورة للشاشة وارسم عليها ثم احفظها أو انسخها
+Comment[zh_CN]=截取屏幕，在上面绘制，然后保存或复制
+Comment[zh_TW]=擷取螢幕畫面，在上面繪圖，然後儲存或複製
+Comment[ja]=画面を撮影し、描き込んで、保存またはコピーします
 Keywords=picture;capture;print;snip;color;
 Keywords[th]=แคปหน้าจอ;จับภาพ;ปริ้นสกรีน;ภาพหน้าจอ;สี;
 Keywords[ar]=صورة;التقاط;طباعة;قص;لون;
+Keywords[zh_CN]=图片;截屏;截图;打印;裁剪;颜色;取色;
+Keywords[zh_TW]=圖片;擷取;截圖;列印;剪取;顏色;
+Keywords[ja]=画像;キャプチャ;印刷;切り取り;色;スクショ;
 Exec=plumora shot
 Icon=applets-screenshooter
 Type=Application
@@ -19,16 +28,25 @@ Actions=screen;window;color;
 Name=Whole screen
 Name[th]=ทั้งหน้าจอ
 Name[ar]=الشاشة كلها
+Name[zh_CN]=整个屏幕
+Name[zh_TW]=整個螢幕
+Name[ja]=画面全体
 Exec=plumora shot screen --after 3
 
 [Desktop Action window]
 Name=Window
 Name[th]=หน้าต่าง
 Name[ar]=نافذة
+Name[zh_CN]=窗口
+Name[zh_TW]=視窗
+Name[ja]=ウィンドウ
 Exec=plumora shot window --after 3
 
 [Desktop Action color]
 Name=Copy a color
 Name[th]=คัดลอกสี
 Name[ar]=نسخ لون
+Name[zh_CN]=取色
+Name[zh_TW]=選取顏色
+Name[ja]=色を取得
 Exec=plumora color

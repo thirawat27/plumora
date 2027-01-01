@@ -2,9 +2,15 @@
 Name=Settings
 Name[th]=การตั้งค่า
 Name[ar]=الإعدادات
+Name[zh_CN]=设置
+Name[zh_TW]=設定
+Name[ja]=設定
 Comment=Change how the desktop and the computer work
 Comment[th]=เปลี่ยนการทำงานของเดสก์ท็อปและคอมพิวเตอร์
 Comment[ar]=تغيير طريقة عمل سطح المكتب والحاسوب
+Comment[zh_CN]=更改桌面和电脑的工作方式
+Comment[zh_TW]=變更桌面和電腦的運作方式
+Comment[ja]=デスクトップとコンピューターの動作を変更します
 Exec=plumora settings
 Icon=preferences-system
 Type=Application
@@ -16,28 +22,43 @@ Actions=personalize;display;sound;network;power;
 Name=Personalize
 Name[th]=ปรับแต่ง
 Name[ar]=التخصيص
+Name[zh_CN]=个性化
+Name[zh_TW]=個人化
+Name[ja]=個人用設定
 Exec=plumora settings personalize
 
 [Desktop Action display]
 Name=Display
 Name[th]=จอภาพ
 Name[ar]=الشاشة
+Name[zh_CN]=显示
+Name[zh_TW]=顯示器
+Name[ja]=ディスプレイ
 Exec=plumora settings display
 
 [Desktop Action sound]
 Name=Sound
 Name[th]=เสียง
 Name[ar]=الصوت
+Name[zh_CN]=声音
+Name[zh_TW]=音效
+Name[ja]=サウンド
 Exec=plumora settings sound
 
 [Desktop Action network]
 Name=Network
 Name[th]=เครือข่าย
 Name[ar]=الشبكة
+Name[zh_CN]=网络
+Name[zh_TW]=網路
+Name[ja]=ネットワーク
 Exec=plumora settings network
 
 [Desktop Action power]
 Name=Power
 Name[th]=พลังงาน
 Name[ar]=الطاقة
+Name[zh_CN]=电源
+Name[zh_TW]=電源
+Name[ja]=電源
 Exec=plumora settings power
