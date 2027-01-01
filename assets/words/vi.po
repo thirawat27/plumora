@@ -5982,3 +5982,52 @@ msgstr "Viết trực tiếp lên đó, nội dung vẫn được giữ khi gỡ
 
 msgid "widgets calendar notes music processor memory events"
 msgstr "tiện ích widget lịch ghi chú nhạc CPU bộ nhớ sự kiện"
+
+# Above a calendar, where no day stands before them
+msgctxt "alone"
+msgid "January"
+msgstr "Tháng 1"
+
+msgctxt "alone"
+msgid "February"
+msgstr "Tháng 2"
+
+msgctxt "alone"
+msgid "March"
+msgstr "Tháng 3"
+
+msgctxt "alone"
+msgid "April"
+msgstr "Tháng 4"
+
+msgctxt "alone"
+msgid "May"
+msgstr "Tháng 5"
+
+msgctxt "alone"
+msgid "June"
+msgstr "Tháng 6"
+
+msgctxt "alone"
+msgid "July"
+msgstr "Tháng 7"
+
+msgctxt "alone"
+msgid "August"
+msgstr "Tháng 8"
+
+msgctxt "alone"
+msgid "September"
+msgstr "Tháng 9"
+
+msgctxt "alone"
+msgid "October"
+msgstr "Tháng 10"
+
+msgctxt "alone"
+msgid "November"
+msgstr "Tháng 11"
+
+msgctxt "alone"
+msgid "December"
+msgstr "Tháng 12"

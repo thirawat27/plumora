@@ -1,0 +1,6033 @@
+# The texts of Plumora. A file with this name in /usr/local/share/plumora/words adds to these or replaces them.
+# What stands in braces, such as {time}, is filled in by the program and keeps its English name.
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# The bar, its menus and its tips
+
+msgid "Start menu"
+msgstr "Главное меню"
+
+msgid "Panel with switches and calendar"
+msgstr "Центр управления с переключателями и календарём"
+
+msgid "All windows"
+msgstr "Все окна"
+
+msgid "More icons"
+msgstr "Другие значки"
+
+msgid "Cable"
+msgstr "Кабель"
+
+msgid "Mobile network"
+msgstr "Мобильная сеть"
+
+msgid "No network"
+msgstr "Нет сети"
+
+msgid "A web page wants something first"
+msgstr "Сначала нужно войти на веб-странице"
+
+msgid "VPN is on"
+msgstr "VPN включён"
+
+msgid "Silent"
+msgstr "Без звука"
+
+msgid "UPS"
+msgstr "ИБП"
+
+msgid "Charging"
+msgstr "Заряжается"
+
+msgid "Full in {hours}:{minutes} h"
+msgstr "До полного заряда {hours}:{minutes} ч"
+
+msgid "{hours}:{minutes} h left"
+msgstr "Осталось {hours}:{minutes} ч"
+
+msgid "Show the desktop"
+msgstr "Показать рабочий стол"
+
+msgid "Minimized"
+msgstr "Свёрнуто"
+
+msgid "New window"
+msgstr "Новое окно"
+
+msgid "Open with the other graphics card"
+msgstr "Открыть с другой видеокартой"
+
+msgid "Keep on the bar"
+msgstr "Закрепить на панели"
+
+msgid "Remove from the bar"
+msgstr "Убрать с панели"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Close the window"
+msgstr "Закрыть окно"
+
+msgid "Copy where it is"
+msgstr "Копировать путь"
+
+msgid "Open the folder it is in"
+msgstr "Открыть папку с файлом"
+
+msgid "Close all windows"
+msgstr "Закрыть все окна"
+
+msgid "No open windows"
+msgstr "Нет открытых окон"
+
+msgid "Arrange the bar"
+msgstr "Настроить панель"
+
+msgid "Settings of the bar"
+msgstr "Параметры панели"
+
+msgid "Programs in the background"
+msgstr "Программы в фоне"
+
+msgid "This program does not answer"
+msgstr "Программа не отвечает"
+
+msgid "There is nothing in this menu"
+msgstr "В этом меню пусто"
+
+msgid "{program} uses the microphone"
+msgstr "{program} использует микрофон"
+
+msgid "{program} uses the camera"
+msgstr "{program} использует камеру"
+
+msgid "The camera is in use"
+msgstr "Камера используется"
+
+msgid "The microphone is in use"
+msgstr "Микрофон используется"
+
+# Workspaces
+
+msgid "Workspace {number}"
+msgstr "Рабочее место {number}"
+
+msgid "Workspaces"
+msgstr "Рабочие места"
+
+msgid "Next workspace"
+msgstr "Следующее рабочее место"
+
+msgid "Previous workspace"
+msgstr "Предыдущее рабочее место"
+
+msgid "Add a workspace"
+msgstr "Добавить рабочее место"
+
+msgid "Remove this workspace"
+msgstr "Удалить это рабочее место"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Save"
+msgstr "Сохранить"
+
+# The panel
+#. Of a switch
+
+msgid "On"
+msgstr "Вкл."
+
+#. Of a switch
+
+msgid "Off"
+msgstr "Выкл."
+
+msgid "Not available"
+msgstr "Недоступно"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Dark mode"
+msgstr "Тёмный режим"
+
+msgid "Night light"
+msgstr "Ночной свет"
+
+msgid "Do not disturb"
+msgstr "Не беспокоить"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "No notifications"
+msgstr "Нет уведомлений"
+
+msgid "Next month"
+msgstr "Следующий месяц"
+
+msgid "Previous month"
+msgstr "Предыдущий месяц"
+
+msgid "Control panel"
+msgstr "Центр управления"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Back to today"
+msgstr "К сегодняшнему дню"
+
+msgid "Open in the settings"
+msgstr "Открыть в настройках"
+
+msgid "Settings of the notifications"
+msgstr "Настройки уведомлений"
+
+msgid "Close all"
+msgstr "Закрыть все"
+
+msgid "just now"
+msgstr "только что"
+
+msgid "{count} min ago"
+msgstr "{count} мин назад"
+
+msgid "{count} h ago"
+msgstr "{count} ч назад"
+
+msgid "{count} d ago"
+msgstr "{count} дн. назад"
+
+msgid "As it is set"
+msgstr "Как в настройках"
+
+msgid "{count} devices"
+msgstr "Устройства: {count}"
+
+msgid "Play"
+msgstr "Воспроизвести"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Play the one before"
+msgstr "Предыдущая запись"
+
+msgid "Play the next one"
+msgstr "Следующая запись"
+
+msgid "Place in what is played"
+msgstr "Позиция воспроизведения"
+
+# Networks
+
+msgid "Network"
+msgstr "Сеть"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Проводная сеть"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Мобильные данные"
+
+msgid "Hotspot"
+msgstr "Точка доступа"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Другие устройства выходят в интернет через этот компьютер. На это время он отключается от своей сети Wi-Fi."
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Airplane mode"
+msgstr "Режим полёта"
+
+msgid "Connected"
+msgstr "Подключено"
+
+msgid "Not connected"
+msgstr "Не подключено"
+
+msgid "Connecting…"
+msgstr "Подключение…"
+
+msgid "Almost there…"
+msgstr "Почти готово…"
+
+msgid "Connect"
+msgstr "Подключить"
+
+msgid "Disconnect"
+msgstr "Отключить"
+
+msgid "Forget"
+msgstr "Забыть"
+
+msgid "Saved"
+msgstr "Сохранена"
+
+msgid "Hidden network"
+msgstr "Скрытая сеть"
+
+msgid "Name of the network"
+msgstr "Имя сети"
+
+msgid "Network details"
+msgstr "Сведения о сети"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Show the password"
+msgstr "Показать пароль"
+
+msgid "Private key"
+msgstr "Закрытый ключ"
+
+msgid "Password of the certificate"
+msgstr "Пароль сертификата"
+
+msgid "All networks"
+msgstr "Все сети"
+
+msgid "Search again"
+msgstr "Искать снова"
+
+msgid "Searching…"
+msgstr "Поиск…"
+
+msgid "No networks nearby"
+msgstr "Рядом нет сетей"
+
+msgid "No internet"
+msgstr "Нет интернета"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Компьютер подключён, но у сети нет выхода в интернет."
+
+msgid "No cable"
+msgstr "Нет кабеля"
+
+msgid "This computer has no Wi-Fi."
+msgstr "На этом компьютере нет Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Wi-Fi выключен клавишей или переключателем на компьютере."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Здесь нельзя выбрать сеть: на этом компьютере не работает NetworkManager."
+
+msgid "Open the login page"
+msgstr "Открыть страницу входа"
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Для этой сети сначала нужно войти на веб-странице."
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "У этой сети нет пароля. Посторонние рядом могут увидеть передаваемые данные."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Защита этой сети устарела, и её легко взломать. Настроить её можно только в сведениях о сети."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Для этой сети нужна учётная запись компании или учебного заведения. Введите её в сведениях о сети."
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Этот VPN запрашивает пароль способом, который здесь нельзя показать. Сохраните пароль в сведениях о сети и снова включите VPN."
+
+msgid "The connection did not work. Try again."
+msgstr "Не удалось подключиться. Попробуйте ещё раз."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Служба сети не отвечает. Попробуйте чуть позже."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Сеть не отвечает. Может помочь перезапуск роутера."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Вам нельзя это менять. Обратитесь к тому, кто обслуживает этот компьютер."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Сеть не приняла этот компьютер. Возможно, пароль неверный или сеть слишком далеко."
+
+msgid "The password has at least 8 characters."
+msgstr "В пароле не меньше 8 символов."
+
+msgid "This network is not nearby any more."
+msgstr "Этой сети больше нет рядом."
+
+msgid "The password is wrong. Try again."
+msgstr "Неверный пароль. Попробуйте ещё раз."
+
+# Sound and brightness
+
+msgid "Volume"
+msgstr "Громкость"
+
+msgid "Mute"
+msgstr "Без звука"
+
+msgid "Volume of each app"
+msgstr "Громкость программ"
+
+msgid "Play on"
+msgstr "Устройство вывода"
+
+msgid "Listen with"
+msgstr "Устройство ввода"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "The sound system does not answer"
+msgstr "Звуковая система не отвечает"
+
+msgid "Brightness"
+msgstr "Яркость"
+
+msgid "Keyboard light"
+msgstr "Подсветка клавиатуры"
+
+# The battery and power
+
+msgid "Battery"
+msgstr "Батарея"
+
+msgid "Plugged in"
+msgstr "От сети"
+
+msgid "On battery"
+msgstr "От батареи"
+
+msgid "The battery is almost empty"
+msgstr "Батарея почти разряжена"
+
+msgid "Plug the computer in soon."
+msgstr "Подключите компьютер к сети в ближайшее время."
+
+msgid "Power"
+msgstr "Питание"
+
+msgid "Saving"
+msgstr "Экономный"
+
+msgid "Balanced"
+msgstr "Сбалансированный"
+
+msgid "Fast"
+msgstr "Быстрый"
+
+msgid "Stay awake"
+msgstr "Не засыпать"
+
+#. How long the computer stays awake
+
+msgid "Until {time}."
+msgstr "До {time}."
+
+msgid "{minutes} min"
+msgstr "{minutes} мин"
+
+# Leaving
+
+msgid "Lock"
+msgstr "Заблокировать"
+
+msgid "Switch person"
+msgstr "Сменить пользователя"
+
+msgid "Log out"
+msgstr "Выйти"
+
+msgid "Sleep"
+msgstr "Сон"
+
+msgid "Hibernate"
+msgstr "Гибернация"
+
+msgid "Restart"
+msgstr "Перезагрузить"
+
+msgid "Shut down"
+msgstr "Выключить"
+
+msgid "Log out?"
+msgstr "Выйти из системы?"
+
+msgid "Restart the computer?"
+msgstr "Перезагрузить компьютер?"
+
+msgid "Shut the computer down?"
+msgstr "Выключить компьютер?"
+
+#. What was asked is done when these seconds are over
+
+msgid "By itself in {seconds} s"
+msgstr "Автоматически через {seconds} с"
+
+msgid "Stay"
+msgstr "Отмена"
+
+msgid "Do it anyway"
+msgstr "Всё равно продолжить"
+
+msgid "The programs are closing…"
+msgstr "Программы закрываются…"
+
+msgid "Something is still working and asks you to wait."
+msgstr "Одна из программ ещё работает и просит подождать."
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Эти программы ещё открыты. Возможно, в них что-то не сохранено."
+
+msgid "Restart into the settings of the firmware"
+msgstr "Перезагрузить в настройки прошивки"
+
+msgid "Restart into {system}"
+msgstr "Перезагрузить в {system}"
+
+msgid "How do you want to leave?"
+msgstr "Что вы хотите сделать?"
+
+msgid "Everything stays open, and hardly any energy is used."
+msgstr "Всё остаётся открытым, энергия почти не расходуется."
+
+msgid "Everything stays open, and no energy is used. It takes longer to come back."
+msgstr "Всё остаётся открытым, энергия не расходуется. Включение займёт больше времени."
+
+msgid "Your programs are closed, and somebody else can log in."
+msgstr "Ваши программы закроются, и сможет войти кто-то другой."
+
+msgid "Your programs are closed, and the computer starts anew."
+msgstr "Ваши программы закроются, и компьютер запустится заново."
+
+msgid "Your programs are closed, and the computer goes off."
+msgstr "Ваши программы закроются, и компьютер выключится."
+
+msgid "suspend standby"
+msgstr "спящий режим сон ждущий"
+
+msgid "suspend to disk"
+msgstr "гибернация сон на диск"
+
+msgid "sign out quit leave"
+msgstr "выход завершить сеанс покинуть"
+
+msgid "reboot"
+msgstr "перезагрузка рестарт"
+
+msgid "power off switch off"
+msgstr "выключение отключить питание"
+
+msgid "One moment…"
+msgstr "Один момент…"
+
+msgid "Not saved?"
+msgstr "Не сохранено?"
+
+msgid "and {count} more"
+msgstr "и ещё {count}"
+
+msgid "The computer does not go to sleep"
+msgstr "Компьютер не переходит в режим сна"
+
+msgid "You are still logged in"
+msgstr "Вы не вышли из системы"
+
+msgid "The computer stays on"
+msgstr "Компьютер остаётся включённым"
+
+msgid "It was not allowed."
+msgstr "Это не было разрешено."
+
+msgid "This computer cannot do that."
+msgstr "Этот компьютер так не умеет."
+
+msgid "The part of the system that does it has not answered as it should."
+msgstr "Часть системы, которая за это отвечает, не ответила как положено."
+
+msgid "Log out or shut down"
+msgstr "Выйти или выключить"
+
+# The settings
+
+msgid "Personal"
+msgstr "Личное"
+
+msgid "Devices"
+msgstr "Устройства"
+
+msgid "System"
+msgstr "Система"
+
+msgid "Personalize"
+msgstr "Оформление"
+
+msgid "Bar"
+msgstr "Панель"
+
+msgid "Display"
+msgstr "Экран"
+
+msgid "Sound"
+msgstr "Звук"
+
+msgid "Date and time"
+msgstr "Дата и время"
+
+msgid "About"
+msgstr "О системе"
+
+msgid "Desktop"
+msgstr "Рабочий стол"
+
+msgid "Operating system"
+msgstr "Операционная система"
+
+msgid "Kernel"
+msgstr "Ядро"
+
+msgid "Processor"
+msgstr "Процессор"
+
+msgid "Memory"
+msgstr "Память"
+
+msgid "Graphics"
+msgstr "Графика"
+
+msgid "Version"
+msgstr "Версия"
+
+msgid "Edge of the screen"
+msgstr "Край экрана"
+
+msgid "Hide the bar"
+msgstr "Скрывать панель"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Titles beside the windows"
+msgstr "Заголовки рядом со значками"
+
+msgid "Windows of all workspaces"
+msgstr "Окна всех рабочих мест"
+
+msgid "Join the windows of a program"
+msgstr "Объединять окна программы"
+
+msgid "Battery in percent"
+msgstr "Заряд в процентах"
+
+msgid "Seconds"
+msgstr "Секунды"
+
+msgid "Date below the time"
+msgstr "Дата под временем"
+
+msgid "Add a bar"
+msgstr "Добавить панель"
+
+msgid "At the bottom"
+msgstr "Внизу"
+
+msgid "At the top"
+msgstr "Вверху"
+
+msgid "At the left"
+msgstr "Слева"
+
+msgid "At the right"
+msgstr "Справа"
+
+msgid "Never"
+msgstr "Никогда"
+
+msgid "While it is not used"
+msgstr "Пока она не используется"
+
+msgid "While a window fills the screen"
+msgstr "Когда окно занимает весь экран"
+
+msgid "Bar {number}"
+msgstr "Панель {number}"
+
+msgid "As long as there is room"
+msgstr "Пока хватает места"
+
+msgid "Always"
+msgstr "Всегда"
+
+msgid "When there is no room"
+msgstr "Когда не хватает места"
+
+msgid "Remove this bar"
+msgstr "Удалить эту панель"
+
+msgid "Screens"
+msgstr "Экраны"
+
+msgid "The brightness of this screen cannot be changed from here."
+msgstr "Яркость этого экрана нельзя изменить отсюда."
+
+msgid "Screen {number}"
+msgstr "Экран {number}"
+
+msgid "Networks nearby"
+msgstr "Сети рядом"
+
+msgid "Nobody looks after the networks. It needs NetworkManager."
+msgstr "Служба управления сетями не работает. Нужен NetworkManager."
+
+msgid "No network can be heard."
+msgstr "Сети не найдены."
+
+msgid "Connecting"
+msgstr "Подключение"
+
+msgid "A switch at the computer keeps it off"
+msgstr "Выключено переключателем на компьютере"
+
+msgid "Forget this network"
+msgstr "Забыть эту сеть"
+
+msgid "Used before"
+msgstr "Использовалась раньше"
+
+msgid "Open: everybody can read along"
+msgstr "Открытая: данные могут читать все"
+
+msgid "Protected by WEP, which is broken"
+msgstr "Защита WEP, она ненадёжна"
+
+msgid "Needs an account"
+msgstr "Нужна учётная запись"
+
+msgid "Needs a password"
+msgstr "Нужен пароль"
+
+msgid "The password is wrong."
+msgstr "Неверный пароль."
+
+msgid "The network did not let the computer in. The password may be wrong."
+msgstr "Сеть не приняла компьютер. Возможно, пароль неверный."
+
+msgid "The network gave the computer no address."
+msgstr "Сеть не дала компьютеру адрес."
+
+msgid "The network is too far away."
+msgstr "Сеть слишком далеко."
+
+msgid "You are not allowed to change the network."
+msgstr "Вам нельзя менять сеть."
+
+msgid "This network needs more than a password."
+msgstr "Для этой сети одного пароля мало."
+
+msgid "The network did not connect."
+msgstr "Не удалось подключиться к сети."
+
+msgid "See-through panels"
+msgstr "Прозрачные панели"
+
+msgid "Wallpaper"
+msgstr "Обои"
+
+msgid "Color of the wallpaper"
+msgstr "Цвет обоев"
+
+msgid "Picture"
+msgstr "Картинка"
+
+msgid "What is behind shines through, blurred"
+msgstr "То, что позади, размыто просвечивает"
+
+msgid "One color"
+msgstr "Один цвет"
+
+msgid "Own picture"
+msgstr "Своя картинка"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Sky by the time of day"
+msgstr "Небо по времени суток"
+
+msgid "There is no such file"
+msgstr "Такого файла нет"
+
+msgid "Where the picture is, such as /home/me/sea.jpg"
+msgstr "Путь к картинке, например /home/me/sea.jpg"
+
+msgid "Use"
+msgstr "Применить"
+
+msgid "Energy mode"
+msgstr "Режим питания"
+
+msgid "Light of the keyboard"
+msgstr "Подсветка клавиатуры"
+
+msgid "Batteries of other devices"
+msgstr "Батареи других устройств"
+
+msgid "Beside its sign on the bar"
+msgstr "Рядом со значком на панели"
+
+msgid "The energy mode cannot be chosen on this computer. It needs power-profiles-daemon."
+msgstr "На этом компьютере нельзя выбрать режим питания. Нужен power-profiles-daemon."
+
+msgid "Device without a name"
+msgstr "Устройство без имени"
+
+msgid "Save energy"
+msgstr "Экономия энергии"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ч {minutes} мин"
+
+msgid "{time} left"
+msgstr "Осталось {time}"
+
+msgid "Full in {time}"
+msgstr "До полного заряда {time}"
+
+msgid "Hear with"
+msgstr "Устройство ввода"
+
+msgid "Sensitivity"
+msgstr "Чувствительность"
+
+msgid "Programs"
+msgstr "Программы"
+
+msgid "Speaker"
+msgstr "Динамик"
+
+msgid "The sound does not answer. It needs PipeWire or PulseAudio."
+msgstr "Звук не отвечает. Нужен PipeWire или PulseAudio."
+
+msgid "There is nothing to play on."
+msgstr "Нет устройства для вывода звука."
+
+msgid "There is no microphone."
+msgstr "Нет микрофона."
+
+msgid "Listens now: {programs}"
+msgstr "Сейчас слушают: {programs}"
+
+msgid "Turn the sound on"
+msgstr "Включить звук"
+
+msgid "Turn the sound off"
+msgstr "Выключить звук"
+
+msgid "Hours"
+msgstr "Часы"
+
+msgid "Time zone"
+msgstr "Часовой пояс"
+
+msgid "12 hours"
+msgstr "12 часов"
+
+msgid "24 hours"
+msgstr "24 часа"
+
+msgid "As in the language"
+msgstr "Как принято в языке"
+
+msgid "Back to the usual"
+msgstr "Вернуть стандартные"
+
+msgid "Find a setting"
+msgstr "Найти настройку"
+
+msgid "Nothing found"
+msgstr "Ничего не найдено"
+
+# Dates and times
+#. The long date: Monday, 28 December 2026
+
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{weekday}, {day} {month} {year} г."
+
+#. A day where there is little room: Mon 28
+
+msgid "{weekday} {day}"
+msgstr "{weekday}, {day}"
+
+#. The short date: Mon 28 Dec 2026
+
+msgid "{weekday} {day} {month} {year}"
+msgstr "{weekday}, {day} {month} {year}"
+
+#. Before noon
+
+msgid "{time} AM"
+msgstr "{time} AM"
+
+#. After noon
+
+msgid "{time} PM"
+msgstr "{time} PM"
+
+msgid "Monday"
+msgstr "понедельник"
+
+msgid "Tuesday"
+msgstr "вторник"
+
+msgid "Wednesday"
+msgstr "среда"
+
+msgid "Thursday"
+msgstr "четверг"
+
+msgid "Friday"
+msgstr "пятница"
+
+msgid "Saturday"
+msgstr "суббота"
+
+msgid "Sunday"
+msgstr "воскресенье"
+
+msgid "January"
+msgstr "января"
+
+msgid "February"
+msgstr "февраля"
+
+msgid "March"
+msgstr "марта"
+
+msgid "April"
+msgstr "апреля"
+
+msgid "May"
+msgstr "мая"
+
+msgid "June"
+msgstr "июня"
+
+msgid "July"
+msgstr "июля"
+
+msgid "August"
+msgstr "августа"
+
+msgid "September"
+msgstr "сентября"
+
+msgid "October"
+msgstr "октября"
+
+msgid "November"
+msgstr "ноября"
+
+msgid "December"
+msgstr "декабря"
+
+msgctxt "short"
+msgid "Mon"
+msgstr "пн"
+
+msgctxt "short"
+msgid "Tue"
+msgstr "вт"
+
+msgctxt "short"
+msgid "Wed"
+msgstr "ср"
+
+msgctxt "short"
+msgid "Thu"
+msgstr "чт"
+
+msgctxt "short"
+msgid "Fri"
+msgstr "пт"
+
+msgctxt "short"
+msgid "Sat"
+msgstr "сб"
+
+msgctxt "short"
+msgid "Sun"
+msgstr "вс"
+
+msgctxt "short"
+msgid "Jan"
+msgstr "янв."
+
+msgctxt "short"
+msgid "Feb"
+msgstr "февр."
+
+msgctxt "short"
+msgid "Mar"
+msgstr "мар."
+
+msgctxt "short"
+msgid "Apr"
+msgstr "апр."
+
+msgctxt "short"
+msgid "May"
+msgstr "мая"
+
+msgctxt "short"
+msgid "Jun"
+msgstr "июн."
+
+msgctxt "short"
+msgid "Jul"
+msgstr "июл."
+
+msgctxt "short"
+msgid "Aug"
+msgstr "авг."
+
+msgctxt "short"
+msgid "Sep"
+msgstr "сент."
+
+msgctxt "short"
+msgid "Oct"
+msgstr "окт."
+
+msgctxt "short"
+msgid "Nov"
+msgstr "нояб."
+
+msgctxt "short"
+msgid "Dec"
+msgstr "дек."
+
+msgid "As before"
+msgstr "Восстановить"
+
+msgid "Maximize"
+msgstr "Развернуть"
+
+msgid "Minimize"
+msgstr "Свернуть"
+
+msgid "Accent color"
+msgstr "Цвет акцента"
+
+msgid "Light mode"
+msgstr "Светлый режим"
+
+msgid "Purple"
+msgstr "Фиолетовый"
+
+msgid "Blue"
+msgstr "Синий"
+
+msgid "Teal"
+msgstr "Бирюзовый"
+
+msgid "Green"
+msgstr "Зелёный"
+
+msgid "Orange"
+msgstr "Оранжевый"
+
+msgid "Pink"
+msgstr "Розовый"
+
+msgid "Gray"
+msgstr "Серый"
+
+msgid "Windows"
+msgstr "Окна"
+
+msgid "Mouse and touchpad"
+msgstr "Мышь и тачпад"
+
+msgid "Keyboard"
+msgstr "Клавиатура"
+
+msgid "Usual programs"
+msgstr "Программы по умолчанию"
+
+msgid "Languages of the keyboard"
+msgstr "Языки клавиатуры"
+
+msgid "Add a language"
+msgstr "Добавить язык"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock работает как"
+
+msgid "How fast a held key repeats"
+msgstr "Скорость повтора"
+
+msgid "Wait before it repeats"
+msgstr "Задержка перед повтором"
+
+msgid "Numbers at the right side are on after the login"
+msgstr "Включать цифровой блок после входа"
+
+msgid "Try it here"
+msgstr "Попробуйте здесь"
+
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Nothing"
+msgstr "Ничего"
+
+msgid "Times in a second"
+msgstr "Повторов в секунду"
+
+msgid "Add one to choose for yourself"
+msgstr "Добавьте язык, чтобы выбрать самостоятельно"
+
+msgid "That of the system"
+msgstr "Как в системе"
+
+msgid "Super+Space goes to the next one"
+msgstr "Super+Пробел переключает на следующий"
+
+msgid "Further up"
+msgstr "Выше"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Mouse"
+msgstr "Мышь"
+
+msgid "Touchpad"
+msgstr "Тачпад"
+
+msgid "Pointer"
+msgstr "Указатель"
+
+msgid "Speed of the pointer"
+msgstr "Скорость указателя"
+
+msgid "How far it scrolls"
+msgstr "Скорость прокрутки"
+
+msgid "Move the page and not the view"
+msgstr "Двигать страницу, а не область просмотра"
+
+msgid "For the left hand"
+msgstr "Для левой руки"
+
+msgid "Always as fast as the hand"
+msgstr "Всегда со скоростью руки"
+
+msgid "Both buttons are the middle one"
+msgstr "Обе кнопки вместе как средняя"
+
+msgid "Tap to click"
+msgstr "Нажатие касанием"
+
+msgid "Tap and drag"
+msgstr "Касание и перетаскивание"
+
+msgid "Rest while you type"
+msgstr "Отключать при наборе текста"
+
+msgid "Size of the pointer"
+msgstr "Размер указателя"
+
+msgid "Look of the pointer"
+msgstr "Вид указателя"
+
+msgid "Good for games"
+msgstr "Удобно для игр"
+
+msgid "As on a phone"
+msgstr "Как на телефоне"
+
+msgid "Changes the buttons with each other"
+msgstr "Меняет кнопки местами"
+
+msgid "When they are pressed at once"
+msgstr "Если нажать их одновременно"
+
+msgid "Two fingers are the right button"
+msgstr "Два пальца как правая кнопка"
+
+msgid "Open programs follow after a restart"
+msgstr "Открытые программы изменятся после перезапуска"
+
+msgid "Icons"
+msgstr "Значки"
+
+msgid "Web"
+msgstr "Веб"
+
+msgid "Mail"
+msgstr "Почта"
+
+msgid "Files and folders"
+msgstr "Файлы и папки"
+
+msgid "Texts"
+msgstr "Тексты"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Pictures"
+msgstr "Картинки"
+
+msgid "Music"
+msgstr "Музыка"
+
+msgid "Videos"
+msgstr "Видео"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgid "Store"
+msgstr "Магазин программ"
+
+msgid "No programs are installed that could be chosen."
+msgstr "Подходящих программ не установлено."
+
+msgid "Room around windows"
+msgstr "Отступ вокруг окон"
+
+msgid "Round corners"
+msgstr "Скруглённые углы"
+
+msgid "Shadows"
+msgstr "Тени"
+
+msgid "Use the window below the pointer"
+msgstr "Фокус следует за указателем"
+
+msgid "Bring it to the front too"
+msgstr "И выводить окно вперёд"
+
+msgid "Corners of the screen"
+msgstr "Углы экрана"
+
+msgid "Where they share the screen"
+msgstr "Когда окна делят экран"
+
+msgid "Without a click"
+msgstr "Без щелчка"
+
+msgid "As many as there are after the login"
+msgstr "Количество после входа"
+
+msgid "Workspace before"
+msgstr "Предыдущее рабочее место"
+
+msgid "At the top left"
+msgstr "Вверху слева"
+
+msgid "At the top right"
+msgstr "Вверху справа"
+
+msgid "At the bottom left"
+msgstr "Внизу слева"
+
+msgid "At the bottom right"
+msgstr "Внизу справа"
+
+msgid "Size of the picture"
+msgstr "Разрешение"
+
+msgid "Pictures in a second"
+msgstr "Частота обновления"
+
+msgid "How large everything is"
+msgstr "Масштаб"
+
+msgid "Turned"
+msgstr "Поворот"
+
+msgid "Wait for the pictures of games"
+msgstr "Подстраиваться под кадры игр"
+
+msgid "Smoother, if the screen can do it"
+msgstr "Плавнее, если экран это умеет"
+
+msgid "Use this screen"
+msgstr "Использовать этот экран"
+
+msgid "Its place among the others"
+msgstr "Положение среди других"
+
+msgid "Can you see everything?"
+msgstr "Всё видно?"
+
+msgid "Otherwise it goes back in {seconds} seconds"
+msgstr "Иначе через {seconds} с всё вернётся"
+
+msgid "Keep it"
+msgstr "Оставить"
+
+msgid "Go back"
+msgstr "Вернуть"
+
+msgid "Not at all"
+msgstr "Без поворота"
+
+msgid "To the left"
+msgstr "Влево"
+
+msgid "Upside down"
+msgstr "Вверх ногами"
+
+msgid "To the right"
+msgstr "Вправо"
+
+msgid "best"
+msgstr "лучшее"
+
+msgid "Further to the left"
+msgstr "Левее"
+
+msgid "Further to the right"
+msgstr "Правее"
+
+msgid "Shortcuts"
+msgstr "Сочетания клавиш"
+
+msgid "Your own"
+msgstr "Свои"
+
+msgid "Keys for a program"
+msgstr "Клавиши для программы"
+
+msgid "Keys for a command"
+msgstr "Клавиши для команды"
+
+msgid "Workspaces and screens"
+msgstr "Рабочие места и экраны"
+
+msgid "Next window"
+msgstr "Следующее окно"
+
+msgid "Window before"
+msgstr "Предыдущее окно"
+
+msgid "Next window of the same program"
+msgstr "Следующее окно той же программы"
+
+msgid "Menu of the window"
+msgstr "Меню окна"
+
+msgid "Move with the arrows"
+msgstr "Двигать стрелками"
+
+msgid "Change the size with the arrows"
+msgstr "Менять размер стрелками"
+
+msgid "Left half"
+msgstr "Левая половина"
+
+msgid "Right half"
+msgstr "Правая половина"
+
+msgid "Upper half or whole screen"
+msgstr "Верхняя половина или весь экран"
+
+msgid "Lower half or smaller"
+msgstr "Нижняя половина или меньше"
+
+msgid "Keep on top"
+msgstr "Поверх других окон"
+
+msgid "Show on all workspaces"
+msgstr "На всех рабочих местах"
+
+msgid "Arrange the windows by themselves"
+msgstr "Располагать окна автоматически"
+
+msgid "Put windows into tabs"
+msgstr "Собрать окна во вкладки"
+
+msgid "Put the window aside"
+msgstr "Отложить окно в сторону"
+
+msgid "Show what was put aside"
+msgstr "Показать отложенное"
+
+msgid "Workspace to the left"
+msgstr "Рабочее место слева"
+
+msgid "Workspace to the right"
+msgstr "Рабочее место справа"
+
+msgid "Take the window to the left workspace"
+msgstr "Перенести окно на рабочее место слева"
+
+msgid "Take the window to the right workspace"
+msgstr "Перенести окно на рабочее место справа"
+
+msgid "New workspace"
+msgstr "Новое рабочее место"
+
+msgid "Remove the workspace"
+msgstr "Удалить рабочее место"
+
+msgid "Next screen"
+msgstr "Следующий экран"
+
+msgid "Take the window to the next screen"
+msgstr "Перенести окно на следующий экран"
+
+msgid "Next language of the keyboard"
+msgstr "Следующий язык клавиатуры"
+
+msgid "Picture of the screen"
+msgstr "Снимок экрана"
+
+msgid "{keys} did something else before: {name}"
+msgstr "Раньше сочетание {keys} выполняло другое: {name}"
+
+msgid "Take the keys away"
+msgstr "Убрать клавиши"
+
+msgid "Press the keys"
+msgstr "Нажмите клавиши"
+
+msgid "Choose other keys"
+msgstr "Выбрать другие клавиши"
+
+msgid "Choose keys"
+msgstr "Выбрать клавиши"
+
+msgid "Programs at the login"
+msgstr "Программы при входе"
+
+msgid "Add a program"
+msgstr "Добавить программу"
+
+msgid "Comes with the system"
+msgstr "Часть системы"
+
+msgid "Autostart"
+msgstr "Автозапуск"
+
+msgid "Easier to use"
+msgstr "Специальные возможности"
+
+msgid "More contrast"
+msgstr "Больше контраста"
+
+msgid "Nothing moves by itself"
+msgstr "Ничего не движется само"
+
+msgid "Wait before a held key repeats"
+msgstr "Задержка перед повтором клавиши"
+
+msgid "Lines and letters are easier to see"
+msgstr "Линии и буквы видны лучше"
+
+msgid "Menus and windows open at once"
+msgstr "Меню и окна открываются сразу"
+
+msgid "Longer if your hands need more time"
+msgstr "Больше, если рукам нужно больше времени"
+
+msgid "Language and region"
+msgstr "Язык и регион"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Region"
+msgstr "Регион"
+
+msgid "Dates, numbers and money as in"
+msgstr "Формат дат, чисел и валюты"
+
+msgid "As the language"
+msgstr "Как у языка"
+
+msgid "This counts from the next login on. Languages that are missing here have to be installed first."
+msgstr "Действует со следующего входа. Языки, которых здесь нет, нужно сначала установить."
+
+msgid "Storage"
+msgstr "Хранилище"
+
+msgid "Disks"
+msgstr "Диски"
+
+msgid "Free space"
+msgstr "Свободное место"
+
+msgid "The largest folders of yours"
+msgstr "Ваши самые большие папки"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Still counting …"
+msgstr "Идёт подсчёт…"
+
+msgid "Home folder"
+msgstr "Домашняя папка"
+
+msgid "{free} of {size} free"
+msgstr "Свободно {free} из {size}"
+
+msgid "Fill the screen or not"
+msgstr "Развернуть или восстановить"
+
+msgid "Whole screen without bars"
+msgstr "Во весь экран без панелей"
+
+msgid "Put the window away"
+msgstr "Свернуть окно"
+
+msgid "Show a part of the screen larger"
+msgstr "Увеличить часть экрана"
+
+msgid "Less large"
+msgstr "Уменьшить масштаб"
+
+msgid "No service looks after Bluetooth. It needs BlueZ."
+msgstr "Никакая служба не управляет Bluetooth. Нужен BlueZ."
+
+msgid "This computer has no Bluetooth."
+msgstr "На этом компьютере нет Bluetooth."
+
+msgid "Your devices"
+msgstr "Ваши устройства"
+
+msgid "Devices nearby"
+msgstr "Устройства рядом"
+
+msgid "Search for devices"
+msgstr "Найти устройства"
+
+msgid "Stop searching"
+msgstr "Остановить поиск"
+
+msgid "Headphones"
+msgstr "Наушники"
+
+msgid "Put the device into the mode in which it can be found."
+msgstr "Переведите устройство в режим обнаружения."
+
+msgid "Forget this device"
+msgstr "Забыть это устройство"
+
+msgid "Does the device show the number {number}?"
+msgstr "На устройстве показано число {number}?"
+
+msgid "Type {number} on the device, and then Enter."
+msgstr "Наберите на устройстве {number}, затем нажмите Enter."
+
+msgid "Type the code of the device"
+msgstr "Введите код устройства"
+
+msgid "It is often 0000 or 1234."
+msgstr "Часто это 0000 или 1234."
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "No"
+msgstr "Нет"
+
+msgid "The device did not agree."
+msgstr "Устройство не дало согласия."
+
+msgid "The device does not answer. It may be off or too far away."
+msgstr "Устройство не отвечает. Возможно, оно выключено или слишком далеко."
+
+msgid "A switch or the airplane mode keeps Bluetooth off."
+msgstr "Bluetooth выключен переключателем или режимом полёта."
+
+msgid "Bluetooth did not do it."
+msgstr "Не получилось сделать это через Bluetooth."
+
+msgid "Connected, battery {level}"
+msgstr "Подключено, батарея {level}"
+
+msgid "Each window keeps its own language"
+msgstr "Свой язык для каждого окна"
+
+msgid "The middle button writes what is marked"
+msgstr "Средняя кнопка вставляет выделенное"
+
+msgid "Hide it while you type"
+msgstr "Скрывать при наборе текста"
+
+msgid "Open windows where they were the last time"
+msgstr "Открывать окна на прежнем месте"
+
+msgid "Games show each picture at once"
+msgstr "Игры без вертикальной синхронизации"
+
+msgid "Faster, but the picture can tear"
+msgstr "Быстрее, но картинка может рваться"
+
+msgid "Press Shift, Ctrl and Alt one after the other"
+msgstr "Залипание клавиш"
+
+msgid "Keys count only when they are held"
+msgstr "Замедленные клавиши"
+
+msgid "Do not count a key twice"
+msgstr "Не считать повторные нажатия"
+
+msgid "Move the pointer with the numbers"
+msgstr "Управление мышью с клавиатуры"
+
+msgid "Read the screen aloud"
+msgstr "Читать экран вслух"
+
+msgid "Super + Ctrl + Enter does it anywhere. It needs the program Orca"
+msgstr "Super + Ctrl + Enter работает везде. Нужна программа Orca"
+
+msgid "screen reader orca speech blind voice narrator"
+msgstr "экранный диктор чтение с экрана orca речь слепой голос"
+
+msgid "Magnifier"
+msgstr "Лупа"
+
+msgid "zoom larger screen lens"
+msgstr "увеличить зум масштаб экран линза"
+
+msgid "How much larger with each press"
+msgstr "Увеличение за одно нажатие"
+
+msgid "Super and = or -. Shortcuts has other keys"
+msgstr "Super и = или -. Другие клавиши в разделе «Сочетания клавиш»"
+
+msgid "Only around the pointer"
+msgstr "Только вокруг указателя"
+
+msgid "How wide that part is. 0 is the whole screen"
+msgstr "Ширина этой части. 0 — весь экран"
+
+msgid "Soft edges in the larger picture"
+msgstr "Мягкие края при увеличении"
+
+msgid "Without it each point is a square"
+msgstr "Без этого каждая точка — квадрат"
+
+msgid "The screen is not read aloud"
+msgstr "Экран не читается вслух"
+
+msgid "The program Orca is missing, or it does not start."
+msgstr "Программа Orca отсутствует или не запускается."
+
+msgid "Menu"
+msgstr "Меню"
+
+msgid "Click when the pointer rests"
+msgstr "Щелчок при остановке указателя"
+
+msgid "Seeing"
+msgstr "Зрение"
+
+msgid "Keyboard and mouse"
+msgstr "Клавиатура и мышь"
+
+msgid "A tap counts for the next key"
+msgstr "Нажатие действует на следующую клавишу"
+
+msgid "Against keys that are touched by mistake"
+msgstr "От случайных нажатий"
+
+msgid "For hands that tremble"
+msgstr "Для дрожащих рук"
+
+msgid "Those at the right side of the keyboard"
+msgstr "Цифровым блоком в правой части клавиатуры"
+
+msgid "0 is never"
+msgstr "0 — никогда"
+
+msgid "Warmer light for the night"
+msgstr "Более тёплый свет для ночи"
+
+msgid "How warm"
+msgstr "Теплота цвета"
+
+msgid "At night"
+msgstr "Ночью"
+
+msgid "From"
+msgstr "С"
+
+msgid "Until"
+msgstr "До"
+
+msgid "Less is warmer. Some screens cannot do this"
+msgstr "Меньше — теплее. Некоторые экраны этого не умеют"
+
+msgid "Search apps, files and settings"
+msgstr "Поиск программ, файлов и настроек"
+
+msgid "Favorites"
+msgstr "Избранное"
+
+msgid "All apps"
+msgstr "Все программы"
+
+msgid "Last used"
+msgstr "Недавние"
+
+msgid "Games"
+msgstr "Игры"
+
+msgid "Programming"
+msgstr "Программирование"
+
+msgid "Office"
+msgstr "Офис"
+
+msgid "Design"
+msgstr "Дизайн"
+
+msgid "Media"
+msgstr "Мультимедиа"
+
+msgid "Internet"
+msgstr "Интернет"
+
+msgid "Learning"
+msgstr "Обучение"
+
+msgid "Tools"
+msgstr "Инструменты"
+
+msgid "Others"
+msgstr "Прочее"
+
+msgid "Places"
+msgstr "Места"
+
+msgid "Recent files"
+msgstr "Недавние файлы"
+
+msgid "Nothing here yet"
+msgstr "Здесь пока пусто"
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "Add to the favorites"
+msgstr "Добавить в избранное"
+
+msgid "Remove from the favorites"
+msgstr "Убрать из избранного"
+
+msgid "night light theme colors black"
+msgstr "ночной свет тема цвета чёрный тёмная"
+
+msgid "Blur behind panels"
+msgstr "Размытие за панелями"
+
+msgid "transparent glass see through"
+msgstr "прозрачность стекло прозрачный"
+
+msgid "background picture desktop image"
+msgstr "фон картинка рабочий стол обои"
+
+msgid "icon theme symbols"
+msgstr "значки иконки тема"
+
+msgid "Place and size of the bar"
+msgstr "Место и размер панели"
+
+msgid "taskbar dock panel edge hide position"
+msgstr "панель задач док край скрыть положение"
+
+msgid "Programs on the bar"
+msgstr "Программы на панели"
+
+msgid "pinned taskbar dock apps"
+msgstr "закрепить закреплённые панель задач док программы"
+
+msgid "Titles of windows on the bar"
+msgstr "Заголовки окон на панели"
+
+msgid "names labels taskbar"
+msgstr "имена подписи панель задач"
+
+msgid "Windows of all workspaces on the bar"
+msgstr "Окна всех рабочих мест на панели"
+
+msgid "virtual desktops taskbar"
+msgstr "виртуальные рабочие столы панель задач"
+
+msgid "Windows of a program as one button"
+msgstr "Объединять окна программы в одну кнопку"
+
+msgid "group combine taskbar"
+msgstr "группировать объединять панель задач"
+
+msgid "Seconds of the clock"
+msgstr "Секунды на часах"
+
+msgid "time bar"
+msgstr "время панель"
+
+msgid "Date on the bar"
+msgstr "Дата на панели"
+
+msgid "day calendar clock"
+msgstr "день календарь часы"
+
+msgid "charge number bar"
+msgstr "заряд число процент панель"
+
+msgid "Favorites of the start menu"
+msgstr "Избранное в главном меню"
+
+msgid "pinned apps launcher"
+msgstr "закреплённые программы пуск"
+
+msgid "12 or 24 hours"
+msgstr "12 или 24 часа"
+
+msgid "clock format am pm"
+msgstr "часы формат am pm"
+
+msgid "screen light darker brighter"
+msgstr "экран свет темнее ярче яркость"
+
+msgid "loud quiet mute audio"
+msgstr "громко тихо без звука аудио"
+
+msgid "Speakers and headphones"
+msgstr "Динамики и наушники"
+
+msgid "output audio device"
+msgstr "вывод аудио устройство колонки"
+
+msgid "input audio recording mute"
+msgstr "ввод аудио запись без звука"
+
+msgid "wireless wlan internet connection password"
+msgstr "беспроводная вайфай wlan интернет подключение пароль"
+
+msgid "tunnel private network"
+msgstr "туннель частная сеть"
+
+msgid "battery saver performance fast power plan"
+msgstr "экономия батареи производительность быстро электропитание"
+
+msgid "About this computer"
+msgstr "Об этом компьютере"
+
+msgid "version system memory processor information"
+msgstr "версия система память процессор сведения"
+
+msgid "Your password is needed"
+msgstr "Нужен ваш пароль"
+
+msgid "The password of {name} is needed"
+msgstr "Нужен пароль пользователя {name}"
+
+msgid "Asked by {program}"
+msgstr "Запрашивает {program}"
+
+msgid "That was not right. Try again."
+msgstr "Неверно. Попробуйте ещё раз."
+
+msgid "This computer cannot check a password: polkit is not complete."
+msgstr "Этот компьютер не может проверить пароль: polkit установлен не полностью."
+
+msgid "Allow"
+msgstr "Разрешить"
+
+msgid "Try again"
+msgstr "Повторить"
+
+msgid "Time from the internet"
+msgstr "Время из интернета"
+
+msgid "Set the time"
+msgstr "Установить время"
+
+msgid "Set"
+msgstr "Установить"
+
+msgid "Nothing was changed, as it was not allowed."
+msgstr "Ничего не изменено: не было разрешения."
+
+msgid "This computer has no program that asks for it"
+msgstr "На этом компьютере нет программы, которая запрашивает пароль"
+
+msgid "The clock is right"
+msgstr "Часы идут верно"
+
+msgid "Nobody has answered yet"
+msgstr "Ответа пока нет"
+
+msgid "Year, month, day, hours and minutes"
+msgstr "Год, месяц, день, часы и минуты"
+
+msgid "People"
+msgstr "Пользователи"
+
+msgid "Other people"
+msgstr "Другие пользователи"
+
+msgid "Add a person"
+msgstr "Добавить пользователя"
+
+msgid "Administrator"
+msgstr "Администратор"
+
+msgid "User account"
+msgstr "Учётная запись"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Not an administrator"
+msgstr "Не администратор"
+
+msgid "May change the computer for everybody"
+msgstr "Может менять компьютер для всех"
+
+msgid "Remove {name}?"
+msgstr "Удалить {name}?"
+
+msgid "Files that are removed cannot be brought back"
+msgstr "Удалённые файлы вернуть нельзя"
+
+msgid "Remove the files, too"
+msgstr "Удалить и файлы"
+
+msgid "Keep the files"
+msgstr "Оставить файлы"
+
+msgid "Change"
+msgstr "Изменить"
+
+msgid "New password"
+msgstr "Новый пароль"
+
+msgid "Once more"
+msgstr "Ещё раз"
+
+msgid "Both are not the same"
+msgstr "Пароли не совпадают"
+
+msgid "Name for the login"
+msgstr "Имя для входа"
+
+msgid "Small letters from a to z, and numbers"
+msgstr "Строчные буквы от a до z и цифры"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "The accounts cannot be changed here. It needs the accounts service, accountsservice."
+msgstr "Здесь нельзя менять учётные записи. Нужна служба accountsservice."
+
+msgid "Printers"
+msgstr "Принтеры"
+
+msgid "Printer"
+msgstr "Принтер"
+
+msgid "Print on"
+msgstr "Печатать на"
+
+msgid "Add a printer"
+msgstr "Добавить принтер"
+
+msgid "Waiting to be printed"
+msgstr "Ожидает печати"
+
+msgid "There is nothing to print with. It needs CUPS, and its service has to run."
+msgstr "Печатать не на чем. Нужен CUPS, и его служба должна работать."
+
+msgid "There is no printer. Those in the network come by themselves when they are on."
+msgstr "Принтеров нет. Сетевые появятся сами, когда их включат."
+
+msgid "Do not print it"
+msgstr "Не печатать"
+
+msgid "If a program does not ask"
+msgstr "Если программа не спрашивает"
+
+msgid "Ready"
+msgstr "Готов"
+
+msgid "Prints now"
+msgstr "Печатает"
+
+msgid "Stopped"
+msgstr "Остановлен"
+
+msgid "Go on"
+msgstr "Продолжить"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Its name or number in the network, such as 192.168.1.9"
+msgstr "Имя или номер в сети, например 192.168.1.9"
+
+msgid "Nothing answers at {address}. The printer may be off, or the address wrong."
+msgstr "По адресу {address} никто не отвечает. Возможно, принтер выключен или адрес неверный."
+
+msgid "Privacy and security"
+msgstr "Конфиденциальность и безопасность"
+
+msgid "Security"
+msgstr "Безопасность"
+
+msgid "Firewall"
+msgstr "Брандмауэр"
+
+msgid "Last files"
+msgstr "Недавние файлы"
+
+msgid "Last programs"
+msgstr "Недавние программы"
+
+msgid "What the computer remembers"
+msgstr "Что запоминает компьютер"
+
+msgid "Those that programs have opened"
+msgstr "Открытые в программах"
+
+msgid "Those from the start menu"
+msgstr "Из главного меню"
+
+msgid "There is nothing"
+msgstr "Ничего нет"
+
+msgid "Forget them"
+msgstr "Забыть"
+
+msgid "There is no firewall. Install firewalld or ufw to have one."
+msgstr "Брандмауэра нет. Чтобы он появился, установите firewalld или ufw."
+
+msgid "Its service has to be started and ended by hand here"
+msgstr "Здесь его службу нужно запускать и останавливать вручную"
+
+msgid "Others in the network only reach what is allowed"
+msgstr "Другим в сети доступно только разрешённое"
+
+msgid "Others in the network can reach every open program"
+msgstr "Другим в сети доступна любая открытая программа"
+
+msgid "Others go online through this computer"
+msgstr "Другие выходят в интернет через этот компьютер"
+
+msgid "Starting"
+msgstr "Запускается"
+
+msgid "Lets others go online through this computer. Its own Wi-Fi may end meanwhile."
+msgstr "Другие смогут выходить в интернет через этот компьютер. Его собственный Wi-Fi может на время отключиться."
+
+msgid "At least 8 signs. Others need it to join."
+msgstr "Не меньше 8 символов. Пароль нужен другим для подключения."
+
+msgid "Start"
+msgstr "Запустить"
+
+msgid "Others cannot go online through this computer. It may need dnsmasq."
+msgstr "Другие не могут выйти в интернет через этот компьютер. Возможно, нужен dnsmasq."
+
+msgid "The hotspot did not start."
+msgstr "Точка доступа не запустилась."
+
+msgid "Show a code"
+msgstr "Показать код"
+
+msgid "Hide the code"
+msgstr "Скрыть код"
+
+msgid "Wi-Fi code"
+msgstr "Код Wi-Fi"
+
+msgid "Point the camera of a phone at it to join. Whoever sees it knows the password."
+msgstr "Чтобы подключить телефон, наведите на код его камеру. Кто видит код, тот знает пароль."
+
+msgid "You are not allowed to see the password."
+msgstr "Вам нельзя видеть пароль."
+
+msgid "The system does not keep a password for it."
+msgstr "Система не хранит для неё пароль."
+
+msgid "Programs in the start menu"
+msgstr "Программы в главном меню"
+
+msgid "hide rename edit command launcher"
+msgstr "скрыть переименовать изменить команда пуск"
+
+msgid "Hide in the start menu"
+msgstr "Скрыть в главном меню"
+
+msgid "Show it in the start menu"
+msgstr "Показывать в главном меню"
+
+msgid "Command"
+msgstr "Команда"
+
+msgid "Hidden"
+msgstr "Скрыта"
+
+msgid "As it was"
+msgstr "Сбросить"
+
+msgid "Look for a program"
+msgstr "Найти программу"
+
+msgid "No program is called like that."
+msgstr "Программы с таким именем нет."
+
+msgid "Nothing can start with this command."
+msgstr "Эта команда ничего не запускает."
+
+msgid "Kinds of files"
+msgstr "Типы файлов"
+
+msgid "Look for one, such as png"
+msgstr "Найдите нужный, например png"
+
+msgid "No program opens such files."
+msgstr "Такие файлы не открывает ни одна программа."
+
+msgid "animations motion effects"
+msgstr "анимация движение эффекты"
+
+msgid "sticky keys"
+msgstr "залипание клавиш"
+
+msgid "virtual desktops"
+msgstr "виртуальные рабочие столы"
+
+msgid "resolution refresh rate scale zoom rotate"
+msgstr "разрешение частота обновления масштаб поворот"
+
+msgid "blue light filter"
+msgstr "фильтр синего света"
+
+msgid "scroll direction"
+msgstr "направление прокрутки"
+
+msgid "layout input typing"
+msgstr "раскладка ввод набор"
+
+msgid "hotkeys"
+msgstr "горячие клавиши"
+
+msgid "autostart"
+msgstr "автозагрузка"
+
+msgid "default apps"
+msgstr "программы по умолчанию"
+
+msgid "free space full"
+msgstr "свободное место заполнен диск"
+
+msgid "open with file types"
+msgstr "открыть с помощью типы файлов"
+
+msgid "share internet tethering"
+msgstr "раздать интернет модем"
+
+msgid "print paper"
+msgstr "печать бумага"
+
+msgid "name password login"
+msgstr "имя пароль вход логин"
+
+msgid "new user account"
+msgstr "новый пользователь учётная запись"
+
+msgid "security network protection"
+msgstr "безопасность сеть защита"
+
+msgid "history recent files clear"
+msgstr "история недавние файлы очистить"
+
+msgid "Send"
+msgstr "Отправить"
+
+msgid "Reply"
+msgstr "Ответить"
+
+msgid "Write an answer"
+msgstr "Напишите ответ"
+
+msgid "silent focus messages quiet hours"
+msgstr "тихо фокус сообщения тихие часы"
+
+msgid "Where they pop up"
+msgstr "Где они появляются"
+
+msgid "messages popups banners"
+msgstr "сообщения всплывающие баннеры"
+
+msgid "How long they stay"
+msgstr "Как долго они остаются"
+
+msgid "Also over a window that fills the screen"
+msgstr "И поверх окна во весь экран"
+
+msgid "Programs with notifications"
+msgstr "Программы с уведомлениями"
+
+msgid "Every day between two hours"
+msgstr "Каждый день в заданные часы"
+
+msgid "Below, where lines end"
+msgstr "По умолчанию (внизу справа)"
+
+msgid "As all others"
+msgstr "Как все остальные"
+
+msgid "Without popping up"
+msgstr "Без всплывающих окон"
+
+msgid "Another program shows the notifications now. When it ends, Plumora does."
+msgstr "Сейчас уведомления показывает другая программа. Когда она завершится, это будет делать Plumora."
+
+msgid "Only urgent ones pop up. The others are kept"
+msgstr "Всплывают только срочные. Остальные сохраняются"
+
+msgid "Urgent ones stay until you close them"
+msgstr "Срочные остаются, пока вы их не закроете"
+
+msgid "A program"
+msgstr "Программа"
+
+msgid " s"
+msgstr " с"
+
+msgid "What you have copied"
+msgstr "Скопированное"
+
+msgid "How many copied things are kept"
+msgstr "Сколько скопированного хранить"
+
+msgid "Never written to the disk, and without passwords"
+msgstr "Не пишется на диск и не содержит паролей"
+
+msgid "clipboard history paste"
+msgstr "буфер обмена история вставить"
+
+msgid "Run a command"
+msgstr "Выполнить команду"
+
+msgid "Type a command"
+msgstr "Введите команду"
+
+msgid "Enter runs it, and Tab runs it in a terminal"
+msgstr "Enter выполняет, Tab — в терминале"
+
+msgid "Search what you have copied"
+msgstr "Поиск в скопированном"
+
+msgid "Enter takes it again, to paste it. Delete forgets it"
+msgstr "Enter снова копирует для вставки. Delete удаляет"
+
+msgid "Nothing is copied yet"
+msgstr "Пока ничего не скопировано"
+
+msgid "There is no such command"
+msgstr "Такой команды нет"
+
+msgid "{} letters"
+msgstr "Символы: {}"
+
+msgid "A password"
+msgstr "Пароль"
+
+msgid "It is not kept, so that nobody finds it here"
+msgstr "Он не сохраняется, чтобы никто не нашёл его здесь"
+
+msgid "Timer: {long}"
+msgstr "Таймер: {long}"
+
+msgid "Time is up"
+msgstr "Время вышло"
+
+msgid "Begins now"
+msgstr "Начинается сейчас"
+
+msgid "Ends at {time}. Choose it to stop it"
+msgstr "Закончится в {time}. Выберите, чтобы остановить"
+
+msgid "{hours} h"
+msgstr "{hours} ч"
+
+msgid "{seconds} s"
+msgstr "{seconds} с"
+
+msgid "Emoji"
+msgstr "Эмодзи"
+
+msgid "Search emoji"
+msgstr "Поиск эмодзи"
+
+msgid "Enter copies it, to paste it"
+msgstr "Enter копирует для вставки"
+
+msgid "The whole screen, without bars"
+msgstr "Весь экран, без панелей"
+
+msgid "Only the title"
+msgstr "Только заголовок"
+
+msgid "Leave it where I put it"
+msgstr "Оставлять там, куда я положу"
+
+msgid "Part of the screen"
+msgstr "Часть экрана"
+
+msgid "To another workspace"
+msgstr "На другое рабочее место"
+
+msgid "To another screen"
+msgstr "На другой экран"
+
+msgid "Upper half"
+msgstr "Верхняя половина"
+
+msgid "Lower half"
+msgstr "Нижняя половина"
+
+msgid "Quarter at the top left"
+msgstr "Четверть вверху слева"
+
+msgid "Quarter at the top right"
+msgstr "Четверть вверху справа"
+
+msgid "Quarter at the bottom left"
+msgstr "Четверть внизу слева"
+
+msgid "Quarter at the bottom right"
+msgstr "Четверть внизу справа"
+
+msgid "Window without a name"
+msgstr "Окно без имени"
+
+msgid "No windows here"
+msgstr "Здесь нет окон"
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab показывает"
+
+msgid "Pictures of the windows"
+msgstr "Миниатюры окон"
+
+msgid "Names"
+msgstr "Названия"
+
+msgid "Overview"
+msgstr "Обзор"
+
+msgid "Sets of programs"
+msgstr "Наборы программ"
+
+msgid "group of apps open together session"
+msgstr "группа программ открыть вместе сеанс"
+
+msgid "Forget this set"
+msgstr "Забыть этот набор"
+
+msgid "Keep these programs as a set"
+msgstr "Сохранить эти программы как набор"
+
+msgid "Name of the set, then Enter"
+msgstr "Имя набора, затем Enter"
+
+msgid "Open what belongs together, press Super+Tab and keep it as a set."
+msgstr "Откройте то, что нужно вместе, нажмите Super+Tab и сохраните как набор."
+
+msgid "This computer cannot check a password now."
+msgstr "Сейчас этот компьютер не может проверить пароль."
+
+msgid "Press a key to go on."
+msgstr "Нажмите любую клавишу."
+
+msgid "Caps Lock is on."
+msgstr "Включён Caps Lock."
+
+msgid "1 new notification"
+msgstr "1 новое уведомление"
+
+msgid "{count} new notifications"
+msgstr "Новые уведомления: {count}"
+
+msgid "Everything stays open, and nobody sees it without your password."
+msgstr "Всё остаётся открытым, и без вашего пароля никто этого не увидит."
+
+msgid "lock screen away"
+msgstr "экран блокировки отошёл"
+
+msgid "The screens are not locked"
+msgstr "Экраны не заблокированы"
+
+msgid "Lock the screens after"
+msgstr "Блокировать экраны через"
+
+msgid "lock screen password away minutes"
+msgstr "экран блокировки пароль отошёл минуты"
+
+msgid "Without a password for"
+msgstr "Без пароля в течение"
+
+msgid "lock screen seconds"
+msgstr "экран блокировки секунды"
+
+msgid "Lock the screens before the computer sleeps"
+msgstr "Блокировать экраны перед сном"
+
+msgid "lock screen password"
+msgstr "экран блокировки пароль"
+
+msgid "New notifications on locked screens"
+msgstr "Новые уведомления на заблокированных экранах"
+
+msgid "lock screen messages"
+msgstr "экран блокировки сообщения"
+
+msgid "Screens off after"
+msgstr "Выключать экраны через"
+
+msgid "display blank energy minutes"
+msgstr "экран погасить энергия минуты"
+
+msgid "Lock the screens"
+msgstr "Заблокировать экраны"
+
+msgid "min"
+msgstr "мин"
+
+msgid "When nobody uses the computer. 0 is never"
+msgstr "Когда за компьютером никого нет. 0 — никогда"
+
+msgid "Locked screens"
+msgstr "Заблокированные экраны"
+
+msgid "A key is enough so long"
+msgstr "В это время достаточно любой клавиши"
+
+msgid "With their text"
+msgstr "С текстом"
+
+msgid "How many"
+msgstr "Количество"
+
+msgid "None"
+msgstr "Ничего"
+
+msgid "Picture of the account"
+msgstr "Картинка учётной записи"
+
+msgid "photo face avatar"
+msgstr "фото лицо аватар"
+
+msgid "This file is no picture."
+msgstr "Этот файл — не картинка."
+
+msgid "Fingerprints"
+msgstr "Отпечатки пальцев"
+
+msgid "finger touch reader login"
+msgstr "палец касание сканер вход"
+
+msgid "usb fido passkey yubikey token unlock"
+msgstr "usb fido passkey yubikey токен разблокировать"
+
+msgid "Right index finger"
+msgstr "Правый указательный"
+
+msgid "Left index finger"
+msgstr "Левый указательный"
+
+msgid "Right thumb"
+msgstr "Правый большой"
+
+msgid "Left thumb"
+msgstr "Левый большой"
+
+msgid "Right middle finger"
+msgstr "Правый средний"
+
+msgid "Left middle finger"
+msgstr "Левый средний"
+
+msgid "Right ring finger"
+msgstr "Правый безымянный"
+
+msgid "Left ring finger"
+msgstr "Левый безымянный"
+
+msgid "Right little finger"
+msgstr "Правый мизинец"
+
+msgid "Left little finger"
+msgstr "Левый мизинец"
+
+msgid "That was too short. Once more."
+msgstr "Слишком быстро. Ещё раз."
+
+msgid "Lay the finger in the middle, once more."
+msgstr "Приложите палец по центру, ещё раз."
+
+msgid "Lift the finger, and once more."
+msgstr "Поднимите палец и приложите ещё раз."
+
+msgid "That was not clear. Once more."
+msgstr "Отпечаток нечёткий. Ещё раз."
+
+msgid "The reader knows this finger already."
+msgstr "Сканер уже знает этот палец."
+
+msgid "The reader has no room for another finger."
+msgstr "В сканере нет места для ещё одного пальца."
+
+msgid "The reader is no longer there."
+msgstr "Сканер отключён."
+
+msgid "The reader could not learn the finger."
+msgstr "Сканеру не удалось запомнить палец."
+
+msgid "They also open the locked screens and the login, where the system is set up for that."
+msgstr "Они также открывают заблокированные экраны и вход, если система так настроена."
+
+msgid "Add a finger"
+msgstr "Добавить палец"
+
+msgid "Draw the finger over the reader, again and again"
+msgstr "Проведите пальцем по сканеру несколько раз"
+
+msgid "Lay the finger on the reader and lift it, again and again"
+msgstr "Приложите палец к сканеру и поднимите, несколько раз"
+
+msgid "{note} ({seen} of {times})"
+msgstr "{note} ({seen} из {times})"
+
+msgid "Or use your fingerprint."
+msgstr "Или приложите палец."
+
+msgid "That was not the right finger. Try again."
+msgstr "Это не тот палец. Попробуйте ещё раз."
+
+msgid "Too many wrong fingers. Only the password is left."
+msgstr "Слишком много неудачных попыток. Остался только пароль."
+
+msgid "Sleep after"
+msgstr "Сон через"
+
+msgid "Sleep on battery after"
+msgstr "Сон от батареи через"
+
+msgid "Hibernate when the battery is nearly empty"
+msgstr "Гибернация, когда батарея почти разряжена"
+
+msgid "Sleep when the lid is closed"
+msgstr "Сон при закрытии крышки"
+
+msgid "Power button"
+msgstr "Кнопка питания"
+
+msgid "While it is plugged in"
+msgstr "При работе от сети"
+
+msgid "What is open goes to the disk while the computer sleeps"
+msgstr "Во время сна открытое сохраняется на диск"
+
+msgid "Ask what to do"
+msgstr "Спросить, что делать"
+
+msgid "suspend idle energy minutes"
+msgstr "сон простой энергия минуты"
+
+msgid "laptop suspend close"
+msgstr "ноутбук сон крышка закрыть"
+
+msgid "shut down key off"
+msgstr "выключить кнопка питание"
+
+msgid "suspend disk low charge"
+msgstr "гибернация диск низкий заряд"
+
+msgid "The microphones are off"
+msgstr "Микрофоны выключены"
+
+msgid "Microphones off or on"
+msgstr "Выключить или включить микрофоны"
+
+msgid "Hold it to talk"
+msgstr "Удерживайте, чтобы говорить"
+
+# The files on the desktop
+
+msgid "Open the folder of the desktop"
+msgstr "Открыть папку рабочего стола"
+
+msgid "New folder"
+msgstr "Создать папку"
+
+msgid "Sort by"
+msgstr "Сортировать по"
+
+msgid "Kind"
+msgstr "Тип"
+
+msgid "Last change"
+msgstr "Дата изменения"
+
+msgid "Undo"
+msgstr "Отменить"
+
+msgid "Redo"
+msgstr "Вернуть"
+
+msgid "Move to the trash"
+msgstr "В корзину"
+
+msgid "Wallpaper and desktop"
+msgstr "Обои и рабочий стол"
+
+msgid "{count} more"
+msgstr "Ещё {count}"
+
+msgid "Something else has this name already"
+msgstr "Это имя уже занято"
+
+msgid "No file can have this name"
+msgstr "Такое имя файлу дать нельзя"
+
+msgid "There is something else called “{name}” now"
+msgstr "Имя «{name}» теперь занято"
+
+msgid "You may not change “{name}”"
+msgstr "Вам нельзя менять «{name}»"
+
+msgid "“{name}” stays as it is: this did not work"
+msgstr "«{name}» остаётся без изменений: не получилось"
+
+msgid "“{name}” could not be opened"
+msgstr "Не удалось открыть «{name}»"
+
+msgid "Files on the desktop"
+msgstr "Файлы на рабочем столе"
+
+msgid "Shows what is in the desktop folder"
+msgstr "Показывает содержимое папки рабочего стола"
+
+msgid "Clock on the desktop"
+msgstr "Часы на рабочем столе"
+
+msgid "Large, with the date"
+msgstr "Крупные, с датой"
+
+msgid "desktop icons folder show hide"
+msgstr "рабочий стол значки папка показать скрыть"
+
+msgid "time date widget wallpaper"
+msgstr "время дата виджет обои"
+
+msgid "Clean up by itself"
+msgstr "Автоматическая очистка"
+
+msgid "Empty the trash of what is older than"
+msgstr "Удалять из корзины старше"
+
+msgid "Put downloads into the trash after"
+msgstr "Загрузки в корзину через"
+
+msgid "Forget what programs keep to be faster after"
+msgstr "Очищать кэш программ через"
+
+msgid "It is gone for good then. 0 is never"
+msgstr "Вернуть потом будет нельзя. 0 — никогда"
+
+msgid "When nobody has opened them since"
+msgstr "Если с тех пор их никто не открывал"
+
+msgid "They make it again when they need it"
+msgstr "При необходимости программы создадут его снова"
+
+msgid "days"
+msgstr "дн."
+
+msgid "Looking for what is old …"
+msgstr "Поиск старых файлов…"
+
+msgid "Nothing is old now"
+msgstr "Сейчас старых файлов нет"
+
+msgid "{count} of them are old now: {size}"
+msgstr "Старые файлы: {count} ({size})"
+
+msgid "{count} of them could not go"
+msgstr "Не удалось удалить: {count}"
+
+msgid "Clean up now"
+msgstr "Очистить сейчас"
+
+msgid "In the trash"
+msgstr "В корзине"
+
+msgid "Goes into the trash"
+msgstr "Попадёт в корзину"
+
+msgid "clean up delete old bin days"
+msgstr "очистка удалить старое корзина дни"
+
+msgid "clean up cache temporary days"
+msgstr "очистка кэш временные файлы дни"
+
+msgid "Task manager"
+msgstr "Диспетчер задач"
+
+msgid "Disk"
+msgstr "Диск"
+
+msgid "{used} of {all}"
+msgstr "{used} из {all}"
+
+msgid "{in}/s · {out}/s"
+msgstr "{in}/с · {out}/с"
+
+msgid "The desktop"
+msgstr "Рабочий стол"
+
+msgid "The system"
+msgstr "Система"
+
+msgid "{count} processes"
+msgstr "Процессы: {count}"
+
+msgid "Processes"
+msgstr "Процессы"
+
+msgid "Find a program"
+msgstr "Найти программу"
+
+msgid "End"
+msgstr "Завершить"
+
+msgid "End at once"
+msgstr "Завершить сразу"
+
+msgid "{name} cannot be ended: {why}"
+msgstr "Не удалось завершить {name}: {why}"
+
+msgid "{name} does not answer. What is not saved in it is lost"
+msgstr "{name} не отвечает. Всё несохранённое пропадёт"
+
+msgid "{name} is asked to end …"
+msgstr "Завершение {name}…"
+
+msgid "{name} is needed here"
+msgstr "Программа {name} здесь нужна"
+
+msgid "What needs the most now"
+msgstr "Что сейчас нагружает больше всего"
+
+msgid "slow busy memory processor programs"
+msgstr "медленно нагрузка память процессор программы"
+
+msgid "{processor} of the processor"
+msgstr "{processor} процессора"
+
+msgid "{size}/s"
+msgstr "{size}/с"
+
+msgid "Font"
+msgstr "Шрифт"
+
+msgid "letters typeface text"
+msgstr "буквы гарнитура текст"
+
+msgid "Programs look like the desktop"
+msgstr "Программы в стиле рабочего стола"
+
+msgid "gtk qt theme style apps"
+msgstr "gtk qt тема стиль программы"
+
+msgid "Those of GTK, Qt and others get the same colors, font and icons"
+msgstr "Программы на GTK, Qt и другие получают те же цвета, шрифт и значки"
+
+msgid "Those of GTK need the program gsettings for it, which is not there"
+msgstr "Программам на GTK для этого нужен gsettings, а его нет"
+
+msgid "The look as a file"
+msgstr "Оформление в файле"
+
+msgid "theme save open share export import"
+msgstr "тема сохранить открыть поделиться экспорт импорт"
+
+msgid "To keep it, or to give it to somebody"
+msgstr "Чтобы сохранить или поделиться"
+
+msgid "Where the file is"
+msgstr "Путь к файлу"
+
+msgid "It is saved"
+msgstr "Сохранено"
+
+msgid "The desktop looks like that now"
+msgstr "Теперь рабочий стол выглядит так"
+
+msgid "That did not work: {reason}"
+msgstr "Не получилось: {reason}"
+
+msgid "Draw less, for slow computers"
+msgstr "Упрощённая графика для слабых компьютеров"
+
+msgid "fast performance old light lag effects"
+msgstr "быстро производительность старый лёгкий тормозит эффекты"
+
+msgid "By itself"
+msgstr "Автоматически"
+
+msgid "Panels are not see-through any more"
+msgstr "Панели больше не прозрачны"
+
+msgid "This computer is faster like that. The settings can undo it on the page Personalize."
+msgstr "Так компьютер работает быстрее. Отменить это можно в настройках на странице «Оформление»."
+
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+msgid "Choose your language. You can change everything here later in the settings."
+msgstr "Выберите язык. Всё это можно потом изменить в настройках."
+
+msgid "Your keyboard"
+msgstr "Ваша клавиатура"
+
+msgid "Add the languages in which you write."
+msgstr "Добавьте языки, на которых вы пишете."
+
+msgid "Your network"
+msgstr "Ваша сеть"
+
+msgid "How this computer gets to the internet."
+msgstr "Как этот компьютер выходит в интернет."
+
+msgid "Your look"
+msgstr "Ваш стиль"
+
+msgid "Everything follows at once."
+msgstr "Всё меняется сразу."
+
+msgid "That is all"
+msgstr "Вот и всё"
+
+msgid "A few things that are good to know."
+msgstr "Несколько полезных мелочей."
+
+msgid "Opens the start menu. Type to find anything"
+msgstr "Открывает главное меню. Начните печатать, чтобы найти что угодно"
+
+msgid "Shows all windows and workspaces"
+msgstr "Показывает все окна и рабочие места"
+
+msgid "Goes to the next language of the keyboard"
+msgstr "Переключает на следующий язык клавиатуры"
+
+msgid "Locks the screens"
+msgstr "Блокирует экраны"
+
+msgid "Opens the control panel: sound, network, light"
+msgstr "Открывает центр управления: звук, сеть, яркость"
+
+msgid "Your language counts from the next login on."
+msgstr "Язык начнёт действовать со следующего входа."
+
+msgid "Log out now"
+msgstr "Выйти сейчас"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "Begin"
+msgstr "Начать"
+
+msgid "Skip all"
+msgstr "Пропустить всё"
+
+msgid "Look"
+msgstr "Внешний вид"
+
+msgid "Titles of windows"
+msgstr "Заголовки окон"
+
+msgid "A double click"
+msgstr "Двойной щелчок"
+
+msgid "The middle button"
+msgstr "Средняя кнопка"
+
+msgid "The right button"
+msgstr "Правая кнопка"
+
+msgid "The wheel rolls the window up and down"
+msgstr "Колесо сворачивает окно в заголовок и обратно"
+
+msgid "Where the buttons are"
+msgstr "Расположение кнопок"
+
+msgid "A button to minimize"
+msgstr "Кнопка «Свернуть»"
+
+msgid "A button to maximize"
+msgstr "Кнопка «Развернуть»"
+
+msgid "As high as the screen"
+msgstr "Растянуть на всю высоту"
+
+msgid "Show only the title"
+msgstr "Показать только заголовок"
+
+msgid "Behind the others"
+msgstr "За другие окна"
+
+msgid "Where lines end"
+msgstr "По умолчанию (справа)"
+
+msgid "Left"
+msgstr "Слева"
+
+msgid "Right"
+msgstr "Справа"
+
+msgid "title bar titlebar maximize shade"
+msgstr "заголовок окна развернуть свернуть"
+
+msgid "title bar titlebar"
+msgstr "заголовок окна"
+
+msgid "shade title bar"
+msgstr "свернуть заголовок окна"
+
+msgid "title bar left right close"
+msgstr "заголовок окна слева справа закрыть"
+
+msgid "title bar buttons minimize maximize"
+msgstr "заголовок окна кнопки свернуть развернуть"
+
+msgid "New windows open"
+msgstr "Новые окна открываются"
+
+msgid "In the middle"
+msgstr "В центре"
+
+msgid "Where there is room"
+msgstr "Где есть место"
+
+msgid "At the pointer"
+msgstr "У указателя"
+
+msgid "placement position center"
+msgstr "размещение положение центр"
+
+msgid "How many there are"
+msgstr "Количество"
+
+msgid "Names of the workspaces"
+msgstr "Имена рабочих мест"
+
+msgid "Name of workspace {number}"
+msgstr "Имя рабочего места {number}"
+
+msgid "virtual desktops rename"
+msgstr "виртуальные рабочие столы переименовать"
+
+msgid "Workspaces come and go by themselves"
+msgstr "Рабочие места появляются и исчезают сами"
+
+msgid "There is always an empty one at the end"
+msgstr "В конце всегда есть пустое"
+
+msgid "virtual desktops dynamic automatic"
+msgstr "виртуальные рабочие столы динамические автоматически"
+
+msgid "Hold a button and move to scroll"
+msgstr "Прокрутка с удержанием кнопки"
+
+msgid "Press it once in place of holding it"
+msgstr "Нажать один раз вместо удержания"
+
+msgid "Hide it when nobody moves it"
+msgstr "Скрывать, когда он неподвижен"
+
+msgid "More for the touchpad"
+msgstr "Ещё для тачпада"
+
+msgid "Scroll with"
+msgstr "Чем прокручивать"
+
+msgid "The right button when you press it down"
+msgstr "Правая кнопка при нажатии на тачпад"
+
+msgid "Two fingers are"
+msgstr "Два пальца — это"
+
+msgid "Lift the finger while you drag"
+msgstr "Можно поднять палец при перетаскивании"
+
+msgid "Drag without a tap"
+msgstr "Перетаскивать без касания"
+
+msgid "Switch the touchpad off"
+msgstr "Отключать тачпад"
+
+msgid "Swipes with three fingers"
+msgstr "Жесты тремя пальцами"
+
+msgid "Swipes with four fingers"
+msgstr "Жесты четырьмя пальцами"
+
+msgid "Pen"
+msgstr "Перо"
+
+msgid "Pen: {name}"
+msgstr "Перо: {name}"
+
+msgid "The back button"
+msgstr "Кнопка «Назад»"
+
+msgid "The forward button"
+msgstr "Кнопка «Вперёд»"
+
+msgid "Two fingers are the middle button"
+msgstr "Два пальца — средняя кнопка"
+
+msgid "While there is a mouse"
+msgstr "Пока подключена мышь"
+
+msgid "As usual"
+msgstr "Как обычно"
+
+msgid "Two fingers"
+msgstr "Два пальца"
+
+msgid "Three fingers"
+msgstr "Три пальца"
+
+msgid "Four fingers"
+msgstr "Четыре пальца"
+
+msgid "The corner at the right"
+msgstr "Правый угол"
+
+msgid "One finger at the edge"
+msgstr "Один палец у края"
+
+msgid "For a moment"
+msgstr "Ненадолго"
+
+msgid "Until the next tap"
+msgstr "До следующего касания"
+
+msgid "Up"
+msgstr "Вверх"
+
+msgid "Down"
+msgstr "Вниз"
+
+msgid "These fingers drag, so they do nothing else."
+msgstr "Эти пальцы перетаскивают, поэтому больше ничего не делают."
+
+msgid "Close the overview"
+msgstr "Закрыть обзор"
+
+msgid "Windows side by side"
+msgstr "Окна рядом"
+
+msgid "All screens"
+msgstr "Все экраны"
+
+msgid "Writes on"
+msgstr "Рисует на"
+
+msgid "All of it"
+msgstr "Вся область"
+
+msgid "The middle"
+msgstr "Середина"
+
+msgid "Used part of the tablet"
+msgstr "Рабочая часть планшета"
+
+msgid "Usual"
+msgstr "Обычная"
+
+msgid "A light hand"
+msgstr "Лёгкая рука"
+
+msgid "A heavy hand"
+msgstr "Тяжёлая рука"
+
+msgid "How hard you press"
+msgstr "Сила нажима"
+
+msgid "The tablet lies the other way around"
+msgstr "Планшет лежит наоборот"
+
+msgid "{keys} puts the windows of a workspace side by side, and once more in another way."
+msgstr "{keys} располагает окна рабочего места рядом, а при повторе — по-другому."
+
+msgid "Tap it quickly"
+msgstr "Быстро коснуться"
+
+msgid "Five taps of Shift switch that on and off"
+msgstr "Пять нажатий Shift включают и выключают это"
+
+msgid "How fast the numbers move it"
+msgstr "Скорость указателя с клавиатуры"
+
+msgid "Another width for a window side by side"
+msgstr "Другая ширина окна в ряду"
+
+msgid "Let a window go free from the others"
+msgstr "Отделить окно от остальных"
+
+msgid "Show the whole window again"
+msgstr "Снова показать всё окно"
+
+msgid "mouse keys numpad"
+msgstr "мышь с клавиатуры цифровой блок"
+
+msgid "cursor pointer idle"
+msgstr "курсор указатель простой"
+
+msgid "trackball trackpoint wheel"
+msgstr "трекбол трекпойнт колесо"
+
+msgid "acceleration touchpad"
+msgstr "ускорение тачпад"
+
+msgid "edge scrolling touchpad"
+msgstr "прокрутка у края тачпад"
+
+msgid "click areas clickfinger touchpad middle"
+msgstr "области нажатия clickfinger тачпад средняя"
+
+msgid "drag lock touchpad"
+msgstr "фиксация перетаскивания тачпад"
+
+msgid "three finger drag touchpad"
+msgstr "перетаскивание тремя пальцами тачпад"
+
+msgid "disable touchpad external mouse"
+msgstr "отключить тачпад внешняя мышь"
+
+msgid "gestures touchpad"
+msgstr "жесты тачпад"
+
+msgid "stylus drawing tablet wacom"
+msgstr "стилус рисование графический планшет wacom"
+
+msgid "Bars and keys together"
+msgstr "Панели и клавиши вместе"
+
+msgid "Arrangement"
+msgstr "Расположение"
+
+msgid "My own"
+msgstr "Своё"
+
+msgid "For arranging windows"
+msgstr "Для расстановки окон"
+
+msgid "One bar at the bottom, and the usual keys"
+msgstr "Одна панель внизу и привычные клавиши"
+
+msgid "One bar with the programs in its middle"
+msgstr "Одна панель с программами посередине"
+
+msgid "A bar at the top, the programs at the bottom"
+msgstr "Панель вверху, программы внизу"
+
+msgid "A thin bar at the top, and Super shows all windows"
+msgstr "Тонкая панель вверху, Super показывает все окна"
+
+msgid "A thin bar with the workspaces, and keys for arranging windows"
+msgstr "Тонкая панель с рабочими местами и клавиши для расстановки окон"
+
+msgid "Not what you wanted?"
+msgstr "Не то, что вы хотели?"
+
+msgid "Back to what it was before"
+msgstr "Вернуть как было"
+
+msgid "This is what changes"
+msgstr "Вот что изменится"
+
+msgid "Use it"
+msgstr "Применить"
+
+msgid "Buttons of the windows"
+msgstr "Кнопки окон"
+
+msgid "On the other side"
+msgstr "С другой стороны"
+
+msgid "layout arrangement dock top bar preset"
+msgstr "расположение макет док верхняя панель шаблон"
+
+msgid "No button"
+msgstr "Нет кнопки"
+
+msgid "When pressed"
+msgstr "При нажатии"
+
+msgid "When let go"
+msgstr "При отпускании"
+
+msgid "Phones and other computers"
+msgstr "Телефоны и другие компьютеры"
+
+msgid "They need KDE Connect, here and on the phone."
+msgstr "Нужен KDE Connect, здесь и на телефоне."
+
+msgid "None is near. Open KDE Connect on the phone, in the same network."
+msgstr "Рядом ничего нет. Откройте KDE Connect на телефоне в той же сети."
+
+msgid "Say yes there, if it shows {code}"
+msgstr "Согласитесь на устройстве, если там показано {code}"
+
+msgid "It wants to join. It has to show {code}"
+msgstr "Хочет подключиться. На устройстве должно быть {code}"
+
+msgid "Not near"
+msgstr "Не рядом"
+
+msgid "Let it ring"
+msgstr "Включить звонок"
+
+msgid "Thunderbolt and USB4"
+msgstr "Thunderbolt и USB4"
+
+msgid "Nothing is connected."
+msgstr "Ничего не подключено."
+
+msgid "Waits until you allow it"
+msgstr "Ждёт вашего разрешения"
+
+msgid "Not connected now"
+msgstr "Сейчас не подключено"
+
+msgid "Allow always"
+msgstr "Разрешать всегда"
+
+msgid "Such a device can reach the memory of the computer. Only allow those that you know."
+msgstr "Такое устройство имеет доступ к памяти компьютера. Разрешайте только те, которые знаете."
+
+msgid "dock cable security devices"
+msgstr "док-станция кабель безопасность устройства"
+
+msgid "android iphone kde connect mobile ring"
+msgstr "android iphone kde connect мобильный телефон смартфон звонок"
+
+# The login screen
+
+msgid "Somebody else"
+msgstr "Другой пользователь"
+
+msgid "Old password"
+msgstr "Старый пароль"
+
+msgid "New password again"
+msgstr "Новый пароль ещё раз"
+
+msgid "Your password has expired. Choose a new one."
+msgstr "Срок действия пароля истёк. Выберите новый."
+
+msgid "The new passwords are not the same. Try again."
+msgstr "Новые пароли не совпадают. Попробуйте ещё раз."
+
+msgid "No password is needed. Press Enter to log in."
+msgstr "Пароль не нужен. Нажмите Enter, чтобы войти."
+
+msgid "The desktop is starting…"
+msgstr "Рабочий стол запускается…"
+
+msgid "Your password has expired. Log in on a console with Ctrl+Alt+F3 to choose a new one, then come back."
+msgstr "Срок действия пароля истёк. Войдите в консоль через Ctrl+Alt+F3, выберите новый и вернитесь сюда."
+
+msgid "This account has expired. Ask whoever looks after this computer."
+msgstr "Срок действия учётной записи истёк. Обратитесь к тому, кто обслуживает этот компьютер."
+
+msgid "This account may not log in here now."
+msgstr "Этой учётной записи сейчас нельзя здесь входить."
+
+msgid "The login service does not answer. Press Enter to try again, or log in on a console with Ctrl+Alt+F3."
+msgstr "Служба входа не отвечает. Нажмите Enter, чтобы повторить, или войдите в консоль через Ctrl+Alt+F3."
+
+msgid "There is no desktop on this computer that could be started."
+msgstr "На этом компьютере нет рабочего стола, который можно запустить."
+
+msgid "The desktop could not be started. Choose another one, or try again."
+msgstr "Не удалось запустить рабочий стол. Выберите другой или попробуйте ещё раз."
+
+msgid "This did not work. Press Enter to try again."
+msgstr "Не получилось. Нажмите Enter, чтобы попробовать ещё раз."
+
+msgid "Keyboard on the screen"
+msgstr "Экранная клавиатура"
+
+msgid "Tablet mode"
+msgstr "Режим планшета"
+
+msgid "Fingers"
+msgstr "Пальцы"
+
+msgid "In tablet mode"
+msgstr "В режиме планшета"
+
+msgid "Whenever you write"
+msgstr "Всегда при вводе текста"
+
+msgid "Only when you ask"
+msgstr "Только по вашей команде"
+
+msgid "Super + Ctrl + O opens it anywhere"
+msgstr "Super + Ctrl + O открывает её везде"
+
+msgid "Without a keyboard"
+msgstr "Без клавиатуры"
+
+msgid "The bar is larger, and keys come on the screen"
+msgstr "Панель становится крупнее, а клавиши появляются на экране"
+
+msgid "virtual keyboard osk touch type fingers"
+msgstr "виртуальная экранная клавиатура сенсорный ввод пальцы"
+
+msgid "touch fingers 2-in-1 convertible"
+msgstr "сенсорный пальцы 2-в-1 трансформер"
+
+msgid "Delete backwards"
+msgstr "Удалить слева"
+
+msgid "New line"
+msgstr "Новая строка"
+
+msgid "Space"
+msgstr "Пробел"
+
+msgid "Letters"
+msgstr "Буквы"
+
+msgid "Numbers and signs"
+msgstr "Цифры и знаки"
+
+msgid "More signs and keys"
+msgstr "Другие знаки и клавиши"
+
+msgid "Next language"
+msgstr "Следующий язык"
+
+msgid "Close the keyboard"
+msgstr "Закрыть клавиатуру"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Alt"
+msgstr "Alt"
+
+msgid "Open the folder"
+msgstr "Открыть папку"
+
+msgid "Picture of the whole screen, at once"
+msgstr "Снимок всего экрана сразу"
+
+msgid "Picture of the window, at once"
+msgstr "Снимок окна сразу"
+
+msgid "Copy a color from the screen"
+msgstr "Взять цвет с экрана"
+
+msgid "Change the part"
+msgstr "Изменить область"
+
+msgid "Line"
+msgstr "Линия"
+
+msgid "Arrow"
+msgstr "Стрелка"
+
+msgid "Box"
+msgstr "Рамка"
+
+msgid "Marker"
+msgstr "Маркер"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Make illegible"
+msgstr "Размыть"
+
+msgid "Color of the desktop"
+msgstr "Цвет рабочего стола"
+
+msgid "Red"
+msgstr "Красный"
+
+msgid "Yellow"
+msgstr "Жёлтый"
+
+msgid "Black"
+msgstr "Чёрный"
+
+msgid "White"
+msgstr "Белый"
+
+msgid "Middle"
+msgstr "Средняя"
+
+msgid "Thick"
+msgstr "Толстая"
+
+msgid "Thin"
+msgstr "Тонкая"
+
+msgid "Part"
+msgstr "Область"
+
+msgid "Window"
+msgstr "Окно"
+
+msgid "Whole screen"
+msgstr "Весь экран"
+
+msgid "{count} s"
+msgstr "{count} с"
+
+msgid "In {count} seconds"
+msgstr "Через {count} с"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "{program} wants a color from the screen"
+msgstr "{program} просит цвет с экрана"
+
+msgid "Click the color that you want"
+msgstr "Щёлкните нужный цвет"
+
+msgid "{program} wants a picture of the screen"
+msgstr "{program} просит снимок экрана"
+
+msgid "It sees everything that is on it now. It gets only this one picture."
+msgstr "На снимке будет всё, что сейчас на экране. Программа получит только этот снимок."
+
+msgid "Screenshots"
+msgstr "Снимки экрана"
+
+msgid "Screenshot"
+msgstr "Снимок экрана"
+
+msgid "Write a text"
+msgstr "Напишите текст"
+
+msgid "Click a window"
+msgstr "Щёлкните окно"
+
+msgid "Drag over the part that you want"
+msgstr "Выделите нужную область"
+
+msgid "The color can be pasted"
+msgstr "Цвет можно вставить"
+
+msgid "not saved: {why}"
+msgstr "не сохранено: {why}"
+
+msgid "The picture is saved, and can be pasted"
+msgstr "Снимок сохранён, его можно вставить"
+
+msgid "The picture is saved"
+msgstr "Снимок сохранён"
+
+msgid "The picture can be pasted"
+msgstr "Снимок можно вставить"
+
+msgid "Pictures of the screen"
+msgstr "Снимки экрана"
+
+msgid "Folder for pictures of the screen"
+msgstr "Папка для снимков экрана"
+
+msgid "The pointer is in pictures of the screen"
+msgstr "Указатель на снимках экрана"
+
+msgid "Saved ones can be pasted, too"
+msgstr "Сохранённые тоже можно вставить"
+
+msgid "In your pictures, or a whole path such as ~/Shots"
+msgstr "В папке картинок или полный путь, например ~/Shots"
+
+msgid "screenshot save print"
+msgstr "скриншот сохранить печать"
+
+msgid "screenshot cursor"
+msgstr "скриншот курсор"
+
+msgid "screenshot clipboard copy"
+msgstr "скриншот буфер обмена копировать"
+
+msgid "Alarm"
+msgstr "Будильник"
+
+msgid "Alarm at {time}"
+msgstr "Будильник на {time}"
+
+msgid "Alarms"
+msgstr "Будильники"
+
+msgid "Alarms ring again after"
+msgstr "Повторять будильник через"
+
+msgid "All day"
+msgstr "Весь день"
+
+msgid "All days of this event"
+msgstr "Все дни этого события"
+
+msgid "An alarm rings at its time, and stays until you stop it."
+msgstr "Будильник звонит в своё время, пока вы его не остановите."
+
+msgid "And {number} more"
+msgstr "И ещё {number}"
+
+msgid "Beeps"
+msgstr "Сигналы"
+
+msgid "Bells"
+msgstr "Колокольчики"
+
+msgid "Counts how long you use the screen today. It never leaves this computer"
+msgstr "Считает, сколько вы сегодня за экраном. Эти данные не покидают компьютер"
+
+msgid "Event"
+msgstr "Событие"
+
+msgid "Every day"
+msgstr "Каждый день"
+
+msgid "Every month"
+msgstr "Каждый месяц"
+
+msgid "Every week"
+msgstr "Каждую неделю"
+
+msgid "Every year"
+msgstr "Каждый год"
+
+msgid "Five minutes away are a break. 0 is never"
+msgstr "Пять минут отсутствия — это перерыв. 0 — никогда"
+
+msgid "Forget this alarm"
+msgstr "Забыть этот будильник"
+
+msgid "From Monday to Friday"
+msgstr "С понедельника по пятницу"
+
+msgid "Hours and minutes, such as 7:30"
+msgstr "Часы и минуты, например 7:30"
+
+msgid "In its own way"
+msgstr "Свой вариант"
+
+msgid "It has no time"
+msgstr "Без времени"
+
+msgid "It repeats. What is to be deleted?"
+msgstr "Событие повторяется. Что удалить?"
+
+msgid "Later"
+msgstr "Отложить"
+
+msgid "Morning"
+msgstr "Утро"
+
+msgid "New alarm"
+msgstr "Новый будильник"
+
+msgid "New event"
+msgstr "Новое событие"
+
+msgid "Next day"
+msgstr "Следующий день"
+
+msgid "Next event instead of the date"
+msgstr "Ближайшее событие вместо даты"
+
+msgid "Next event on the bar"
+msgstr "Ближайшее событие на панели"
+
+msgid "Nothing is counted. This window manager does not say whether somebody is there."
+msgstr "Подсчёт не ведётся. Этот оконный менеджер не сообщает, есть ли кто-то за компьютером."
+
+msgid "Nothing is planned"
+msgstr "Ничего не запланировано"
+
+msgid "On these days"
+msgstr "В эти дни"
+
+msgid "Once"
+msgstr "Один раз"
+
+msgid "One day before"
+msgstr "За день"
+
+msgid "Only this day"
+msgstr "Только этот день"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Previous day"
+msgstr "Предыдущий день"
+
+msgid "Remind of a break after"
+msgstr "Напоминать о перерыве через"
+
+msgid "Reminder"
+msgstr "Напоминание"
+
+msgid "Repeats"
+msgstr "Повтор"
+
+msgid "Rings once, the next time that it is so late"
+msgstr "Зазвонит один раз, когда наступит это время"
+
+msgid "Screen time"
+msgstr "Экранное время"
+
+msgid "Stop"
+msgstr "Остановить"
+
+msgid "That day at {time}"
+msgstr "В тот же день в {time}"
+
+msgid "The calendar could not keep this."
+msgstr "Календарь не смог это сохранить."
+
+msgid "The day before at {time}"
+msgstr "Накануне в {time}"
+
+msgid "The event is deleted."
+msgstr "Событие удалено."
+
+msgid "Those of today, from your calendar"
+msgstr "На сегодня, из вашего календаря"
+
+msgid "Time"
+msgstr "Время"
+
+msgid "Time for a break"
+msgstr "Пора сделать перерыв"
+
+msgid "Today"
+msgstr "Сегодня"
+
+msgid "Tomorrow"
+msgstr "Завтра"
+
+msgid "What for"
+msgstr "Для чего"
+
+msgid "What is planned?"
+msgstr "Что запланировано?"
+
+msgid "When it begins"
+msgstr "В момент начала"
+
+msgid "When you choose “Later”"
+msgstr "Если выбрать «Отложить»"
+
+msgid "While you were away"
+msgstr "Пока вас не было"
+
+msgid "Without a title"
+msgstr "Без названия"
+
+msgid "Without one it rings once"
+msgstr "Если не выбрать день, зазвонит один раз"
+
+msgid "You have missed an alarm"
+msgstr "Вы пропустили будильник"
+
+msgid "You have used the computer for {minutes} min. Look at something far away, and walk a little."
+msgstr "Вы за компьютером уже {minutes} мин. Посмотрите вдаль и немного пройдитесь."
+
+msgid "alarm clock wake up ring morning"
+msgstr "будильник проснуться звонок утро"
+
+msgid "alarm snooze later minutes"
+msgstr "будильник отложить позже минуты"
+
+msgid "calendar appointment clock"
+msgstr "календарь встреча часы"
+
+msgid "screen time rest eyes health minutes"
+msgstr "экранное время отдых глаза здоровье минуты"
+
+msgid "usage how long today programs health"
+msgstr "использование сколько времени сегодня программы здоровье"
+
+msgid "{days} days before"
+msgstr "За {days} дн."
+
+msgid "{day}, {time}"
+msgstr "{day}, {time}"
+
+msgid "{from} – {until}"
+msgstr "{from} – {until}"
+
+msgid "{hours} h before"
+msgstr "За {hours} ч"
+
+msgid "{minutes} min after"
+msgstr "Через {minutes} мин"
+
+msgid "{minutes} min before"
+msgstr "За {minutes} мин"
+
+msgid "{number} planned"
+msgstr "Запланировано: {number}"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "No reminder"
+msgstr "Без напоминания"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "One moment …"
+msgstr "Один момент…"
+
+msgid "For a film or a talk. It does not lock, darken or sleep by itself"
+msgstr "Для фильма или доклада. Экран не блокируется, не гаснет, и компьютер не засыпает"
+
+msgid "caffeine presentation film idle sleep"
+msgstr "кофеин презентация фильм простой сон"
+
+msgid "The computer stays awake"
+msgstr "Компьютер не засыпает"
+
+msgid "Write marked text in the other keyboard layout"
+msgstr "Переписать выделенный текст в другой раскладке"
+
+msgid "The text stays as it is"
+msgstr "Текст остаётся как есть"
+
+msgid "Mark the text first that was typed with the wrong layout."
+msgstr "Сначала выделите текст, набранный не в той раскладке."
+
+msgid "There is only one keyboard layout. Add another one in the settings."
+msgstr "Раскладка клавиатуры только одна. Добавьте ещё одну в настройках."
+
+msgid "The marked text cannot be typed with one of your keyboard layouts."
+msgstr "Выделенный текст нельзя набрать ни в одной из ваших раскладок."
+
+msgid "Sounds of the desktop"
+msgstr "Звуки рабочего стола"
+
+msgid "For messages, the charger and another volume"
+msgstr "Для сообщений, зарядки и смены громкости"
+
+msgid "message notification charger beep"
+msgstr "сообщение уведомление зарядка сигнал"
+
+msgid "The battery is at {level} %"
+msgstr "Заряд батареи: {level} %"
+
+msgid "Plug the computer in, or save what is open."
+msgstr "Подключите компьютер к сети или сохраните открытое."
+
+msgid "Details"
+msgstr "Подробности"
+
+msgid "Several programs have ended by themselves"
+msgstr "Несколько программ неожиданно завершились"
+
+msgid "{name} ends again and again"
+msgstr "Программа {name} завершается снова и снова"
+
+msgid "It has ended by itself {count} times."
+msgstr "Неожиданных завершений: {count}."
+
+msgid "{name} did not start"
+msgstr "Программа {name} не запустилась"
+
+msgid "Something that it needs is missing or broken."
+msgstr "Нужный компонент отсутствует или повреждён."
+
+msgid "{name} has ended by itself"
+msgstr "Программа {name} неожиданно завершилась"
+
+msgid "What was not saved in it may be lost."
+msgstr "Несохранённое в ней могло пропасть."
+
+msgid "Open again"
+msgstr "Открыть снова"
+
+msgid "Problems"
+msgstr "Проблемы"
+
+msgid "Tell when a program ends by itself"
+msgstr "Сообщать о неожиданном завершении программ"
+
+msgid "crash crashes error broken closed report"
+msgstr "сбой вылет ошибка сломано закрылось отчёт"
+
+msgid "Programs that have ended by themselves"
+msgstr "Неожиданно завершившиеся программы"
+
+msgid "Crashes"
+msgstr "Сбои"
+
+msgid "What is known of it stays on this computer, and is never sent"
+msgstr "Сведения об этом остаются на этом компьютере и никуда не отправляются"
+
+msgid "No program has ended by itself."
+msgstr "Неожиданных завершений не было."
+
+msgid "Nothing is kept as long as this is off."
+msgstr "Пока это выключено, ничего не сохраняется."
+
+msgid "Forget all of them"
+msgstr "Забыть все"
+
+msgid "{count} times"
+msgstr "Раз: {count}"
+
+msgid "Forget it"
+msgstr "Забыть"
+
+msgid "Program file"
+msgstr "Файл программы"
+
+msgid "Ended with"
+msgstr "Завершилась с"
+
+msgid "It ran for"
+msgstr "Время работы"
+
+msgid "Its memory is kept in"
+msgstr "Её память сохранена в"
+
+msgid "For a report to those who make it"
+msgstr "Для отчёта разработчикам"
+
+msgid "Without names of files and without what you have typed"
+msgstr "Без имён файлов и без того, что вы набирали"
+
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "It used memory that is not its own"
+msgstr "Она обратилась к чужой памяти"
+
+msgid "It found a mistake in itself and stopped"
+msgstr "Она обнаружила в себе ошибку и остановилась"
+
+msgid "It asked for something that the processor cannot do"
+msgstr "Она запросила то, чего не умеет процессор"
+
+msgid "It did something that it may not do"
+msgstr "Она сделала то, что ей запрещено"
+
+msgid "Something that it needs is missing or broken"
+msgstr "Нужный компонент отсутствует или повреждён"
+
+msgid "It has ended with a mistake"
+msgstr "Она завершилась с ошибкой"
+
+msgid "A part of the desktop"
+msgstr "Часть рабочего стола"
+
+msgid "Window after {time}, {processor} of the processor"
+msgstr "Окно через {time}, {processor} процессора"
+
+msgid "{processor} of the processor, no window"
+msgstr "{processor} процессора, без окна"
+
+msgid "Disk in all"
+msgstr "Диск, всего"
+
+msgid "Most memory"
+msgstr "Память, максимум"
+
+msgid "Processor time"
+msgstr "Время процессора"
+
+msgid "Began with the login, and its window was there after {time}"
+msgstr "Запуск при входе, окно через {time}"
+
+msgid "Began with the login"
+msgstr "Запуск при входе"
+
+msgid "This computer tells only administrators how much it needs, and nothing of temperatures and fans."
+msgstr "Этот компьютер сообщает своё потребление только администраторам, а о температуре и вентиляторах не сообщает ничего."
+
+msgid "This computer tells nothing of temperatures, fans and watts. A virtual machine mostly does not."
+msgstr "Этот компьютер не сообщает о температуре, вентиляторах и ваттах. Для виртуальных машин это нормально."
+
+msgid "How much the processor needs is told only to administrators."
+msgstr "Потребление процессора сообщается только администраторам."
+
+msgid "This computer does not tell how much it needs."
+msgstr "Этот компьютер не сообщает, сколько потребляет."
+
+msgid "This computer does not tell how warm it is."
+msgstr "Этот компьютер не сообщает свою температуру."
+
+msgid "This computer tells of no fan."
+msgstr "Этот компьютер не сообщает о вентиляторах."
+
+msgid "Temperatures"
+msgstr "Температура"
+
+msgid "Fans"
+msgstr "Вентиляторы"
+
+msgid "Watts"
+msgstr "Ватты"
+
+msgid "Mainboard"
+msgstr "Материнская плата"
+
+msgid "Something else"
+msgstr "Другое"
+
+msgid "too much from {degrees} on"
+msgstr "перегрев от {degrees}"
+
+msgid "stands still"
+msgstr "не вращается"
+
+msgid "{count} a minute"
+msgstr "{count} об/мин"
+
+msgid "The whole computer"
+msgstr "Весь компьютер"
+
+msgid "out of the battery"
+msgstr "из батареи"
+
+msgid "is charged with it"
+msgstr "в батарею"
+
+msgid "Sensors"
+msgstr "Датчики"
+
+msgid "Since login"
+msgstr "С момента входа"
+
+msgid "Added up since {time}. It is forgotten when you log out"
+msgstr "Сумма с {time}. При выходе она забудется"
+
+msgid "Nothing is added up, because the daemon of the desktop is not there."
+msgstr "Сумма не считается: служба рабочего стола не работает."
+
+msgid "Sets of work"
+msgstr "Рабочие наборы"
+
+msgid "Switch to it"
+msgstr "Переключиться"
+
+msgid "Only open its programs"
+msgstr "Только открыть программы"
+
+msgid "Switch, or keep what is open now"
+msgstr "Переключиться или сохранить открытое"
+
+msgid "switch activity save session workspace"
+msgstr "переключить занятие сохранить сеанс рабочее пространство"
+
+msgid "Arrange everything as you need it for your work, and keep it. Later one step brings it back."
+msgstr "Расположите всё так, как удобно для работы, и сохраните. Потом это вернётся одним действием."
+
+msgid "Windows that do not belong to it are closed. You are asked before anything is lost."
+msgstr "Окна, которые не входят в набор, закроются. Если что-то может пропасть, вас сначала спросят."
+
+msgid "Only opens {programs}"
+msgstr "Только открывает {programs}"
+
+msgid "Keep what is open now"
+msgstr "Сохранить то, что открыто"
+
+msgid "Programs, workspaces, wallpaper and do not disturb"
+msgstr "Программы, рабочие места, обои и «Не беспокоить»"
+
+msgid "The programs are kept with their workspaces, the wallpaper, and whether nothing pops up. It takes the place of a set with the same name."
+msgstr "Сохраняются программы с их рабочими местами, обои и режим «Не беспокоить». Набор с тем же именем будет заменён."
+
+msgid "Name, such as Work or Photos"
+msgstr "Имя, например «Работа» или «Фото»"
+
+msgid "Keep"
+msgstr "Сохранить"
+
+msgid "Leave them open"
+msgstr "Оставить открытыми"
+
+msgid "Programs with their workspaces, the wallpaper and do not disturb, in one step."
+msgstr "Программы с их рабочими местами, обои и «Не беспокоить» одним действием."
+
+msgid "Choose or keep…"
+msgstr "Выбрать или сохранить…"
+
+msgid "Keys for a set"
+msgstr "Клавиши для набора"
+
+msgid "1 item"
+msgstr "1 элемент"
+
+msgid "A folder cannot go into itself."
+msgstr "Папку нельзя поместить в саму себя."
+
+msgid "Always for this kind: {name}"
+msgstr "Всегда для этого типа: {name}"
+
+msgid "Another command"
+msgstr "Другая команда"
+
+msgid "As a list"
+msgstr "Списком"
+
+msgid "As pictures"
+msgstr "Значками"
+
+msgid "Begins …"
+msgstr "Начинается…"
+
+msgid "Belongs to"
+msgstr "Владелец"
+
+msgid "Both folders can come together. What has the same name in them is asked for again."
+msgstr "Папки можно объединить. Об одинаковых именах внутри вас спросят отдельно."
+
+msgid "Bring together"
+msgstr "Объединить"
+
+msgid "Change it"
+msgstr "Изменять"
+
+msgid "Change the commands"
+msgstr "Изменить команды"
+
+msgid "Change what is in it"
+msgstr "Изменять содержимое"
+
+msgid "Checks the copy of “{name}”"
+msgstr "Проверяется копия «{name}»"
+
+msgid "Choose everything"
+msgstr "Выбрать всё"
+
+msgid "Close the tab"
+msgstr "Закрыть вкладку"
+
+msgid "Connect to another computer"
+msgstr "Подключиться к другому компьютеру"
+
+msgid "Connect …"
+msgstr "Подключиться…"
+
+msgid "Connects …"
+msgstr "Подключение…"
+
+msgid "Copy to the other side"
+msgstr "Копировать на другую сторону"
+
+msgid "Cut"
+msgstr "Вырезать"
+
+msgid "Delete for good"
+msgstr "Удалить навсегда"
+
+msgid "Drive with {size}"
+msgstr "Диск на {size}"
+
+msgid "Drives"
+msgstr "Диски"
+
+msgid "Empty the trash"
+msgstr "Очистить корзину"
+
+msgid "Everything in the trash is deleted for good."
+msgstr "Всё в корзине будет удалено навсегда."
+
+msgid "Files"
+msgstr "Файлы"
+
+msgid "Find in the name"
+msgstr "Найти в имени"
+
+msgid "Find in this folder"
+msgstr "Найти в этой папке"
+
+msgid "Folder above"
+msgstr "Папка уровнем выше"
+
+msgid "For all others as well"
+msgstr "И для всех остальных"
+
+msgid "Forward"
+msgstr "Вперёд"
+
+msgid "Go into it"
+msgstr "Входить"
+
+msgid "Group"
+msgstr "Группа"
+
+msgid "Hidden files"
+msgstr "Скрытые файлы"
+
+msgid "Home"
+msgstr "Домой"
+
+msgid "In it"
+msgstr "Содержимое"
+
+msgid "It can only be put back on its own disk."
+msgstr "Вернуть можно только на тот же диск."
+
+msgid "It did not work."
+msgstr "Не получилось."
+
+msgid "It is not there any more."
+msgstr "Этого здесь больше нет."
+
+msgid "Keep both"
+msgstr "Оставить оба"
+
+msgid "Leads to"
+msgstr "Ведёт к"
+
+msgid "Leave all out"
+msgstr "Пропустить все"
+
+msgid "Leave it"
+msgstr "Оставить как есть"
+
+msgid "Leave out"
+msgstr "Пропустить"
+
+msgid "Looks for it …"
+msgstr "Идёт поиск…"
+
+msgid "More"
+msgstr "Ещё"
+
+msgid "Move to the other side"
+msgstr "Переместить на другую сторону"
+
+msgid "New"
+msgstr "Новый"
+
+msgid "New name"
+msgstr "Новое имя"
+
+msgid "New tab"
+msgstr "Новая вкладка"
+
+msgid "New text file"
+msgstr "Новый текстовый файл"
+
+msgid "No original is lost. It can go on where it ended, or stay as it is."
+msgstr "Оригиналы не пропали. Можно продолжить с того же места или оставить как есть."
+
+msgid "No program could be started for this."
+msgstr "Не удалось запустить программу для этого."
+
+msgid "Nobody can bring it back."
+msgstr "Вернуть это будет нельзя."
+
+msgid "Nothing was found"
+msgstr "Ничего не найдено"
+
+msgid "Number of the first"
+msgstr "Номер первого"
+
+msgid "Open a terminal here"
+msgstr "Открыть терминал здесь"
+
+msgid "Open beside this"
+msgstr "Открыть рядом"
+
+msgid "Open in a new tab"
+msgstr "Открыть в новой вкладке"
+
+msgid "Open with"
+msgstr "Открыть с помощью"
+
+msgid "Open with …"
+msgstr "Открыть с помощью…"
+
+msgid "Other computers"
+msgstr "Другие компьютеры"
+
+msgid "Other drives are not seen: UDisks2 is missing or does not run."
+msgstr "Другие диски не видны: UDisks2 отсутствует или не работает."
+
+msgid "Own commands"
+msgstr "Свои команды"
+
+msgid "Owner"
+msgstr "Владелец"
+
+msgid "Pack"
+msgstr "Упаковать"
+
+msgid "Paste"
+msgstr "Вставить"
+
+msgid "Paused"
+msgstr "Приостановлено"
+
+msgid "Properties"
+msgstr "Свойства"
+
+msgid "Put back"
+msgstr "Восстановить"
+
+msgid "Put in its place"
+msgstr "Заменить на"
+
+msgid "Read it"
+msgstr "Читать"
+
+msgid "Rename all …"
+msgstr "Переименовать все…"
+
+msgid "Rename {count} files"
+msgstr "Переименовать файлы: {count}"
+
+msgid "Replace"
+msgstr "Заменить"
+
+msgid "Run it as a program"
+msgstr "Запускать как программу"
+
+msgid "See what is in it"
+msgstr "Видеть содержимое"
+
+msgid "Something else has this name already."
+msgstr "Это имя уже занято."
+
+msgid "Something was interrupted"
+msgstr "Что-то было прервано"
+
+msgid "Take away safely"
+msgstr "Безопасно извлечь"
+
+msgid "The commands could not be kept."
+msgstr "Не удалось сохранить команды."
+
+msgid "The drive can be taken away now"
+msgstr "Теперь диск можно отключить"
+
+msgid "The other way round"
+msgstr "В обратном порядке"
+
+msgid "The program for this is not installed."
+msgstr "Программа для этого не установлена."
+
+msgid "The same with {count} more."
+msgstr "То же и с другими: {count}."
+
+msgid "The trash is empty"
+msgstr "Корзина пуста"
+
+msgid "This computer"
+msgstr "Этот компьютер"
+
+msgid "There already"
+msgstr "Уже есть"
+
+msgid "There are only hidden files here"
+msgstr "Здесь только скрытые файлы"
+
+msgid "There is no more room on the disk."
+msgstr "На диске больше нет места."
+
+msgid "There is nothing to show of this file"
+msgstr "Для этого файла нечего показать"
+
+msgid "There seems to be too little room on the disk for all of it. Nothing has begun."
+msgstr "Похоже, на диске не хватит места для всего. Ничего не начато."
+
+msgid "This disk can only be read."
+msgstr "Этот диск доступен только для чтения."
+
+msgid "This disk cannot have such a large file."
+msgstr "На этом диске не может быть такого большого файла."
+
+msgid "This disk cannot have such a name."
+msgstr "На этом диске не может быть такого имени."
+
+msgid "This does not work"
+msgstr "Так нельзя"
+
+msgid "This folder cannot be read."
+msgstr "Не удалось прочитать эту папку."
+
+msgid "This folder is empty"
+msgstr "Эта папка пуста"
+
+msgid "Trash"
+msgstr "Корзина"
+
+msgid "Try it all the same"
+msgstr "Всё равно попробовать"
+
+msgid "Two sides"
+msgstr "Две стороны"
+
+msgid "Two would have the same name"
+msgstr "Два имени совпадут"
+
+msgid "Type a folder"
+msgstr "Введите папку"
+
+msgid "Type an address such as smb://computer/folder, sftp://computer or davs://computer/folder."
+msgstr "Введите адрес, например smb://computer/folder, sftp://computer или davs://computer/folder."
+
+msgid "Unpack here"
+msgstr "Распаковать сюда"
+
+msgid "What is replaced goes into the trash."
+msgstr "Заменённое попадёт в корзину."
+
+msgid "Where it is"
+msgstr "Расположение"
+
+msgid "You may not do this here."
+msgstr "Вам нельзя делать это здесь."
+
+msgid "ZIP, for every computer"
+msgstr "ZIP, для любого компьютера"
+
+msgid "tar.xz, small but slow"
+msgstr "tar.xz, маленький, но медленный"
+
+msgid "tar.zst, small and fast"
+msgstr "tar.zst, маленький и быстрый"
+
+msgid "today, {time}"
+msgstr "сегодня, {time}"
+
+msgid "{count} chosen"
+msgstr "Выбрано: {count}"
+
+msgid "{count} chosen, {size}"
+msgstr "Выбрано: {count}, {size}"
+
+msgid "{count} files and folders"
+msgstr "Файлы и папки: {count}"
+
+msgid "{count} files and folders are deleted for good."
+msgstr "Будут удалены навсегда файлы и папки: {count}."
+
+msgid "{count} found so far …"
+msgstr "Уже найдено: {count}…"
+
+msgid "{count} h left"
+msgstr "Осталось {count} ч"
+
+msgid "{count} items"
+msgstr "Элементы: {count}"
+
+msgid "{count} min left"
+msgstr "Осталось {count} мин"
+
+msgid "{count} s left"
+msgstr "Осталось {count} с"
+
+msgid "{done} of {all}"
+msgstr "{done} из {all}"
+
+msgid "Files: {files}, folders: {folders}"
+msgstr "Файлы: {files}, папки: {folders}"
+
+msgid "{name} stands for the old name, and {number} counts."
+msgstr "{name} — старое имя, {number} — счётчик."
+
+msgid "{size} ({count} bytes)"
+msgstr "{size} ({count} Б)"
+
+msgid "{size} free"
+msgstr "Свободно {size}"
+
+msgid "“{name}”"
+msgstr "«{name}»"
+
+msgid "“{name}” and {count} more were on their way to “{folder}”."
+msgstr "Не завершён перенос «{name}» и ещё {count} в «{folder}»."
+
+msgid "“{name}” can be taken away now"
+msgstr "Теперь «{name}» можно отключить"
+
+msgid "“{name}” is deleted for good."
+msgstr "«{name}» будет удалено навсегда."
+
+msgid "“{name}” is there already"
+msgstr "«{name}» уже есть"
+
+msgid "“{name}” was on its way to “{folder}”."
+msgstr "Не завершён перенос «{name}» в «{folder}»."
+
+msgid "“{name}”, {size}"
+msgstr "«{name}», {size}"
+
+msgid "“{name}”: {why}"
+msgstr "«{name}»: {why}"
+
+msgid "“{name}”: {why} The original is where it was."
+msgstr "«{name}»: {why} Оригинал остался на месте."
+
+msgid "“{text}”"
+msgstr "«{text}»"
+
+msgid "Documents"
+msgstr "Документы"
+
+msgid "Downloads"
+msgstr "Загрузки"
+
+msgid "How folders look"
+msgstr "Вид папок"
+
+msgid "files folders hidden list sort order preview"
+msgstr "файлы папки скрытые список сортировка порядок просмотр"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "Camera"
+msgstr "Камера"
+
+msgid "In use now"
+msgstr "Сейчас используется"
+
+msgid "What programs may do"
+msgstr "Что можно программам"
+
+msgid "Nobody uses it"
+msgstr "Никто не использует"
+
+msgid "A program without a name"
+msgstr "Программа без имени"
+
+msgid "Where you are"
+msgstr "Ваше местоположение"
+
+msgid "Go on without a window"
+msgstr "Работать без окна"
+
+msgid "Let it ask again"
+msgstr "Пусть спросит снова"
+
+msgid "No program has asked yet. Those of Flatpak ask before they use the camera or see the screen."
+msgstr "Пока ни одна программа не спрашивала. Программы Flatpak спрашивают, прежде чем использовать камеру или видеть экран."
+
+msgid "This is for programs that run in a box, such as those of Flatpak. Others can use all of it unasked."
+msgstr "Это для изолированных программ, например из Flatpak. Другие могут использовать всё без спроса."
+
+msgid "camera microphone webcam spy"
+msgstr "камера микрофон веб-камера слежка"
+
+msgid "permission rights camera microphone location flatpak"
+msgstr "разрешения права камера микрофон местоположение flatpak"
+
+msgid "flatpak running without window"
+msgstr "flatpak работа без окна фон"
+
+msgid "Wi-Fi, mobile networks and Bluetooth off at once"
+msgstr "Сразу выключить Wi-Fi, мобильную сеть и Bluetooth"
+
+msgid "flight radio off wireless bluetooth"
+msgstr "самолёт полёт радио выключить беспроводная bluetooth"
+
+msgid "Turned in the hand"
+msgstr "Поворот в руке"
+
+msgid "For a mouse or a trackball that does not lie straight"
+msgstr "Для мыши или трекбола, которые лежат не прямо"
+
+msgid "angle degrees trackball"
+msgstr "угол градусы трекбол"
+
+msgid "Exactly as it is set there, with small and large letters"
+msgstr "Точно как задано там, с учётом регистра букв"
+
+msgid "Leave it empty if the network has none"
+msgstr "Оставьте пустым, если у сети его нет"
+
+msgid "wifi wireless ssid name join"
+msgstr "вайфай беспроводная ssid имя подключиться"
+
+msgid "Screen and sleep"
+msgstr "Экран и сон"
+
+msgid "Buttons and lid"
+msgstr "Кнопки и крышка"
+
+msgid "Speakers"
+msgstr "Динамики"
+
+msgid "Colors"
+msgstr "Цвета"
+
+msgid "Wallpaper, icons and font"
+msgstr "Обои, значки и шрифт"
+
+msgid "Place and time on the screen"
+msgstr "Место и время показа"
+
+msgid "Clock on the bar"
+msgstr "Часы на панели"
+
+msgid "Special keys"
+msgstr "Особые клавиши"
+
+msgid "While a key is held"
+msgstr "При удержании клавиши"
+
+msgid "Clock and battery"
+msgstr "Часы и батарея"
+
+msgid "Is yours not here?"
+msgstr "Вашего здесь нет?"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "Color profile"
+msgstr "Цветовой профиль"
+
+msgid "More colors and brighter light in films and games that have it"
+msgstr "Больше цветов и более яркий свет в фильмах и играх, где это есть"
+
+msgid "For a screen that was measured. ICC files in {folder} are here"
+msgstr "Для откалиброванного экрана. Здесь видны файлы ICC из {folder}"
+
+msgid "high dynamic range bright colors"
+msgstr "hdr широкий динамический диапазон яркие цвета"
+
+msgid "icc calibration colors measured"
+msgstr "icc калибровка цвета измерение"
+
+msgid "No profile"
+msgstr "Без профиля"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Nothing here"
+msgstr "Здесь пусто"
+
+msgid "Clear text"
+msgstr "Очистить текст"
+
+msgid "Decrease"
+msgstr "Уменьшить"
+
+msgid "Increase"
+msgstr "Увеличить"
+
+msgid "Progress"
+msgstr "Ход выполнения"
+
+msgid "Select all"
+msgstr "Выделить всё"
+
+msgid "Calendars on the internet"
+msgstr "Календари в интернете"
+
+msgid "caldav nextcloud icloud fastmail account sync events"
+msgstr "caldav nextcloud icloud fastmail учётная запись синхронизация события"
+
+msgid "New events come into"
+msgstr "Новые события попадают в"
+
+msgid "Those of Nextcloud, iCloud, Fastmail and others with CalDAV can be here as well. You can read and change them without the internet too."
+msgstr "Здесь могут быть и календари Nextcloud, iCloud, Fastmail и других служб с CalDAV. Читать и менять их можно и без интернета."
+
+msgid "Add an account"
+msgstr "Добавить учётную запись"
+
+msgid "Remove the account from this computer"
+msgstr "Удалить учётную запись с компьютера"
+
+msgid "Open the keyring"
+msgstr "Открыть связку ключей"
+
+msgid "Look now"
+msgstr "Проверить сейчас"
+
+msgid "Can only be read"
+msgstr "Только чтение"
+
+msgid "The server is being asked"
+msgstr "Запрос к серверу"
+
+msgid "The user name or the password is not right"
+msgstr "Неверное имя пользователя или пароль"
+
+msgid "The keyring with the password is locked"
+msgstr "Связка ключей с паролем заблокирована"
+
+msgid "No answer. Changes wait here"
+msgstr "Нет ответа. Изменения ждут здесь"
+
+msgid "There is no calendar at this address"
+msgstr "По этому адресу нет календаря"
+
+msgid "You have changed one that can only be read"
+msgstr "Вы изменили событие, доступное только для чтения"
+
+msgid "This did not work: {why}"
+msgstr "Не получилось: {why}"
+
+msgid "No keyring: the password is asked for again after the next login"
+msgstr "Нет связки ключей: после следующего входа пароль спросят снова"
+
+msgid "The same on both sides: {day}, {time}"
+msgstr "Совпадает на обеих сторонах: {day}, {time}"
+
+msgid "Its events stay on the server"
+msgstr "Его события останутся на сервере"
+
+msgid "Remove the account?"
+msgstr "Удалить учётную запись?"
+
+msgid "Log in"
+msgstr "Войти"
+
+msgid "Only this computer"
+msgstr "Только этот компьютер"
+
+msgid "Such as cloud.example.org"
+msgstr "Например, cloud.example.org"
+
+msgid "Make one for apps in your account there"
+msgstr "Создайте пароль для приложений в своей учётной записи на сайте"
+
+msgid "Email or user name"
+msgstr "Эл. почта или имя пользователя"
+
+msgid "The server is found by itself"
+msgstr "Сервер найдётся сам"
+
+msgid "{name} lets no calendar program in with a password"
+msgstr "{name} не пускает календари по паролю"
+
+msgid "Enter the address of the server"
+msgstr "Введите адрес сервера"
+
+msgid "Muharram"
+msgstr "мухаррама"
+
+msgid "Safar"
+msgstr "сафара"
+
+msgid "Rabi I"
+msgstr "раби I"
+
+msgid "Rabi II"
+msgstr "раби II"
+
+msgid "Jumada I"
+msgstr "джумады I"
+
+msgid "Jumada II"
+msgstr "джумады II"
+
+msgid "Rajab"
+msgstr "раджаба"
+
+msgid "Shaban"
+msgstr "шаабана"
+
+msgid "Ramadan"
+msgstr "рамадана"
+
+msgid "Shawwal"
+msgstr "шавваля"
+
+msgid "Dhu al-Qadah"
+msgstr "зуль-каады"
+
+msgid "Dhu al-Hijjah"
+msgstr "зуль-хиджжи"
+
+msgid "{day} {month} {year} AH"
+msgstr "{day} {month} {year} г. х."
+
+msgid "Chinese New Year"
+msgstr "Китайский Новый год"
+
+msgid "Day {day} of Chinese month {month}"
+msgstr "{day}-й день китайского месяца {month}"
+
+msgid "Day {day} of the second Chinese month {month}"
+msgstr "{day}-й день второго китайского месяца {month}"
+
+msgid "wax {day}"
+msgstr "раст. {day}"
+
+msgid "wane {day}"
+msgstr "уб. {day}"
+
+msgid "Waxing {day}, month {month}"
+msgstr "Растущая {day}, месяц {month}"
+
+msgid "Waning {day}, month {month}"
+msgstr "Убывающая {day}, месяц {month}"
+
+msgid "Makha Bucha"
+msgstr "Макха Буча"
+
+msgid "Visakha Bucha"
+msgstr "Висакха Буча"
+
+msgid "Asalha Bucha"
+msgstr "Асалха Буча"
+
+msgid "Buddhist holy day"
+msgstr "Буддийский праздник"
+
+msgid "Second calendar"
+msgstr "Второй календарь"
+
+msgid "Calendar of the control panel"
+msgstr "Календарь центра управления"
+
+msgid "Chinese lunar"
+msgstr "Китайский лунный"
+
+msgid "Thai lunar, with the holy days"
+msgstr "Тайский лунный, с праздниками"
+
+msgid "Islamic (Umm al-Qura)"
+msgstr "Исламский (Умм аль-Кура)"
+
+msgid "Small, below each day"
+msgstr "Мелко, под каждым днём"
+
+msgid "Its days are known until November 2028"
+msgstr "Его дни известны до ноября 2028 г."
+
+msgid "Where the moon has to be seen first, a month can begin later"
+msgstr "Там, где сначала нужно увидеть луну, месяц может начаться позже"
+
+msgid "lunar moon chinese thai buddhist holy days islamic hijri"
+msgstr "лунный луна китайский тайский буддийский праздники исламский хиджра"
+
+msgid "Add a printer that Windows shares"
+msgstr "Добавить общий принтер Windows"
+
+msgid "print paper windows samba smb network shared"
+msgstr "печать бумага windows samba smb сеть общий"
+
+msgid "This needs Samba. Install the package “smbclient” or “samba-client”, and come back."
+msgstr "Нужна Samba. Установите пакет «smbclient» или «samba-client» и вернитесь."
+
+msgid "Computer"
+msgstr "Компьютер"
+
+msgid "The name under which Windows shares it"
+msgstr "Имя общего принтера в Windows"
+
+msgid "Windows asks who prints"
+msgstr "Windows спрашивает, кто печатает"
+
+msgid "The name and the password are asked for when you print"
+msgstr "Имя и пароль спросят при печати"
+
+msgid "What it understands"
+msgstr "Язык принтера"
+
+msgid "Most office printers know PCL"
+msgstr "Большинство офисных принтеров знают PCL"
+
+msgid "Say when it will not last for an event"
+msgstr "Предупреждать, если заряда не хватит на событие"
+
+msgid "The next one of today in your calendar"
+msgstr "Ближайшее сегодня в вашем календаре"
+
+msgid "Say when the battery will not last for an event"
+msgstr "Предупреждать, если батареи не хватит на событие"
+
+msgid "charge calendar meeting warning empty plug"
+msgstr "заряд календарь встреча предупреждение разряжена зарядка"
+
+msgid "The battery will not last for “{event}” at {time}"
+msgstr "Заряда не хватит на «{event}» в {time}"
+
+msgid "The battery will be empty before “{event}” ends at {time}"
+msgstr "Батарея разрядится раньше, чем закончится «{event}» в {time}"
+
+msgid "Plug it in now."
+msgstr "Подключите зарядку."
+
+msgid "New event: {title}"
+msgstr "Новое событие: {title}"
+
+msgid "Turn on: {name}"
+msgstr "Включить: {name}"
+
+msgid "Turn off: {name}"
+msgstr "Выключить: {name}"
+
+msgid "It is so already"
+msgstr "Это уже так"
+
+msgid "This computer has no radio"
+msgstr "На этом компьютере нет беспроводной связи"
+
+msgid "Processors…"
+msgstr "Процессоры…"
+
+msgid "{name} runs on {count} of {all} processors until it ends"
+msgstr "До завершения {name} использует процессоры: {count} из {all}"
+
+msgid "{name} belongs to somebody else, who alone can choose its processors"
+msgstr "{name} принадлежит другому пользователю, и выбрать процессоры может только он"
+
+msgid "The processors stay as they are: {why}"
+msgstr "Процессоры остаются прежними: {why}"
+
+msgid "Processor {number}"
+msgstr "Процессор {number}"
+
+msgid "Until the program ends"
+msgstr "До завершения программы"
+
+msgid "All processors"
+msgstr "Все процессоры"
+
+msgid "In a window that is wide enough and has only one side."
+msgstr "В достаточно широком окне с одной стороной."
+
+msgid "Preview beside the files"
+msgstr "Предпросмотр рядом с файлами"
+
+msgid "Choose a file to see here what is in it"
+msgstr "Выберите файл, чтобы увидеть здесь его содержимое"
+
+msgid "The window has no room for the preview now"
+msgstr "Сейчас в окне нет места для предпросмотра"
+
+msgid "The preview comes back when there is only one side"
+msgstr "Предпросмотр вернётся, когда останется одна сторона"
+
+msgid "It is on another computer. The space key shows it."
+msgstr "Файл на другом компьютере. Его покажет пробел."
+
+msgid "Stop the video"
+msgstr "Остановить видео"
+
+msgid "Show something else"
+msgstr "Показать другое"
+
+msgid "End it"
+msgstr "Завершить"
+
+msgid "{program} can use this computer"
+msgstr "{program} может управлять этим компьютером"
+
+msgid "{program} shows {what}"
+msgstr "{program} показывает {what}"
+
+msgid "Record a video"
+msgstr "Записать видео"
+
+msgid "Choose what is in it. A red sign on the bar ends it."
+msgstr "Выберите, что попадёт в запись. Её остановит красный значок на панели."
+
+msgid "What {program} sees from now on"
+msgstr "Что {program} увидит дальше"
+
+msgid "Until then it sees what it has seen so far."
+msgstr "До этого видно то же, что и раньше."
+
+msgid "{program} wants to use this computer"
+msgstr "{program} хочет управлять этим компьютером"
+
+msgid "It can move the pointer and write, as somebody who sits here. A sign on the bar ends it."
+msgstr "Программа сможет двигать указатель и печатать, как человек за компьютером. Это остановит значок на панели."
+
+msgid "{program} wants to see and use this computer"
+msgstr "{program} хочет видеть этот компьютер и управлять им"
+
+msgid "Somebody far away sees the whole screen, and everything that comes onto it. A sign on the bar ends it."
+msgstr "Кто-то на расстоянии увидит весь экран и всё, что на нём появится. Это остановит значок на панели."
+
+msgid "{program} wants to show your screen"
+msgstr "{program} хочет показать ваш экран"
+
+msgid "Others see what you choose here, and everything that happens there. A sign on the bar ends it."
+msgstr "Другие увидят то, что вы здесь выберете, и всё, что там происходит. Это остановит значок на панели."
+
+msgid "Show this"
+msgstr "Показать это"
+
+msgid "Record"
+msgstr "Записать"
+
+msgid "It can use what is copied"
+msgstr "Доступ к буферу обмена"
+
+msgid "It can use the mouse and the keyboard"
+msgstr "Доступ к мыши и клавиатуре"
+
+msgid "Allow it the next time without asking"
+msgstr "В следующий раз разрешить без вопроса"
+
+msgid "With what the computer plays"
+msgstr "Со звуком компьютера"
+
+msgid "With the microphone"
+msgstr "С микрофоном"
+
+msgid "With the pointer"
+msgstr "С указателем"
+
+msgid "Whole screens"
+msgstr "Экраны целиком"
+
+msgid "This needs GStreamer with its good plugins. Install them, and try again."
+msgstr "Нужен GStreamer с набором плагинов «good». Установите их и попробуйте ещё раз."
+
+msgid "Screen recordings"
+msgstr "Записи экрана"
+
+msgid "Screen recording"
+msgstr "Запись экрана"
+
+msgid "The video is saved"
+msgstr "Видео сохранено"
+
+msgid "There is no video"
+msgstr "Видео нет"
+
+msgid "Folder for videos of the screen"
+msgstr "Папка для записей экрана"
+
+msgid "recording record film save"
+msgstr "запись записать видео сохранить"
+
+msgid "Videos have what the computer plays in them"
+msgstr "Записывать звук компьютера"
+
+msgid "recording record audio"
+msgstr "запись записать звук аудио"
+
+msgid "Videos have the microphone in them"
+msgstr "Записывать микрофон"
+
+msgid "recording record voice"
+msgstr "запись записать голос"
+
+msgid "The pointer is in videos of the screen"
+msgstr "Указатель в записях экрана"
+
+msgid "recording record cursor"
+msgstr "запись записать курсор"
+
+msgid "Video of the screen: begin and end"
+msgstr "Запись экрана: начать и остановить"
+
+msgid "Videos of the screen"
+msgstr "Записи экрана"
+
+msgid "In your videos, or a whole path such as ~/Films"
+msgstr "В папке видео или полный путь, например ~/Films"
+
+msgid "You can also choose it for each of them"
+msgstr "Это можно выбрать и для каждой записи отдельно"
+
+msgid "It has ended."
+msgstr "Процесс завершён."
+
+msgid "Copy the command line"
+msgstr "Копировать командную строку"
+
+msgid "Number"
+msgstr "Номер"
+
+msgid "Command line"
+msgstr "Командная строка"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Started by"
+msgstr "Кем запущен"
+
+msgid "User"
+msgstr "Пользователь"
+
+msgid "Began"
+msgstr "Начало"
+
+msgid "State"
+msgstr "Состояние"
+
+msgid "Priority"
+msgstr "Приоритет"
+
+msgid "Threads"
+msgstr "Потоки"
+
+msgid "Time used"
+msgstr "Время процессора"
+
+msgid "Open files"
+msgstr "Открытые файлы"
+
+msgid "Memory of its own"
+msgstr "Собственная память"
+
+msgid "Shared with others"
+msgstr "Общая с другими"
+
+msgid "Moved out of the memory"
+msgstr "В подкачке"
+
+msgid "Read from the disks"
+msgstr "Прочитано с дисков"
+
+msgid "Written to the disks"
+msgstr "Записано на диски"
+
+msgid "As a tree"
+msgstr "Деревом"
+
+msgid "Every {seconds} s"
+msgstr "Каждые {seconds} с"
+
+msgid "Part of the memory"
+msgstr "Доля памяти"
+
+msgid "Reads"
+msgstr "Чтение"
+
+msgid "Writes"
+msgstr "Запись"
+
+msgid "Speed"
+msgstr "Скорость"
+
+msgid "Load in 1, 5 and 15 minutes"
+msgstr "Нагрузка за 1, 5 и 15 минут"
+
+msgid "Switched on for"
+msgstr "Время работы"
+
+msgid "Temperature"
+msgstr "Температура"
+
+msgid "Used by programs"
+msgstr "Занято программами"
+
+msgid "Kept for files, free at once"
+msgstr "Кэш файлов, освобождается сразу"
+
+msgid "Free"
+msgstr "Свободно"
+
+msgid "{size} in {room}"
+msgstr "{size} в {room}"
+
+msgid "Pressed together"
+msgstr "Сжато"
+
+msgid "Busy"
+msgstr "Загрузка"
+
+msgid "Disk {name}"
+msgstr "Диск {name}"
+
+msgid "How full the disks are"
+msgstr "Заполнение дисков"
+
+msgid "Receives"
+msgstr "Приём"
+
+msgid "Sends"
+msgstr "Отправка"
+
+msgid "Received in all"
+msgstr "Всего принято"
+
+msgid "Sent in all"
+msgstr "Всего отправлено"
+
+msgid "Can carry"
+msgstr "Скорость линии"
+
+msgid "Own memory"
+msgstr "Видеопамять"
+
+msgid "sleeps"
+msgstr "спит"
+
+msgid "{name} stays as it is: {why}"
+msgstr "{name} остаётся без изменений: {why}"
+
+msgid "Works"
+msgstr "Работает"
+
+msgid "Waits"
+msgstr "Ждёт"
+
+msgid "Waits for a disk"
+msgstr "Ждёт диск"
+
+msgid "Higher"
+msgstr "Выше"
+
+msgid "Normal"
+msgstr "Обычный"
+
+msgid "A bit lower"
+msgstr "Чуть ниже"
+
+msgid "Lower"
+msgstr "Ниже"
+
+msgid "Copy the number"
+msgstr "Копировать номер"
+
+msgid "Let it go on"
+msgstr "Продолжить"
+
+msgid "Let it pause"
+msgstr "Приостановить"
+
+msgid "It belongs to somebody else"
+msgstr "Принадлежит другому пользователю"
+
+msgid "Only administrators can raise it"
+msgstr "Повысить может только администратор"
+
+msgid "The numbers change"
+msgstr "Числа обновляются"
+
+msgid "Not now (Space)"
+msgstr "Остановлено (Пробел)"
+
+msgid "As a tree (F5)"
+msgstr "Деревом (F5)"
+
+msgid "Columns"
+msgstr "Столбцы"
+
+msgid "As many as there is room for"
+msgstr "Сколько поместится"
+
+msgid "{days} d {hours} h"
+msgstr "{days} дн. {hours} ч"
+
+msgid "To another computer"
+msgstr "На другой компьютер"
+
+msgid "What you have chosen as a file"
+msgstr "Ваши настройки в файле"
+
+msgid "move new computer backup export import transfer migrate"
+msgstr "перенос новый компьютер резервная копия экспорт импорт переезд"
+
+msgid "Look, keys, bars, sets and all else that you have chosen. Not in it: passwords, accounts, networks, files, and what you have copied or used. The screens and the devices of a computer stay as they are."
+msgstr "Внешний вид, клавиши, панели, наборы и всё остальное, что вы выбрали. Не входят пароли, учётные записи, сети, файлы, а также то, что вы копировали и использовали. Экраны и устройства компьютера остаются прежними."
+
+msgid "To go on with them elsewhere"
+msgstr "Чтобы продолжить с ними в другом месте"
+
+msgid "It is all here now"
+msgstr "Теперь всё здесь"
+
+msgid "It is saved without this: {names}"
+msgstr "Сохранено, но без этого: {names}"
+
+msgid "It is as it was before"
+msgstr "Всё снова как раньше"
+
+msgid "Some keys in this file run a command. Take them only if the file is from you."
+msgstr "Некоторые клавиши в этом файле выполняют команды. Берите их, только если файл ваш."
+
+msgid "Everything is like that already"
+msgstr "Всё уже так"
+
+msgid "You can go back afterwards"
+msgstr "Потом можно вернуться назад"
+
+msgid "Also the keys that run a command"
+msgstr "И клавиши, которые выполняют команды"
+
+msgid "Each of them"
+msgstr "Показать каждое изменение"
+
+msgid "Left out, as it is unknown or not for this computer: {names}"
+msgstr "Пропущено как неизвестное или не для этого компьютера: {names}"
+
+msgid "Join with a code"
+msgstr "Подключиться по коду"
+
+msgid "wifi wireless qr scan camera picture zbar"
+msgstr "wifi вайфай беспроводная qr сканировать камера картинка zbar"
+
+msgid "It needs the programs zbarcam and zbarimg of ZBar, which are not there"
+msgstr "Нужны программы zbarcam и zbarimg из ZBar, а их нет"
+
+msgid "The camera needs the program zbarcam of ZBar, which is not there"
+msgstr "Для камеры нужна программа zbarcam из ZBar, а её нет"
+
+msgid "There is no camera, but a picture of the code will do"
+msgstr "Камеры нет, но подойдёт и картинка с кодом"
+
+msgid "From a phone that shares its Wi-Fi, a router or a card"
+msgstr "С телефона, который раздаёт Wi-Fi, роутера или карточки"
+
+msgid "Scan a code"
+msgstr "Сканировать код"
+
+msgid "From a picture"
+msgstr "Из картинки"
+
+msgid "Hold the code before the camera"
+msgstr "Поднесите код к камере"
+
+msgid "Near enough to fill half of the picture, and still"
+msgstr "Так близко, чтобы он занял половину кадра, и не двигайте"
+
+msgid "Looking at the picture"
+msgstr "Картинка проверяется"
+
+msgid "Picture of the code"
+msgstr "Картинка с кодом"
+
+msgid "With a password, which is in the code. It hides its name"
+msgstr "С паролем, он есть в коде. Имя сети скрыто"
+
+msgid "With a password, which is in the code"
+msgstr "С паролем, он есть в коде"
+
+msgid "This code is not for a Wi-Fi network"
+msgstr "Этот код не для сети Wi-Fi"
+
+msgid "The code is broken: its name or its password cannot be right"
+msgstr "Код повреждён: имя или пароль не могут быть верными"
+
+msgid "This network needs an account, which cannot be in a code"
+msgstr "Этой сети нужна учётная запись, а её в код не поместить"
+
+msgid "No code can be seen in it"
+msgstr "Кода здесь не видно"
+
+msgid "The camera does not open. Another program may use it"
+msgstr "Камера не открывается. Возможно, её использует другая программа"
+
+msgid "The picture cannot be read"
+msgstr "Не удалось прочитать картинку"
+
+msgid "No code came, so it has stopped"
+msgstr "Код не появился, поэтому поиск остановлен"
+
+msgid "Read the code"
+msgstr "Прочитать код"
+
+msgid "Send to a phone"
+msgstr "Отправить на телефон"
+
+msgid "Get files from a phone"
+msgstr "Получить файлы с телефона"
+
+msgid "This computer is in no network. Connect it to the Wi-Fi of the phone first."
+msgstr "Этот компьютер не в сети. Сначала подключите его к той же сети Wi-Fi, что и телефон."
+
+msgid "No address could be opened for the phone."
+msgstr "Не удалось открыть адрес для телефона."
+
+msgid "Send files to the computer"
+msgstr "Отправить файлы на компьютер"
+
+msgid "They come into its folder for downloads."
+msgstr "Они попадут в его папку загрузок."
+
+msgid "Files from the computer"
+msgstr "Файлы с компьютера"
+
+msgid "Tap a button to keep the file."
+msgstr "Нажмите кнопку, чтобы сохранить файл."
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "Choose files"
+msgstr "Выбрать файлы"
+
+msgid "Sent"
+msgstr "Отправлено"
+
+msgid "Failed"
+msgstr "Не удалось"
+
+msgid "“{name}” did not come through. Try it again."
+msgstr "Файл «{name}» не дошёл. Попробуйте ещё раз."
+
+msgid "{done} of {count} files are on the phone."
+msgstr "На телефоне файлы: {done} из {count}."
+
+msgid "“{name}” is in your downloads."
+msgstr "Файл «{name}» в ваших загрузках."
+
+msgid "{count} files"
+msgstr "Файлы: {count}"
+
+msgid "The time is over. Nobody has used the address."
+msgstr "Время вышло. Адресом никто не воспользовался."
+
+msgid "This is over. The address no longer works."
+msgstr "Завершено. Адрес больше не работает."
+
+msgid "The last files are still on their way. Leave the window open."
+msgstr "Последние файлы ещё в пути. Не закрывайте окно."
+
+msgid "The code with the address for the phone"
+msgstr "Код с адресом для телефона"
+
+msgid "Point the camera of the phone at the code. The phone has to be in the same network."
+msgstr "Наведите камеру телефона на код. Телефон должен быть в той же сети."
+
+msgid "It is not encrypted: others in this network could read along, so only use it in your own. The address ends with this window, or after ten minutes."
+msgstr "Передача не зашифрована: её могут прочитать другие в этой сети, поэтому пользуйтесь ею только в своей. Адрес перестанет работать, когда вы закроете окно, или через десять минут."
+
+msgid "If the phone finds nothing, a firewall on this computer may block port {port}, or the Wi-Fi keeps its devices apart."
+msgstr "Если телефон ничего не находит, возможно, брандмауэр на этом компьютере блокирует порт {port} или Wi-Fi изолирует устройства друг от друга."
+
+msgid "Copy the address"
+msgstr "Копировать адрес"
+
+msgid "Not all of the sound is in it: this computer gave none."
+msgstr "Записан не весь звук: звук компьютера не поступал."
+
+msgid "The whole screen"
+msgstr "Весь экран"
+
+msgid "Screen of the laptop"
+msgstr "Экран ноутбука"
+
+msgid "Screen {number} ({name})"
+msgstr "Экран {number} ({name})"
+
+msgid "Quality of videos"
+msgstr "Качество видео"
+
+msgid "Size of videos"
+msgstr "Размер видео"
+
+msgid "Kind of the files with videos"
+msgstr "Тип файлов видео"
+
+msgid "Time to get ready for a video"
+msgstr "Время на подготовку перед записью"
+
+msgid "Small files"
+msgstr "Маленькие файлы"
+
+msgid "MP4 plays nearly everywhere, and WebM is free of patents"
+msgstr "MP4 открывается почти везде, а WebM свободен от патентов"
+
+msgid "The best one"
+msgstr "Лучший"
+
+msgid "At once"
+msgstr "Сразу"
+
+msgid "Quality"
+msgstr "Качество"
+
+msgid "Kind of the file"
+msgstr "Тип файла"
+
+msgid "Back to the pictures"
+msgstr "Назад к снимкам"
+
+msgid "This computer cannot make files of this kind. Choose another one."
+msgstr "Этот компьютер не может создавать файлы такого типа. Выберите другой."
+
+msgid "recording record fps frames smooth"
+msgstr "запись записать fps кадры плавно"
+
+msgid "recording record bitrate sharp"
+msgstr "запись записать битрейт чётко"
+
+msgid "recording record resolution 1080p 720p"
+msgstr "запись записать разрешение 1080p 720p"
+
+msgid "recording record mp4 webm format"
+msgstr "запись записать mp4 webm формат"
+
+msgid "recording record countdown timer"
+msgstr "запись записать обратный отсчёт таймер"
+
+msgid "Frames in a second"
+msgstr "Кадров в секунду"
+
+msgid "See it larger: Super and + or −"
+msgstr "Увеличить: Super и + или −"
+
+msgid "Circle"
+msgstr "Круг"
+
+msgid "Light around the pointer"
+msgstr "Свет вокруг указателя"
+
+msgid "Take all marks away"
+msgstr "Стереть всё нарисованное"
+
+msgid "Make the tools small"
+msgstr "Уменьшить инструменты"
+
+msgid "End drawing"
+msgstr "Закончить рисование"
+
+msgid "Draw again"
+msgstr "Продолжить рисование"
+
+msgid "Marks go away by themselves"
+msgstr "Нарисованное исчезает само"
+
+msgid "Use the computer, and keep the marks"
+msgstr "Работать с компьютером, сохранив рисунок"
+
+msgid "Show the tools"
+msgstr "Показать инструменты"
+
+msgid "Draw on the screen: begin and end"
+msgstr "Рисование на экране: начать и закончить"
+
+msgid "Very sharp"
+msgstr "Очень чётко"
+
+msgid "{rate} fps · {quality} %"
+msgstr "{rate} кадр/с · {quality} %"
+
+msgid "How videos look"
+msgstr "Вид видео"
+
+msgid "More are smoother, and need a faster computer"
+msgstr "Чем больше, тем плавнее, но нужен компьютер быстрее"
+
+msgid "More is sharper, and makes larger files"
+msgstr "Чем больше, тем чётче, но файлы крупнее"
+
+msgid "Of what is on the screen"
+msgstr "Относительно экрана"
+
+msgid "Counts down before it begins"
+msgstr "Отсчитывает время до начала"
+
+msgid "Countdown"
+msgstr "Обратный отсчёт"
+
+msgid "Use these the next time, too"
+msgstr "Использовать и в следующий раз"
+
+msgid "Adjust it yourself"
+msgstr "Настроить самостоятельно"
+
+msgid "{number} s"
+msgstr "{number} с"
+
+msgid "Draw on the screen"
+msgstr "Рисовать на экране"
+
+msgid "Move the sliders"
+msgstr "Подвигайте ползунки"
+
+msgid "Open the closed window again"
+msgstr "Снова открыть закрытое окно"
+
+msgid "Open again: {name}"
+msgstr "Открыть снова: {name}"
+
+msgid "No window was closed yet"
+msgstr "Закрытых окон пока нет"
+
+msgid "reopen closed window again undo restore"
+msgstr "открыть снова закрытое окно вернуть восстановить"
+
+msgid "The computer is slow"
+msgstr "Компьютер работает медленно"
+
+msgid "There is no internet"
+msgstr "Нет интернета"
+
+msgid "There is no sound"
+msgstr "Нет звука"
+
+msgid "The battery empties fast"
+msgstr "Батарея быстро разряжается"
+
+msgid "Mend it"
+msgstr "Исправить"
+
+msgid "Show"
+msgstr "Показать"
+
+msgid "Everything else has to wait for it"
+msgstr "Всё остальное вынуждено её ждать"
+
+msgid "Many programs together need the whole processor"
+msgstr "Много программ вместе занимают весь процессор"
+
+msgid "{program} needs {part} of the processor"
+msgstr "{program} занимает {part} процессора"
+
+msgid "The memory is full: {program} has {size}"
+msgstr "Память заполнена: {program} занимает {size}"
+
+msgid "The computer puts some of it on the disk now, which takes long"
+msgstr "Компьютер переносит часть данных на диск, а это долго"
+
+msgid "The disk is nearly full: only {size} are free"
+msgstr "Диск почти заполнен: свободно только {size}"
+
+msgid "Programs cannot keep what they need, and can lose what you do"
+msgstr "Программам негде хранить нужное, и ваша работа может пропасть"
+
+msgid "The computer is too hot: {degrees} °C"
+msgstr "Компьютер перегрелся: {degrees} °C"
+
+msgid "It slows down to cool. Keep its openings free, and take the dust out"
+msgstr "Он замедляется, чтобы остыть. Не закрывайте отверстия и уберите пыль"
+
+msgid "The computer saves energy, and works slower for it"
+msgstr "Компьютер экономит энергию и поэтому работает медленнее"
+
+msgid "It is plugged in, so that it does not have to"
+msgstr "Он подключён к сети, так что это не нужно"
+
+msgid "Plug them in, or connect them with Bluetooth"
+msgstr "Вставьте их в разъём или подключите по Bluetooth"
+
+msgid "There are no speakers and no headphones"
+msgstr "Нет ни динамиков, ни наушников"
+
+msgid "PipeWire or PulseAudio has to run. Logging out and in again starts it"
+msgstr "Должен работать PipeWire или PulseAudio. Он запустится, если выйти и войти снова"
+
+msgid "The service for the sound does not run"
+msgstr "Служба звука не работает"
+
+msgid "No speaker is chosen"
+msgstr "Динамик не выбран"
+
+msgid "{device} could play it"
+msgstr "Звук может воспроизвести {device}"
+
+msgid "The sound is off"
+msgstr "Звук выключен"
+
+msgid "The volume is nearly zero"
+msgstr "Громкость почти на нуле"
+
+msgid "It would come out of {device}"
+msgstr "Звук шёл бы через {device}"
+
+msgid "The sound of {name} is off"
+msgstr "Звук программы {name} выключен"
+
+msgid "{name} plays with nearly no volume"
+msgstr "У программы {name} почти нулевая громкость"
+
+msgid "Only this program cannot be heard"
+msgstr "Не слышно только эту программу"
+
+msgid "What works all the time needs the most energy"
+msgstr "Больше всего энергии тратит то, что работает постоянно"
+
+msgid "The screen is very bright"
+msgstr "Экран очень яркий"
+
+msgid "Half of it is enough in most rooms, and saves a lot"
+msgstr "В большинстве комнат хватит половины, и это заметно экономит заряд"
+
+msgid "The computer is as fast as it can be"
+msgstr "Компьютер работает на полной скорости"
+
+msgid "That needs more energy, also when you do little"
+msgstr "Это тратит больше энергии, даже когда вы мало что делаете"
+
+msgid "Ask whoever looks after the network, or start the router anew"
+msgstr "Обратитесь к тому, кто обслуживает сеть, или перезапустите роутер"
+
+msgid "NetworkManager has to run for Wi-Fi and the settings of the network"
+msgstr "Для Wi-Fi и настроек сети должен работать NetworkManager"
+
+msgid "Nobody looks after the networks"
+msgstr "Служба управления сетями не работает"
+
+msgid "The computer is just connecting"
+msgstr "Компьютер сейчас подключается"
+
+msgid "That can take half a minute"
+msgstr "Это может занять полминуты"
+
+msgid "The network wants you to log in on a web page"
+msgstr "Сеть просит войти на веб-странице"
+
+msgid "That is usual in hotels, trains and cafes"
+msgstr "Так обычно бывает в гостиницах, поездах и кафе"
+
+msgid "The network gives the computer no address"
+msgstr "Сеть не даёт компьютеру адрес"
+
+msgid "The network has no way to others"
+msgstr "У сети нет выхода наружу"
+
+msgid "The router does not answer ({address})"
+msgstr "Роутер не отвечает ({address})"
+
+msgid "Start it anew, or go nearer to it"
+msgstr "Перезапустите его или подойдите ближе"
+
+msgid "Without one no page is found by its name"
+msgstr "Без него страницы не найти по имени"
+
+msgid "No server for names (DNS) is set"
+msgstr "Сервер имён (DNS) не задан"
+
+msgid "No page is found by its name. Another server may help, such as that of the router"
+msgstr "Страницы не находятся по имени. Может помочь другой сервер, например сервер роутера"
+
+msgid "The server for names (DNS) does not answer: {address}"
+msgstr "Сервер имён (DNS) не отвечает: {address}"
+
+msgid "Start the router anew, or ask the company that brings the internet to you"
+msgstr "Перезапустите роутер или обратитесь к своему интернет-провайдеру"
+
+msgid "The network works, but it has no internet itself"
+msgstr "Сеть работает, но в ней самой нет интернета"
+
+msgid "It keeps Wi-Fi, mobile networks and Bluetooth off"
+msgstr "Он отключает Wi-Fi, мобильную сеть и Bluetooth"
+
+msgid "Airplane mode is on"
+msgstr "Включён режим полёта"
+
+msgid "No cable is plugged in, and the computer has no Wi-Fi"
+msgstr "Кабель не подключён, а Wi-Fi на компьютере нет"
+
+msgid "If it should have Wi-Fi, its driver may be missing"
+msgstr "Если Wi-Fi должен быть, возможно, не хватает драйвера"
+
+msgid "Look for a switch at the side, or a key with an antenna"
+msgstr "Поищите переключатель сбоку или клавишу с антенной"
+
+msgid "A switch at the computer keeps Wi-Fi off"
+msgstr "Wi-Fi выключен переключателем на компьютере"
+
+msgid "No cable is plugged in either"
+msgstr "Кабель тоже не подключён"
+
+msgid "Wi-Fi is off"
+msgstr "Wi-Fi выключен"
+
+msgid "Choose a network, and type its password if it wants one"
+msgstr "Выберите сеть и введите пароль, если он нужен"
+
+msgid "The password for the network was wrong"
+msgstr "Пароль сети был неверным"
+
+msgid "The network is too far away"
+msgstr "Сеть слишком далеко"
+
+msgid "Go nearer to it"
+msgstr "Подойдите ближе"
+
+msgid "The network has not let the computer in"
+msgstr "Сеть не приняла компьютер"
+
+msgid "No Wi-Fi network can be heard here"
+msgstr "Здесь не видно сетей Wi-Fi"
+
+msgid "The computer is not connected to any network"
+msgstr "Компьютер не подключён ни к одной сети"
+
+msgid "Looking for what is wrong …"
+msgstr "Поиск проблемы…"
+
+msgid "Nothing is wrong: it is fast enough, online, and can be heard."
+msgstr "Всё в порядке: компьютер достаточно быстрый, в сети, и звук есть."
+
+msgid "End {program}?"
+msgstr "Завершить {program}?"
+
+msgid "What is not saved there can be lost"
+msgstr "Несохранённое там может пропасть"
+
+msgid "slow lag hangs hot fan disk full help wrong"
+msgstr "медленно тормозит зависает горячий вентилятор диск заполнен помощь проблема"
+
+msgid "no internet offline wi-fi network help wrong"
+msgstr "нет интернета не в сети вайфай сеть помощь проблема"
+
+msgid "no sound silent mute speakers headphones help wrong"
+msgstr "нет звука тихо динамики наушники помощь проблема"
+
+msgid "battery drains charge short help wrong"
+msgstr "батарея разряжается заряд мало помощь проблема"
+
+msgid "You are in the network “{name}”"
+msgstr "Вы в сети «{name}»"
+
+msgid "Put it back"
+msgstr "Вернуть"
+
+msgid "The sound comes out of {name}"
+msgstr "Звук идёт через {name}"
+
+msgid "The volume is {name}"
+msgstr "Громкость: {name}"
+
+msgid "The usual printer is {name}"
+msgstr "Принтер по умолчанию: {name}"
+
+msgid "The programs of “{name}” open"
+msgstr "Открываются программы набора «{name}»"
+
+msgid "Nothing disturbs you"
+msgstr "Вас ничто не побеспокоит"
+
+msgid "Notifications pop up again"
+msgstr "Уведомления снова появляются"
+
+msgid "What changes in your networks"
+msgstr "Что меняется в ваших сетях"
+
+msgid "How loud it is there"
+msgstr "Громкость в этой сети"
+
+msgid "Play sound on"
+msgstr "Выводить звук на"
+
+msgid "Print there on"
+msgstr "Печатать там на"
+
+msgid "Open a set of programs"
+msgstr "Открывать набор программ"
+
+msgid "Hide what changes here"
+msgstr "Скрыть, что здесь меняется"
+
+msgid "What changes here"
+msgstr "Что здесь меняется"
+
+msgid "Leave it as it is"
+msgstr "Оставить как есть"
+
+msgid "The gear of a network that you know sets how loud it is there, and what opens."
+msgstr "Шестерёнка у знакомой сети задаёт, какая там громкость и что открывается."
+
+msgid "Change nothing there"
+msgstr "Ничего там не менять"
+
+msgid "office home place wi-fi location profile mute printer automatic"
+msgstr "офис дом место вайфай местоположение профиль без звука принтер автоматически"
+
+msgid "Shelf"
+msgstr "Полка"
+
+msgid "Pull things here, and out again"
+msgstr "Перетаскивайте сюда и обратно"
+
+msgid "Files, pictures and texts can wait here for their new place"
+msgstr "Здесь файлы, картинки и тексты могут подождать нового места"
+
+msgid "Take all"
+msgstr "Взять всё"
+
+msgid "Clear all"
+msgstr "Очистить всё"
+
+msgid "Really clear?"
+msgstr "Точно очистить?"
+
+msgid "Take “{name}” off the shelf"
+msgstr "Убрать «{name}» с полки"
+
+msgid "Not there any more"
+msgstr "Этого больше нет"
+
+msgid "This could not be saved here"
+msgstr "Не удалось это здесь сохранить"
+
+msgid "There is no room for more"
+msgstr "Больше нет места"
+
+msgid "This could not be opened"
+msgstr "Не удалось это открыть"
+
+msgid "Shelf for files, pictures and texts"
+msgstr "Полка для файлов, картинок и текстов"
+
+msgid "It comes when you pull something to this edge, and with its key"
+msgstr "Появляется, если перетащить что-нибудь к этому краю, и по сочетанию клавиш"
+
+msgid "Only with the key"
+msgstr "Только по сочетанию клавиш"
+
+msgid "drag and drop tray hold temporary collect"
+msgstr "перетащить перетаскивание лоток временно собрать"
+
+msgid "Quiet while others see the screen"
+msgstr "Тишина, пока экран видят другие"
+
+msgid "Nothing private pops up while you share the screen or record it"
+msgstr "Ничего личного не всплывёт, пока вы показываете или записываете экран"
+
+msgid "Record this part"
+msgstr "Записать эту область"
+
+msgid "Security keys"
+msgstr "Ключи безопасности"
+
+msgid "Security key {number}"
+msgstr "Ключ безопасности {number}"
+
+msgid "Add a security key"
+msgstr "Добавить ключ безопасности"
+
+msgid "PIN of the key, if it has one"
+msgstr "PIN-код ключа, если он есть"
+
+msgid "It needs pam_u2f and pamu2fcfg, which are not installed here"
+msgstr "Нужны pam_u2f и pamu2fcfg, а здесь они не установлены"
+
+msgid "Touch the key as soon as it blinks"
+msgstr "Коснитесь ключа, как только он замигает"
+
+msgid "Plug it in first"
+msgstr "Сначала вставьте его"
+
+msgid "Whoever touches one of them while it is plugged in opens the locked screens without the password, so take it with you."
+msgstr "Любой, кто коснётся вставленного ключа, откроет заблокированные экраны без пароля, поэтому забирайте ключ с собой."
+
+msgid "Or touch your security key."
+msgstr "Или коснитесь ключа безопасности."
+
+msgid "Choose an icon"
+msgstr "Выбрать значок"
+
+msgid "Change the shortcut"
+msgstr "Изменить ярлык"
+
+msgid "New shortcut"
+msgstr "Новый ярлык"
+
+msgid "There is one like that already."
+msgstr "Такой уже есть."
+
+msgid "Nothing can be written into this folder."
+msgstr "В эту папку нельзя ничего записать."
+
+msgid "It could not be saved."
+msgstr "Не удалось сохранить."
+
+msgid "Program"
+msgstr "Программа"
+
+msgid "File or folder"
+msgstr "Файл или папка"
+
+msgid "Web page"
+msgstr "Веб-страница"
+
+msgid "Look for an icon, or write where a picture is"
+msgstr "Найдите значок или введите путь к картинке"
+
+msgid "Choose a program from the list."
+msgstr "Выберите программу из списка."
+
+msgid "Choose a file or a folder from the list."
+msgstr "Выберите файл или папку из списка."
+
+msgid "Write the address of the page, such as example.com."
+msgstr "Введите адрес страницы, например example.com."
+
+msgid "It needs a name."
+msgstr "Нужно имя."
+
+msgid "There is no folder for the desktop."
+msgstr "Нет папки для рабочего стола."
+
+msgid "It is on the desktop now."
+msgstr "Теперь это на рабочем столе."
+
+msgid "Not everything came onto the desktop."
+msgstr "Не всё удалось поместить на рабочий стол."
+
+msgid "Put on the desktop"
+msgstr "Поместить на рабочий стол"
+
+msgid "Remove from the desktop"
+msgstr "Убрать с рабочего стола"
+
+msgid "Write a name, or where it is"
+msgstr "Введите имя или путь"
+
+msgid "Bar at the bottom"
+msgstr "Панель внизу"
+
+msgid "Programs in the middle"
+msgstr "Программы посередине"
+
+msgid "Bar at the top"
+msgstr "Панель вверху"
+
+msgid "Thin bar at the top"
+msgstr "Тонкая панель вверху"
+
+msgid "Things on the desktop"
+msgstr "Виджеты рабочего стола"
+
+msgid "Calendar"
+msgstr "Календарь"
+
+msgid "Next events"
+msgstr "Ближайшие события"
+
+msgid "Note"
+msgstr "Заметка"
+
+msgid "New note"
+msgstr "Новая заметка"
+
+msgid "Nothing is playing"
+msgstr "Ничего не воспроизводится"
+
+msgid "Write something"
+msgstr "Напишите что-нибудь"
+
+msgid "This note is not saved"
+msgstr "Эта заметка не сохранена"
+
+msgid "This note cannot be read"
+msgstr "Не удалось прочитать заметку"
+
+msgid "Right-click the desktop to put them where you want them"
+msgstr "Щёлкните рабочий стол правой кнопкой, чтобы разместить их где угодно"
+
+msgid "The month, with today in it"
+msgstr "Весь месяц с отметкой сегодняшнего дня"
+
+msgid "What is planned in your calendar"
+msgstr "Что запланировано в вашем календаре"
+
+msgid "What is playing, with its buttons"
+msgstr "Что сейчас играет, с кнопками"
+
+msgid "How busy the processor, the memory and the disk are"
+msgstr "Загрузка процессора, памяти и диска"
+
+msgid "You write on it right there, and its text is kept when it goes"
+msgstr "Пишите прямо на ней; текст сохранится, если её убрать"
+
+msgid "widgets calendar notes music processor memory events"
+msgstr "виджеты календарь заметки музыка процессор память события"
+
+# Above a calendar, where no day stands before them
+msgctxt "alone"
+msgid "January"
+msgstr "Январь"
+
+msgctxt "alone"
+msgid "February"
+msgstr "Февраль"
+
+msgctxt "alone"
+msgid "March"
+msgstr "Март"
+
+msgctxt "alone"
+msgid "April"
+msgstr "Апрель"
+
+msgctxt "alone"
+msgid "May"
+msgstr "Май"
+
+msgctxt "alone"
+msgid "June"
+msgstr "Июнь"
+
+msgctxt "alone"
+msgid "July"
+msgstr "Июль"
+
+msgctxt "alone"
+msgid "August"
+msgstr "Август"
+
+msgctxt "alone"
+msgid "September"
+msgstr "Сентябрь"
+
+msgctxt "alone"
+msgid "October"
+msgstr "Октябрь"
+
+msgctxt "alone"
+msgid "November"
+msgstr "Ноябрь"
+
+msgctxt "alone"
+msgid "December"
+msgstr "Декабрь"

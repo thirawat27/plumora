@@ -25,6 +25,9 @@ pub(crate) const MONTHS: [&str; 12] = [
 /// The context of names that are cut short: May is as long as its short form, but only in English.
 pub(crate) const SHORT: &str = "short";
 
+/// The context of months without a day. A few languages have another form for them, and the others lack these texts.
+pub(crate) const ALONE: &str = "alone";
+
 /// Years are counted since the Buddha in Thai.
 const SINCE_BUDDHA: i32 = 543;
 
@@ -51,7 +54,9 @@ impl Words {
     /// `December 2026`
     pub fn month(&self, date: Date) -> String {
         let (weekday, month) = names(date);
-        self.date(to_say("{month} {year}"), date, weekday, self.say(month))
+        let alone = self.say_as(ALONE, month);
+        let month = if alone == month { self.say(month) } else { alone };
+        self.date(to_say("{month} {year}"), date, weekday, month)
     }
 
     /// `Mon`

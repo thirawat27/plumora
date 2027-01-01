@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 
 use jiff::civil::{Date, Weekday, date, time};
 
-use crate::dates::{DAYS, MONTHS, SHORT};
+use crate::dates::{ALONE, DAYS, MONTHS, SHORT};
 use crate::{Hours, Language, Words, po, read_time, to_say};
 
 /// As if no files were installed.
@@ -179,6 +179,8 @@ fn the_built_in_languages_have_the_same_texts() {
         // The first one says who made the file. No other one may be left out.
         assert_eq!(texts.len() + 1, file.lines().filter(|line| line.starts_with("msgid ")).count(), "{name}");
         texts.sort();
+        let of_few: Vec<_> = texts.extract_if(.., |(context, _)| context == ALONE).collect();
+        assert!(of_few.is_empty() || of_few.len() == MONTHS.len(), "{name}");
         assert!(texts.windows(2).all(|two| two[0] != two[1]), "{name} says something twice");
         texts
     };
@@ -201,6 +203,20 @@ fn a_near_language_is_closer_than_english() {
     assert_eq!(files("zh_HK.UTF-8"), ["zh_HK", "zh", "zh_TW"]);
     assert_eq!(files("zh_SG"), ["zh_SG", "zh", "zh_CN"]);
     assert_eq!(files("pt_PT"), ["pt_PT", "pt", "pt_BR"]);
+}
+
+#[test]
+fn a_month_without_a_day_has_its_own_form() {
+    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/words");
+    let words = |locale| Words::with(Language::from_locale(locale), &[&folder]);
+    let monday = date(2026, 12, 28);
+    assert_eq!(words("ru_RU").long_date(monday), "понедельник, 28 декабря 2026 г.");
+    assert_eq!(words("zh_HK").long_date(monday), "2026年12月28日 星期一");
+    let heading = |locale| words(locale).month(monday);
+    assert_eq!(
+        ["C", "ru", "vi", "ja"].map(heading),
+        ["December 2026", "Декабрь 2026", "Tháng 12 năm 2026", "2026年12月"]
+    );
 }
 
 #[test]
