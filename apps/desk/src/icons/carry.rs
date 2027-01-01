@@ -22,5 +22,7 @@ pub struct Carry {
 /// Copies on their way, and the cell where the first of them is to stand.
 pub struct Coming {
     pub comes: Receiver<Report>,
+    /// They were cut somewhere, and are not to be pasted again.
+    pub is_cut: bool,
     pub cell: Option<Cell>,
 }

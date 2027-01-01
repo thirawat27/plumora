@@ -17,6 +17,15 @@ use crate::icons::{Icons, Room};
 use crate::night::Night;
 use crate::shelf::Shelf;
 
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+enum Over {
+    #[default]
+    Shelf,
+    Icons,
+    /// A screen without them.
+    Other,
+}
+
 #[derive(Default)]
 pub struct Desk {
     walls: HashMap<ScreenId, Backdrop>,
@@ -25,6 +34,8 @@ pub struct Desk {
     shelf: Shelf,
     /// What somebody has pulled out of this program last, and whether that was from the shelf.
     away: (Vec<PathBuf>, bool),
+    /// Where something lay last that somebody has pulled here.
+    over: Over,
 }
 
 impl Program for Desk {
@@ -82,6 +93,9 @@ impl Program for Desk {
         let ask = self.icons.asks();
         let is_shelf = ask.is_none();
         let ask = ask.or_else(|| self.shelf.asks());
+        if is_shelf && ask == Some(Ask::Paste) {
+            self.icons.forget_paste();
+        }
         if let Some(Ask::Carry(carried)) = &ask {
             self.away = (carried.files.clone(), is_shelf);
         }
@@ -89,17 +103,30 @@ impl Program for Desk {
     }
 
     fn carried(&mut self, layer: &Layer, event: CarryEvent, desktop: &mut Desktop) {
+        let is_first = desktop.screens.first().is_none_or(|screen| screen.id == layer.screen);
+        if let CarryEvent::Over(..) = event {
+            self.over = match is_first {
+                _ if Shelf::is_of(layer) => Over::Shelf,
+                true => Over::Icons,
+                false => Over::Other,
+            };
+        }
         let (files, is_from_shelf) = &self.away;
         match event {
             _ if Shelf::is_of(layer) => self.shelf.carried(layer, event, files),
             CarryEvent::Dropped(x, y) if *is_from_shelf => {
                 // The others show no files.
-                if desktop.screens.first().is_none_or(|screen| screen.id == layer.screen) {
-                    self.icons.bring(files.clone(), vec2(x, y));
+                if is_first {
+                    self.icons.take_copies(files.clone(), vec2(x, y));
                 }
             }
+            _ if !is_first && self.over == Over::Other => {}
             _ => self.icons.carried(event, desktop),
         }
+    }
+
+    fn takes_files(&self) -> bool {
+        true
     }
 
     fn takes_everything(&self, layer: &Layer) -> bool {
@@ -107,11 +134,18 @@ impl Program for Desk {
     }
 
     fn brought(&mut self, brought: Brought, desktop: &mut Desktop) {
-        self.shelf.take(brought, desktop);
+        let (x, y) = brought.at;
+        match self.over {
+            Over::Shelf => self.shelf.take(brought, desktop),
+            Over::Icons => self.icons.take_brought(brought.files, brought.moves, Some(vec2(x, y))),
+            Over::Other => self.icons.take_brought(brought.files, brought.moves, None),
+        }
     }
 
-    fn pasted(&mut self, files: Vec<PathBuf>, _: bool, _: &mut Desktop) {
-        self.shelf.pasted(files);
+    fn pasted(&mut self, files: Vec<PathBuf>, is_cut: bool, _: &mut Desktop) {
+        if !self.icons.take_pasted(&files, is_cut) {
+            self.shelf.pasted(files);
+        }
     }
 
     fn topics(&self) -> &[Topic] {

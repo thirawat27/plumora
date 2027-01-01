@@ -59,10 +59,15 @@ impl Icons {
             |name: &OsStr| self.carry.as_ref().is_some_and(|carry| carry.names.iter().any(|it| it == name));
         let pointer = ui.ctx.input.pointer.filter(|_| !ui.ctx.input.down && !ui.ctx.input.touch && self.menu.is_none());
         let hovered = pointer.and_then(|at| self.at(at)).map(|spot| spot.cell);
-        if let Some(goal) = self.carry.as_ref().and_then(|carry| self.goal(carry.over?))
-            && let Some(grid) = self.grid
-        {
-            goal.iter().for_each(|(_, cell)| show_goal(ui, grid.place(*cell)));
+        let names = self.carry.as_ref().map(|carry| carry.names.as_slice()).unwrap_or_default();
+        let over = self.carry.as_ref().and_then(|carry| carry.over).or(self.above);
+        if let Some((over, grid)) = over.zip(self.grid) {
+            let goal = self.goal(over).unwrap_or_default();
+            if self.folder_at(over, names).is_some() || self.above.is_some() && self.is_free(grid.at(over)) {
+                show_goal(ui, grid.place(grid.at(over)));
+            } else {
+                goal.iter().for_each(|(_, cell)| show_goal(ui, grid.place(*cell)));
+            }
         }
         let is_alone = |file: &File| self.chosen.count() == 1 && self.chosen.has(&file.name);
         // The long name of the one that is chosen lies over the icon below it.

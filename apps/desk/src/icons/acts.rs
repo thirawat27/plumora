@@ -10,7 +10,9 @@ pub enum Does {
     Open,
     /// The desktop itself, in the program for files.
     OpenFolder,
+    Cut,
     Copy,
+    Paste,
     Rename,
     /// Of a shortcut: its name, its icon and what it opens.
     Change,
@@ -40,6 +42,7 @@ pub fn of_icons(words: &Words, can: Can) -> Vec<Item<Does>> {
         one(to_say("Open"), Does::Open),
         one(to_say("Open the folder it is in"), Does::OpenFolder),
         Item::Line,
+        one(to_say("Cut"), Does::Cut),
         one(to_say("Copy"), Does::Copy),
     ];
     // The name of a program is changed with the rest of its shortcut.
@@ -67,7 +70,7 @@ pub fn of_ground(words: &Words, ground: Ground) -> Vec<Item<Does>> {
     if ground.has_folder {
         let orders = Choice { opens: true, ..plain(words.say("Sort by"), Does::Orders) };
         all.extend([one(to_say("New folder"), Does::NewFolder), one(to_say("New shortcut"), Does::NewShortcut)]);
-        all.extend([Item::Choice(orders), Item::Line]);
+        all.extend([one(to_say("Paste"), Does::Paste), Item::Choice(orders), Item::Line]);
         all.push(only_if(one(to_say("Undo"), Does::Undo), ground.can_undo));
         all.push(only_if(one(to_say("Redo"), Does::Redo), ground.can_redo));
         all.extend([Item::Line, one(to_say("Open the folder of the desktop"), Does::OpenFolder)]);

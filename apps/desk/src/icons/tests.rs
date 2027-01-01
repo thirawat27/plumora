@@ -55,6 +55,15 @@ impl Stage {
         }
     }
 
+    /// Waits for files that are on their way.
+    fn come(&mut self) {
+        while self.icons.coming.is_some() {
+            self.hear([]);
+        }
+        self.icons.seen.files = read(&self.disk.0, &[]).unwrap();
+        self.hear([]);
+    }
+
     fn place(&self, name: &str) -> Vec2 {
         let own = |spot: &&super::state::Spot| self.icons.file(spot).is_some_and(|file| file.name == name);
         self.icons.spots.iter().find(own).unwrap().place.center()
@@ -284,12 +293,10 @@ fn copies_come_from_the_shelf_to_where_somebody_lets_go() {
     fs::write(other.path("a"), "other").unwrap();
     let to = stage.place("a") + vec2(300.0, 0.0);
     // What is there already is not copied.
-    stage.icons.bring(vec![stage.disk.path("a")], to);
+    stage.icons.take_copies(vec![stage.disk.path("a")], to);
     assert!(stage.icons.coming.is_none());
-    stage.icons.bring(vec![other.path("a")], to);
-    while stage.icons.coming.is_some() {
-        stage.hear([]);
-    }
+    stage.icons.take_copies(vec![other.path("a")], to);
+    stage.come();
     let copy = stage.disk.path("a 2");
     assert_eq!(fs::read(&copy).unwrap(), b"other");
     assert!(other.path("a").exists());
@@ -297,4 +304,64 @@ fn copies_come_from_the_shelf_to_where_somebody_lets_go() {
     stage.hear([]);
     assert!((stage.place("a 2").x - to.x).abs() < 60.0);
     assert!(stage.icons.history.can_undo());
+}
+
+#[test]
+fn an_icon_goes_into_the_folder_on_which_somebody_lets_it_go() {
+    let mut stage = Stage::new("into", &["a", "b"]);
+    fs::create_dir(stage.disk.path("folder")).unwrap();
+    stage.come();
+    let (a, folder) = (stage.place("a"), stage.place("folder"));
+    for (name, from) in [("a", a), ("folder", folder)] {
+        stage.hear([Event::PointerMoved(from), Event::PointerDown, Event::PointerMoved(from + vec2(20.0, 0.0))]);
+        stage.hear([Event::PointerUp]);
+        assert!(stage.icons.carry.is_some(), "{name}");
+        // The folder itself stays where it is.
+        stage.icons.carried(CarryEvent::Dropped(folder.x, folder.y), &mut stage.desktop);
+        stage.come();
+    }
+    assert!(stage.disk.path("folder/a").exists() && !stage.disk.path("a").exists());
+    stage.does(Does::Undo);
+    assert!(!stage.disk.path("folder/a").exists() && stage.disk.path("a").exists());
+}
+
+#[test]
+fn files_of_other_programs_come_to_where_somebody_lets_go() {
+    let mut stage = Stage::new("brought", &["a"]);
+    let other = Disk::new("brought-from");
+    for name in ["moves", "stays"] {
+        fs::write(other.path(name), name).unwrap();
+    }
+    let to = stage.place("a") + vec2(300.0, 0.0);
+    stage.icons.carried(CarryEvent::Over(to.x, to.y), &mut stage.desktop);
+    stage.hear([]);
+    stage.icons.take_brought(vec![other.path("moves")], true, Some(to));
+    stage.come();
+    assert!((stage.place("moves").x - to.x).abs() < 60.0 && !other.path("moves").exists());
+    stage.icons.take_brought(vec![other.path("stays")], false, Some(to));
+    stage.come();
+    assert!(stage.disk.path("stays").exists() && other.path("stays").exists());
+}
+
+#[test]
+fn files_are_cut_and_pasted() {
+    let mut stage = Stage::new("paste", &["a"]);
+    let other = Disk::new("paste-from");
+    fs::write(other.path("b"), "b").unwrap();
+    // Nobody has asked for it here.
+    assert!(!stage.icons.take_pasted(&[other.path("b")], false));
+    stage.key("ctrl", Key::Char('v'));
+    assert_eq!(stage.icons.asks(), Some(Ask::Paste));
+    assert!(stage.icons.take_pasted(&[other.path("b")], true));
+    stage.come();
+    assert_eq!(stage.icons.asks(), Some(Ask::EndCut));
+    assert!(stage.disk.path("b").exists() && !other.path("b").exists());
+    // A file beside itself is a copy.
+    stage.click(stage.place("a"));
+    stage.key("ctrl", Key::Char('x'));
+    assert_eq!(stage.icons.asks(), Some(Ask::Cut(vec![stage.disk.path("a")])));
+    stage.key("ctrl", Key::Char('v'));
+    assert!(stage.icons.take_pasted(&[stage.disk.path("a")], false));
+    stage.come();
+    assert!(stage.disk.path("a 2").exists() && stage.disk.path("a").exists());
 }

@@ -10,11 +10,13 @@ use plumora_look::{Ask, Desktop};
 use super::acts::Does;
 use plumora_look::carried;
 
+use super::bring::Goal;
 use super::carry::Carry;
 use super::deeds::Deed;
 use super::grid::Cell;
 use super::state::{Icons, Pull, Spot};
 use super::tile::{self, icon_of, icon_place};
+use plumora_deeds::Kind;
 
 /// So far somebody pulls an icon before it comes along.
 pub const REACH: f32 = 6.0;
@@ -122,8 +124,20 @@ impl Icons {
     pub fn carried(&mut self, event: CarryEvent, desktop: &mut Desktop) {
         match (event, &mut self.carry) {
             (CarryEvent::Over(x, y), Some(carry)) => carry.over = Some(vec2(x, y)),
-            (CarryEvent::Dropped(x, y), Some(_)) => {
-                let goal = self.goal(vec2(x, y));
+            (CarryEvent::Over(x, y), None) => self.above = Some(vec2(x, y)),
+            (CarryEvent::Left, None) => self.above = None,
+            (CarryEvent::Dropped(x, y), Some(carry)) => {
+                let (at, names) = (vec2(x, y), std::mem::take(&mut carry.names));
+                if let Some(folder) = self.folder_at(at, &names) {
+                    self.carry = None;
+                    let files = names.iter().filter_map(|name| self.path(name)).collect();
+                    return self
+                        .bring(files, Goal { kind: Kind::Move, folder: Some(folder), at: Some(at), is_pasted: false });
+                }
+                if let Some(carry) = &mut self.carry {
+                    carry.names = names;
+                }
+                let goal = self.goal(at);
                 self.carry = None;
                 if let Some(goal) = goal {
                     let goal = goal.into_iter().map(|(name, cell)| (name, Some(cell))).collect();
@@ -145,6 +159,7 @@ impl Icons {
             self.chosen.set(self.shown());
         }
         let (copies, undoes, redoes) = (input.take_shortcut('c'), input.take_shortcut('z'), input.take_shortcut('y'));
+        let (cuts, pastes) = (input.take_shortcut('x'), input.take_shortcut('v'));
         let makes = shift && input.take_shortcut('n');
         let (opens, trashes, leaves) =
             (input.take_key(Key::Enter), input.take_key(Key::Delete), input.take_key(Key::Escape));
@@ -177,6 +192,8 @@ impl Icons {
         for (is, does) in [
             (leaves, None),
             (copies, Some(Does::Copy)),
+            (cuts, Some(Does::Cut)),
+            (pastes, Some(Does::Paste)),
             (undoes && !shift, Some(Does::Undo)),
             (redoes || undoes && shift, Some(Does::Redo)),
             (trashes, Some(Does::Trash)),
@@ -184,6 +201,7 @@ impl Icons {
             (makes, Some(Does::NewFolder)),
         ] {
             match does.filter(|_| is) {
+                Some(Does::Paste) => (self.ask, self.pastes) = (Some(Ask::Paste), Some(None)),
                 Some(Does::NewFolder) => {
                     self.clicked = self.grid.map_or(Vec2::ZERO, |grid| grid.place((0, 0)).center());
                     self.does(ui, Does::NewFolder, desktop);

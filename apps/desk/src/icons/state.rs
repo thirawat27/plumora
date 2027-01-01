@@ -81,6 +81,10 @@ pub struct Icons {
     pub(super) notice: Option<Notice>,
     pub(super) typed: (String, f64),
     pub(super) coming: Option<Coming>,
+    /// Where files of another program are now.
+    pub(super) above: Option<Vec2>,
+    /// Somebody wants to paste, and perhaps has said where.
+    pub(super) pastes: Option<Option<Vec2>>,
     /// Where the next shortcut comes, and what there was before it.
     pub(super) expected: Option<(Cell, Vec<OsString>)>,
 }
@@ -112,6 +116,8 @@ impl Icons {
             notice: None,
             typed: Default::default(),
             coming: None,
+            above: None,
+            pastes: None,
             expected: None,
         }
     }
@@ -300,10 +306,11 @@ impl Icons {
                 }
             }
             Does::OpenFolder => self.open_own_folder(desktop),
-            Does::Copy => {
-                let paths = self.paths();
-                self.ask = (!paths.is_empty()).then_some(Ask::Copy(paths));
+            Does::Cut | Does::Copy => {
+                let ask = if does == Does::Cut { Ask::Cut } else { Ask::Copy };
+                self.ask = Some(self.paths()).filter(|paths| !paths.is_empty()).map(ask);
             }
+            Does::Paste => (self.ask, self.pastes) = (Some(Ask::Paste), Some(Some(self.clicked))),
             Does::Rename => {
                 let one = self.chosen.of(&self.shown()).pop();
                 let file = self.seen.files.iter().find(|file| Some(&file.name) == one.as_ref());

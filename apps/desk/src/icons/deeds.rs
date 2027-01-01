@@ -25,6 +25,8 @@ pub enum Deed {
     },
     Trash(Vec<PathBuf>),
     Restore(Vec<Trashed>),
+    /// From one place to another, both with the name.
+    Move(Vec<(PathBuf, PathBuf)>),
 }
 
 struct Done {
@@ -117,6 +119,11 @@ fn perform(deed: Deed, places: &mut Places) -> Done {
             let one = |what: &Trashed| restore(what).map(|()| what.from.clone());
             let (done, failed) = each(all, one, |what| what.from.clone());
             Done { opposite: some(done).map(Deed::Trash), failed: failed.map(|(rest, why)| (Deed::Restore(rest), why)) }
+        }
+        Deed::Move(all) => {
+            let one = |(from, to): &(PathBuf, PathBuf)| put(from, to).map(|()| (to.clone(), from.clone()));
+            let (done, failed) = each(all, one, |(from, _)| from.clone());
+            Done { opposite: some(done).map(Deed::Move), failed: failed.map(|(rest, why)| (Deed::Move(rest), why)) }
         }
     }
 }
