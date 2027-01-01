@@ -35,13 +35,14 @@ fn run() -> Result<(), String> {
     let font = |desktop: &Desktop| desktop.settings.get(&FONT);
     let look = |desktop: &Desktop| {
         let settings = &desktop.settings;
-        (settings.get(&DARK), settings.get(&ACCENT), Buttons::of(settings, &desktop.words))
+        let buttons = Buttons::of(settings, &desktop.words);
+        (settings.get(&DARK), settings.get(&ACCENT), buttons, title::Size::of(desktop.is_tablet))
     };
     let mut style = look(&desktop);
     let mut letters = font(&desktop);
     // The first title is drawn as fast as the others.
     let mut canvas = Canvas::new(theme(style.0, style.1, &letters, false))?;
-    frames.set_style(title::style(style.0));
+    frames.set_style(title::style(style.0, style.3));
     let mut all: Vec<Shown> = Vec::new();
     loop {
         let now = Instant::now();
@@ -67,7 +68,7 @@ fn run() -> Result<(), String> {
         if style != look(&desktop) || letters != font(&desktop) {
             (style, letters) = (look(&desktop), font(&desktop));
             canvas.set_theme(theme(style.0, style.1, &letters, false));
-            frames.set_style(title::style(style.0));
+            frames.set_style(title::style(style.0, style.3));
         }
     }
 }

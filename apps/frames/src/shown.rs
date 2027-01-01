@@ -6,7 +6,7 @@ use plumora_look::settings::Accent;
 use plumora_look::surface::{FrameId, FrameTab, Frames, TitlePicture};
 use plumora_look::{Buttons, Canvas, Programs};
 
-use crate::title::{self, BUTTONS, Ends, ICON, TAB_ICON, Tab, Title};
+use crate::title::{self, BUTTONS, Ends, ICON, Size, TAB_ICON, Tab, Title};
 
 pub struct Shown {
     pub id: FrameId,
@@ -32,7 +32,7 @@ impl Shown {
         frames: &mut Frames,
         canvas: &mut Canvas,
         programs: &Programs,
-        (dark, accent, buttons): (bool, Accent, Buttons),
+        (dark, accent, buttons, size): (bool, Accent, Buttons, Size),
         now: Instant,
     ) -> Result<bool, String> {
         let Some(frame) = frames.frame(self.id) else { return Ok(false) };
@@ -43,7 +43,7 @@ impl Shown {
         for (light, wanted) in self.lights.iter_mut().zip(title::lights(frame.pointed)) {
             *light = nearer(*light, wanted, since);
         }
-        let Ends { left, right } = Ends::of(buttons, !frame.tabs.is_empty());
+        let Ends { left, right } = Ends::of(buttons, !frame.tabs.is_empty(), size);
         let name_width = if frame.tabs.is_empty() {
             frame.width.saturating_sub(left + right).min(canvas.width_of(&frame.title, &title::NAME).ceil() as u32)
         } else {
@@ -62,6 +62,7 @@ impl Shown {
             dark,
             accent,
             buttons,
+            size,
             active: frame.active,
             filled: frame.filled,
             calls: frame.calls,
@@ -72,7 +73,7 @@ impl Shown {
         if self.title.as_ref() == Some(&title) {
             return Ok(false);
         }
-        let size = (left + title.name_width + right, title::HEIGHT);
+        let size = (left + title.name_width + right, title.size.height);
         let image = canvas.draw(size, title.scale, |ui| title.show(ui)).ok_or("the graphics card has failed")?;
         let picture = TitlePicture {
             pixels: &image.pixels,
