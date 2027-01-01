@@ -72,7 +72,7 @@ pub fn allow(process: &Process, only: &BTreeSet<usize>) -> io::Result<()> {
     Ok(())
 }
 
-fn pid(number: u32) -> io::Result<Pid> {
+pub(crate) fn pid(number: u32) -> io::Result<Pid> {
     let id = i32::try_from(number).ok().and_then(Pid::from_raw);
     id.ok_or_else(|| io::ErrorKind::InvalidInput.into())
 }
