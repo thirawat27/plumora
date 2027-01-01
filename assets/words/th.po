@@ -4873,7 +4873,7 @@ msgid "{program} shows {what}"
 msgstr "{program} กำลังแสดง {what}"
 
 msgid "Record a video"
-msgstr "อัดวิดีโอ"
+msgstr "อัดหน้าจอ"
 
 msgid "Choose what is in it. A red sign on the bar ends it."
 msgstr "เลือกสิ่งที่จะอยู่ในวิดีโอ กดป้ายสีแดงบนแถบเพื่อหยุด"
@@ -4906,7 +4906,7 @@ msgid "Show this"
 msgstr "แสดงสิ่งนี้"
 
 msgid "Record"
-msgstr "อัด"
+msgstr "อัดหน้าจอ"
 
 msgid "It can use the mouse and the keyboard"
 msgstr "ใช้เมาส์และแป้นพิมพ์ได้"
