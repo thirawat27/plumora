@@ -8,10 +8,11 @@ use plumora_look::programs::Program;
 use plumora_look::settings::{Alarm, MENU_FAVORITES, PROGRAM_SETS, ProgramSet};
 use plumora_look::surface::WindowId;
 use plumora_look::words::{Words, to_say};
-use plumora_look::{Desktop, Picture};
+use plumora_look::{Desktop, Picture, picture};
 
 use crate::disk::Disk;
 use crate::files::folder_of;
+use crate::gone::Gone;
 use crate::kinds::{Part, kind_of};
 use crate::pictures::SET;
 use crate::sets::about;
@@ -37,6 +38,8 @@ pub enum What {
     Leave(Leave),
     /// Another set of work, or all of them.
     Work(WorkAct),
+    /// A window that was closed.
+    Reopen(Gone),
     /// A new timer, or the end of one.
     Timer(TimerAct),
     /// A new alarm.
@@ -45,6 +48,18 @@ pub enum What {
     Dated(Alarm),
     /// Something that the daemon does.
     Act(Box<Act>),
+}
+
+impl What {
+    /// What comes after the menu, if it is not done at once.
+    pub fn goes(&self) -> Option<Goes> {
+        match self {
+            Self::Leave(leave) => Some(Goes::Leave(Some(*leave))),
+            Self::Work(does) => Some(Goes::Work(does.clone())),
+            Self::Reopen(gone) => Some(Goes::Reopen(gone.clone())),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -86,6 +101,7 @@ pub enum Goes {
     /// Somebody wants to leave, and may already know how.
     Leave(Option<Leave>),
     Work(WorkAct),
+    Reopen(Gone),
 }
 
 pub fn of_set(set: &ProgramSet, desktop: &Desktop) -> Entry {
@@ -94,6 +110,15 @@ pub fn of_set(set: &ProgramSet, desktop: &Desktop) -> Entry {
         None => What::Set(set.name.clone()),
     };
     Entry { what, sign: Sign::Picture(SET), title: set.name.clone(), about: about(set, desktop) }
+}
+
+/// Nothing for a program that is not installed any more.
+pub fn of_gone(gone: &Gone, desktop: &Desktop) -> Option<Entry> {
+    const AGAIN: Picture = picture!("icons", "window-restore");
+    let program = desktop.programs.all().iter().find(|program| program.id == gone.program)?;
+    let title = desktop.words.fill("Open again: {name}", &[("name", &program.name)]);
+    let about = desktop.words.fill("Workspace {number}", &[("number", &gone.space.to_string())]);
+    Some(Entry { what: What::Reopen(gone.clone()), sign: Sign::Picture(AGAIN), title, about })
 }
 
 /// The panel with all of them, by this name.

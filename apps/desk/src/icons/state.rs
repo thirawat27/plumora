@@ -13,7 +13,7 @@ use plumora_look::{Ask, Desktop, Menu, Photos, open_folder, open_settings};
 use super::acts::Does;
 use plumora_look::Chosen;
 
-use super::carry::Carry;
+use super::carry::{Carry, Coming};
 use super::deeds::{Deed, Failure, History};
 use super::files::{File, Kind, Order, sort};
 use super::grid::{Cell, Grid};
@@ -80,6 +80,7 @@ pub struct Icons {
     pub(super) ask: Option<Ask>,
     pub(super) notice: Option<Notice>,
     pub(super) typed: (String, f64),
+    pub(super) coming: Option<Coming>,
 }
 
 impl Default for Icons {
@@ -108,6 +109,7 @@ impl Icons {
             ask: None,
             notice: None,
             typed: Default::default(),
+            coming: None,
         }
     }
 

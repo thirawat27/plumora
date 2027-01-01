@@ -80,6 +80,12 @@ pub trait Program {
         false
     }
 
+    /// Whether something else may be seen after a change of the windows or a key. One with a large picture that has nothing
+    /// to do with them is not drawn again for that. Layers that come are drawn all the same.
+    fn shows_change(&self, _: &Desktop) -> bool {
+        true
+    }
+
     /// A window or a workspace has come, has changed or has gone, also while nothing is on the screen.
     fn see_windows(&mut self, _: &mut Desktop) {}
 
@@ -145,6 +151,11 @@ pub trait Program {
 
     /// Whether other programs can let go files over it.
     fn takes_files(&self) -> bool {
+        false
+    }
+
+    /// Whether other programs can let go files, texts and pictures over this layer.
+    fn takes_everything(&self, _: &Layer) -> bool {
         false
     }
 

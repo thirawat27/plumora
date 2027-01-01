@@ -2341,6 +2341,7 @@ dependencies = [
  "plumora-search",
  "plumora-settings",
  "plumora-surface",
+ "plumora-why",
  "plumora-words",
  "serde_json",
 ]
@@ -2435,6 +2436,7 @@ dependencies = [
  "plumora-busy",
  "plumora-files",
  "plumora-look",
+ "plumora-why",
  "rustix 1.1.7",
  "serde",
  "sha-crypt",
@@ -2486,6 +2488,7 @@ dependencies = [
  "alovira",
  "jiff",
  "plumora-base",
+ "plumora-deeds",
  "plumora-files",
  "plumora-look",
  "rustix 1.1.7",
@@ -2819,6 +2822,16 @@ dependencies = [
  "plumora-files",
  "plumora-look",
  "rustix 1.1.7",
+]
+
+[[package]]
+name = "plumora-why"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "plumora-busy",
+ "plumora-files",
+ "plumora-link",
+ "plumora-words",
 ]
 
 [[package]]

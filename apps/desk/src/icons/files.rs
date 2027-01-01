@@ -107,7 +107,7 @@ mod tests {
     use std::os::unix::fs::{PermissionsExt, symlink};
 
     use super::{Kind, Order, folder, read, sort};
-    use crate::icons::testing::Disk;
+    use crate::testing::Disk;
 
     #[test]
     fn the_folder_is_the_one_that_somebody_has_chosen() {

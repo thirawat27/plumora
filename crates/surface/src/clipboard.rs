@@ -12,8 +12,9 @@ use wayland_client::protocol::wl_data_source::{self, WlDataSource};
 use wayland_client::protocol::wl_seat::WlSeat;
 use wayland_client::{Dispatch, QueueHandle};
 
+use crate::carrying::Ways;
 use crate::coming::{Coming, Reading};
-use crate::contents::{COPIED, Contents, FILES, TEXTS, files_in};
+use crate::contents::{COPIED, Contents, FILES, TEXTS, files_in, picture_in};
 use crate::layer::LayerId;
 
 /// A field takes no more, whatever another program sends.
@@ -23,12 +24,14 @@ const MOST_FILES: u64 = 64 << 20;
 /// How files come, the best first.
 const WAYS: [&str; 2] = [COPIED, FILES];
 
-/// What another program has, and the best way in which it is a text, and files.
+/// What another program has, and the best way in which it is a text, files and a picture.
 #[derive(Debug)]
 struct Offer {
     of: WlDataOffer,
     text: Option<usize>,
     files: Option<usize>,
+    /// With how good the way is, and the end of its name.
+    picture: Option<(usize, String, &'static str)>,
 }
 
 #[derive(Debug, Default)]
@@ -127,9 +130,14 @@ impl Clipboard {
         }
     }
 
-    /// Whether this one, which lies over a layer, has files.
-    pub(crate) fn brings_files(&self, offer: &WlDataOffer) -> bool {
-        self.offers.iter().any(|known| known.of == *offer && known.files.is_some())
+    /// How this one, which lies over a layer, brings something.
+    pub(crate) fn ways_of(&self, offer: &WlDataOffer) -> Ways {
+        let known = self.offers.iter().find(|known| known.of == *offer);
+        known.map_or_else(Ways::default, |known| Ways {
+            has_files: known.files.is_some(),
+            text: known.text.map(|way| TEXTS[way]),
+            picture: known.picture.as_ref().map(|(_, way, end)| (way.clone(), *end)),
+        })
     }
 
     pub(crate) fn take_files(&mut self) -> Option<(Vec<PathBuf>, bool)> {
@@ -167,14 +175,14 @@ impl Clipboard {
 
     pub(crate) fn device_told(&mut self, event: wl_data_device::Event) {
         match event {
-            wl_data_device::Event::DataOffer { id } => self.offers.push(Offer { of: id, text: None, files: None }),
+            wl_data_device::Event::DataOffer { id } => {
+                self.offers.push(Offer { of: id, text: None, files: None, picture: None });
+            }
             wl_data_device::Event::Selection { id } => {
                 if let Some(old) = std::mem::replace(&mut self.chosen, id) {
                     self.drop_offer(&old);
                 }
             }
-            // Nobody here wants what it has.
-            wl_data_device::Event::Enter { id: Some(offer), .. } => self.drop_offer(&offer),
             _ => {}
         }
     }
@@ -182,6 +190,11 @@ impl Clipboard {
     pub(crate) fn offer_told(&mut self, offer: &WlDataOffer, event: wl_data_offer::Event) {
         let wl_data_offer::Event::Offer { mime_type } = event else { return };
         let Some(known) = self.offers.iter_mut().find(|known| known.of == *offer) else { return };
+        if let Some((rank, end)) = picture_in(&mime_type)
+            && known.picture.as_ref().is_none_or(|(best, ..)| rank < *best)
+        {
+            known.picture = Some((rank, mime_type.clone(), end));
+        }
         for (best, all) in [(&mut known.text, &TEXTS[..]), (&mut known.files, &WAYS)] {
             if let Some(way) = all.iter().position(|way| *way == mime_type) {
                 *best = Some(best.map_or(way, |best| best.min(way)));

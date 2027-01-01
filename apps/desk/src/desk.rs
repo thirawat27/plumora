@@ -1,24 +1,30 @@
 //! What lies behind all windows: a wallpaper on each screen, the files of the desktop folder on the first one, and a clock
-//! for whoever wants it.
+//! for whoever wants it. The shelf at the edge of the screen belongs to it, because this program is always there.
 
 use std::collections::HashMap;
 use std::os::fd::BorrowedFd;
+use std::path::PathBuf;
 
-use alovira::Ui;
+use alovira::{Ui, vec2};
 use plumora_look::corner::{bars, free};
+use plumora_look::link::{State, Topic};
 use plumora_look::settings::{Bar, DESKTOP_CLOCK, DESKTOP_ICONS, Hides};
-use plumora_look::surface::{CarryEvent, Depth, Edges, Keys, Layer, Look, ScreenId};
+use plumora_look::surface::{Brought, CarryEvent, Depth, Edges, Keys, Layer, Look, ScreenId};
 use plumora_look::{Ask, Backdrop, Desktop, Popup, Program};
 
 use crate::clock;
 use crate::icons::{Icons, Room};
 use crate::night::Night;
+use crate::shelf::Shelf;
 
 #[derive(Default)]
 pub struct Desk {
     walls: HashMap<ScreenId, Backdrop>,
     night: Night,
     icons: Icons,
+    shelf: Shelf,
+    /// What somebody has pulled out of this program last, and whether that was from the shelf.
+    away: (Vec<PathBuf>, bool),
 }
 
 impl Program for Desk {
@@ -34,10 +40,16 @@ impl Program for Desk {
             // For the icons, after a click on one of them or beside them.
             keys: Keys::Clicked,
         };
-        desktop.screens.iter().map(|screen| layer(screen.id)).collect()
+        desktop.screens.iter().map(|screen| layer(screen.id)).chain(self.shelf.layers(desktop)).collect()
     }
 
     fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
+        if Shelf::is_strip(layer) {
+            return Shelf::strip(ui.area());
+        }
+        if Shelf::is_of(layer) {
+            return self.shelf.draw(ui, desktop);
+        }
         self.walls.retain(|id, _| desktop.screens.iter().any(|screen| screen.id == *id));
         self.night.follow(&desktop.settings);
         let light = self.walls.entry(layer.screen).or_default().show(ui, &desktop.settings);
@@ -67,11 +79,68 @@ impl Program for Desk {
     }
 
     fn asks(&mut self) -> Option<Ask> {
-        self.icons.asks()
+        let ask = self.icons.asks();
+        let is_shelf = ask.is_none();
+        let ask = ask.or_else(|| self.shelf.asks());
+        if let Some(Ask::Carry(carried)) = &ask {
+            self.away = (carried.files.clone(), is_shelf);
+        }
+        ask
     }
 
-    fn carried(&mut self, _: &Layer, event: CarryEvent, desktop: &mut Desktop) {
-        self.icons.carried(event, desktop);
+    fn carried(&mut self, layer: &Layer, event: CarryEvent, desktop: &mut Desktop) {
+        let (files, is_from_shelf) = &self.away;
+        match event {
+            _ if Shelf::is_of(layer) => self.shelf.carried(layer, event, files),
+            CarryEvent::Dropped(x, y) if *is_from_shelf => {
+                // The others show no files.
+                if desktop.screens.first().is_none_or(|screen| screen.id == layer.screen) {
+                    self.icons.bring(files.clone(), vec2(x, y));
+                }
+            }
+            _ => self.icons.carried(event, desktop),
+        }
+    }
+
+    fn takes_everything(&self, layer: &Layer) -> bool {
+        Shelf::is_of(layer)
+    }
+
+    fn brought(&mut self, brought: Brought, desktop: &mut Desktop) {
+        self.shelf.take(brought, desktop);
+    }
+
+    fn pasted(&mut self, files: Vec<PathBuf>, _: bool, _: &mut Desktop) {
+        self.shelf.pasted(files);
+    }
+
+    fn topics(&self) -> &[Topic] {
+        &[Topic::Shelf]
+    }
+
+    fn hear(&mut self, state: State, desktop: &mut Desktop) {
+        if let State::Shelf = state {
+            self.shelf.turn(desktop);
+        }
+    }
+
+    /// For the screen on which the shelf opens, and for its key.
+    fn follows_windows(&self) -> bool {
+        true
+    }
+
+    fn shows_change(&self, _: &Desktop) -> bool {
+        false
+    }
+
+    fn see_windows(&mut self, desktop: &mut Desktop) {
+        self.shelf.see_windows(desktop);
+    }
+
+    fn ask_for(&mut self, what: &str, desktop: &mut Desktop) {
+        if what == "shelf" {
+            self.shelf.turn(desktop);
+        }
     }
 
     fn bell(&self) -> Option<BorrowedFd<'_>> {

@@ -39,6 +39,7 @@ plumora-signs = { path = "services/signs" }
 plumora-sound = { path = "services/sound" }
 plumora-surface = { path = "crates/surface" }
 plumora-sync = { path = "services/sync" }
+plumora-why = { path = "crates/why" }
 plumora-words = { path = "crates/words" }
 pollster = "1.0.3"
 pulseaudio = "0.3.2"

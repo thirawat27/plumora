@@ -22,6 +22,7 @@ mod setting;
 mod shots;
 mod timers;
 mod trace;
+mod why;
 
 use std::io::{self, Write};
 use std::os::unix::process::CommandExt;
@@ -75,6 +76,8 @@ plumora <command>
   busy all                 what the programs have needed since the login: processor, most memory and disk
   busy login               how long the programs of the login took until their window was there
   busy sensors             temperatures, fans and watts, as far as the computer tells them
+  why                      says what is wrong: a slow computer, no internet, no sound, or a battery that empties fast
+  why <what>               looks only for this one: slow, network, sound or battery
   crashes                  shows the programs that have ended by themselves, the newest first
   crashes <number>         shows all that is known of this one, to copy it into a report
   crashes forget <number>  takes this one out of the list. `crashes clear` forgets them all
@@ -117,6 +120,8 @@ plumora <command>
   sets save <name>         keeps how it is now: programs, workspaces, wallpaper and do not disturb
   sets switch <name>       closes what does not belong to it, and brings all that back
   sets forget <name>       forgets it. The programs stay
+  reopen                   opens the window again that was closed last, where it was
+  shelf                    opens the shelf for files, pictures and texts on their way, or closes it
   panel                    opens the control panel, or closes it
   play                     goes on with the music or the film, or stops it for a while
   pause                    stops it for a while
@@ -192,6 +197,8 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["busy", "all"] => busy::sums(&mut out, json)?,
         ["busy", "login"] => busy::login(&mut out, json)?,
         ["busy", "sensors"] => busy::sensors(&mut out, json)?,
+        ["why"] => why::show(&mut out, None, json)?,
+        ["why", about] => why::show(&mut out, Some(about), json)?,
         ["program", name] => programs::start(name)?,
         ["startup"] => programs::startup_list(&mut out, json)?,
         ["startup", "run"] => programs::startup_run(),
@@ -225,6 +232,8 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["calendar", "add", address, name] => accounts::add(address, name)?,
         ["calendar", "remove", number] => accounts::remove(number)?,
         ["calendar", "sync"] => accounts::act(AccountAct::Now)?,
+        ["reopen"] => daemon::act(Act::Reopen)?,
+        ["shelf"] => daemon::act(Act::Shelf)?,
         ["panel"] => daemon::act(Act::Panel)?,
         ["play"] => daemon::act(Act::Music(MusicAct::Play))?,
         ["pause"] => daemon::act(Act::Music(MusicAct::Pause))?,

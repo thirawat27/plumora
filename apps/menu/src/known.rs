@@ -3,6 +3,8 @@
 use plumora_look::link::{State, Timer, Ways};
 use plumora_look::words::to_say;
 
+use crate::gone::Gone;
+
 /// Whether something is on, or why nobody can turn it on or off here.
 pub type Stand = Result<bool, &'static str>;
 
@@ -19,6 +21,8 @@ pub struct Known {
     pub ways: Ways,
     /// Those that run.
     pub timers: Vec<Timer>,
+    /// The windows that were closed, the last one first.
+    pub closed: Vec<Gone>,
     pub wifi: Stand,
     pub bluetooth: Stand,
     pub airplane: Stand,
@@ -33,6 +37,7 @@ impl Default for Known {
         Self {
             ways: Ways::default(),
             timers: Vec::new(),
+            closed: Vec::new(),
             wifi: Err(NO_NETWORK),
             bluetooth: Err(NO_BLUETOOTH),
             airplane: Err(NO_RADIO),

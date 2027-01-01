@@ -1,5 +1,6 @@
-//! Files that somebody pulls from a layer to somewhere else, with the pointer or with a finger.
+//! Files that somebody pulls from a layer to somewhere else, with the pointer or with a finger, and what comes from others.
 
+use std::collections::HashSet;
 use std::fs::File;
 use std::io::{self, Write};
 use std::os::fd::{AsFd, BorrowedFd};
@@ -21,7 +22,7 @@ use wayland_client::{Dispatch, Proxy, QueueHandle};
 use wayland_protocols::wp::viewporter::client::wp_viewport::WpViewport;
 
 use crate::coming::{Coming, Reading};
-use crate::contents::{Contents, FILES, files_in};
+use crate::contents::{Contents, FILES, Thing, files_in};
 use crate::globals::Globals;
 use crate::layer::LayerId;
 
@@ -29,6 +30,10 @@ use crate::layer::LayerId;
 #[derive(Clone, Debug, PartialEq)]
 pub struct Carried {
     pub files: Vec<PathBuf>,
+    /// What a program gets that wants no files.
+    pub thing: Option<Thing>,
+    /// Whoever takes them only copies them.
+    pub stays: bool,
     /// What is seen of them.
     pub picture: CarriedPicture,
 }
@@ -61,6 +66,8 @@ pub enum CarryEvent {
 #[derive(Clone, Debug, PartialEq)]
 pub struct Brought {
     pub files: Vec<PathBuf>,
+    /// In place of files, only for a layer that [takes everything](crate::Client::take_everything).
+    pub thing: Option<Thing>,
     /// Where that was, in points.
     pub at: (f32, f32),
     /// They should go from where they are, and not only be copied.
@@ -70,10 +77,11 @@ pub struct Brought {
 /// Nobody carries more files than such a list has.
 const MOST: u64 = 64 << 20;
 
-/// Files that another program still has to name.
+/// What another program still has to send, and in which way it does.
 #[derive(Debug)]
 struct Names {
     to: LayerId,
+    way: Chosen,
     coming: Coming,
     offer: WlDataOffer,
     at: (f32, f32),
@@ -84,20 +92,76 @@ struct Names {
 pub(crate) struct Carrying {
     /// Whether it takes files from other programs as well.
     pub(crate) takes: bool,
+    /// These take texts and pictures too, and only copies of everything.
+    pub(crate) greedy: HashSet<LayerId>,
     names: Option<Names>,
     brought: Option<Brought>,
     /// What the window manager has chosen for those that are over a layer.
     moves: bool,
     memory: Option<WlShm>,
     now: Option<Way>,
-    /// The layer below them.
-    over: Option<(LayerId, (f32, f32), Option<WlDataOffer>)>,
+    over: Option<Over>,
+    /// What nobody here takes. Without its offer the window manager would end the whole way, so it stays until it leaves.
+    passes: Option<WlDataOffer>,
+}
+
+#[derive(Debug)]
+struct Over {
+    layer: LayerId,
+    at: (f32, f32),
+    offer: Option<WlDataOffer>,
+    way: Chosen,
+}
+
+/// The ways in which another program brings something, as far as somebody here knows them.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub(crate) struct Ways {
+    pub(crate) has_files: bool,
+    pub(crate) text: Option<&'static str>,
+    /// With the end of the name for its file.
+    pub(crate) picture: Option<(String, &'static str)>,
+}
+
+/// One of them, and for a picture that end as well.
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct Chosen {
+    way: String,
+    picture: Option<&'static str>,
+}
+
+impl Chosen {
+    fn plain(way: &str) -> Self {
+        Self { way: way.into(), picture: None }
+    }
+}
+
+impl Ways {
+    /// Programs that show a picture often name its address as well, and files often come with their names as a text.
+    fn best(self, takes_everything: bool) -> Option<Chosen> {
+        if let Some((way, end)) = self.picture.filter(|_| takes_everything) {
+            return Some(Chosen { way, picture: Some(end) });
+        }
+        let text = self.text.filter(|_| takes_everything);
+        self.has_files.then_some(FILES).or(text).map(Chosen::plain)
+    }
+}
+
+/// Files and a thing, out of what has come in this way.
+fn sorted(bytes: Vec<u8>, chosen: &Chosen, takes_everything: bool) -> (Vec<PathBuf>, Option<Thing>) {
+    if let Some(end) = chosen.picture {
+        return (Vec::new(), (!bytes.is_empty()).then(|| Thing::Picture(bytes.into(), end)));
+    }
+    let files = if chosen.way == FILES { files_in(&bytes, FILES).0 } else { Vec::new() };
+    // Addresses of pages come in the same way as files.
+    let text = (files.is_empty() && takes_everything).then(|| String::from_utf8_lossy(&bytes).trim().to_string());
+    (files, text.filter(|text| !text.is_empty()).map(|text| Thing::Text(text.into())))
 }
 
 #[derive(Debug)]
 struct Way {
     source: WlDataSource,
     contents: Contents,
+    stays: bool,
     from: LayerId,
     icon: Option<Icon>,
 }
@@ -141,12 +205,15 @@ impl Carrying {
             + Dispatch<WlBuffer, ()>
             + 'static,
     {
-        let contents = Contents::Files(carried.files.into(), false);
+        let contents = match carried.thing {
+            Some(thing) => Contents::Thing(thing, carried.files.into()),
+            None => Contents::Files(carried.files.into(), false),
+        };
         let source = manager.create_data_source(handle, ());
         contents.ways().for_each(|way| source.offer(way.into()));
         if source.version() >= 3 {
             // Whoever takes them says which, and does it.
-            source.set_actions(DndAction::Copy | DndAction::Move);
+            source.set_actions(if carried.stays { DndAction::Copy } else { DndAction::Copy | DndAction::Move });
         }
         let icon = self.memory.as_ref().and_then(|memory| icon(memory, globals, &carried.picture, handle).ok());
         device.start_drag(Some(&source), surface, icon.as_ref().map(|icon| &icon.surface), press);
@@ -163,56 +230,76 @@ impl Carrying {
             surface.damage_buffer(0, 0, i32::MAX, i32::MAX);
             surface.commit();
         }
-        if let Some(old) = self.now.replace(Way { source, contents, from, icon }) {
+        if let Some(old) = self.now.replace(Way { source, contents, stays: carried.stays, from, icon }) {
             old.source.destroy();
         }
     }
 
     /// Whether this is what lies over a layer now.
     pub(crate) fn holds(&self, offer: &WlDataOffer) -> bool {
-        self.over.as_ref().is_some_and(|(_, _, known)| known.as_ref() == Some(offer))
+        let over = self.over.as_ref().and_then(|over| over.offer.as_ref());
+        [over, self.passes.as_ref()].contains(&Some(offer))
     }
 
-    /// `layer_of` knows to which layer a surface belongs, and `has_files` whether another program brings any.
+    /// `layer_of` knows to which layer a surface belongs, and `ways_of` how another program brings something.
     pub(crate) fn device_told(
         &mut self,
         event: &wl_data_device::Event,
-        has_files: impl Fn(&WlDataOffer) -> bool,
+        ways_of: impl Fn(&WlDataOffer) -> Ways,
         layer_of: impl Fn(&WlSurface) -> Option<LayerId>,
     ) -> Option<(LayerId, CarryEvent)> {
+        let is_end = matches!(
+            event,
+            wl_data_device::Event::Enter { .. } | wl_data_device::Event::Leave | wl_data_device::Event::Drop
+        );
+        if let Some(offer) = self.passes.take_if(|_| is_end) {
+            offer.destroy();
+        }
         match event {
             wl_data_device::Event::Enter { serial, surface, x, y, id } => {
-                let others = || self.takes && id.as_ref().is_some_and(&has_files);
-                let layer = layer_of(surface).filter(|_| self.now.is_some() || others());
+                let layer = layer_of(surface);
+                let is_greedy = layer.is_some_and(|layer| self.greedy.contains(&layer));
+                let own = self.now.as_ref().map(|_| Chosen::plain(FILES));
+                let others = || ways_of(id.as_ref()?).best(is_greedy).filter(|_| self.takes || is_greedy);
+                let way = own.or_else(others).filter(|_| layer.is_some());
                 self.moves = false;
                 if let Some(offer) = id {
-                    offer.accept(*serial, layer.map(|_| FILES.into()));
-                    if layer.is_some() && offer.version() >= 3 {
-                        let can = if self.now.is_some() { DndAction::Move } else { DndAction::Copy | DndAction::Move };
-                        offer.set_actions(can, DndAction::Move);
+                    offer.accept(*serial, way.as_ref().map(|chosen| chosen.way.clone()));
+                    if way.is_some() && offer.version() >= 3 {
+                        let stays = self.now.as_ref().is_some_and(|way| way.stays);
+                        let (can, best) = match self.now {
+                            _ if is_greedy || stays => (DndAction::Copy, DndAction::Copy),
+                            Some(_) => (DndAction::Move, DndAction::Move),
+                            None => (DndAction::Copy | DndAction::Move, DndAction::Move),
+                        };
+                        offer.set_actions(can, best);
                     }
                 }
                 let at = (*x as f32, *y as f32);
-                self.over = Some((layer?, at, id.clone()));
-                Some((layer?, CarryEvent::Over(at.0, at.1)))
+                let Some((layer, way)) = layer.zip(way) else {
+                    self.passes.clone_from(id);
+                    return None;
+                };
+                self.over = Some(Over { layer, at, offer: id.clone(), way });
+                Some((layer, CarryEvent::Over(at.0, at.1)))
             }
             wl_data_device::Event::Motion { x, y, .. } => {
-                let (layer, at, _) = self.over.as_mut()?;
-                *at = (*x as f32, *y as f32);
-                Some((*layer, CarryEvent::Over(at.0, at.1)))
+                let over = self.over.as_mut()?;
+                over.at = (*x as f32, *y as f32);
+                Some((over.layer, CarryEvent::Over(over.at.0, over.at.1)))
             }
             wl_data_device::Event::Leave => {
-                let (layer, _, offer) = self.over.take()?;
+                let Over { layer, offer, .. } = self.over.take()?;
                 offer.inspect(WlDataOffer::destroy);
                 Some((layer, CarryEvent::Left))
             }
             wl_data_device::Event::Drop => {
-                let (layer, (x, y), offer) = self.over.take()?;
+                let Over { layer, at: (x, y), offer, way } = self.over.take()?;
                 if let (None, Some(offer)) = (&self.now, &offer) {
                     let (coming, end) = Coming::new(MOST).ok()?;
-                    offer.receive(FILES.into(), end.as_fd());
+                    offer.receive(way.way.clone(), end.as_fd());
                     let (offer, moves) = (offer.clone(), self.moves);
-                    self.names = Some(Names { to: layer, coming, offer, at: (x, y), moves });
+                    self.names = Some(Names { to: layer, way, coming, offer, at: (x, y), moves });
                     return Some((layer, CarryEvent::Left));
                 }
                 if let Some(offer) = offer {
@@ -251,16 +338,17 @@ impl Carrying {
         if read == Reading::Waiting {
             return None;
         }
-        let Names { to, offer, at, moves, .. } = self.names.take()?;
-        if let Reading::Done(bytes) = &read {
-            let (files, _) = files_in(bytes, FILES);
-            self.brought = Some(Brought { files, at, moves });
+        let Names { to, way, offer, at, moves, .. } = self.names.take()?;
+        let is_done = matches!(read, Reading::Done(_));
+        if let Reading::Done(bytes) = read {
+            let (files, thing) = sorted(bytes, &way, self.greedy.contains(&to));
+            self.brought = Some(Brought { files, thing, at, moves });
             if offer.version() >= 3 {
                 offer.finish();
             }
         }
         offer.destroy();
-        matches!(read, Reading::Done(_)).then_some(to)
+        is_done.then_some(to)
     }
 
     pub(crate) fn take(&mut self) -> Option<Brought> {
@@ -317,7 +405,34 @@ fn mixed(pixels: &[u8]) -> Vec<u8> {
 
 #[cfg(test)]
 mod tests {
-    use super::mixed;
+    use super::{Chosen, Ways, mixed, sorted};
+    use crate::contents::{FILES, Thing};
+
+    #[test]
+    fn the_best_way_is_chosen() {
+        let picture = Some(("image/png".to_string(), "png"));
+        let all = Ways { has_files: true, text: Some("text/plain"), picture };
+        let best = |ways: &Ways, everything| ways.clone().best(everything).map(|chosen| (chosen.way, chosen.picture));
+        let is = |way: &str, end| Some((way.to_string(), end));
+        assert_eq!((best(&all, false), best(&all, true)), (is(FILES, None), is("image/png", Some("png"))));
+        let without = Ways { picture: None, ..all };
+        assert_eq!((best(&without, false), best(&without, true)), (is(FILES, None), is(FILES, None)));
+        let only = Ways { has_files: false, ..without };
+        assert_eq!((best(&only, false), best(&only, true)), (None, is("text/plain", None)));
+    }
+
+    #[test]
+    fn files_texts_and_pictures_are_told_apart() {
+        let (files, text) = (&Chosen::plain(FILES), &Chosen::plain("text/plain"));
+        assert_eq!(sorted(b"file:///a\r\n".to_vec(), files, true), (vec!["/a".into()], None));
+        let page = b"https://a.b/c\r\n".to_vec();
+        assert_eq!(sorted(page.clone(), files, true).1, Some(Thing::Text("https://a.b/c".into())));
+        assert_eq!(sorted(page, files, false), (Vec::new(), None));
+        assert_eq!(sorted(b" \n".to_vec(), text, true), (Vec::new(), None));
+        let picture = &Chosen { way: "image/jpeg".into(), picture: Some("jpg") };
+        assert_eq!(sorted(vec![7], picture, true).1, Some(Thing::Picture([7].into(), "jpg")));
+        assert_eq!(sorted(Vec::new(), picture, true).1, None);
+    }
 
     #[test]
     fn colors_are_mixed_with_their_opacity() {

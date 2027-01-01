@@ -369,6 +369,11 @@ impl Client {
         self.state.carrying.takes = true;
     }
 
+    /// From now on this layer also takes texts and pictures from other programs, and only copies of everything.
+    pub fn take_everything(&mut self, id: LayerId) {
+        self.state.carrying.greedy.insert(id);
+    }
+
     pub fn brought(&mut self) -> Option<Brought> {
         self.state.carrying.take()
     }

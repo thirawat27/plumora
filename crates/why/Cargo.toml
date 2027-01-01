@@ -1,0 +1,16 @@
+[package]
+name = "plumora-why"
+description = "What is wrong with the computer, and what mends it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plumora-busy.workspace = true
+plumora-files.workspace = true
+plumora-link.workspace = true
+plumora-words.workspace = true
+
+[lints]
+workspace = true

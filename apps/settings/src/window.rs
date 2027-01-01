@@ -113,6 +113,8 @@ impl Program for Control {
             self.computer.keys = None;
             // The camera goes off with its page.
             self.computer.scan = Scan::No;
+            // It looks at every process, and is for pages that are open.
+            (self.computer.busy, self.computer.ending) = (None, None);
         }
         let Self { page: open, computer, mark, .. } = self;
         let page_of = &PAGES[*open];

@@ -181,6 +181,7 @@ Plumora เป็นเดสก์ท็อป (DE) บน Wayland สำหร
 | `protocol/` | สำเนาของ `luminus-shell.xml` จาก Luminus รุ่นที่ล็อก | ไม่มี |
 | `crates/base` | ชนิดข้อมูลร่วม ไฟล์ เวลา ผู้ใช้ ข้อผิดพลาด | ไม่มี |
 | `crates/bus` | ต่อ D-Bus และฟังสัญญาณ (ทุกบริการต้องทำเหมือนกัน แต่ `services` ห้ามพึ่งกัน) | `base` |
+| `crates/why` | หาว่าเครื่องช้า เน็ตหลุด เงียบ หรือแบตหมดเร็วเพราะอะไร | `base`, `busy`, `files`, `link`, `words` |
 | `crates/words` | ภาษา คำแปล วันที่ | `base` |
 | `crates/settings` | ตารางการตั้งค่าทั้งหมด อ่านและเขียนไฟล์ | `base`, `words` |
 | `crates/link` | ข้อความระหว่าง daemon กับหน้าจอ | `base`, `settings` |

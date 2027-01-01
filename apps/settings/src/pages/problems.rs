@@ -1,4 +1,4 @@
-//! Programs that have ended by themselves, with all that is known of them.
+//! What is wrong now, and programs that have ended by themselves, with all that is known of them.
 
 use alovira::{Icon, Ui, Widgets};
 use plumora_look::link::{Act, Crash, CrashAct, Ended};
@@ -7,19 +7,20 @@ use plumora_look::settings::CRASHES;
 use plumora_look::words::{at, now, to_say};
 
 use crate::here::Here;
+use crate::pages::why;
 use crate::rows::{card, fact, press, row, sign, switch, thing};
 
 const TELL: &str = to_say("Tell when a program ends by itself");
 const LIST: &str = to_say("Programs that have ended by themselves");
 
-pub const FINDS: &[&str] = &[TELL, LIST, to_say("Crashes")];
+pub const FINDS: &[&str] = &[TELL, LIST, to_say("Crashes"), why::FINDS[0], why::FINDS[1], why::FINDS[2], why::FINDS[3]];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
+    why::draw(ui, here);
+    here.part(ui, LIST);
     card(ui, here, |ui, here| {
         switch(ui, here, TELL, to_say("What is known of it stays on this computer, and is never sent"), &CRASHES);
     });
-    let heading = here.say(LIST);
-    here.heading(ui, &heading);
     let all = here.computer.crashes.clone();
     card(ui, here, |ui, here| {
         if all.is_empty() {

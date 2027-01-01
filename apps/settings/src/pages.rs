@@ -25,6 +25,7 @@ mod pens;
 mod people;
 pub mod personalize;
 pub mod phones;
+mod places;
 mod power;
 mod printers;
 mod privacy;
@@ -45,6 +46,7 @@ pub mod thunder;
 mod time;
 mod usage;
 mod veiled;
+pub mod why;
 mod windows;
 
 use alovira::Ui;
@@ -333,6 +335,7 @@ mod tests {
                 senders: vec![Sender { program: "org.a.Mail".into(), name: "Mail".into() }],
                 ..NoticeStand::default()
             }),
+            place: Some("home".into()),
             hotspot: Some(["Mine".into(), "secret".into()]),
             veiled: Some(["Mine".into(), "secret".into()]),
             crashes: vec![crash()],

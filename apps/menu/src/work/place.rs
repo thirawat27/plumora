@@ -109,13 +109,18 @@ impl Placing {
         desktop.wish(window, Wish::ToSpace(space));
     }
 
-    /// Adds workspaces to this screen until it has so many.
     fn make(&mut self, screen: ScreenId, most: u32, desktop: &mut Desktop) {
-        let known = desktop.spaces.iter().filter(|space| space.screen == screen).count() as u32;
-        let count = known.max(self.made.get(&screen).copied().unwrap_or_default());
-        (count..most).for_each(|_| desktop.add_space(screen));
-        self.made.insert(screen, count.max(most));
+        let made = self.made.get(&screen).copied().unwrap_or_default();
+        self.made.insert(screen, make_spaces(screen, most, made, desktop));
     }
+}
+
+/// Adds workspaces to this screen until it has so many, and says how many it has then. `made` are those of which the
+/// window manager has perhaps not told yet.
+pub fn make_spaces(screen: ScreenId, most: u32, made: u32, desktop: &mut Desktop) -> u32 {
+    let count = made.max(desktop.spaces.iter().filter(|space| space.screen == screen).count() as u32);
+    (count..most).for_each(|_| desktop.add_space(screen));
+    count.max(most)
 }
 
 #[cfg(test)]

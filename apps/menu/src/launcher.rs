@@ -16,7 +16,8 @@ use crate::act::{Does, act, choose, items};
 use crate::disk::{self, Disk};
 use crate::entries::{Entry, Goes, Shelf, What, of_part};
 use crate::files::{File, Files};
-use crate::found::{find, ways_out};
+use crate::found::{find, reopens, ways_out};
+use crate::gone::Gone;
 use crate::grid::{Grid, Way};
 use crate::keys::{Wanted, take_keys};
 use crate::kinds::{Part, parts};
@@ -115,6 +116,13 @@ impl Launcher {
     /// What the daemon has told, for what is found.
     pub fn know(&mut self, state: &State) {
         self.known.hear(state);
+    }
+
+    /// The windows that were closed, for the same.
+    pub fn know_closed(&mut self, closed: &[Gone]) {
+        if self.known.closed != closed {
+            self.known.closed = closed.to_vec();
+        }
     }
 
     /// What somebody has just chosen here, once.
@@ -219,10 +227,9 @@ impl Program for Launcher {
             ui.ctx.request_repaint_after(AGAIN);
         }
         match chosen {
-            Some(Chosen::Entry(What::Leave(leave))) => self.go(Goes::Leave(Some(leave)), desktop),
             Some(Chosen::Leave) => self.go(Goes::Leave(None), desktop),
-            Some(Chosen::Entry(What::Work(does))) => self.go(Goes::Work(does), desktop),
             Some(Chosen::Entry(what)) => {
+                self.goes = what.goes();
                 if let What::Copy(text) = &what {
                     ui.ctx.copy_text(text.clone());
                 }
@@ -256,10 +263,8 @@ impl Program for Launcher {
                 if let Does::Copy(text) = &does {
                     ui.ctx.copy_text(text.clone());
                 }
-                match &does {
-                    Does::Choose(What::Work(does)) => self.goes = Some(Goes::Work(does.clone())),
-                    Does::Choose(What::Leave(leave)) => self.goes = Some(Goes::Leave(Some(*leave))),
-                    _ => {}
+                if let Does::Choose(what) = &does {
+                    self.goes = what.goes();
                 }
                 act(does, desktop, &mut self.used)
             }
@@ -408,6 +413,7 @@ impl Open {
             entries = typed::of(&text, others, desktop);
         }
         entries.extend(find(&text, desktop, used, &files, disk.places.first().map(|place| &place.path)));
+        entries.extend(reopens(&text, &others.closed, desktop));
         entries.extend(ways_out(&text, &desktop.words, &others.ways));
         if known.text == text {
             // Something has come between them: the mark stays with what it was on.

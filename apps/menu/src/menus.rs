@@ -9,6 +9,7 @@ use plumora_look::surface::{Layer, Look, MenuWanted};
 use plumora_look::{Desktop, Mender, Popup, Program, rise};
 
 use crate::entries::Goes;
+use crate::gone::{Closed, Gone};
 use crate::launcher::{Launcher, rest};
 use crate::leaving::{self, Leaving};
 use crate::quick::{self, Quick};
@@ -20,6 +21,8 @@ use crate::work::{self, Works};
 
 /// How a key asks for the panel, as in `ctrl+alt+delete = ask leave`.
 const LEAVE: &str = "leave";
+/// The same for the window that was closed last.
+const REOPEN: &str = "reopen";
 
 pub struct Menus {
     launcher: Launcher,
@@ -28,6 +31,7 @@ pub struct Menus {
     quick: Quick,
     window_menu: WindowMenu,
     overview: Overview,
+    closed: Closed,
     mender: Mender,
 }
 
@@ -48,6 +52,7 @@ impl Menus {
             quick: Quick::default(),
             window_menu: WindowMenu::default(),
             overview: Overview::default(),
+            closed: Closed::of_session(),
         }
     }
 
@@ -56,6 +61,15 @@ impl Menus {
         self.quick.close();
         self.window_menu.close();
         self.overview.close();
+    }
+
+    /// This one, or the last one.
+    fn reopen(&mut self, gone: Option<&Gone>, desktop: &mut Desktop) {
+        match gone {
+            Some(gone) => self.closed.open(gone, desktop),
+            None => self.closed.open_last(desktop),
+        }
+        self.launcher.know_closed(self.closed.all());
     }
 
     fn work(&mut self, does: WorkAct, desktop: &mut Desktop) {
@@ -92,6 +106,7 @@ impl Program for Menus {
             Topic::Leave,
             Topic::Ways,
             Topic::Work,
+            Topic::Reopen,
             Topic::Timers,
             Topic::Clips,
             // For what somebody can turn on and off with a sentence.
@@ -110,6 +125,9 @@ impl Program for Menus {
         if let State::Work(does) = state {
             return self.work(does, desktop);
         }
+        if let State::Reopen = state {
+            return self.reopen(None, desktop);
+        }
         self.launcher.know(&state);
         let was_open = self.leaving.is_open();
         if !self.leaving.hear(&state, desktop) {
@@ -126,6 +144,8 @@ impl Program for Menus {
 
     fn see_windows(&mut self, desktop: &mut Desktop) {
         self.works.see_windows(desktop);
+        self.closed.see(desktop);
+        self.launcher.know_closed(self.closed.all());
     }
 
     fn ask_for_menu(&mut self, desktop: &mut Desktop) {
@@ -146,6 +166,8 @@ impl Program for Menus {
             self.hear(State::Leave(None), desktop);
         } else if self.leaving.is_open() {
             // Nothing comes over it.
+        } else if what == REOPEN {
+            self.reopen(None, desktop);
         } else if let Some(does) = work::asked(what) {
             let is_open = self.works.is_open() && does == WorkAct::Choose;
             if is_open { self.works.close() } else { self.work(does, desktop) }
@@ -194,9 +216,11 @@ impl Program for Menus {
             return rise(ui, |ui| self.window_menu.draw(ui, desktop));
         }
         if layer.name == overview::NAME {
-            let look = self.overview.draw(layer, ui, desktop);
-            if let Some(does) = self.overview.goes() {
-                self.work(does, desktop);
+            let look = self.overview.draw(layer, ui, self.closed.all().first(), desktop);
+            match self.overview.goes() {
+                Some(Goes::Work(does)) => self.work(does, desktop),
+                Some(Goes::Reopen(gone)) => self.reopen(Some(&gone), desktop),
+                _ => {}
             }
             return look;
         }
@@ -207,6 +231,7 @@ impl Program for Menus {
         match self.launcher.goes() {
             Some(Goes::Leave(marked)) => self.leaving.show(marked, Some(layer.screen), desktop),
             Some(Goes::Work(does)) => self.work(does, desktop),
+            Some(Goes::Reopen(gone)) => self.reopen(Some(&gone), desktop),
             None => {}
         }
         look
@@ -220,6 +245,7 @@ impl Program for Menus {
             (self.quick.is_open(), self.quick.closed()),
             (self.window_menu.is_open(), self.window_menu.closed()),
             (self.overview.is_open(), self.overview.closed()),
+            (self.closed.is_busy(), self.closed.done()),
         ];
         if own.iter().any(|(is_open, _)| *is_open) {
             return None;

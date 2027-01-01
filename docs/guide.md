@@ -72,8 +72,10 @@ the settings. `plumora welcome` opens the window again.
 | Super+T | The windows of the workspace arrange themselves in the next way |
 | Super+Enter | A terminal |
 | Alt+F4 | Closes the window |
+| Super+Shift+T | Opens the window again that you have closed by mistake |
 | Super+V | What you have copied |
 | Super+. | Emoji and signs |
+| Super+Shift+S | The shelf: files, pictures and texts wait there for their new place |
 | Print | A picture of the screen |
 | Super+L | Locks the screen |
 | Super+Equal, Super+Minus | The magnifier |
@@ -92,6 +94,9 @@ Whatever can be set is also [in one file](settings.md), and scripts use [the com
 
 ## When something is wrong
 
+- **The computer is slow, has no internet or no sound, or its battery empties fast:** the page "Problems" in the settings
+  says why, and has a button that mends it. So does the start menu: type "slow", "no internet" or "no sound". In a terminal it
+  is `plumora why`.
 - **A program has ended by itself:** the page "Problems" in the settings keeps what is known of it, and so does
   `plumora crashes`.
 - **The desktop behaves strangely:** `plumora restart` begins its parts anew. Your windows stay open.

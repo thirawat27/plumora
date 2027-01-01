@@ -1,6 +1,7 @@
 //! The files of the desktop folder on the wallpaper.
 
 mod acts;
+mod bring;
 mod carry;
 mod deeds;
 mod files;
@@ -10,11 +11,10 @@ mod naming;
 mod places;
 mod state;
 #[cfg(test)]
-pub mod testing;
-#[cfg(test)]
 mod tests;
 mod tile;
 mod view;
 mod watch;
 
+pub use hands::REACH;
 pub use state::{Icons, Room};
