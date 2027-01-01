@@ -62,6 +62,16 @@ impl Server {
         Ok(self.last)
     }
 
+    /// Sends what is to be played.
+    pub fn give(&mut self, channel: u32, samples: &[u8]) -> Result<()> {
+        protocol::write_memblock(self.socket.get_mut(), channel, samples, 0)
+    }
+
+    /// What it says next by itself.
+    pub fn hear(&mut self) -> Result<Command> {
+        protocol::read_command_message(&mut self.socket, self.version).map(|(_, said)| said)
+    }
+
     /// Calls `changed` for each change until it is no use any more, or the server ends.
     pub fn listen(mut self, mut changed: impl FnMut() -> bool) -> Result<()> {
         let all = SubscriptionMask::SINK

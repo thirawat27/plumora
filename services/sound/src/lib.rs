@@ -2,15 +2,19 @@
 //! language of PulseAudio.
 
 mod keeper;
+mod play;
 mod read;
 mod server;
+mod tune;
 
 use std::path::PathBuf;
 use std::sync::mpsc::{Sender, channel};
 use std::thread;
 
 use keeper::Event;
+pub use play::Playing;
 use plumora_link::{SoundAct, State};
+pub use tune::Tune;
 
 pub struct Sound(Sender<Event>);
 
