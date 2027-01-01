@@ -171,7 +171,7 @@ impl Tasks {
         let mut rows = match self.tab {
             0 => programs(look, &called, &desktop.words),
             SUMS => self.spent.as_ref().map(|spent| sums(spent, &called, &desktop.words)).unwrap_or_default(),
-            _ => processes(look),
+            _ => processes(look, &called),
         };
         arrange(&mut rows, self.order, self.is_turned, &self.wanted);
         rows

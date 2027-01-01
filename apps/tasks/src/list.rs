@@ -2,12 +2,15 @@
 
 use alovira::access::{AccessNode, Role};
 use alovira::{Icon, Rect, TextStyle, Ui, Weight, rect, vec2};
+use plumora_busy::is_runner;
 use plumora_busy::percent;
 use plumora_files::shown;
 use plumora_look::words::to_say;
-use plumora_look::{Desktop, Icon as Drawing, Picture, button, layout, layout_line, picture, rolls, show_icon};
+use plumora_look::{
+    Desktop, Icon as Drawing, PROGRAM, Picture, button, layout, layout_line, picture, rolls, show_icon,
+};
 
-use crate::rows::{Key, Order, Row, long};
+use crate::rows::{Key, Order, Row, Sign, long};
 
 const HIGH: f32 = 46.0;
 const HEAD: f32 = 30.0;
@@ -26,6 +29,9 @@ const SUMS: [&str; 3] = [to_say("Disk in all"), to_say("Most memory"), to_say("P
 const NAME: &str = to_say("Name");
 const DESKTOP: Picture = picture!("icons", "display");
 const SYSTEM: Picture = picture!("icons", "computer");
+const TERMINAL: Picture = picture!("icons", "terminal");
+/// Something without a window.
+const BEHIND: Picture = picture!("icons", "machine");
 const TITLE: TextStyle = TextStyle::new(12.5).weight(Weight::Semibold).max_lines(1);
 
 /// Which order somebody wants now, if another one was clicked.
@@ -109,6 +115,20 @@ fn numbers(row: &Row, desktop: &Desktop) -> [String; 3] {
     [disk, shown(need.memory), processor]
 }
 
+/// Only programs with a window have an icon of their own.
+fn drawing(row: &Row, pixels: u32, desktop: &Desktop) -> Drawing {
+    let name = match &row.sign {
+        Sign::Desktop => return Drawing::Drawing(DESKTOP),
+        Sign::System => return Drawing::Drawing(SYSTEM),
+        Sign::Named(name) => name,
+    };
+    match desktop.programs.icon_called(name, pixels) {
+        Drawing::Drawing(PROGRAM) if is_runner(name) => Drawing::Drawing(TERMINAL),
+        Drawing::Drawing(PROGRAM) if !matches!(row.key, Key::Program(_)) => Drawing::Drawing(BEHIND),
+        found => found,
+    }
+}
+
 fn line(ui: &mut Ui, row: &Row, is_chosen: bool, desktop: &Desktop) -> bool {
     let is_mirrored = desktop.words.is_from_right();
     let place = ui.allocate(vec2(ui.available_width(), HIGH)).expand2(vec2(0.0, -1.0));
@@ -130,11 +150,7 @@ fn line(ui: &mut Ui, row: &Row, is_chosen: bool, desktop: &Desktop) -> bool {
     let first = column(place, from, place.width() - from, is_mirrored);
     let icon = if is_mirrored { first.max.x - PADDING - ICON } else { first.min.x + PADDING };
     let icon = rect(icon, first.center().y - 0.5 * ICON, ICON, ICON);
-    let drawing = match row.key {
-        Key::Desktop => Drawing::Drawing(DESKTOP),
-        Key::System => Drawing::Drawing(SYSTEM),
-        _ => desktop.programs.icon_called(&row.icon, (ICON * ui.ctx.pixels_per_point()).ceil() as u32),
-    };
+    let drawing = drawing(row, (ICON * ui.ctx.pixels_per_point()).ceil() as u32, desktop);
     show_icon(ui, icon, &drawing);
     let room = (first.width() - ICON - 2.0 * PADDING - 6.0).max(20.0);
     let mut lines = vec![(layout(ui, &row.name, &TextStyle::new(14.0).max_lines(1), Some(room)), ui.surface.text())];

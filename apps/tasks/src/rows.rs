@@ -27,13 +27,21 @@ pub enum Key {
     Process(u32, u64),
 }
 
+/// Which picture stands before it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Sign {
+    Desktop,
+    System,
+    /// The icon that is called so.
+    Named(String),
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct Row {
     pub key: Key,
     pub name: String,
     pub note: String,
-    /// What its icon is called.
-    pub icon: String,
+    pub sign: Sign,
     pub need: Need,
     /// How long it has worked since the login. Then what it needs is not that of now, but all of it.
     pub spent: Option<Duration>,
@@ -45,26 +53,30 @@ const DESKTOP: &str = to_say("The desktop");
 const SYSTEM: &str = to_say("The system");
 const COUNT: &str = to_say("{count} processes");
 
+/// What the icon of a program is called.
+fn icon(id: &str, program: Option<&Program>) -> String {
+    program.map(|it| it.icon.clone()).filter(|icon| !icon.is_empty()).unwrap_or_else(|| id.into())
+}
+
 /// One for each program.
 pub fn programs(look: &Look, called: &dyn Fn(&str) -> Option<Program>, words: &Words) -> Vec<Row> {
     let of = |work: &plumora_busy::Work| {
-        let (key, name, icon) = match &work.of {
+        let (key, name, sign) = match &work.of {
             Of::Program(id) => {
                 let program = called(id);
-                let icon = program.as_ref().map(|it| it.icon.clone()).filter(|icon| !icon.is_empty());
-                let name = program.map_or_else(|| id.clone(), |program| program.name);
-                (Key::Program(id.clone()), name, icon.unwrap_or_else(|| id.clone()))
+                let sign = Sign::Named(icon(id, program.as_ref()));
+                (Key::Program(id.clone()), program.map_or_else(|| id.clone(), |program| program.name), sign)
             }
-            Of::Other(name) => (Key::Other(name.clone()), name.clone(), name.clone()),
-            Of::Desktop => (Key::Desktop, words.say(DESKTOP).to_string(), String::new()),
-            Of::System => (Key::System, words.say(SYSTEM).to_string(), String::new()),
+            Of::Other(name) => (Key::Other(name.clone()), name.clone(), Sign::Named(name.clone())),
+            Of::Desktop => (Key::Desktop, words.say(DESKTOP).to_string(), Sign::Desktop),
+            Of::System => (Key::System, words.say(SYSTEM).to_string(), Sign::System),
         };
         let can_end = !matches!(key, Key::Desktop | Key::System);
         let note = match work.all.len() {
             0 | 1 => String::new(),
             count => words.fill(COUNT, &[("count", &count.to_string())]),
         };
-        Row { key, name, note, icon, need: work.need, spent: None, can_end }
+        Row { key, name, note, sign, need: work.need, spent: None, can_end }
     };
     look.works.iter().map(of).collect()
 }
@@ -72,16 +84,15 @@ pub fn programs(look: &Look, called: &dyn Fn(&str) -> Option<Program>, words: &W
 /// What each program has needed since the login, and how long it took if it began with it.
 pub fn sums(spent: &Spent, called: &dyn Fn(&str) -> Option<Program>, words: &Words) -> Vec<Row> {
     let of = |one: &Spending| {
-        let (key, name, icon) = match &one.of {
+        let (key, name, sign) = match &one.of {
             Spender::Program(id) => {
                 let program = called(id);
-                let icon = program.as_ref().map(|it| it.icon.clone()).filter(|icon| !icon.is_empty());
-                let name = program.map_or_else(|| id.clone(), |program| program.name);
-                (Key::Program(id.clone()), name, icon.unwrap_or_else(|| id.clone()))
+                let sign = Sign::Named(icon(id, program.as_ref()));
+                (Key::Program(id.clone()), program.map_or_else(|| id.clone(), |program| program.name), sign)
             }
-            Spender::Other(name) => (Key::Other(name.clone()), name.clone(), name.clone()),
-            Spender::Desktop => (Key::Desktop, words.say(DESKTOP).to_string(), String::new()),
-            Spender::System => (Key::System, words.say(SYSTEM).to_string(), String::new()),
+            Spender::Other(name) => (Key::Other(name.clone()), name.clone(), Sign::Named(name.clone())),
+            Spender::Desktop => (Key::Desktop, words.say(DESKTOP).to_string(), Sign::Desktop),
+            Spender::System => (Key::System, words.say(SYSTEM).to_string(), Sign::System),
         };
         let begun = match &one.of {
             Spender::Program(id) => spent.begun.iter().find(|begun| begun.program == *id),
@@ -90,7 +101,7 @@ pub fn sums(spent: &Spent, called: &dyn Fn(&str) -> Option<Program>, words: &Wor
         let note = begun.map(|begun| started(begun, words)).unwrap_or_default();
         let time = Duration::from_millis(one.processor);
         let need = Need { processor: time.as_secs_f32(), memory: one.memory, disk: (one.read, one.written) };
-        Row { key, name, note, icon, need, spent: Some(time), can_end: false }
+        Row { key, name, note, sign, need, spent: Some(time), can_end: false }
     };
     spent.all.iter().map(of).collect()
 }
@@ -119,16 +130,15 @@ pub fn long(time: Duration, words: &Words) -> String {
 }
 
 /// One for each process of this person, and of others.
-pub fn processes(look: &Look) -> Vec<Row> {
+pub fn processes(look: &Look, called: &dyn Fn(&str) -> Option<Program>) -> Vec<Row> {
     let whose = |id: u32| look.works.iter().find(|work| work.all.contains(&id)).map(|work| &work.of);
     let of = |(process, need): &(Process, Need)| {
         let of = whose(process.id);
-        let icon = match of {
-            Some(Of::Program(id)) => id.clone(),
-            // Drawings that every theme has.
-            Some(Of::Desktop) => "video-display".into(),
-            Some(Of::System) => "computer".into(),
-            _ => process.name.clone(),
+        let sign = match of {
+            Some(Of::Program(id)) => Sign::Named(icon(id, called(id).as_ref())),
+            Some(Of::Desktop) => Sign::Desktop,
+            Some(Of::System) => Sign::System,
+            _ => Sign::Named(process.name.clone()),
         };
         let words = process.words.join(" ");
         let note = if words.is_empty() { process.id.to_string() } else { format!("{} · {words}", process.id) };
@@ -136,7 +146,7 @@ pub fn processes(look: &Look) -> Vec<Row> {
             key: Key::Process(process.id, process.began),
             name: process.name.clone(),
             note,
-            icon,
+            sign,
             need: *need,
             spent: None,
             can_end: !matches!(of, None | Some(Of::Desktop | Of::System)),
@@ -182,12 +192,12 @@ pub fn processes_of<'a>(look: &'a Look, key: &Key) -> Vec<&'a Process> {
 mod tests {
     use plumora_busy::Need;
 
-    use super::{Key, Order, Row, arrange};
+    use super::{Key, Order, Row, Sign, arrange};
 
     fn row(name: &str, processor: f32, memory: u64) -> Row {
         let need = Need { processor, memory, disk: (memory, 0) };
         let key = Key::Other(name.into());
-        Row { key, name: name.into(), note: String::new(), icon: String::new(), need, spent: None, can_end: true }
+        Row { key, name: name.into(), note: String::new(), sign: Sign::Desktop, need, spent: None, can_end: true }
     }
 
     #[test]

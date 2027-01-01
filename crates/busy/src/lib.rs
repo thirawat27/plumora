@@ -18,4 +18,4 @@ pub use reader::{Need, Reader, Reading};
 pub use sensors::{Fan, Flow, Heat, Place, Sensed, Sensors, Watts};
 pub use watch::{Look, Watch};
 pub use whole::Whole;
-pub use work::{Of, Work, works};
+pub use work::{Of, Work, is_runner, works};

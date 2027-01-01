@@ -14,6 +14,8 @@ const RUNNERS: [&str; 16] = [
 ];
 /// The parts of the desktop.
 const OWN: [&str; 3] = ["plumora", "luminus", "Xwayland"];
+/// Those of them that people open and close like any other program.
+const OPENED: [&str; 3] = ["plumora-files", "plumora-settings", "plumora-tasks"];
 /// They begin the programs of a person, and are none of these programs themselves.
 const FIRST: [&str; 4] = ["systemd", "dbus-daemon", "dbus-broker", "init"];
 
@@ -36,13 +38,18 @@ pub struct Work {
     pub need: Need,
 }
 
+/// Whether this only runs what somebody has written, in a terminal or behind everything.
+pub fn is_runner(name: &str) -> bool {
+    RUNNERS.contains(&name)
+}
+
 /// All of them, by what they are.
 pub fn works(reading: &Reading, programs: &[Program], user: u32) -> Vec<Work> {
     let by_id: HashMap<u32, &Process> = reading.all.iter().map(|(process, _)| (process.id, process)).collect();
     // The names repeat, and there can be hundreds of programs.
     let mut known: HashMap<u32, Option<String>> = HashMap::new();
     for (process, _) in reading.all.iter().filter(|(process, _)| process.user == user) {
-        known.insert(process.id, program_of(process, programs));
+        known.insert(process.id, opened(process, programs).or_else(|| program_of(process, programs)));
     }
     let mut works: BTreeMap<Of, Work> = BTreeMap::new();
     for (process, need) in &reading.all {
@@ -59,6 +66,11 @@ pub fn works(reading: &Reading, programs: &[Program], user: u32) -> Vec<Work> {
 fn whose(process: &Process, by_id: &HashMap<u32, &Process>, known: &HashMap<u32, Option<String>>, user: u32) -> Of {
     if process.user != user {
         return Of::System;
+    }
+    if OPENED.contains(&base(&process.file))
+        && let Some(Some(id)) = known.get(&process.id)
+    {
+        return Of::Program(id.clone());
     }
     // A key of the desktop can begin with a shell that waits for one of its parts.
     if is_one(process, &OWN) || names(process).iter().any(|name| is_own(name)) {
@@ -92,6 +104,12 @@ fn is_own(name: &str) -> bool {
 
 fn is_called(name: &str, names: &[&str]) -> bool {
     names.iter().any(|one| name == *one || name.strip_prefix(one).is_some_and(|rest| rest.starts_with('-')))
+}
+
+/// A window of the desktop itself, if it is one.
+fn opened(process: &Process, programs: &[Program]) -> Option<String> {
+    let name = OPENED.into_iter().find(|name| *name == base(&process.file))?;
+    of_window(programs, name).map(|program| program.id.clone())
 }
 
 fn program_of(process: &Process, programs: &[Program]) -> Option<String> {
@@ -160,13 +178,19 @@ mod tests {
         let data = std::env::temp_dir().join(format!("plumora-busy-{}", std::process::id()));
         let folder = data.join("applications");
         fs::create_dir_all(&folder).unwrap();
-        for (id, command) in [("org.a.Web", "web %u"), ("org.a.Term", "term"), ("org.a.Boxed", "flatpak run x")] {
+        let all = [
+            ("org.a.Web", "web %u"),
+            ("org.a.Term", "term"),
+            ("org.a.Boxed", "flatpak run x"),
+            ("plumora-files", "plumora files %F"),
+        ];
+        for (id, command) in all {
             let text = format!("[Desktop Entry]\nType=Application\nName={id}\nExec={command}\n");
             fs::write(folder.join(format!("{id}.desktop")), text).unwrap();
         }
         let programs = installed(&Folders::new(vec![data.clone()], None), &[]);
         fs::remove_dir_all(data).unwrap();
-        assert_eq!(programs.len(), 3);
+        assert_eq!(programs.len(), 4);
         programs
     }
 
@@ -197,6 +221,9 @@ mod tests {
             process(11, 10, "helper"),
             boxed,
             service,
+            process(50, 3, "plumora-files"),
+            // Nobody has installed what it is called.
+            process(51, 3, "plumora-tasks"),
         ];
         let need = Need { processor: 0.1, memory: 10, disk: (1, 2) };
         let reading = Reading { all: all.into_iter().map(|process| (process, need)).collect(), ..Reading::default() };
@@ -206,9 +233,10 @@ mod tests {
             (program("org.a.Boxed"), vec![30]),
             (program("org.a.Term"), vec![6, 7, 8]),
             (program("org.a.Web"), vec![4, 5, 9]),
+            (program("plumora-files"), vec![50]),
             (Of::Other("player".into()), vec![10, 11]),
             (Of::Other("systemd".into()), vec![2]),
-            (Of::Desktop, vec![3, 12]),
+            (Of::Desktop, vec![3, 12, 51]),
             (Of::System, vec![40]),
         ];
         assert_eq!(is, wanted);
