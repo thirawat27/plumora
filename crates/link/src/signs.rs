@@ -123,6 +123,8 @@ pub enum SignAct {
     /// What a click means. That can be its menu.
     Use,
     Menu,
+    /// What the middle button means. Many programs have nothing for it.
+    Second,
     /// The menu behind a line opens.
     Open(i32),
     Choose(i32),

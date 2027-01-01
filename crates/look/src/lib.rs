@@ -39,6 +39,7 @@ mod shown;
 mod stage;
 mod text;
 mod theme;
+mod themed;
 mod tips;
 mod told;
 mod video_styles;

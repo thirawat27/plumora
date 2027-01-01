@@ -15,6 +15,8 @@ const MENU: &str = "/Menu";
 
 struct Item {
     icon: String,
+    /// Where others find its menu. Without one it shows that by itself.
+    menu: &'static str,
     done: Sender<String>,
 }
 
@@ -37,7 +39,15 @@ impl Item {
 
     #[zbus(property)]
     fn menu(&self) -> ObjectPath<'_> {
-        MENU.try_into().unwrap()
+        self.menu.try_into().unwrap()
+    }
+
+    fn context_menu(&self, _across: i32, _down: i32) {
+        self.done.send("menu".to_string()).unwrap();
+    }
+
+    fn secondary_activate(&self, _across: i32, _down: i32) {
+        self.done.send("second".to_string()).unwrap();
     }
 
     fn scroll(&self, far: i32, way: &str) {
@@ -76,7 +86,7 @@ impl Menu {
 }
 
 fn program(bus: &Trial, done: &Sender<String>) -> Connection {
-    let item = Item { icon: "mail-read".into(), done: done.clone() };
+    let item = Item { icon: "mail-read".into(), menu: MENU, done: done.clone() };
     let menu = Menu { is_filled: false, done: done.clone() };
     let builder = connection::Builder::address(bus.address.as_str()).serve_at(ITEM, item).serve_at(MENU, menu);
     zbus::block_on(builder.build()).unwrap()
@@ -135,6 +145,8 @@ fn a_sign_comes_changes_and_goes_with_its_program() {
 
     signs.act(number, SignAct::Scroll(-120, 0)).unwrap();
     assert_eq!(done.recv_timeout(Duration::from_secs(5)).unwrap(), "scroll -120 vertical");
+    signs.act(number, SignAct::Second).unwrap();
+    assert_eq!(done.recv_timeout(Duration::from_secs(5)).unwrap(), "second");
 
     zbus::block_on(async {
         let item = program.object_server().interface::<_, Item>(ITEM).await.unwrap();
@@ -173,6 +185,21 @@ fn a_click_opens_the_menu_of_a_program_that_knows_no_click() {
 }
 
 #[test]
+fn a_program_with_a_menu_of_its_own_is_asked_for_it() {
+    const ALONE: &str = "/Alone";
+    let bus = Trial::new();
+    let (signs, told) = start(&bus.address);
+    let (sender, done) = channel();
+    let program = program(&bus, &sender);
+    let item = Item { icon: "mail-read".into(), menu: "/", done: sender.clone() };
+    zbus::block_on(program.object_server().at(ALONE, item)).unwrap();
+    show_at(&program, ALONE);
+    let number = wait(&told, |state| Some(icons(state)?.first()?.0));
+    signs.act(number, SignAct::Menu).unwrap();
+    assert_eq!(done.recv_timeout(Duration::from_secs(5)).unwrap(), "menu");
+}
+
+#[test]
 fn a_number_stays_until_its_program_goes() {
     let bus = Trial::new();
     let (_signs, told) = start(&bus.address);
@@ -197,7 +224,7 @@ fn the_wheel_goes_the_way_that_a_program_counts() {
     let (signs, told) = start(&bus.address);
     let (sender, done) = channel();
     let program = program(&bus, &sender);
-    let item = Item { icon: "mail-read".into(), done: sender.clone() };
+    let item = Item { icon: "mail-read".into(), menu: MENU, done: sender.clone() };
     zbus::block_on(program.object_server().at(AYATANA, item)).unwrap();
     show_at(&program, AYATANA);
     let number = wait(&told, |state| Some(icons(state)?.first()?.0));

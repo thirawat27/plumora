@@ -275,6 +275,7 @@ impl Keeper<'_> {
         let is_open = self.open.as_ref().is_some_and(|open| open.sign == number);
         match does {
             SignAct::Use if !told.is_menu => self.call(number, place, told.interface, "Activate", true),
+            SignAct::Second => self.call(number, place, told.interface, "SecondaryActivate", false),
             SignAct::Use | SignAct::Menu => match told.menu.clone() {
                 Some(path) => {
                     // Of another sign.
@@ -314,7 +315,9 @@ impl Keeper<'_> {
         thread::spawn(move || {
             let (owner, nowhere) = (Some(place.owner.as_str()), (0_i32, 0_i32));
             let call = connection.call_method(owner, place.path.as_str(), Some(interface), what, &nowhere);
-            if has_other && zbus::block_on(call).is_err_and(|error| is_refused(&error)) {
+            // It is only sent when somebody waits for the answer.
+            let is_unknown = zbus::block_on(call).is_err_and(|error| is_refused(&error));
+            if has_other && is_unknown {
                 let _ = events.send(Event::Does(number, SignAct::Menu));
             }
         });

@@ -65,6 +65,12 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
   one that hangs.
 - **Pictures of the screen** (Print): choose a part, a window or a screen, draw on it, hide what is secret, and it is saved and
   ready to paste. `plumora color` copies the color of a point.
+- **Videos of the screen** (Super+Alt+R), of a part, a window or a screen, with the sound of the computer, the microphone or
+  both. Draw on the screen while it goes on (Super+Alt+D).
+- **Others can see the screen** in a call, or help from far away, once you allow it. A sign on the bar says so for as long as it
+  goes on, and ends it. Notifications stay quiet until then.
+- **The shelf** (Super+Shift+S): files, pictures and texts wait at the edge of the screen for their new place.
+- **Files to a phone and back** with a code for its camera, and a Wi-Fi network from a code.
 - **Programs that break** do not vanish in silence: a short notice has a button that opens them again, and the details stay on
   your computer until you copy them.
 - **Other programs** of GTK and Qt get the colors, the font and the icons of the desktop, and one file keeps your look.

@@ -1,6 +1,7 @@
 //! `plumora-greeter`, the login screen for greetd. greetd starts it as a user who may do nothing else, and asks PAM. This
 //! program only shows who can log in, passes on what somebody types, and says which desktop is to begin.
 
+mod aloud;
 mod asked;
 mod bar;
 mod greeter;

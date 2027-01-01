@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 use alovira::context::{Command, Repaint};
 use alovira::input::Event as Input;
 use plumora_link::Frame;
-use plumora_settings::{ACCENT, BARS, BLUR, CONTRAST, DARK, FONT, READER, SIMPLE, STILL, Simple};
+use plumora_settings::{BARS, READER, STILL};
 use plumora_surface::{Area, Button, Client, Deed, Event, Key, KeyEvent, LayerId, Look, PointerEvent};
 
 use crate::access::{Listener, Readers, Seen};
@@ -20,8 +20,7 @@ use crate::late::{Lateness, catching_up};
 use crate::parts::area;
 use crate::program::{Program, rests};
 use crate::shown::{Of, Shown, close, enlarged};
-use crate::theme::theme;
-use crate::widgets::said;
+use crate::themed::{theme_of, wants_blur};
 use crate::window::{Title, Wanted, beside_bars, fitting, framed};
 
 /// When a layer that could not be drawn is tried again.
@@ -379,13 +378,8 @@ impl Stage {
     }
 
     fn draw(&mut self, client: &mut Client, program: &mut impl Program) -> Result<(), String> {
-        let blurs = client.can_blur() && self.desktop.settings.get(&BLUR);
-        let blurs = blurs && self.desktop.settings.get(&SIMPLE) != Simple::On;
-        let settings = &self.desktop.settings;
-        let mut theme = theme(settings.get(&DARK), settings.get(&ACCENT), &settings.get(&FONT), blurs);
-        theme.words = said(&self.desktop.words);
-        theme.reduce_motion = settings.get(&STILL);
-        theme.increase_contrast = settings.get(&CONTRAST);
+        let blurs = client.can_blur() && wants_blur(&self.desktop);
+        let theme = theme_of(&self.desktop, blurs);
         let start = self.desktop.is_traced().then(Instant::now);
         for shown in self.all.iter_mut().filter(|shown| shown.stale && !shown.waits) {
             let Some((size, scale)) = client.size(shown.id) else { continue };
@@ -422,7 +416,10 @@ impl Stage {
                 |ui| {
                     let begin = begin.map(|_| Instant::now());
                     look.set(match &shown.of {
-                        Of::Layer(layer) => program.draw(layer, ui, &mut self.desktop),
+                        Of::Layer(layer) => {
+                            self.desktop.middle = std::mem::take(&mut shown.middle);
+                            program.draw(layer, ui, &mut self.desktop)
+                        }
                         Of::Popup(_) => rise(ui, |ui| program.draw_popup(ui, &mut self.desktop)),
                         Of::Window(_) => {
                             let title = Title::new(&self.desktop.settings, &self.desktop.words, fills);

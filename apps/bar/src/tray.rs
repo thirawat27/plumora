@@ -194,17 +194,11 @@ impl Tray {
             at += long;
             let response = show_one(ui, slot, place, &rail, sign, desktop);
             teller.tell(ui, &response, place, if sign.tip.is_empty() { &sign.name } else { &sign.tip });
-            let does = match response {
-                Response { clicked: true, .. } => SignAct::Use,
-                Response { secondary_clicked: true, .. } => SignAct::Menu,
-                Response { hovered: true, .. } => {
-                    if let Some(does) = scrolled(ui) {
-                        desktop.act(Act::Sign { number: sign.number, does });
-                    }
-                    continue;
-                }
-                _ => continue,
-            };
+            let Some(does) = meant(&response, desktop.middle, scrolled(ui)) else { continue };
+            if !matches!(does, SignAct::Use | SignAct::Menu) {
+                desktop.act(Act::Sign { number: sign.number, does });
+                continue;
+            }
             let spot = Spot { on: teller.on.clone(), side: side(teller.edge), around: rail.across(place) };
             self.ask(sign.number, spot, does, desktop);
         }
@@ -253,6 +247,17 @@ fn label(ui: &mut Ui, sign: &Sign, rail: &Rail) -> f32 {
     if has_none { 0.0 } else { layout(ui, &sign.label, &LABEL, Some(LONGEST)).size.x + 8.0 }
 }
 
+/// What somebody does with a sign. `is_middle` is whether the middle button was pressed, wherever that was.
+fn meant(response: &Response, is_middle: bool, scrolled: Option<SignAct>) -> Option<SignAct> {
+    match response {
+        Response { clicked: true, .. } => Some(SignAct::Use),
+        Response { secondary_clicked: true, .. } => Some(SignAct::Menu),
+        Response { hovered: true, .. } if is_middle => Some(SignAct::Second),
+        Response { hovered: true, .. } => scrolled,
+        _ => None,
+    }
+}
+
 /// As the programs count it. A step of a wheel is 15 points.
 fn scrolled(ui: &Ui) -> Option<SignAct> {
     let far = ui.ctx.input.scroll * (120.0 / 15.0);
@@ -293,15 +298,41 @@ fn item(line: &Line, desktop: &Desktop) -> Item<Does> {
 
 #[cfg(test)]
 mod tests {
-    use alovira::rect;
-    use plumora_look::link::{Line, Sign};
+    use alovira::context::Viewport;
+    use alovira::input::Event;
+    use alovira::text::TextEngine;
+    use alovira::{Context, Ui, rect, vec2};
+    use plumora_look::button;
+    use plumora_look::link::{Line, Sign, SignAct};
     use plumora_look::settings::Edge;
 
-    use super::{Tray, follow};
+    use super::{Tray, follow, meant};
     use crate::rail::Rail;
 
     fn line(number: i32, lines: Vec<Line>) -> Line {
         Line { number, text: format!("line {number}"), lines, ..Line::default() }
+    }
+
+    #[test]
+    fn the_middle_button_counts_only_on_the_sign() {
+        let mut ctx = Context::new(TextEngine::new());
+        let mut time = 0.0;
+        let mut press = |at, scrolled: Option<SignAct>| {
+            let mut does = None;
+            for _ in 0..2 {
+                time += 0.016;
+                let events = vec![Event::PointerMoved(at)];
+                ctx.run(Viewport::new(vec2(200.0, 60.0), 1.0), time, events, |ctx| {
+                    Ui::root(ctx, |ui| {
+                        let response = button(ui, "sign", rect(10.0, 10.0, 34.0, 34.0), false);
+                        does = meant(&response, true, scrolled.clone());
+                    });
+                });
+            }
+            does
+        };
+        assert_eq!(press(vec2(20.0, 20.0), None), Some(SignAct::Second));
+        assert_eq!(press(vec2(120.0, 20.0), Some(SignAct::Scroll(120, 0))), None);
     }
 
     #[test]

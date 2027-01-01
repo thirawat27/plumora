@@ -30,8 +30,12 @@ sh "$here/themes.sh" "$root/usr/share/themes"
 # On a disk of Windows every file looks like a program.
 find "$root/usr/share" -type f -exec chmod 644 {} +
 install -m 755 "$programs"/plumora-* "$root/usr/lib/plumora/"
-# The login screen has a package of its own.
+# The login screen has a package of its own. The archive brings it along, and switches nothing on either.
 rm "$root/usr/lib/plumora/plumora-greeter"
+[ $kind != any ] || {
+    install -m 755 "$programs/plumora-greeter" "$root/usr/bin/"
+    install -D -m 644 -t "$root/usr/share/doc/plumora-greeter" "$here/greeter/config.toml" "$here/../docs/greeter.md"
+}
 mv "$root/usr/lib/plumora/plumora-session" "$root/usr/bin/"
 install -m 755 "$programs/plumora" "$root/usr/bin/"
 [ $kind != any ] || {

@@ -63,6 +63,10 @@ command -v dbus-update-activation-environment > /dev/null || command -v dbus-dae
 [ -n "$(ls /dev/dri/card* 2> /dev/null)" ] || advises "there is no /dev/dri/card*: the screen has no driver"
 [ -n "$(find /usr/share/fonts /usr/local/share/fonts -name '*.[ot]t[fc]' 2> /dev/null | head -n 1)" ] ||
     advises "there are no fonts: install those of Noto, for example"
+command -v gst-launch-1.0 > /dev/null ||
+    advises "without GStreamer (its tools, and the plugins base, good and bad) there are no videos of the screen"
+command -v pipewire > /dev/null || advises "without PipeWire no program can show the screen to others"
+command -v zbarimg > /dev/null || advises "without ZBar (zbar-tools or zbar) no code is read to join a Wi-Fi"
 
 [ -z "$missing" ] || { echo "install.sh: nothing was installed, because of what is missing" >&2; exit 1; }
 [ -z "$only_check" ] || { echo "This computer has everything that Plumora cannot do without."; exit 0; }
@@ -112,7 +116,11 @@ while IFS= read -r folder; do mkdir -p "$folder"; done < "$work/folders"
 while IFS= read -r file; do cp -P "$here/$file" "$prefix/$file"; done < "$work/files"
 sed "s|^Exec=.*|Exec=$prefix/bin/plumora-session|" "$here/share/wayland-sessions/plumora.desktop" \
     > "$sessions/plumora.desktop"
+# greetd may look for programs in other folders than this one.
+sed "s|^command = .*|command = \"$prefix/bin/plumora-greeter\"|" "$here/share/doc/plumora-greeter/config.toml" \
+    > "$prefix/share/doc/plumora-greeter/config.toml"
 trap - EXIT INT TERM HUP
 rm -rf "$work"
 echo "Plumora is in $prefix. The login screen lists it as Plumora."
+echo "It has a login screen too, for greetd: $prefix/share/doc/plumora-greeter/greeter.md says how to switch it on."
 echo "To remove it: sh $prefix/lib/plumora/uninstall.sh"

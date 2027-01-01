@@ -31,7 +31,7 @@ use kept::Kept;
 use levels::Levels;
 use music::Seeks;
 use plans::Plans;
-use tiles::Known;
+use tiles::{Fingers, Known};
 
 pub const NAME: &str = "plumora-panel";
 /// What has to be known only for the panel.
@@ -67,6 +67,7 @@ pub struct Panel {
     plans: Plans,
     seeks: Seeks,
     reply: Option<Reply>,
+    fingers: Fingers,
 }
 
 impl Panel {
@@ -83,6 +84,7 @@ impl Panel {
             plans: Plans::default(),
             seeks: Seeks::default(),
             reply: None,
+            fingers: Fingers::read(),
         }
     }
 
@@ -230,6 +232,7 @@ impl Panel {
             bluetooth: self.bluetooth.as_ref(),
             stand: self.stand.as_ref(),
             airplane: status.airplane,
+            fingers: self.fingers,
         };
         let all = [
             (Control::Tiles, known.high(here)),
@@ -247,8 +250,8 @@ impl Panel {
             match part {
                 Control::Tiles => {
                     let (bluetooth, stand) = (self.bluetooth.as_ref(), self.stand.as_ref());
-                    Known { network: &status.network, bluetooth, stand, airplane: status.airplane }
-                        .show(ui, here, area);
+                    let (airplane, fingers) = (status.airplane, self.fingers);
+                    Known { network: &status.network, bluetooth, stand, airplane, fingers }.show(ui, here, area);
                 }
                 Control::Levels => {
                     let mut light = self.light.flatten();

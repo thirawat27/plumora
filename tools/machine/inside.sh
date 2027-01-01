@@ -63,6 +63,8 @@ case $package in
 *) pacman --upgrade --noconfirm "$package" ;;
 esac > /tmp/install.log 2>&1 || { cat /tmp/install.log; fail "the package does not install"; }
 [ "$(plumora-session --version)" = "plumora $(cat $given/version)" ] || fail "it has another version"
+lacks=$(while read -r file; do [ -x "/usr/$file" ] || echo "$file"; done < $given/programs)
+[ -z "$lacks" ] || fail "the package lacks $lacks"
 
 # A page that tells what happens to it. No other server is on every distribution.
 cat > /tmp/page.sh <<'END'

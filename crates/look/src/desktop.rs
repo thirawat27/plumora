@@ -61,6 +61,8 @@ pub struct Desktop {
     pub function: Option<u8>,
     /// The same for the keys with 1 to 9 above the letters, on which many layouts have something else.
     pub number: Option<u8>,
+    /// Whether the middle button was pressed since the last picture of the layer that is drawn now.
+    pub middle: bool,
     /// It is used with fingers and without a keyboard.
     pub is_tablet: bool,
     wishes: Vec<Asked>,
@@ -141,6 +143,7 @@ impl Desktop {
             typing: Typing::default(),
             function: None,
             number: None,
+            middle: false,
             is_tablet: false,
             wishes: Vec::new(),
             passed: Vec::new(),

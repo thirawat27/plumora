@@ -14,7 +14,10 @@ Some pages need a service that most distributions have anyway. Without it that p
 | For | It needs |
 | --- | --- |
 | Wi-Fi, cables and VPNs | NetworkManager. Programs such as iwd or ConnMan alone are not enough |
-| Wi-Fi with a code | `zbarcam` and `zbarimg` of ZBar, in the package `zbar-tools` or `zbar` |
+| Wi-Fi with a code | `zbarcam` and `zbarimg` of ZBar, in the package `zbar-tools` or `zbar`. That of Alpine has only `zbarimg`, for pictures |
+| Showing the screen in a call, and using the computer from far away | PipeWire with WirePlumber, and `xdg-desktop-portal` with `xdg-desktop-portal-gtk` |
+| Videos of the screen | PipeWire with WirePlumber, and GStreamer with its plugins, see below |
+| Unlocking with a security key | `pam_u2f` and `pamu2fcfg`, see below |
 | Bluetooth | BlueZ |
 | Sound | PipeWire or PulseAudio |
 | The battery | UPower |
@@ -24,6 +27,17 @@ Some pages need a service that most distributions have anyway. Without it that p
 | Printers that Windows shares | `smbspool` of Samba, in the package `smbclient` or `samba-client` |
 | The time and its zone | Nothing. It uses systemd, and does without it on OpenRC, runit and System V |
 | A firewall | firewalld or ufw |
+
+The packages for Debian, Fedora, openSUSE and Arch name what is only needed for some things as recommended, suggested or
+optional. That for Alpine and the archive cannot, so here are the names:
+
+| Distribution | Videos of the screen | A security key |
+| --- | --- | --- |
+| Debian, Ubuntu | `gstreamer1.0-tools`, `gstreamer1.0-plugins-base`, `-good` and `-bad` | `libpam-u2f`, `pamu2fcfg` |
+| Fedora | `gstreamer1`, `gstreamer1-plugins-base`, `-good` and `-bad-free` | `pam-u2f`, `pamu2fcfg` |
+| openSUSE | `gstreamer-utils`, `gstreamer-plugins-base`, `-good` and `-bad` | `pam_u2f` |
+| Arch | `gstreamer`, `gst-plugins-base`, `-good` and `-bad` | `pam-u2f` |
+| Alpine | `gstreamer-tools`, `gst-plugins-base`, `-good` and `-bad` | `pam-u2f` |
 
 Windows can ask who prints on a printer that it shares. Plumora does not keep that name and password: the window for printing asks
 for them. A program whose window does not ask leaves the document waiting, and the page "Printers" shows it.

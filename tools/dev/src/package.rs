@@ -18,6 +18,32 @@ pub fn version() -> &'static str {
     env!("CARGO_PKG_VERSION")
 }
 
+/// The file beside the package with the place of each program in it, for the scripts that try it.
+pub const PROGRAMS: &str = "programs";
+
+/// Where every program of `apps` has to lie below the folder like `/usr`.
+fn programs(root: &Path, distribution: Distribution) -> Result<Vec<String>, String> {
+    let apps = root.join("apps");
+    let said = |error| format!("{}: {error}", apps.display());
+    let mut all = Vec::new();
+    for app in fs::read_dir(&apps).map_err(said)? {
+        let app = app.map_err(said)?.file_name().to_string_lossy().into_owned();
+        all.extend(place(&app, distribution));
+    }
+    all.sort();
+    Ok(all)
+}
+
+fn place(app: &str, distribution: Distribution) -> Option<String> {
+    match app {
+        "plumora" => Some("bin/plumora".to_string()),
+        "session" => Some("bin/plumora-session".to_string()),
+        // It has a package of its own, and only the archive brings it along.
+        "greeter" => (distribution == ANY).then(|| "bin/plumora-greeter".to_string()),
+        _ => Some(format!("lib/plumora/plumora-{app}")),
+    }
+}
+
 /// The programs have to be there already.
 pub fn make(root: &Path, distribution: Distribution) -> Result<Package, String> {
     println!("{}: making the package", distribution.name);
@@ -30,6 +56,8 @@ pub fn make(root: &Path, distribution: Distribution) -> Result<Package, String> 
         .args([&image, "sh", "/work/package/make.sh", version(), "/programs", "/out"]))?;
     let file = only_file(&folder)?;
     println!("{}: {}", distribution.name, file.display());
+    let all = programs(root, distribution)?.join("\n") + "\n";
+    fs::write(folder.join(PROGRAMS), all).map_err(|error| format!("{}: {error}", folder.display()))?;
     // Only a machine without a network has to know what else is needed.
     if distribution == ANY || distribution == ALPINE {
         return Ok(Package { folder, file });
@@ -54,5 +82,24 @@ fn only_file(folder: &Path) -> Result<PathBuf, String> {
     match files.as_slice() {
         [file] => Ok(file.clone()),
         files => Err(format!("{} packages were made instead of one", files.len())),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::Path;
+
+    use super::programs;
+    use crate::distributions::{ALL, ANY};
+
+    #[test]
+    fn every_program_has_a_place() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap();
+        let usual = programs(root, ALL[0]).unwrap();
+        for name in ["bin/plumora", "bin/plumora-session", "lib/plumora/plumora-cast", "lib/plumora/plumora-send"] {
+            assert!(usual.iter().any(|it| it == name), "{name}");
+        }
+        assert!(!usual.iter().any(|it| it.contains("greeter")));
+        assert!(programs(root, ANY).unwrap().iter().any(|it| it == "bin/plumora-greeter"));
     }
 }

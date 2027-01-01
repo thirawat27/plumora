@@ -121,7 +121,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `notices.quiet_hours` | `false` | The same every day between the two hours below |
 | `notices.quiet_from` | `22` | The hour at which that begins, from 0 to 23 |
 | `notices.quiet_until` | `7` | The hour at which it ends |
-| `notices.quiet_shown` | `true` | The same as long as the screen is shared or recorded, so that nobody else sees what is private |
+| `notices.quiet_shown` | `true` | The same as long as the screen is shared or recorded, so that nobody else sees what is private. Messages are kept meanwhile, and only urgent ones pop up |
 | `notices.corner` | `"usual"` | Where messages pop up: `"top-left"`, `"top-right"`, `"bottom-left"`, `"bottom-right"`, or `"usual"` for below where lines end in your language |
 | `notices.seconds` | `6` | How long they stay, from 2 to 60 seconds. Urgent ones stay until you close them |
 | `notices.fullscreen` | `false` | They show also over a window that fills the screen. Urgent ones always do |
@@ -299,7 +299,8 @@ arrows move, and it speaks what they come to.
 A computer with a screen for fingers and no keyboard is a tablet: the bar and the titles of windows get larger, and a keyboard
 comes on the screen when you begin to write, and goes when you end. `access.tablet` or
 [`plumora tablet`](command.md#fingers) says so without looking. A keyboard that is only folded away is still a keyboard for
-Plumora, because the window manager does not tell it of that yet.
+Plumora, because the window manager does not tell it of that yet. For such a computer the control panel has a button: turned
+back to what the computer would be by itself, it goes on to follow the keyboard.
 
 The keyboard has the layouts of `keyboard.layouts`, and the globe goes to the next one. A key that is held has more signs to
 choose from: slide to one of them and let go. Shift is for one letter, and pressed twice for all that follow. Ctrl, Alt, Esc,
@@ -552,7 +553,7 @@ These can stand on a bar, each of them once, but `line` and `space` as often as 
 | `overview` | The button that shows all windows |
 | `programs` | Your programs, and all windows |
 | `workspaces` | The workspaces |
-| `tray` | The icons of programs that go on without a window |
+| `tray` | The icons of programs that go on without a window. What the middle button does there is up to each program |
 | `status` | The network, the sound, whether the microphones are off, and the battery |
 | `clock` | The time and the date |
 | `desktop` | Puts all windows away, and brings them back |

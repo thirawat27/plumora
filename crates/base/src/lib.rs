@@ -7,6 +7,7 @@ mod files;
 pub mod inputs;
 pub mod manager;
 mod programs;
+pub mod reader;
 mod secret;
 mod shape;
 mod text;

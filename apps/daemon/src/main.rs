@@ -14,7 +14,6 @@ mod keeper;
 mod lasts;
 mod login;
 mod places;
-mod reader;
 mod reminders;
 mod servers;
 mod spent;
@@ -43,6 +42,7 @@ use lasts::Lasts;
 use login::Login;
 use places::Places;
 use plumora_base::complain;
+use plumora_base::reader::{ORCA, Reader};
 use plumora_bluetooth::Bluetooth;
 use plumora_calendar::Calendar;
 use plumora_guests::Guests;
@@ -58,7 +58,6 @@ use plumora_settings::{CLIPS, LID, LOCK_SLEEP, READER, SLEEP_DEEP, SOUND_EVENTS,
 use plumora_signs::Signs;
 use plumora_sound::Sound;
 use plumora_words::{Language, Words, to_say};
-use reader::Reader;
 use reminders::Says;
 use servers::Servers;
 use spent::Spends;
@@ -144,7 +143,7 @@ fn run() -> Result<(), String> {
     let leaving = Arc::new(Leaving::start(None, tell()));
     let guests = Arc::new(Guests::start(None, state_folder().join("before")));
     let by = Arc::clone(&notices);
-    let reader = Arc::new(Reader::start("orca", move |why| {
+    let reader = Arc::new(Reader::start(ORCA, Vec::new(), move |why| {
         complain!("plumora-daemon: the screen is not read aloud: {why}");
         let words = Words::of(Language::of_session());
         let title = words.say(to_say("The screen is not read aloud")).to_string();

@@ -60,6 +60,8 @@ whole() {
     prefix=$1
     [ "$("$1/bin/plumora-session" --version)" = "plumora $version" ] || fail "it has another version"
     "$1/bin/plumora" --help > /dev/null || fail "the command does not start"
+    lacks=$(while read -r file; do [ -x "$1/$file" ] || echo "$file"; done < "$(dirname "$package")/programs")
+    [ -z "$lacks" ] || fail "the package lacks $lacks"
     for file in "$1"/bin/plumora* "$1"/lib/plumora/luminus* "$1"/lib/plumora/plumora-* "$1"/lib/plumora/lib/*; do
         "$loader" --list "$file" > /tmp/loads 2>&1 || fail "$file: $(cat /tmp/loads)"
         ! grep 'not found' /tmp/loads || fail "$file lacks a library"

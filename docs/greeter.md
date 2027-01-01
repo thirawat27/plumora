@@ -1,7 +1,8 @@
 # The login screen
 
 `plumora-greeter` is a login screen for [greetd](https://git.sr.ht/~kennylevinsen/greetd). It is a package of its own,
-and installing it changes nothing: the login screen that you have stays until you switch this one on.
+and installing it changes nothing: the login screen that you have stays until you switch this one on. The archive for all
+other distributions has it inside.
 
 It shows the people of the computer, asks for whatever PAM asks for, and starts the desktop that you choose. It
 remembers who logged in last, and with which desktop. All of it works with the keyboard: Tab and the arrow keys go
@@ -9,7 +10,8 @@ around, Enter chooses, Escape goes back.
 
 ## Switch it on
 
-1. Install `greetd` and `plumora-greeter`. The desktop itself, the package `plumora`, has to be there too.
+1. Install `greetd` and `plumora-greeter`. The desktop itself, the package `plumora`, has to be there too. With the archive
+   only `greetd` is missing.
 2. Write down which login screen you have now, so that you can go back. With systemd this shows it:
    `systemctl status display-manager`
 3. Keep the settings of greetd: `sudo cp /etc/greetd/config.toml /etc/greetd/config.toml.before`
@@ -22,7 +24,9 @@ around, Enter chooses, Escape goes back.
    user = "greeter"
    ```
 
-   The package has the same as an example in `/usr/share/doc/plumora-greeter/config.toml`.
+   The package has the same as an example in `/usr/share/doc/plumora-greeter/config.toml`. The archive has it in
+   `/usr/local/share/doc/plumora-greeter/config.toml`, where `command` is the whole path: greetd may not look into
+   `/usr/local/bin` by itself.
 5. Give it a place to remember who was here last, with the user from step 4. Without it the login screen works too,
    but on some distributions it forgets.
 
@@ -53,6 +57,16 @@ layouts = ["us", "th"]
 
 Super+Space goes to the next layout. The button with a keyboard opens one on the screen, and a tablet without a real one has
 it from the beginning.
+
+To have the login screen read aloud, switch on the reader in the same file:
+
+```toml
+[access]
+reader = true
+```
+
+This needs Orca with a voice such as espeak-ng, Xwayland, and a user in step 4 who may use the sound of the computer. The
+password is not spoken. If Orca is missing, the login screen works as before, and the log of greetd says why it is silent.
 
 The pictures of people are those in `/var/lib/AccountsService/icons`, or `.face` in the home of somebody if the login
 screen may read it. In most homes it may not.

@@ -13,11 +13,12 @@ use std::time::{Duration, Instant};
 
 use plumora_base::manager::{ALL, CANNOT_DRAW, Places};
 use plumora_base::{complain, place_of, prefix, write_whole};
-use plumora_look::settings::{SCREENS_OFF, Settings, chosen_lines, spoken};
+use plumora_look::settings::{READER, SCREENS_OFF, Settings, chosen_lines, spoken};
 use rustix::process::{Pid, PidfdFlags, Signal, pidfd_open, pidfd_send_signal};
 use signal_hook::consts::{SIGHUP, SIGINT, SIGTERM};
 use signal_hook::iterator::Signals;
 
+use crate::aloud::{self, Bus};
 use crate::system::{self, Keyboard};
 
 /// The same program, as the screen itself.
@@ -72,7 +73,9 @@ pub fn run() -> Result<(), String> {
     let settings = Settings::load(Path::new(SETTINGS));
     let settings = settings.map_err(|error| complain!("plumora-greeter: {SETTINGS} does not count: {error}"));
     let settings = settings.unwrap_or_default();
-    let surroundings = surroundings(&settings, &folder.0);
+    let mut surroundings = surroundings(&settings, &folder.0);
+    let bus = if settings.get(&READER) { Bus::find(&surroundings, &folder.0) } else { None };
+    surroundings.extend(bus.as_ref().map(Bus::place));
     let config = folder.0.join("luminus.conf");
     let lines = lines(&settings, system::keyboard().as_ref());
     write_whole(&config, lines.as_bytes()).map_err(|error| format!("{}: {error}", config.display()))?;
@@ -81,7 +84,11 @@ pub fn run() -> Result<(), String> {
     }
 
     let (manager, places) = start_manager(&config, &surroundings, &events)?;
+    let reader = bus.as_ref().map(|_| aloud::begin(&places, &surroundings));
     let done = keep_screen(&places, &surroundings, &events, &heard);
+    if let Some(reader) = reader {
+        reader.end();
+    }
     if !matches!(done, Err(Over::Manager(_))) {
         manager.end(Signal::TERM);
         if !has_ended(&heard) {
@@ -210,7 +217,6 @@ fn lines(settings: &Settings, keyboard: Option<&Keyboard>) -> String {
     let mut text = String::from(
         "# Written by plumora-greeter. A change in here does not stay.\n\
          usual keys = no\n\
-         x11 = no\n\
          session = no\n\
          sharing = no\n\
          key super+space locked = layout next\n\
@@ -218,6 +224,8 @@ fn lines(settings: &Settings, keyboard: Option<&Keyboard>) -> String {
          key brightness-up repeat locked = brightness up\n\
          key brightness-down repeat locked = brightness down\n",
     );
+    // Orca does not start without a place for programs of X11.
+    text += if settings.get(&READER) { "x11 = needed\n" } else { "x11 = no\n" };
     let minutes = settings.get(&SCREENS_OFF);
     if minutes > 0 {
         text += &format!("away {minutes} minutes = screens off\n");
@@ -298,6 +306,10 @@ mod tests {
         let chosen = Settings::read("[keyboard]\nlayouts = [\"de\"]\n[power]\nscreens_off = 0\n[mouse]\nspeed = 20\n");
         let text = lines(&chosen, Some(&keyboard));
         assert!(text.rfind("keyboard layout = de") > text.rfind("keyboard layout = us,th"), "{text}");
+        assert!(
+            text.contains("\nx11 = no\n")
+                && lines(&Settings::read("[access]\nreader = true\n"), None).contains("\nx11 = needed\n")
+        );
         assert!(text.contains("\nmouse speed = 20\n") && !text.contains("screens off"));
     }
 }
