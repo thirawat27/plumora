@@ -121,7 +121,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `notices.quiet_hours` | `false` | The same every day between the two hours below |
 | `notices.quiet_from` | `22` | The hour at which that begins, from 0 to 23 |
 | `notices.quiet_until` | `7` | The hour at which it ends |
-| `notices.quiet_shown` | `true` | The same as long as the screen is shared or recorded, so that nobody else sees what is private |
+| `notices.quiet_shown` | `true` | The same as long as the screen is shared or recorded, so that nobody else sees what is private. Messages are kept meanwhile, and only urgent ones pop up |
 | `notices.corner` | `"usual"` | Where messages pop up: `"top-left"`, `"top-right"`, `"bottom-left"`, `"bottom-right"`, or `"usual"` for below where lines end in your language |
 | `notices.seconds` | `6` | How long they stay, from 2 to 60 seconds. Urgent ones stay until you close them |
 | `notices.fullscreen` | `false` | They show also over a window that fills the screen. Urgent ones always do |

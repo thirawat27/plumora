@@ -143,6 +143,9 @@ keys. The keys 1 to 8 are the tools, Ctrl+Z takes the last one back, Enter saves
 is hidden is made of large squares of the picture before it is saved. Nothing takes a picture while the screens are locked, and
 a notice always says that there is one. Where the pictures go is in [the settings](settings.md).
 
+The button "Record" makes a video instead. Once a part is chosen it is "Record this part", and the window that asks about
+videos is left out of it: the video begins with that part at once.
+
 ## Drawing on the screen
 
 ```sh
@@ -178,9 +181,28 @@ plumora record stop                 # ends it
 ```
 
 It says the file when the video has ended. A red sign on the bar shows how long it goes on already, and ends it. The program can
-end before that: the video goes on. `screen` and `window` ask for a yes, as with pictures. GStreamer makes the file, as MP4 or
-WebM, with what it has on this computer: it needs `gst-launch-1.0`, the plugins
-"base" and "good" for WebM, and for MP4 also "bad" and one of `x264enc` and `openh264enc`. Where the videos go and what is in them is in [the settings](settings.md).
+end before that: the video goes on. `screen` and `window` ask for a yes, as with pictures. A right click on the red sign has
+"Draw on the screen", so that the marks are in the video.
+
+In the window that asks, "Adjust it yourself" has three styles: "Balanced" is the usual one, with 60 pictures in a second, the quality 60
+and the whole size. "Very sharp" and "Small files" are the others, and the sliders make one of your own. What you choose stays
+for the next time, unless you switch that off. Nothing adjusts itself to the computer: on a slow one, choose fewer pictures in a second.
+
+GStreamer makes the file, as MP4 or WebM, with what it has on this computer: it needs `gst-launch-1.0`, the plugins "base" and
+"good" for WebM, and for MP4 also "bad" and one of `x264enc` and `openh264enc`. [The guide](guide.md#what-the-computer-needs)
+has the names of the packages. Where the videos go and what is in them is in [the settings](settings.md).
+
+## When others see the screen
+
+A program that wants to show your screen, such as for a call, asks the portal of the desktop, and a window asks you: choose
+screens or windows, or say no. A program that wants to use the computer from far away, such as for help, asks in the same way.
+It can only see whole screens, and it moves the pointer and writes as somebody who sits here would. It may come with the calls
+of the portal or with libei. Both are only open to a program that you have allowed, and only until it is over.
+If a program can remember it, "Allow it the next time without asking" leaves the question out from then on.
+
+As long as that goes on, a sign is on the bar, with the name of the program when the pointer rests on it. Its menu has "Show
+something else", which changes the picture without beginning anew, and "End it", which ends it at once. Nothing private pops up
+meanwhile: [`notices.quiet_shown`](settings.md#all-of-them) says so, and it is the same for a video.
 
 ## Screens
 
