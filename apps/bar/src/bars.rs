@@ -6,7 +6,7 @@ use std::time::Instant;
 use alovira::{Motion, Rect, Response, Ui, vec2};
 use plumora_base::complain;
 use plumora_look::corner;
-use plumora_look::link::{Act, Badge, CastAct, Happening, State, Topic};
+use plumora_look::link::{Act, Badge, Happening, State, Topic};
 use plumora_look::settings::{Bar, Edge, Hides, Part, USAGE_COUNT};
 use plumora_look::surface::{Depth, Keys, Layer, Look, Screen, WindowId, Wish};
 use plumora_look::{
@@ -14,7 +14,7 @@ use plumora_look::{
 };
 
 use crate::away::{Away, goes};
-use crate::casts::Casts;
+use crate::casts::{self, Casts};
 use crate::keys::{self, Typing};
 use crate::notices::{self, Notices};
 use crate::order::Order;
@@ -39,7 +39,7 @@ const GROUP: f32 = 16.0;
 pub enum Does {
     Program(programs::Does),
     Tray(tray::Does),
-    Cast(CastAct),
+    Cast(casts::Does),
 }
 
 #[derive(Default)]
@@ -247,7 +247,7 @@ impl Program for Bars {
         match answer {
             Answer::Open => return look,
             Answer::Closed => tray.close(),
-            Answer::Chosen(Does::Cast(does)) => drop(desktop.act(Act::Cast(does))),
+            Answer::Chosen(Does::Cast(does)) => casts::act(does, desktop),
             Answer::Chosen(Does::Program(does)) => programs::act(does, desktop),
             Answer::Chosen(Does::Tray(does)) => {
                 let Popup { on, side, around, .. } = menu.popup();

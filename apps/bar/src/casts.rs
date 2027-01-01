@@ -1,9 +1,10 @@
 //! Who sees the screens now, and the videos that are made. Nobody should have to look for it, or for a way to end it.
 
 use alovira::{Color, Icon, TextStyle, Ui, Weight, icons, vec2};
+use plumora_base::complain;
 use plumora_look::link::{Act, Cast, CastAct, CastKind, CastWish};
 use plumora_look::words::{now, to_say};
-use plumora_look::{Before, Choice, Desktop, Item, button, layout_line};
+use plumora_look::{Before, Choice, Desktop, Item, button, layout_line, open_drawing};
 
 use crate::rail::Rail;
 use crate::teller::Teller;
@@ -14,6 +15,24 @@ const ROOM: f32 = 3.0;
 const HIGH: f32 = 28.0;
 const RED: Color = Color::rgb(0.86, 0.15, 0.18);
 const TIME: TextStyle = TextStyle::new(13.0).weight(Weight::Semibold).max_lines(1);
+
+/// What can be chosen in the menu.
+#[derive(Clone, Debug)]
+pub enum Does {
+    Act(CastAct),
+    Draw,
+}
+
+pub fn act(does: Does, desktop: &mut Desktop) {
+    match does {
+        Does::Act(act) => drop(desktop.act(Act::Cast(act))),
+        Does::Draw => {
+            if let Err(error) = open_drawing() {
+                complain!("nobody can draw on the screen: {error}");
+            }
+        }
+    }
+}
 
 #[derive(Default)]
 pub struct Casts(Vec<Cast>);
@@ -130,26 +149,31 @@ impl Casts {
     }
 
     /// What can be done while the video with this number is made.
-    fn menu_of_video(number: u32, desktop: &Desktop) -> Vec<Item<CastAct>> {
-        let item = |text: &str, icon: Option<Icon>| {
+    fn menu_of_video(number: u32, desktop: &Desktop) -> Vec<Item<Does>> {
+        let item = |text: &str, icon: Option<Icon>, does| {
             Item::Choice(Choice {
                 text: desktop.words.say(text).to_string(),
                 before: icon.map(Before::Sign),
                 is_off: icon.is_none(),
                 opens: false,
-                does: CastAct { number: Some(number), does: CastWish::End },
+                does,
             })
         };
         vec![
+            item(to_say("Draw on the screen"), Some(icons::PENCIL), Does::Draw),
             // Only the keys can tell the window manager.
-            item(to_say("See it larger: Super and + or −"), None),
+            item(to_say("See it larger: Super and + or −"), None, Does::Draw),
             Item::Line,
-            item(to_say("Stop the video"), Some(icons::STOP)),
+            item(
+                to_say("Stop the video"),
+                Some(icons::STOP),
+                Does::Act(CastAct { number: Some(number), does: CastWish::End }),
+            ),
         ]
     }
 
     /// For the video, or for each of those who see something: who it is, and a way to change it and to end it.
-    pub fn menu(&self, video: Option<u32>, desktop: &Desktop) -> Vec<Item<CastAct>> {
+    pub fn menu(&self, video: Option<u32>, desktop: &Desktop) -> Vec<Item<Does>> {
         if let Some(number) = video {
             return Self::menu_of_video(number, desktop);
         }
@@ -158,7 +182,7 @@ impl Casts {
             if !items.is_empty() {
                 items.push(Item::Line);
             }
-            let does = |does| CastAct { number: Some(cast.number), does };
+            let does = |does| Does::Act(CastAct { number: Some(cast.number), does });
             let item = |text: String, icon: Option<Icon>, wish| {
                 Item::Choice(Choice {
                     text,
