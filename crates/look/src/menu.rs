@@ -340,14 +340,19 @@ mod tests {
         };
         let mut ctx = Context::new(TextEngine::new());
         let (mut menu, mut answer) = (None, Answer::Open);
-        for keys in [&[], keys] {
+        // Enter waits for a picture of its own.
+        for keys in [&[], keys, &[]] {
             let events: Vec<Event> = keys.iter().map(|key| Event::Key(*key)).collect();
             ctx.run(Viewport::new(vec2(400.0, 400.0), 1.0), 0.0, events, |ctx| {
                 Ui::root(ctx, |ui| {
                     let items = || (0..6).map(|number| Item::choice(format!("{number}"), number)).collect();
                     let menu = menu
                         .get_or_insert_with(|| Menu::new(ui, (&on, Side::Above), rect(0.0, 0.0, 10.0, 10.0), items()));
-                    answer = menu.draw(ui, false).1;
+                    // It may be laid out twice, and the keys are gone then.
+                    let now = menu.draw(ui, false).1;
+                    if !matches!(now, Answer::Open) {
+                        answer = now;
+                    }
                 });
             });
         }
