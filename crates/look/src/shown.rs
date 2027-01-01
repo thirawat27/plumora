@@ -24,6 +24,8 @@ pub(crate) struct Shown {
     pub(crate) id: LayerId,
     /// Nothing before its first picture.
     pub(crate) view: Option<View>,
+    /// It takes the place of one that was seen until now.
+    pub(crate) is_next: bool,
     /// Its picture is old.
     pub(crate) stale: bool,
     /// Whether the middle button was pressed since its last picture.
@@ -62,6 +64,7 @@ impl Shown {
             of,
             id,
             view: None,
+            is_next: false,
             stale: false,
             middle: false,
             waits: false,

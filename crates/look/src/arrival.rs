@@ -1,6 +1,8 @@
 //! How something comes on the screen: it grows a little and shows up, and is not there all at once.
 
-use alovira::{Motion, Transform, Ui, Vec2, vec2};
+use std::hash::Hash;
+
+use alovira::{Context, Id, Motion, Transform, Ui, Vec2, vec2};
 use plumora_surface::{Area, Look};
 
 /// So much smaller it begins.
@@ -9,9 +11,21 @@ const SMALLER: f32 = 0.06;
 const BLURS: f32 = 0.5;
 /// Short enough that nobody waits for it, and long enough to be seen.
 const COMES: Motion = Motion::new(0.3, 1.0);
+/// Whoever goes from page to page wants to read it at once.
+const TURNS: Motion = Motion::new(0.2, 1.0);
+
+const IS_THERE: &str = "is there";
+
+/// For what only takes the place of something that was seen until now.
+pub(crate) fn is_there(ctx: &mut Context) {
+    ctx.set(Id::new(IS_THERE), true);
+}
 
 /// How much of something is there, from 0 at its first picture to 1. With less motion it is there at once.
 pub fn arrives(ui: &mut Ui, name: &str) -> f32 {
+    if ui.ctx.theme.reduce_motion || ui.ctx.get::<bool>(Id::new(IS_THERE)) {
+        return 1.0;
+    }
     let id = ui.name(name);
     let begun = id.with("begun");
     if !ui.ctx.get::<bool>(begun) {
@@ -20,6 +34,26 @@ pub fn arrives(ui: &mut Ui, name: &str) -> f32 {
         ui.ctx.animate(id, 0.0, COMES);
     }
     ui.ctx.animate(id, 1.0, COMES).clamp(0.0, 1.0)
+}
+
+/// Shows what takes the place of something else in a window, such as another page: `what` says which one it is. It is not
+/// there all at once, only the first one is, as its window comes by itself.
+pub fn turn<T>(ui: &mut Ui, name: &str, what: impl Hash, draw: impl FnOnce(&mut Ui) -> T) -> T {
+    let id = ui.name(name);
+    let what = Id::new(what);
+    let (known, count) = ui.ctx.get::<(Option<Id>, u32)>(id);
+    let count = if known == Some(what) { count } else { count + 1 };
+    ui.ctx.set(id, (Some(what), count));
+    let there = if count <= 1 || ui.ctx.theme.reduce_motion {
+        1.0
+    } else {
+        let id = id.with(count);
+        if known != Some(what) {
+            ui.ctx.animate(id, 0.0, TURNS);
+        }
+        ui.ctx.animate(id, 1.0, TURNS).clamp(0.0, 1.0)
+    };
+    ui.faded(there, draw)
 }
 
 /// Shows a panel that has just been opened. It grows around its own middle, wherever it lies in the area.

@@ -21,6 +21,7 @@ use crate::contents::Contents;
 use crate::error::Error;
 use crate::gestures::Swipe;
 use crate::globals::Globals;
+use crate::going::Going;
 use crate::keyboard::{KeyAgain, Keyboard, Typing};
 use crate::layer::{Depth, Keys, Layer, LayerId, Layers, Look};
 use crate::lock;
@@ -70,6 +71,7 @@ impl Client {
             globals: Globals::bind(&list, &handle)?,
             screens: Screens::default(),
             layers: Layers::default(),
+            going: Going::default(),
             pointer: Pointer::default(),
             swipe: Swipe::default(),
             keyboard: Keyboard::default(),
@@ -179,6 +181,7 @@ impl Client {
     /// it, everything is known that the window manager has told.
     pub fn shoot(&mut self, with_pointer: bool) -> Result<Vec<ScreenPicture>, Error> {
         // What this program has just closed must not be in it.
+        self.state.going.end();
         self.queue.roundtrip(&mut self.state)?;
         let screens = &self.state.screens;
         let outputs: Vec<_> = screens.known().filter_map(|it| Some((it.id, screens.output(it.id)?))).collect();
@@ -188,10 +191,10 @@ impl Client {
 
     /// The same of one screen, for somebody who waits for it: only so many times smaller, and nothing if that takes long.
     pub fn glance(&mut self, screen: ScreenId, smaller: u32) -> Option<WindowPicture> {
-        let known = self.state.screens.known().find(|it| it.id == screen)?;
-        let size = known.size.map(|(width, height)| (width / smaller, height / smaller))?;
+        self.state.going.end();
+        let (width, height) = self.state.screens.known().find(|it| it.id == screen)?.size?;
         let outputs = [(screen, self.state.screens.output(screen)?)];
-        let wanted = (size, GLANCE);
+        let wanted = ((width / smaller, height / smaller), GLANCE);
         let shots = shots::shoot(&self.connection, &self.offered, &outputs, false, wanted);
         shots.ok()?.pop().map(|shot| shot.picture)
     }
@@ -308,6 +311,14 @@ impl Client {
     /// does not come back from a popup.
     pub fn close(&mut self, id: LayerId) {
         self.state.layers.remove(id);
+    }
+
+    /// The same for a layer that is seen to go.
+    pub fn fade(&mut self, id: LayerId) {
+        let State { globals, layers, going, .. } = &mut self.state;
+        if let Some(objects) = layers.remove(id) {
+            going.add(objects, globals, &self.queue.handle());
+        }
     }
 
     pub fn target(&self, id: LayerId) -> Option<Target> {
@@ -469,14 +480,15 @@ impl Client {
     /// Waits until something happens, but not longer than `until`, and not when one of the files has something to
     /// read. Then there may be no events.
     pub fn wait(&mut self, until: Option<Instant>, files: &[BorrowedFd<'_>]) -> Result<Vec<Event>, Error> {
-        let State { keyboard, clipboard, carrying, .. } = &self.state;
-        let until = [until, keyboard.due(), clipboard.due(), carrying.due()].into_iter().flatten().min();
+        let State { keyboard, clipboard, carrying, going, .. } = &self.state;
+        let until = [until, going.due(), keyboard.due(), clipboard.due(), carrying.due()].into_iter().flatten().min();
         // Of its own, as the state changes while this waits.
         let pipes = [clipboard.pipe(), carrying.pipe()];
         let pipes = pipes.map(|pipe| pipe.and_then(|pipe| pipe.try_clone_to_owned().ok()));
         let files: Vec<_> = files.iter().copied().chain(pipes.iter().flatten().map(AsFd::as_fd)).collect();
         let mut events =
             wait(&self.connection, &mut self.queue, &mut self.state, |state| &mut state.events, until, &files)?;
+        self.state.going.go_on(Instant::now());
         let read = self.state.clipboard.read(Instant::now());
         events.extend(read.map(|(id, files)| if files { Event::PastedFiles(id) } else { Event::Pasted(id) }));
         events.extend(self.state.carrying.read(Instant::now()).map(Event::Brought));

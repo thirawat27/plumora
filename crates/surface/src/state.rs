@@ -15,6 +15,8 @@ use wayland_protocols::ext::background_effect::v1::client::ext_background_effect
     self, Capability, ExtBackgroundEffectManagerV1,
 };
 use wayland_protocols::ext::background_effect::v1::client::ext_background_effect_surface_v1::ExtBackgroundEffectSurfaceV1;
+use wayland_protocols::wp::alpha_modifier::v1::client::wp_alpha_modifier_surface_v1::WpAlphaModifierSurfaceV1;
+use wayland_protocols::wp::alpha_modifier::v1::client::wp_alpha_modifier_v1::WpAlphaModifierV1;
 use wayland_protocols::wp::cursor_shape::v1::client::wp_cursor_shape_device_v1::WpCursorShapeDeviceV1;
 use wayland_protocols::wp::cursor_shape::v1::client::wp_cursor_shape_manager_v1::WpCursorShapeManagerV1;
 use wayland_protocols::wp::fractional_scale::v1::client::wp_fractional_scale_manager_v1::WpFractionalScaleManagerV1;
@@ -44,6 +46,7 @@ use crate::carrying::{CarryEvent, Carrying};
 use crate::clipboard::Clipboard;
 use crate::gestures::Swipe;
 use crate::globals::Globals;
+use crate::going::Going;
 use crate::keyboard::{KeyAgain, KeyEvent, Keyboard};
 use crate::layer::{LayerId, Layers};
 use crate::method::{Method, Written};
@@ -124,6 +127,7 @@ pub(crate) struct State {
     pub(crate) globals: Globals,
     pub(crate) screens: Screens,
     pub(crate) layers: Layers,
+    pub(crate) going: Going,
     pub(crate) pointer: Pointer,
     pub(crate) swipe: Swipe,
     pub(crate) keyboard: Keyboard,
@@ -442,6 +446,8 @@ impl Dispatch<ExtBackgroundEffectManagerV1, ()> for State {
 
 delegate_noop!(State: WlCompositor);
 delegate_noop!(State: WlRegion);
+delegate_noop!(State: WpAlphaModifierV1);
+delegate_noop!(State: WpAlphaModifierSurfaceV1);
 delegate_noop!(State: ignore ZxdgOutputManagerV1);
 delegate_noop!(State: XdgPositioner);
 delegate_noop!(State: ZxdgDecorationManagerV1);

@@ -10,7 +10,7 @@ use plumora_settings::{ACCENT, BARS, BLUR, CONTRAST, DARK, FONT, READER, SIMPLE,
 use plumora_surface::{Area, Button, Client, Deed, Event, Key, KeyEvent, LayerId, Look, PointerEvent};
 
 use crate::access::{Listener, Readers, Seen};
-use crate::arrival::rise;
+use crate::arrival::{is_there, rise};
 use crate::asked::{do_asked, follow_popup, id_of};
 use crate::desktop::Desktop;
 use crate::graphics::Graphics;
@@ -109,6 +109,9 @@ pub fn run_on(client: &mut Client, program: &mut impl Program) -> Result<(), Str
     Ok(())
 }
 
+/// As fast as the library can. With less motion it only shortens it, but everything is to be at its place at once.
+const AT_ONCE: f32 = 10.0;
+
 struct Stage {
     graphics: Graphics,
     all: Vec<Shown>,
@@ -128,11 +131,20 @@ impl Stage {
             Of::Window(_) => true,
         };
         // The popup is the last one, and has to go before its layer.
-        let mut is_other = false;
+        let (mut is_other, mut gone, is_still) = (false, Vec::new(), self.desktop.settings.get(&STILL));
         while let Some(place) = self.all.iter().rposition(|shown| !stays(shown)) {
-            let id = self.all.remove(place).id;
-            client.close(id);
+            let Shown { id, of, .. } = self.all.remove(place);
             is_other = true;
+            let Of::Layer(layer) = of else {
+                client.close(id);
+                continue;
+            };
+            if layer.can_fade() && !is_still && !wanted.iter().any(|next| next.follows(&layer)) {
+                client.fade(id);
+            } else {
+                client.close(id);
+            }
+            gone.push(layer);
         }
         for layer in wanted {
             let known = self.all.iter_mut().find(|shown| matches!(&shown.of, Of::Layer(it) if it.is_same(&layer)));
@@ -146,7 +158,9 @@ impl Stage {
             } else {
                 let id = client.open(&layer);
                 // The layers come before the popup.
+                let is_next = gone.iter().any(|gone| layer.follows(gone));
                 self.all.insert(0, Shown::new(Of::Layer(layer), id));
+                self.all[0].is_next = is_next;
                 is_other = true;
             }
         }
@@ -372,11 +386,17 @@ impl Stage {
                 }
                 none => {
                     let Some(target) = client.target(shown.id) else { continue };
-                    none.insert(self.graphics.view(target, pixels, theme.clone())?)
+                    let view = none.insert(self.graphics.view(target, pixels, theme.clone())?);
+                    if shown.is_next {
+                        is_there(&mut view.ui.ctx);
+                    }
+                    view
                 }
             };
             let now = Instant::now();
-            view.ui.ctx.theme.motion_speed = shown.moves.map_or(1.0, |last| catching_up(now - last));
+            let speed =
+                if theme.reduce_motion { AT_ONCE } else { shown.moves.map_or(1.0, |last| catching_up(now - last)) };
+            view.ui.ctx.theme.motion_speed = speed;
             let (look, laid) = (Cell::new(Look::default()), Cell::new(Duration::ZERO));
             let is_heard = shown.listener.as_ref().is_some_and(Listener::is_heard);
             view.ui.ctx.set_accessibility(is_heard);

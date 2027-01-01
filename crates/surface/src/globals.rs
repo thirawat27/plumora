@@ -4,6 +4,7 @@ use wayland_client::globals::{BindError, GlobalList};
 use wayland_client::protocol::wl_compositor::WlCompositor;
 use wayland_client::{Dispatch, Proxy, QueueHandle};
 use wayland_protocols::ext::background_effect::v1::client::ext_background_effect_manager_v1::ExtBackgroundEffectManagerV1;
+use wayland_protocols::wp::alpha_modifier::v1::client::wp_alpha_modifier_v1::WpAlphaModifierV1;
 use wayland_protocols::wp::cursor_shape::v1::client::wp_cursor_shape_manager_v1::WpCursorShapeManagerV1;
 use wayland_protocols::wp::fractional_scale::v1::client::wp_fractional_scale_manager_v1::WpFractionalScaleManagerV1;
 use wayland_protocols::wp::keyboard_shortcuts_inhibit::zv1::client::zwp_keyboard_shortcuts_inhibit_manager_v1::ZwpKeyboardShortcutsInhibitManagerV1;
@@ -30,6 +31,8 @@ pub(crate) struct Globals {
     /// They draw the title of a window.
     pub(crate) frames: Option<ZxdgDecorationManagerV1>,
     pub(crate) effects: Option<ExtBackgroundEffectManagerV1>,
+    /// Lets a picture fade that nobody draws any more.
+    pub(crate) alphas: Option<WpAlphaModifierV1>,
     /// Gives all keys to a window.
     pub(crate) claims: Option<ZwpKeyboardShortcutsInhibitManagerV1>,
     /// Lets the window of another program come to the front.
@@ -49,6 +52,7 @@ impl Globals {
             + Dispatch<ZxdgDecorationManagerV1, ()>
             + Dispatch<ZxdgOutputManagerV1, ()>
             + Dispatch<ExtBackgroundEffectManagerV1, ()>
+            + Dispatch<WpAlphaModifierV1, ()>
             + Dispatch<ZwpKeyboardShortcutsInhibitManagerV1, ()>
             + Dispatch<XdgActivationV1, ()>
             + Dispatch<WpCursorShapeManagerV1, ()>
@@ -67,6 +71,7 @@ impl Globals {
             frames: list.bind(handle, 1..=1, ()).ok(),
             sizes: list.bind(handle, 2..=3, ()).ok(),
             effects: list.bind(handle, 1..=1, ()).ok(),
+            alphas: list.bind(handle, 1..=1, ()).ok(),
             claims: list.bind(handle, 1..=1, ()).ok(),
             passes: list.bind(handle, 1..=1, ()).ok(),
             shapes: list.bind(handle, 1..=1, ()).ok(),

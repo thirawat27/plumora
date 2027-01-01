@@ -15,6 +15,7 @@ mod error;
 mod frames;
 mod gestures;
 mod globals;
+mod going;
 mod hands;
 mod idle;
 mod keyboard;

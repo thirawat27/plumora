@@ -80,6 +80,16 @@ pub struct Layer {
 }
 
 impl Layer {
+    /// What lies below the windows, and what hides the whole screen, is never seen to go.
+    pub fn can_fade(&self) -> bool {
+        matches!(self.depth, Depth::Top | Depth::Overlay)
+    }
+
+    /// Whether it is the same thing for those who look at it, only opened anew.
+    pub fn follows(&self, other: &Self) -> bool {
+        (self.name, self.screen) == (other.name, other.screen)
+    }
+
     /// Whether one can become the other while it is there. One that takes the keyboard by itself does so as it opens.
     pub fn is_same(&self, other: &Self) -> bool {
         self == other
@@ -139,12 +149,15 @@ impl Layers {
         Some((shown.size?, shown.scale as f32 / PARTS as f32))
     }
 
-    pub(crate) fn remove(&mut self, id: LayerId) {
-        let gone = self.all.remove(&id).and_then(|shown| shown.keys_of);
+    /// Gives what it consists of to somebody who wants it a little longer, if it has ever had a picture.
+    pub(crate) fn remove(&mut self, id: LayerId) -> Option<Arc<Objects>> {
+        let shown = self.all.remove(&id)?;
+        let (gone, objects) = (shown.keys_of, shown.size.map(|_| shown.objects));
         if let Some(layer) = gone.filter(|layer| self.popup_with_keys(*layer).is_none()) {
             let keys = self.all.get(&layer).map(|shown| shown.keys).unwrap_or_default();
             self.ask_for_keys(layer, interest(keys));
         }
+        objects
     }
 
     /// Has to come before the popup takes the clicks: from then on the window manager leaves the keyboard where it is. It

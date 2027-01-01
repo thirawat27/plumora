@@ -40,7 +40,7 @@ mod tips;
 mod told;
 mod window;
 
-pub use arrival::{arrives, rise};
+pub use arrival::{arrives, rise, turn};
 pub use arrows::{follow_arrows, spot};
 pub use backdrop::Backdrop;
 pub use buttons::Buttons;
