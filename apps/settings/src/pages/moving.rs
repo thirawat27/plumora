@@ -139,12 +139,13 @@ fn preview(ui: &mut Ui, here: &mut Here, arriving: &mut Arriving) -> Option<bool
 }
 
 /// The pages by the first part of the names of their settings.
-const PLACES: [(&str, &str); 15] = [
+const PLACES: [(&str, &str); 16] = [
     ("look desktop", to_say("Personalize")),
     ("bar menu", to_say("Bar")),
-    ("windows", to_say("Windows")),
+    ("windows shelf", to_say("Windows")),
     ("access", to_say("Easier to use")),
     ("screens screen_time", to_say("Display")),
+    ("network", to_say("Network")),
     ("sound", to_say("Sound")),
     ("mouse touchpad pointer", to_say("Mouse and touchpad")),
     ("keyboard", to_say("Keyboard")),
