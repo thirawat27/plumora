@@ -473,7 +473,8 @@ change, `plumora move open my.move` changes it, and `plumora move back` makes it
 `~/.config/user-dirs.dirs`, and it is `~/Desktop` without that. Hidden files are not shown, and nothing at all if the folder is
 your home.
 
-Pull an icon to another place with the mouse or a finger, or into the window of another program. Right-click, or rest a finger,
+Pull an icon to another place with the mouse or a finger, into a folder on the desktop, or into the window of another program.
+Files of other programs can be let go here as well: on the same disk they move, and from another one they are copied. Right-click, or rest a finger,
 for a menu. These keys work after a click on the desktop:
 
 | Keys | What they do |
@@ -482,7 +483,8 @@ for a menu. These keys work after a click on the desktop:
 | A letter or more | Goes to the name that begins with it |
 | `Enter` | Opens what is chosen, or the folder itself |
 | `Delete` | Moves to the trash |
-| `Ctrl`+`A`, `Ctrl`+`C` | Chooses all, copies the files |
+| `Ctrl`+`A` | Chooses all |
+| `Ctrl`+`X`, `Ctrl`+`C`, `Ctrl`+`V` | Cuts, copies and pastes files, also from and into other programs |
 | `Ctrl`+`Shift`+`N` | Makes a new folder |
 | `Ctrl`+`Z`, `Ctrl`+`Shift`+`Z` | Takes the last thing back, and does it again |
 
