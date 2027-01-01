@@ -441,8 +441,8 @@ fn show_parts(
                 }
             }
             Part::Status => {
-                if let Some(place) = signs.casts.show(ui, teller, start, desktop) {
-                    menu = Some((spot(teller, place), all(signs.casts.menu(desktop), Does::Cast)));
+                if let Some((place, video)) = signs.casts.show(ui, teller, start, desktop) {
+                    menu = Some((spot(teller, place), all(signs.casts.menu(video, desktop), Does::Cast)));
                 }
                 if has_panel && long > casts {
                     let light = ui.surface.fill();

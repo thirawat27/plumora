@@ -5429,3 +5429,6 @@ msgstr "อัด อัดหน้าจอ นับถอยหลัง"
 
 msgid "Frames in a second"
 msgstr "เฟรมต่อวินาที"
+
+msgid "See it larger: Super and + or −"
+msgstr "ขยายภาพ: กด Super กับ + หรือ −"

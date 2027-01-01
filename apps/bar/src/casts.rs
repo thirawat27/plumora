@@ -58,14 +58,14 @@ impl Casts {
         self.signs().into_iter().map(|sign| Self::long_of(sign, rail) + 2.0 * ROOM).sum()
     }
 
-    /// Returns where the menu opens, if somebody has clicked the sign of those who see something.
+    /// Returns where a menu opens, and for which video. Without one it is for those who see something.
     pub fn show(
         &self,
         ui: &mut Ui,
         teller: &mut Teller,
         mut start: f32,
         desktop: &mut Desktop,
-    ) -> Option<alovira::Rect> {
+    ) -> Option<(alovira::Rect, Option<u32>)> {
         let rail = teller.rail;
         let mut opens = None;
         for (number, sign) in self.signs().into_iter().enumerate() {
@@ -90,12 +90,15 @@ impl Casts {
                     if response.clicked {
                         desktop.act(Act::Cast(CastAct { number: Some(cast.number), does: CastWish::End }));
                     }
+                    if response.secondary_clicked {
+                        opens = Some((place, Some(cast.number)));
+                    }
                 }
                 None => {
                     ui.painter().icon(pill.center(), 18.0, icon, ink);
                     teller.tell(ui, &response, place, &self.said(desktop));
                     if response.clicked || response.secondary_clicked {
-                        opens = Some(place);
+                        opens = Some((place, None));
                     }
                 }
             }
@@ -126,8 +129,30 @@ impl Casts {
         self.others().map(|cast| about(cast, desktop)).collect::<Vec<_>>().join(" · ")
     }
 
-    /// For each of them, who it is, and a way to change it and to end it.
-    pub fn menu(&self, desktop: &Desktop) -> Vec<Item<CastAct>> {
+    /// What can be done while the video with this number is made.
+    fn menu_of_video(number: u32, desktop: &Desktop) -> Vec<Item<CastAct>> {
+        let item = |text: &str, icon: Option<Icon>| {
+            Item::Choice(Choice {
+                text: desktop.words.say(text).to_string(),
+                before: icon.map(Before::Sign),
+                is_off: icon.is_none(),
+                opens: false,
+                does: CastAct { number: Some(number), does: CastWish::End },
+            })
+        };
+        vec![
+            // Only the keys can tell the window manager.
+            item(to_say("See it larger: Super and + or −"), None),
+            Item::Line,
+            item(to_say("Stop the video"), Some(icons::STOP)),
+        ]
+    }
+
+    /// For the video, or for each of those who see something: who it is, and a way to change it and to end it.
+    pub fn menu(&self, video: Option<u32>, desktop: &Desktop) -> Vec<Item<CastAct>> {
+        if let Some(number) = video {
+            return Self::menu_of_video(number, desktop);
+        }
         let mut items = Vec::new();
         for cast in self.others() {
             if !items.is_empty() {

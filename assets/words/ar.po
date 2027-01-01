@@ -5429,3 +5429,6 @@ msgstr "تسجيل عد تنازلي"
 
 msgid "Frames in a second"
 msgstr "إطارات في الثانية"
+
+msgid "See it larger: Super and + or −"
+msgstr "للتكبير: Super مع + أو −"
