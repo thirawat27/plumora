@@ -65,7 +65,7 @@ pub use menu::{Answer, Before, Choice, Item, Menu, arrow};
 pub use name::shortened;
 pub use one_of::{one_of, one_of_said};
 pub use opens::{open_drawing, open_folder, open_settings, open_tasks};
-pub use parts::{around, button, edge, edged, ground, mark, panel};
+pub use parts::{around, button, card, edge, edged, ground, mark, panel};
 pub use photos::{Photos, Seen};
 pub use pictures::{
     Icon, PROGRAM, Picture, icon_pixels, png, portrait, show_cover, show_face, show_icon, show_picture, show_sign,

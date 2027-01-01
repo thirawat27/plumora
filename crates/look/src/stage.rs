@@ -81,7 +81,7 @@ pub fn run_on(client: &mut Client, program: &mut impl Program) -> Result<(), Str
         let due = stage.all.iter().filter(|shown| !shown.waits).filter_map(|shown| shown.due);
         let due = due.chain(stage.desktop.due()).chain(rests(client, &stage.desktop, program)).min();
         follow(&mut stage.readers, stage.desktop.settings.get(&READER), &mut stage.all);
-        let files = stage.desktop.files().into_iter().chain(program.bell());
+        let files = stage.desktop.files().into_iter().chain(program.bells());
         let files: Vec<_> = files.chain(stage.readers.as_ref().map(Readers::bell)).collect();
         let events = client.wait(due, &files).map_err(|error| error.to_string())?;
         drop(files);

@@ -169,6 +169,11 @@ pub trait Program {
         None
     }
 
+    /// The same for a program that waits for several.
+    fn bells(&self) -> Vec<BorrowedFd<'_>> {
+        self.bell().into_iter().collect()
+    }
+
     /// Hears what that has to tell. Everything is drawn again if it says that something is new.
     fn listen(&mut self, _: &mut Desktop) -> bool {
         false
