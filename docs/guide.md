@@ -78,6 +78,7 @@ the settings. `plumora welcome` opens the window again.
 | Super+Equal, Super+Minus | The magnifier |
 | Super+Ctrl+Return | Reads aloud what is on the screen |
 | Super+Ctrl+O | The keyboard on the screen |
+| Super+Alt+R | Begin and end a video of the screen |
 | Ctrl+Shift+Escape | The task manager |
 | Ctrl+Alt+Delete | Log out, sleep, restart or shut down |
 

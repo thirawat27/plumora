@@ -1,6 +1,6 @@
 //! What keys do: the usual ones of the window manager, and what somebody has chosen instead.
 
-use plumora_look::settings::{KEYPAD, PANEL, READ_ALOUD, TALK};
+use plumora_look::settings::{KEYPAD, PANEL, READ_ALOUD, RECORD, TALK};
 use plumora_look::words::to_say;
 
 /// Lines for the window manager: keys, and what they do.
@@ -70,6 +70,7 @@ pub const SYSTEM: &[Usual] = &[
     usual("print", "run plumora shot", to_say("Picture of the screen")),
     usual("shift+print", "ask shot screen", to_say("Picture of the whole screen, at once")),
     usual("alt+print", "ask shot window", to_say("Picture of the window, at once")),
+    usual("super+alt+r", RECORD, to_say("Video of the screen: begin and end")),
     usual("", "run plumora color", to_say("Copy a color from the screen")),
     usual("super+tab", "ask overview", to_say("Overview")),
     usual("", "ask sets", to_say("Sets of work")),

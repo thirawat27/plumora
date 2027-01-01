@@ -119,6 +119,22 @@ keys. The keys 1 to 8 are the tools, Ctrl+Z takes the last one back, Enter saves
 is hidden is made of large squares of the picture before it is saved. Nothing takes a picture while the screens are locked, and
 a notice always says that there is one. Where the pictures go is in [the settings](settings.md).
 
+## Videos of the screen
+
+```sh
+plumora record                      # choose a screen or a window. The same again ends it, as Super+Alt+R does
+plumora record screen               # the whole screen that is used, at once
+plumora record window --microphone  # the window that is used, with the microphone in it
+plumora record screen --silent      # without any sound
+plumora record --save film.mp4      # only this file, which must not be there yet
+plumora record stop                 # ends it
+```
+
+It says the file when the video has ended. A red sign on the bar shows how long it goes on already, and ends it. The program can
+end before that: the video goes on. `screen` and `window` ask for a yes, as with pictures. GStreamer makes the file, as MP4 or
+WebM, with what it has on this computer: it needs `gst-launch-1.0`, the plugins
+"base" and "good" for WebM, and for MP4 also "bad" and one of `x264enc` and `openh264enc`. Where the videos go and what is in them is in [the settings](settings.md).
+
 ## Screens
 
 ```sh

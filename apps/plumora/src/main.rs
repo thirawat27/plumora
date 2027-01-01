@@ -14,6 +14,7 @@ mod leave;
 mod looks;
 mod notices;
 mod programs;
+mod record;
 mod screens;
 mod sets;
 mod setting;
@@ -54,6 +55,10 @@ plumora <command>
   shot <screen|window>     takes one of the whole screen or of the window that is used, at once
   shot ... --copy          only puts it on the clipboard. `--save <file>` only makes this file
   shot ... --after 5       waits so many seconds first. `--pointer` shows the pointer in it
+  record                   makes a video of a screen or a window that you choose. The same again ends it
+  record <screen|window>   makes one of the whole screen or of the window that is used, at once
+  record ... --microphone  with the microphone. `--silent` is without sound. `--save <file>` only makes this file
+  record stop              ends it
   screens                  shows the screens: size, rate, scale, place, and which are on
   screens <name>           shows this one, with all sizes that it has
   screens <name> size <size>      such as 1920x1080 or 1920x1080@60, or `best`
@@ -165,6 +170,7 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["tasks"] => window("plumora-tasks", &[])?,
         ["page", rest @ ..] => window("plumora-page", rest)?,
         ["shot", how @ ..] => shots::take(&mut out, how)?,
+        ["record", how @ ..] => record::take(&mut out, how)?,
         ["screens"] => screens::list(&mut out, json)?,
         ["screens", name] => screens::one(&mut out, name, json)?,
         ["screens", name, how @ ..] => screens::change(&mut out, name, how)?,
