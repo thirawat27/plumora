@@ -51,6 +51,8 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
   pictures, icons or names.
 - **A window that asks for the password** when something needs more rights. It shows the command that asks.
 - **The task manager** (Ctrl+Shift+Esc): what runs, how much each program needs, and a way to end one that hangs.
+- **Pictures of the screen** (Print): choose a part, a window or a screen, draw on it, hide what is secret, and it is saved and
+  ready to paste. `plumora color` copies the color of a point.
 - **Other programs** of GTK and Qt get the colors, the font and the icons of the desktop, and one file keeps your look.
 - **A welcome** at the first login: language, keyboard, network and look, and all of it can be skipped.
 - **The command** [`plumora`](docs/command.md) for scripts and keys.

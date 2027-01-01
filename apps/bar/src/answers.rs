@@ -2,9 +2,11 @@
 
 use alovira::Ui;
 use alovira::input::Key;
+use plumora_base::complain;
 use plumora_look::link::{Act, NoticeAct, Sender};
+use plumora_look::programs::{StartError, open};
 use plumora_look::surface::Wish;
-use plumora_look::{Desktop, Field};
+use plumora_look::{Desktop, Field, open_folder};
 
 use crate::card::{Does, LONGEST};
 
@@ -49,6 +51,16 @@ pub fn act(
             desktop.act_with_pass(move |token| Act::Notice(NoticeAct::Choose { number, button, token }));
             return true;
         }
+        Does::Open(file) => {
+            tell(open(&file));
+            desktop.act(Act::Notice(NoticeAct::Close(number)));
+            return true;
+        }
+        Does::Folder(file) => {
+            tell(open_folder(file.parent().unwrap_or(&file), &desktop.programs));
+            desktop.act(Act::Notice(NoticeAct::Close(number)));
+            return true;
+        }
         Does::Raise => {
             let is_raised = raise(from.map_or("", |from| &from.program), desktop);
             desktop.act(Act::Notice(NoticeAct::Close(number)));
@@ -71,6 +83,12 @@ pub fn act(
         }
     }
     false
+}
+
+fn tell(opened: Result<(), StartError>) {
+    if let Err(error) = opened {
+        complain!("plumora-bar: {error}");
+    }
 }
 
 /// Brings the window of a program to the front, if it has one. Says whether it has.

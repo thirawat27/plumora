@@ -50,7 +50,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 134] = [
+pub const THINGS: [Thing; 137] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -236,6 +236,9 @@ pub const THINGS: [Thing; 134] = [
         to_say("windows macos gnome i3 sway layout switch from"),
     ),
     thing("keyboard.keys", "shortcuts", to_say("Keys for a program"), to_say("hotkeys")),
+    thing("shot.folder", "shortcuts", to_say("Folder for pictures of the screen"), to_say("screenshot save print")),
+    thing("shot.pointer", "shortcuts", to_say("The pointer is in pictures of the screen"), to_say("screenshot cursor")),
+    thing("shot.copy", "shortcuts", to_say("Saved ones can be pasted, too"), to_say("screenshot clipboard copy")),
     thing("language.desktop", "language", to_say("Language"), ""),
     thing("language.formats", "language", to_say("Dates, numbers and money as in"), ""),
     thing("", "time", to_say("Time zone"), ""),

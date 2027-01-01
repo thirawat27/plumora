@@ -12,6 +12,7 @@ mod notices;
 mod programs;
 mod sets;
 mod setting;
+mod shots;
 mod timers;
 mod trace;
 
@@ -43,6 +44,11 @@ plumora <command>
   clips <number>           takes that one again, to paste it
   clips clear              forgets it all
   tasks                    opens the task manager: what runs, how much it needs, and a way to end it
+  shot                     takes a picture of the screen: choose a part, draw on it, then save or copy it
+  shot <screen|window>     takes one of the whole screen or of the window that is used, at once
+  shot ... --copy          only puts it on the clipboard. `--save <file>` only makes this file
+  shot ... --after 5       waits so many seconds first. `--pointer` shows the pointer in it
+  color                    copies the color of a point on the screen that you choose
   busy                     lists the programs that run, and what each of them needs now
   clean                    shows what is old in the trash, the downloads and what programs keep
   clean now                takes it away. Downloads go into the trash
@@ -114,6 +120,8 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["settings", page] => window("plumora-settings", &[page])?,
         ["welcome"] => window("plumora-settings", &["--welcome"])?,
         ["tasks"] => window("plumora-tasks", &[])?,
+        ["shot", how @ ..] => shots::take(&mut out, how)?,
+        ["color"] => shots::color(&mut out)?,
         ["busy"] => busy::list(&mut out, json)?,
         ["program", name] => programs::start(name)?,
         ["startup"] => programs::startup_list(&mut out, json)?,

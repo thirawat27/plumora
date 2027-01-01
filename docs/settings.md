@@ -37,6 +37,9 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `desktop.icons` | `true` | Shows the files of the desktop folder on the wallpaper, see [below](#icons-on-the-desktop) |
 | `desktop.clock` | `false` | Shows a large clock with the date on the wallpaper |
 | `clipboard.most` | `25` | How many of the things that you have copied are kept, up to 100. With `0` it is none, and what you copy goes with the program from which it is |
+| `shot.folder` | `"Screenshots"` | Where pictures of the screen are kept: a folder in the one for your pictures, or a whole path. The usual one is called as your language says it |
+| `shot.pointer` | `false` | The pointer is in pictures of the screen |
+| `shot.copy` | `true` | A picture of the screen that is saved can also be pasted |
 | `bar.all` | one bar below | Which bars there are, see [below](#bars) |
 | `bar.programs` | `["files", "browser", "terminal", "editor", "store"]` | The programs that are always on the bar, see [below](#programs-on-the-bar) |
 | `bar.titles` | `false` | Shows the titles of the windows beside their icons, as long as there is room |
@@ -186,6 +189,9 @@ Some keys ask the desktop itself for something. These are the usual ones, and `n
 | `super+v` | `ask clips` | What you have copied, to paste it again |
 | `super+.` | `ask emoji` | Emoji by their names in English, Thai and Arabic. Enter copies one |
 | `ctrl+shift+escape` | `run plumora tasks` | The task manager |
+| `print` | `run plumora shot` | A picture of the screen: choose a part or a window, and draw on it |
+| `shift+print` | `ask shot screen` | A picture of the whole screen, at once |
+| `alt+print` | `ask shot window` | A picture of the window that is used, at once |
 | `ctrl+alt+delete` | `ask leave` | The panel for logging out and switching off |
 | `super+tab` | `ask overview` | All windows and workspaces. Pull a window to another workspace, or between two of them for one of its own |
 
@@ -308,6 +314,8 @@ accent, font, icons, pointer and the buttons of titles.
 - Firefox, Chromium, programs of libadwaita and what runs in Flatpak ask the portal, `xdg-desktop-portal`. Plumora answers
   there without anything to set up. Programs of libadwaita have a shape of their own, and take only light or dark and the
   accent.
+- Programs that want a picture of the screen or a color from it ask the portal, too. Plumora says which program it is, and gives
+  nothing without your yes, each time. `xdg-desktop-portal` offers this only when `xdg-desktop-portal-gtk` is installed as well.
 - Programs of Qt take their colors from GTK, if the part of Qt for that is installed (`qt6-gtk-platformtheme` or
   `qt6-gtk3`, on some systems in `qt6-qtbase-gui`). Whoever has set `QT_QPA_PLATFORMTHEME` or `QT_STYLE_OVERRIDE` keeps that.
   This counts from the next login on.

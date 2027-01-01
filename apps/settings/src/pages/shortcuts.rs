@@ -8,7 +8,7 @@ use crate::here::{Asked, Here};
 use crate::keys::{
     LET_GO, Lines, PLACES, SYSTEM, Usual, WINDOWS, can_be, give, is_usual, keys_of, shown, take_away, taken,
 };
-use crate::pages::hands;
+use crate::pages::{hands, shots};
 use crate::rows::{amount, card, one_of_said, row};
 
 const OWN: &str = to_say("Your own");
@@ -34,7 +34,10 @@ pub const FINDS: &[&str] = &[
     SYSTEM[2].name,
     SYSTEM[3].name,
     SYSTEM[5].name,
-    SYSTEM[6].name,
+    SYSTEM[9].name,
+    shots::FOLDER,
+    shots::POINTER,
+    shots::COPY,
 ];
 
 /// How the command of Plumora starts a program, whatever its file says.
@@ -78,6 +81,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
             }
         });
     }
+    ui.keyed("shots", |ui| shots::draw(ui, here));
     if lines != before {
         here.set_written(KEYS.name, KEYS.kind.write(&lines).to_string());
     }

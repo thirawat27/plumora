@@ -3353,3 +3353,144 @@ msgstr "Shift"
 
 msgid "Alt"
 msgstr "Alt"
+
+msgid "Open the folder"
+msgstr "เปิดโฟลเดอร์"
+
+msgid "Picture of the whole screen, at once"
+msgstr "ภาพทั้งหน้าจอทันที"
+
+msgid "Picture of the window, at once"
+msgstr "ภาพหน้าต่างที่ใช้อยู่ทันที"
+
+msgid "Copy a color from the screen"
+msgstr "คัดลอกสีจากหน้าจอ"
+
+msgid "Change the part"
+msgstr "ปรับส่วนที่เลือก"
+
+msgid "Line"
+msgstr "เส้น"
+
+msgid "Arrow"
+msgstr "ลูกศร"
+
+msgid "Box"
+msgstr "กรอบ"
+
+msgid "Marker"
+msgstr "ปากกาเน้นข้อความ"
+
+msgid "Text"
+msgstr "ข้อความ"
+
+msgid "Make illegible"
+msgstr "ทำให้อ่านไม่ออก"
+
+msgid "Color of the desktop"
+msgstr "สีของเดสก์ท็อป"
+
+msgid "Red"
+msgstr "แดง"
+
+msgid "Yellow"
+msgstr "เหลือง"
+
+msgid "Black"
+msgstr "ดำ"
+
+msgid "White"
+msgstr "ขาว"
+
+msgid "Middle"
+msgstr "กลาง"
+
+msgid "Thick"
+msgstr "หนา"
+
+msgid "Thin"
+msgstr "บาง"
+
+msgid "Part"
+msgstr "บางส่วน"
+
+msgid "Window"
+msgstr "หน้าต่าง"
+
+msgid "Whole screen"
+msgstr "ทั้งหน้าจอ"
+
+msgid "{count} s"
+msgstr "{count} วิ"
+
+msgid "In {count} seconds"
+msgstr "ในอีก {count} วินาที"
+
+msgid "Done"
+msgstr "เสร็จ"
+
+msgid "{program} wants a color from the screen"
+msgstr "{program} ขอสีจากหน้าจอ"
+
+msgid "Click the color that you want"
+msgstr "คลิกสีที่ต้องการ"
+
+msgid "{program} wants a picture of the screen"
+msgstr "{program} ขอภาพหน้าจอ"
+
+msgid "It sees everything that is on it now. It gets only this one picture."
+msgstr "โปรแกรมนี้จะเห็นทุกอย่างที่อยู่บนจอตอนนี้ และได้แค่ภาพนี้ภาพเดียว"
+
+msgid "Screenshots"
+msgstr "ภาพหน้าจอ"
+
+msgid "Screenshot"
+msgstr "ภาพหน้าจอ"
+
+msgid "Write a text"
+msgstr "พิมพ์ข้อความ"
+
+msgid "Click a window"
+msgstr "คลิกหน้าต่างที่ต้องการ"
+
+msgid "Drag over the part that you want"
+msgstr "ลากคลุมส่วนที่ต้องการ"
+
+msgid "The color can be pasted"
+msgstr "คัดลอกสีแล้ว วางได้เลย"
+
+msgid "not saved: {why}"
+msgstr "บันทึกไม่ได้: {why}"
+
+msgid "The picture is saved, and can be pasted"
+msgstr "บันทึกภาพแล้ว และวางได้เลย"
+
+msgid "The picture is saved"
+msgstr "บันทึกภาพแล้ว"
+
+msgid "The picture can be pasted"
+msgstr "คัดลอกภาพแล้ว วางได้เลย"
+
+msgid "Pictures of the screen"
+msgstr "ภาพหน้าจอ"
+
+msgid "Folder for pictures of the screen"
+msgstr "โฟลเดอร์ของภาพหน้าจอ"
+
+msgid "The pointer is in pictures of the screen"
+msgstr "ให้ภาพหน้าจอมีตัวชี้เมาส์ด้วย"
+
+msgid "Saved ones can be pasted, too"
+msgstr "ภาพที่บันทึกแล้ววางได้ด้วย"
+
+msgid "In your pictures, or a whole path such as ~/Shots"
+msgstr "ในโฟลเดอร์รูปภาพ หรือใส่ที่อยู่เต็ม เช่น ~/Shots"
+
+msgid "screenshot save print"
+msgstr "แคปหน้าจอ บันทึก ปริ้นสกรีน screenshot"
+
+msgid "screenshot cursor"
+msgstr "แคปหน้าจอ เคอร์เซอร์ screenshot"
+
+msgid "screenshot clipboard copy"
+msgstr "แคปหน้าจอ คลิปบอร์ด คัดลอก screenshot"

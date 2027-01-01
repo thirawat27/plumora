@@ -9,6 +9,7 @@ use crate::notices::*;
 use crate::rest::*;
 use crate::sets::PROGRAM_SETS;
 use crate::setting::{Named, Setting};
+use crate::shots::*;
 use crate::spaces::*;
 use crate::titles::*;
 
@@ -211,7 +212,7 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 131] = [
+pub static ALL: [&dyn Named; 134] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -222,6 +223,9 @@ pub static ALL: [&dyn Named; 131] = [
     &TABLET,
     &STILL,
     &CLIPS,
+    &SHOT_FOLDER,
+    &SHOT_POINTER,
+    &SHOT_COPY,
     &WALLPAPER,
     &ICONS,
     &FONT,

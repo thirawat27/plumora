@@ -3353,3 +3353,144 @@ msgstr "Shift"
 
 msgid "Alt"
 msgstr "Alt"
+
+msgid "Open the folder"
+msgstr "افتح المجلد"
+
+msgid "Picture of the whole screen, at once"
+msgstr "صورة الشاشة كلها فورًا"
+
+msgid "Picture of the window, at once"
+msgstr "صورة النافذة فورًا"
+
+msgid "Copy a color from the screen"
+msgstr "نسخ لون من الشاشة"
+
+msgid "Change the part"
+msgstr "تغيير الجزء"
+
+msgid "Line"
+msgstr "خط"
+
+msgid "Arrow"
+msgstr "سهم"
+
+msgid "Box"
+msgstr "مربع"
+
+msgid "Marker"
+msgstr "قلم تظليل"
+
+msgid "Text"
+msgstr "نص"
+
+msgid "Make illegible"
+msgstr "إخفاء المحتوى"
+
+msgid "Color of the desktop"
+msgstr "لون سطح المكتب"
+
+msgid "Red"
+msgstr "أحمر"
+
+msgid "Yellow"
+msgstr "أصفر"
+
+msgid "Black"
+msgstr "أسود"
+
+msgid "White"
+msgstr "أبيض"
+
+msgid "Middle"
+msgstr "متوسط"
+
+msgid "Thick"
+msgstr "سميك"
+
+msgid "Thin"
+msgstr "رفيع"
+
+msgid "Part"
+msgstr "جزء"
+
+msgid "Window"
+msgstr "نافذة"
+
+msgid "Whole screen"
+msgstr "الشاشة كلها"
+
+msgid "{count} s"
+msgstr "{count} ث"
+
+msgid "In {count} seconds"
+msgstr "بعد {count} ثوانٍ"
+
+msgid "Done"
+msgstr "تم"
+
+msgid "{program} wants a color from the screen"
+msgstr "يريد {program} لونًا من الشاشة"
+
+msgid "Click the color that you want"
+msgstr "انقر اللون الذي تريده"
+
+msgid "{program} wants a picture of the screen"
+msgstr "يريد {program} صورة للشاشة"
+
+msgid "It sees everything that is on it now. It gets only this one picture."
+msgstr "سيرى كل ما هو على الشاشة الآن، ولن يحصل إلا على هذه الصورة الواحدة."
+
+msgid "Screenshots"
+msgstr "لقطات الشاشة"
+
+msgid "Screenshot"
+msgstr "لقطة شاشة"
+
+msgid "Write a text"
+msgstr "اكتب نصًا"
+
+msgid "Click a window"
+msgstr "انقر نافذة"
+
+msgid "Drag over the part that you want"
+msgstr "اسحب فوق الجزء الذي تريده"
+
+msgid "The color can be pasted"
+msgstr "يمكن لصق اللون الآن"
+
+msgid "not saved: {why}"
+msgstr "لم تُحفظ: {why}"
+
+msgid "The picture is saved, and can be pasted"
+msgstr "حُفظت الصورة ويمكن لصقها"
+
+msgid "The picture is saved"
+msgstr "حُفظت الصورة"
+
+msgid "The picture can be pasted"
+msgstr "يمكن لصق الصورة الآن"
+
+msgid "Pictures of the screen"
+msgstr "لقطات الشاشة"
+
+msgid "Folder for pictures of the screen"
+msgstr "مجلد لقطات الشاشة"
+
+msgid "The pointer is in pictures of the screen"
+msgstr "إظهار المؤشر في لقطات الشاشة"
+
+msgid "Saved ones can be pasted, too"
+msgstr "إمكان لصق اللقطات المحفوظة أيضًا"
+
+msgid "In your pictures, or a whole path such as ~/Shots"
+msgstr "داخل مجلد الصور، أو مسار كامل مثل ~/Shots"
+
+msgid "screenshot save print"
+msgstr "لقطة شاشة حفظ طباعة"
+
+msgid "screenshot cursor"
+msgstr "لقطة شاشة مؤشر"
+
+msgid "screenshot clipboard copy"
+msgstr "لقطة شاشة حافظة نسخ"

@@ -11,6 +11,7 @@ use plumora_look::{Desktop, Popup, Program};
 use crate::launcher::{Launcher, rest};
 use crate::leaving::{self, Leaving};
 use crate::quick::{self, Quick};
+use crate::shots;
 use crate::windows::menu::{self as window_menu, WindowMenu};
 use crate::windows::overview::{self, Overview};
 use crate::windows::switcher;
@@ -90,7 +91,9 @@ impl Program for Menus {
     }
 
     fn ask_for(&mut self, what: &str, desktop: &mut Desktop) {
-        if what == LEAVE {
+        if shots::ask(what) {
+            // What is open belongs in the picture.
+        } else if what == LEAVE {
             self.hear(State::Leave(None), desktop);
         } else if self.leaving.is_open() {
             // Nothing comes over it.

@@ -95,6 +95,21 @@ fn mistakes_are_told() {
 }
 
 #[test]
+fn a_picture_needs_a_session_and_clear_words() {
+    let home = Home::new("shots");
+    let there = home.0.join("there.png");
+    fs::write(&there, "").unwrap();
+    for wrong in ["cat", "screen window", "--save", "--copy --save a.png", "--after soon", "--after 900"] {
+        assert_eq!(home.run(&format!("shot {wrong}")).0, 2, "{wrong}");
+    }
+    assert!(home.run(&format!("shot --save {}", there.display())).1.ends_with("is there already"));
+    for words in ["shot", "shot screen --copy", "shot area --pointer --after 3 --save a.png", "color"] {
+        let (code, said) = home.run(words);
+        assert_eq!((code, said.contains("no picture")), (1, true), "{words}: {said}");
+    }
+}
+
+#[test]
 fn nobody_leaves_without_a_desktop() {
     let home = Home::new("leave");
     assert_eq!(home.run("leave away").0, 2);

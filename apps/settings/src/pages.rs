@@ -27,6 +27,7 @@ mod privacy;
 mod programs;
 mod sets;
 mod shortcuts;
+mod shots;
 mod sound;
 mod startup;
 mod storage;

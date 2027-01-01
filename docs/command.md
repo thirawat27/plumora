@@ -86,6 +86,26 @@ be pasted even after its program has ended. Of a password from a program that sa
 kept. `plumora --json clips` has an object in each line, with `number`, `time`, and `text` and `letters`, `size` and `file`, or
 `secret`.
 
+## Pictures of the screen
+
+```sh
+plumora shot                      # choose a part, a window or a whole screen, and draw on it. As Print does
+plumora shot screen               # the whole screen that is used
+plumora shot window --copy        # the window that is used, only to paste it
+plumora shot screen --save a.png  # only this file, which must not be there yet
+plumora shot --after 5            # in 5 seconds, and 60 at most
+plumora shot --pointer            # with the pointer in it
+plumora color                     # copies the color of a point, such as #6A5ACD
+```
+
+`screen` and `window` ask for a yes, with the name of whoever wants the picture, because any program could run this command.
+The keys need none.
+
+It says the file that it made. In the picture, drag for a part and pull its edges, or move them by a pixel with the arrow
+keys. The keys 1 to 8 are the tools, Ctrl+Z takes the last one back, Enter saves, Ctrl+C only copies, and Escape leaves. What
+is hidden is made of large squares of the picture before it is saved. Nothing takes a picture while the screens are locked, and
+a notice always says that there is one. Where the pictures go is in [the settings](settings.md).
+
 ## What runs
 
 ```sh
