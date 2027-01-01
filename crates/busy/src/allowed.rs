@@ -5,7 +5,7 @@ use std::path::Path;
 use std::{fs, io};
 
 use rustix::io::Errno;
-use rustix::process::Pid;
+use rustix::process::{Pid, getuid};
 use rustix::thread::{CpuSet, sched_getaffinity, sched_setaffinity};
 
 use crate::process::Process;
@@ -24,7 +24,18 @@ pub fn processors() -> Vec<usize> {
     sched_getaffinity(None).map(|set| of_set(&set)).unwrap_or_default()
 }
 
-/// Those on which at least one of its threads may run. Nothing if it has ended.
+/// As it is when nobody has chosen any, also for those that come later.
+pub fn every_processor() -> BTreeSet<usize> {
+    (0..CpuSet::MAX_CPU).collect()
+}
+
+/// Whether the kernel lets this person choose for it.
+pub fn is_ours(process: &Process) -> bool {
+    let user = getuid();
+    user.is_root() || user.as_raw() == process.user
+}
+
+/// Those on which it may run. Nothing if it has ended.
 pub fn allowed(process: &Process) -> Option<BTreeSet<usize>> {
     let set = sched_getaffinity(Some(pid(process.id).ok()?)).ok()?;
     process.is_there().then(|| of_set(&set).into_iter().collect())
@@ -84,7 +95,7 @@ mod tests {
     use std::collections::BTreeSet;
     use std::process::Command;
 
-    use super::{allow, allowed, numbers, processors};
+    use super::{allow, allowed, every_processor, is_ours, numbers, processors};
     use crate::Reader;
 
     #[test]
@@ -106,8 +117,8 @@ mod tests {
         assert_eq!((allowed(&other), allowed(&found)), (None, Some(all.clone())));
         allow(&found, &last).unwrap();
         assert_eq!(allowed(&found), Some(last));
-        allow(&found, &all).unwrap();
-        assert_eq!(allowed(&found), Some(all));
+        allow(&found, &every_processor()).unwrap();
+        assert!(allowed(&found).unwrap().is_superset(&all) && is_ours(&found));
         assert!(allow(&found, &BTreeSet::new()).is_err());
         child.kill().unwrap();
         child.wait().unwrap();

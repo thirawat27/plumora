@@ -4670,3 +4670,24 @@ msgstr "هو كذلك بالفعل"
 
 msgid "This computer has no radio"
 msgstr "لا يوجد في هذا الحاسوب أي اتصال لاسلكي"
+
+msgid "Processors…"
+msgstr "المعالجات…"
+
+msgid "{name} runs on {count} of {all} processors until it ends"
+msgstr "يعمل {name} على {count} من {all} معالجات حتى ينتهي"
+
+msgid "{name} belongs to somebody else, who alone can choose its processors"
+msgstr "{name} لشخص آخر، وهو وحده من يختار معالجاته"
+
+msgid "The processors stay as they are: {why}"
+msgstr "تبقى المعالجات كما هي: {why}"
+
+msgid "Processor {number}"
+msgstr "المعالج {number}"
+
+msgid "Until the program ends"
+msgstr "حتى ينتهي البرنامج"
+
+msgid "All processors"
+msgstr "كل المعالجات"

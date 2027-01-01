@@ -160,6 +160,10 @@ All processes of a program count together, and so do those of the desktop and th
 an object in each line, with `name`, `id`, `processor` in percent of the whole computer, `memory`, `read` and `written` in
 bytes, and `processes`.
 
+"Processors…" in the task manager says on which processors the chosen program may run, for instance to keep some of them free.
+That holds for all of its processes and for those that it starts later, until the program ends, and no file keeps it. Nobody can
+choose that for the processes of somebody else.
+
 `busy all` shows how long each program has worked, the most memory that it had at once, and how much it has read from the
 disks and written to them. Programs that have ended count as well. The daemon looks once a minute, so that the last minute of a
 program that has ended can be missing. It keeps this only in the memory of the computer, and begins anew with each login.

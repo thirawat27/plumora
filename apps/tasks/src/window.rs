@@ -7,14 +7,15 @@ use alovira::input::Key as Press;
 use alovira::{Rect, Segmented, TextField, TextStyle, Ui, Weight, Widgets, vec2};
 use plumora_busy::{Look, Watch};
 use plumora_look::link::{Act, Spent, State, Topic};
-use plumora_look::surface::OwnWindow;
+use plumora_look::surface::{self, OwnWindow};
 use plumora_look::words::{at, now, to_say};
-use plumora_look::{Buttons, Desktop, Program, around, follow_arrows, layout, spot, told_text, turn};
+use plumora_look::{Buttons, Desktop, Popup, Program, around, follow_arrows, layout, spot, told_text, turn};
 
 use crate::ending::Ending;
 use crate::gauges::{self, Gauges};
 use crate::list;
-use crate::rows::{Key, Order, Row, arrange, processes, programs, sums};
+use crate::places::Places;
+use crate::rows::{Key, Order, Row, arrange, processes, processes_of, programs, sums};
 use crate::sensors;
 
 /// The name of its .desktop file.
@@ -46,6 +47,7 @@ pub struct Tasks {
     is_turned: bool,
     chosen: Option<Key>,
     ending: Option<Ending>,
+    places: Places,
     /// What the daemon has added up since the login, and when it was asked for it.
     spent: Option<Spent>,
     asked: Option<Instant>,
@@ -70,6 +72,18 @@ impl Program for Tasks {
     fn window(&self, desktop: &Desktop) -> Option<OwnWindow> {
         let title = desktop.words.say(TITLE).to_string();
         Some(OwnWindow { program: NAME, title, size: (860, 620), least: (620, 400) })
+    }
+
+    fn popup(&self) -> Option<Popup> {
+        self.places.popup()
+    }
+
+    fn draw_popup(&mut self, ui: &mut Ui, desktop: &mut Desktop) -> surface::Look {
+        self.places.draw(ui, self.look.as_ref().map(|(_, look)| &**look), &desktop.words)
+    }
+
+    fn popup_closed(&mut self) {
+        self.places.close();
     }
 
     fn draw_window(&mut self, ui: &mut Ui, desktop: &mut Desktop) {
@@ -242,8 +256,11 @@ impl Tasks {
 
     fn foot(&mut self, ui: &mut Ui, rows: &[Row], place: Rect, desktop: &Desktop) {
         let words = &desktop.words;
-        let Some((_, look)) = &self.look else { return };
+        let Some((number, look)) = &self.look else { return };
         let chosen = self.chosen.as_ref().and_then(|key| rows.iter().find(|row| row.key == *key));
+        let can_place = chosen.is_some_and(|row| !processes_of(look, &row.key).is_empty()) && self.places.has_some();
+        let placed = chosen.filter(|_| can_place);
+        let placed = placed.and_then(|row| self.places.said((*number, look), &row.key, &row.name, words));
         let ending = self.ending.as_ref().filter(|ending| self.chosen.as_ref() == Some(&ending.key));
         let is_deaf = ending.is_some_and(Ending::is_deaf);
         let said = match (ending, chosen) {
@@ -254,8 +271,10 @@ impl Tasks {
                 }
                 None => words.fill("{name} is asked to end …", &[("name", &ending.name)]),
             },
-            (None, Some(row)) if !row.can_end => words.fill("{name} is needed here", &[("name", &row.name)]),
-            _ => String::new(),
+            (None, Some(row)) => placed.unwrap_or_else(|| {
+                if row.can_end { String::new() } else { words.fill("{name} is needed here", &[("name", &row.name)]) }
+            }),
+            (None, None) => String::new(),
         };
         let is_waiting = ending.is_some_and(|ending| ending.failed.is_none()) && !is_deaf;
         let can_end = chosen.is_some_and(|row| row.can_end) && !is_waiting;
@@ -264,11 +283,32 @@ impl Tasks {
         let used: alovira::Vec2 = ui.ctx.get(id);
         let left = if words.is_from_right() { place.min.x } else { place.max.x - used.x };
         let at = Rect::from_min_size(vec2(left, place.min.y + 12.0), vec2(place.width(), 40.0));
-        if can_end && used.x > 0.0 {
-            around(ui, Rect::from_min_size(at.min, used));
-        }
-        let shown = ui.at(id.with("button"), at, |ui| ui.row(|ui| ui.enabled(can_end, |ui| ui.button(label).clicked)));
+        let places = words.say("Processors…");
+        let shown = ui.at(id.with("button"), at, |ui| {
+            ui.row(|ui| {
+                let mut one = |can: bool, label: &str| {
+                    // Of the last picture.
+                    let id = ui.name(("place", label));
+                    let used: alovira::Vec2 = ui.ctx.get(id);
+                    if can && used.x > 0.0 {
+                        around(ui, Rect::from_min_size(ui.cursor(), used));
+                    }
+                    let response = ui.enabled(can, |ui| ui.button(label));
+                    ui.ctx.set(id, response.rect.size());
+                    response
+                };
+                // The one that ends is at the edge.
+                if words.is_from_right() {
+                    let end = one(can_end, label);
+                    (end, one(can_place, places))
+                } else {
+                    let place = one(can_place, places);
+                    (one(can_end, label), place)
+                }
+            })
+        });
         let size = shown.inner.rect.size();
+        let (end, place_button) = shown.inner.inner;
         if (size.x - used.x).abs() > 0.5 {
             ui.ctx.set(id, size);
             ui.ctx.request_relayout();
@@ -278,13 +318,22 @@ impl Tasks {
             let text = layout(ui, &said, &style, Some(place.width() - used.x - 2.0 * GAP));
             let left = if words.is_from_right() { place.max.x - text.size.x } else { place.min.x };
             let ink = ui.surface.secondary();
-            ui.painter().text(vec2(left, at.min.y + 0.5 * (size.y - text.size.y)), &text, ink);
+            let at = vec2(left, at.min.y + 0.5 * (size.y - text.size.y));
+            ui.painter().text(at, &text, ink);
+            told_text(ui, "said", Rect::from_min_size(at, text.size), &said);
+        }
+        if let (true, Some(row)) = (place_button.clicked, chosen) {
+            self.places.open(ui, place_button.rect, (look, &row.key, &row.name), words);
         }
         let is_pressed = ui.ctx.input.take_key(Press::Delete);
-        if let (true, Some(row)) = (can_end && (shown.inner.inner || is_pressed), chosen) {
+        if let (true, Some(row)) = (can_end && (end.clicked || is_pressed), chosen) {
             let end = if is_deaf { Ending::at_once } else { Ending::ask };
             self.ending = Some(end(look, &row.key, &row.name));
             ui.ctx.request_repaint();
         }
     }
 }
+
+#[cfg(test)]
+#[path = "window_tests.rs"]
+mod tests;

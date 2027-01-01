@@ -4670,3 +4670,24 @@ msgstr "เป็นแบบนี้อยู่แล้ว"
 
 msgid "This computer has no radio"
 msgstr "เครื่องนี้ไม่มีอุปกรณ์ไร้สาย"
+
+msgid "Processors…"
+msgstr "หน่วยประมวลผล…"
+
+msgid "{name} runs on {count} of {all} processors until it ends"
+msgstr "{name} ทำงานบนหน่วยประมวลผล {count} จาก {all} หน่วยจนกว่าจะปิด"
+
+msgid "{name} belongs to somebody else, who alone can choose its processors"
+msgstr "{name} เป็นของผู้ใช้คนอื่น จึงเลือกหน่วยประมวลผลให้ไม่ได้"
+
+msgid "The processors stay as they are: {why}"
+msgstr "เปลี่ยนหน่วยประมวลผลไม่ได้: {why}"
+
+msgid "Processor {number}"
+msgstr "หน่วยประมวลผล {number}"
+
+msgid "Until the program ends"
+msgstr "มีผลจนกว่าจะปิดโปรแกรม"
+
+msgid "All processors"
+msgstr "ทุกหน่วยประมวลผล"
