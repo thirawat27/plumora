@@ -8,6 +8,7 @@ publish = false
 
 [dependencies]
 alovira.workspace = true
+jiff.workspace = true
 plumora-base.workspace = true
 plumora-look.workspace = true
 plumora-search.workspace = true

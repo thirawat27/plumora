@@ -47,10 +47,13 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `bar.joins` | `"full"` | When the windows of a program become one button: `"full"` when there is no room for all, `"always"` or `"never"` |
 | `bar.seconds` | `false` | Shows the seconds of the clock |
 | `bar.date` | `true` | Shows the date below the time |
+| `bar.event` | `false` | The next event of the day stands there instead of the date, as long as there is one. An upright bar has no room for it |
 | `bar.percent` | `true` | Shows how full the battery is, beside its sign |
 | `menu.favorites` | `["browser", "files", "terminal", "editor", "store"]` | The programs that the start menu shows first, by the same names as `bar.programs` |
 | `programs.sets` | `[]` | Programs that are opened together: `["Work = firefox, org.gnome.Geary"]`. The overview makes them |
 | `time.hours` | `"usual"` | `"12"` or `"24"` hours, or `"usual"` for what your language does |
+| `alarms.all` | `[]` | Alarms, such as `["07:30 mon tue wed thu fri = Work"]`, see [below](#alarms) |
+| `alarms.later` | `10` | After how many minutes an alarm rings again when you choose "Later", from 1 to 60 |
 | `language.desktop` | `"system"` | The language of all programs from the next login on, such as `"th_TH.UTF-8"`. It has to be installed |
 | `language.formats` | `"system"` | The language whose dates, numbers and money they write |
 | `windows.gap` | `8` | The room around windows that share a screen, from 0 to 48 |
@@ -94,6 +97,8 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `screens.night_from` | `19` | The hour at which that begins, from 0 to 23 |
 | `screens.night_until` | `6` | The hour at which it ends |
 | `screens.night_warmth` | `4000` | How warm they are then, from 1500 to 6000 kelvins. Less is warmer |
+| `screen_time.count` | `false` | Counts how long you use the screen today, and with which programs. It stays on this computer, and only until the day is over |
+| `screen_time.break` | `0` | After how many minutes without a break the desktop reminds you of one, up to 240. 0 is never. Five minutes away are a break |
 | `notices.quiet` | `false` | Do not disturb: messages are only kept, and only urgent ones pop up |
 | `notices.quiet_hours` | `false` | The same every day between the two hours below |
 | `notices.quiet_from` | `22` | The hour at which that begins, from 0 to 23 |
@@ -270,6 +275,22 @@ Super+Ctrl+O or its button on the bar opens and closes it at any time.
 
 It comes by itself only where a program says that somebody writes, as those of GTK, Qt and Plumora do. With an input method such
 as Fcitx it does not, because only one of both can know it: open it with the button then.
+
+## Alarms
+
+```toml
+[alarms]
+all = ["07:30 mon tue wed thu fri = Work", "09:00 sat sun morning", "05:15 2027-01-03 beeps = Flight"]
+later = 10
+```
+
+First comes the time, always with 24 hours. Behind it stand the days on which the alarm rings: `mon`, `tue`, `wed`, `thu`, `fri`,
+`sat` and `sun`. Without any of them it rings once, on the date that stands there or, without one, as soon as the clock shows that
+time. Then it is `off`, and so is one that you do not need for a while. The sound is `bells`, `morning`, `beeps` or `silent`. What
+stands behind the `=` is its name.
+
+An alarm rings for five minutes at the most, as loud as the computer is, and stays on the screen until you choose "Later" or
+"Stop". It cannot wake up a computer that sleeps or is off. What you have missed then is said once, when you are back.
 
 ## Messages of programs
 

@@ -1,6 +1,8 @@
 //! `plumora`, for the terminal, for scripts and for keys.
 
+mod alarms;
 mod busy;
+mod calendar;
 mod clean;
 mod clips;
 mod daemon;
@@ -21,7 +23,7 @@ use std::os::unix::process::CommandExt;
 use std::process::{Command, ExitCode};
 
 use plumora_base::complain;
-use plumora_link::{Act, ClipAct, MusicAct, SoundAct, TimerAct};
+use plumora_link::{Act, AlarmAct, ClipAct, MusicAct, SoundAct, TimerAct};
 use plumora_settings::{READER, TABLET};
 
 use failure::Failure;
@@ -56,6 +58,13 @@ plumora <command>
   timer stop <number>      ends this one before
   timers                   shows those that run, the next one first
   timers clear             ends them all
+  alarm <time> [name]      rings the next time that it is so late, such as `7:30`
+  alarm <time> <day>... [name]    rings on these days: mon, tue, wed, thu, fri, sat, sun
+  alarm later, alarm stop  does this with the alarm that rings
+  alarm forget <number>    takes this one out of the list
+  alarms                   shows all of them
+  calendar                 shows the next events
+  calendar open <file>     puts the events of an .ics file into the calendar
   look save <file>         writes how the desktop looks into one file, with the wallpaper
   look open <file>         makes the desktop look like that
   sets                     shows the sets of programs that are opened together
@@ -140,6 +149,13 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["timer", long, name] => timers::begin(long, Some(name))?,
         ["timers"] => timers::list(&mut out, json)?,
         ["timers", "clear"] => timers::act(TimerAct::StopAll)?,
+        ["alarm", "later"] => daemon::act(Act::Alarm(AlarmAct::Later))?,
+        ["alarm", "stop"] => daemon::act(Act::Alarm(AlarmAct::Stop))?,
+        ["alarm", "forget", number] => alarms::forget(number)?,
+        ["alarm", time, words @ ..] => alarms::add(time, words)?,
+        ["alarms"] => alarms::list(&mut out, json)?,
+        ["calendar"] => calendar::list(&mut out, json)?,
+        ["calendar", "open", file] => calendar::open(file)?,
         ["panel"] => daemon::act(Act::Panel)?,
         ["play"] => daemon::act(Act::Music(MusicAct::Play))?,
         ["pause"] => daemon::act(Act::Music(MusicAct::Pause))?,

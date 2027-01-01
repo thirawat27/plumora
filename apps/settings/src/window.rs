@@ -55,6 +55,7 @@ impl Program for Control {
             Topic::Screen,
             Topic::NoticeStand,
             Topic::Ways,
+            Topic::Usage,
         ]
     }
 

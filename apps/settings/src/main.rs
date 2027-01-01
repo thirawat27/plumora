@@ -1,5 +1,6 @@
 //! `plumora-settings`, the settings of the desktop and of the computer. `plumora settings <page>` opens it.
 
+mod alarm;
 mod cleaning;
 mod clock;
 mod command;

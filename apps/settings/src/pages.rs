@@ -2,6 +2,7 @@
 
 mod about;
 mod access;
+pub mod alarms;
 mod bar;
 mod bluetooth;
 mod busy;
@@ -34,6 +35,7 @@ mod storage;
 mod swipes;
 pub mod thunder;
 mod time;
+mod usage;
 mod windows;
 
 use alovira::Ui;

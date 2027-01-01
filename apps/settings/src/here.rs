@@ -1,12 +1,13 @@
 //! What every page needs: the words, the settings, and how the computer is.
 
 use alovira::{Rect, TextStyle, Ui, Weight, vec2};
-use plumora_look::link::{Act, Bluetooth, Light, Network, NoticeStand, Power, Sound, State};
+use plumora_look::link::{Act, Bluetooth, Light, Network, NoticeStand, Power, Sound, State, Usage};
 use plumora_look::programs::{Kind, Startup};
 use plumora_look::settings::{Choice, Setting, Switch, Text};
 use plumora_look::surface::Monitor;
 use plumora_look::{Desktop, layout, told_heading, told_text};
 
+use crate::alarm::Edited;
 use crate::cleaning::Cleaning;
 use crate::clock::Clock;
 use crate::disks::{Disk, Folders};
@@ -88,6 +89,10 @@ pub struct Computer {
     /// What somebody types for the time.
     pub typed_time: Option<String>,
     pub zones: Option<Vec<String>>,
+    /// The alarm that somebody makes or changes.
+    pub alarm: Option<Edited>,
+    /// How long the screen was used today, if that is counted.
+    pub usage: Option<Usage>,
     pub people: Option<Service<Vec<Person>>>,
     pub form: Option<Form>,
     /// Nothing without a reader.
@@ -117,6 +122,7 @@ impl Computer {
             State::Sound(sound) => self.sound = Some(sound),
             State::Power(power) => self.power = Some(power),
             State::NoticeStand(stand) => self.notices = Some(stand),
+            State::Usage(usage) => self.usage = usage,
             State::Ways(ways) => self.sleeps_deep = ways.sleeps_deep,
             State::Screen(light) => self.screen = light,
             _ => {}

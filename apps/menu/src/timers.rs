@@ -1,16 +1,29 @@
-//! Timers in what is found: a new one, and those that run.
+//! Timers in what is found: a new one, and those that run. A new alarm as well.
 
-use plumora_look::link::{Timer, TimerAct};
+use plumora_look::link::{AlarmAct, Timer, TimerAct};
 use plumora_look::words::{self, Words, to_say};
 use plumora_look::{Desktop, Picture, hours, picture};
-use plumora_search::timer;
+use plumora_search::{alarm, timer};
 
 use crate::entries::{Entry, Sign, What};
 
 const TIMER: Picture = picture!("icons", "timer");
+const ALARM: Picture = picture!("icons", "clock");
 
 pub fn of(text: &str, running: &[Timer], desktop: &Desktop) -> Vec<Entry> {
     let words = &desktop.words;
+    if let Some((hour, minute, name)) = alarm(text) {
+        let time = jiff::civil::time(hour, minute, 0, 0);
+        let title =
+            words.fill("Alarm at {time}", &[("time", &words.time(time, hours(&desktop.settings, words), false))]);
+        let about = if name.is_empty() {
+            words.say("Rings once, the next time that it is so late").into()
+        } else {
+            name.clone()
+        };
+        let what = What::Alarm(AlarmAct::Once { hour, minute, name });
+        return vec![Entry { what, sign: Sign::Picture(ALARM), title, about }];
+    }
     let ends = |end| words::at(end).map(|end| words.time(end.time(), hours(&desktop.settings, words), false));
     find(text, running, words, |end| ends(end).unwrap_or_default())
 }

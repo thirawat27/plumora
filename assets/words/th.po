@@ -3494,3 +3494,231 @@ msgstr "แคปหน้าจอ เคอร์เซอร์ screenshot"
 
 msgid "screenshot clipboard copy"
 msgstr "แคปหน้าจอ คลิปบอร์ด คัดลอก screenshot"
+
+msgid "Alarm"
+msgstr "นาฬิกาปลุก"
+
+msgid "Alarm at {time}"
+msgstr "ปลุกเวลา {time}"
+
+msgid "Alarms"
+msgstr "นาฬิกาปลุก"
+
+msgid "Alarms ring again after"
+msgstr "ปลุกซ้ำหลังจาก"
+
+msgid "All day"
+msgstr "ทั้งวัน"
+
+msgid "All days of this event"
+msgstr "ทุกวันของกิจกรรมนี้"
+
+msgid "An alarm rings at its time, and stays until you stop it."
+msgstr "นาฬิกาปลุกจะดังเมื่อถึงเวลา และค้างอยู่จนกว่าจะหยุด"
+
+msgid "And {number} more"
+msgstr "และอีก {number} รายการ"
+
+msgid "Beeps"
+msgstr "เสียงบี๊บ"
+
+msgid "Bells"
+msgstr "ระฆัง"
+
+msgid "Counts how long you use the screen today. It never leaves this computer"
+msgstr "นับเวลาที่ใช้หน้าจอวันนี้ ข้อมูลไม่ออกไปนอกเครื่องนี้"
+
+msgid "Event"
+msgstr "กิจกรรม"
+
+msgid "Every day"
+msgstr "ทุกวัน"
+
+msgid "Every month"
+msgstr "ทุกเดือน"
+
+msgid "Every week"
+msgstr "ทุกสัปดาห์"
+
+msgid "Every year"
+msgstr "ทุกปี"
+
+msgid "Five minutes away are a break. 0 is never"
+msgstr "ไม่อยู่ 5 นาทีถือว่าได้พัก 0 คือไม่เตือน"
+
+msgid "Forget this alarm"
+msgstr "ลบนาฬิกาปลุกนี้"
+
+msgid "From Monday to Friday"
+msgstr "จันทร์ถึงศุกร์"
+
+msgid "Hours and minutes, such as 7:30"
+msgstr "ชั่วโมงและนาที เช่น 7:30"
+
+msgid "In its own way"
+msgstr "แบบเฉพาะของกิจกรรม"
+
+msgid "It has no time"
+msgstr "ไม่ระบุเวลา"
+
+msgid "It repeats. What is to be deleted?"
+msgstr "กิจกรรมนี้เกิดซ้ำ จะลบส่วนไหน"
+
+msgid "Later"
+msgstr "ไว้ทีหลัง"
+
+msgid "Morning"
+msgstr "ยามเช้า"
+
+msgid "New alarm"
+msgstr "ตั้งปลุกใหม่"
+
+msgid "New event"
+msgstr "กิจกรรมใหม่"
+
+msgid "Next day"
+msgstr "วันถัดไป"
+
+msgid "Next event instead of the date"
+msgstr "แสดงกิจกรรมถัดไปแทนวันที่"
+
+msgid "Next event on the bar"
+msgstr "กิจกรรมถัดไปบนแถบ"
+
+msgid "Nothing is counted. This window manager does not say whether somebody is there."
+msgstr "ไม่ได้นับเวลา ตัวจัดการหน้าต่างนี้ไม่บอกว่ามีคนอยู่หรือไม่"
+
+msgid "Nothing is planned"
+msgstr "ไม่มีกิจกรรม"
+
+msgid "On these days"
+msgstr "ในวัน"
+
+msgid "Once"
+msgstr "ครั้งเดียว"
+
+msgid "One day before"
+msgstr "1 วันก่อน"
+
+msgid "Only this day"
+msgstr "เฉพาะครั้งนี้"
+
+msgid "Previous"
+msgstr "ก่อนหน้า"
+
+msgid "Previous day"
+msgstr "วันก่อนหน้า"
+
+msgid "Remind of a break after"
+msgstr "เตือนให้พักหลังจาก"
+
+msgid "Reminder"
+msgstr "เตือน"
+
+msgid "Repeats"
+msgstr "เกิดซ้ำ"
+
+msgid "Rings once, the next time that it is so late"
+msgstr "ดังครั้งเดียว เมื่อถึงเวลานี้ครั้งถัดไป"
+
+msgid "Screen time"
+msgstr "เวลาใช้หน้าจอ"
+
+msgid "Stop"
+msgstr "หยุด"
+
+msgid "That day at {time}"
+msgstr "วันนั้น เวลา {time}"
+
+msgid "The calendar could not keep this."
+msgstr "ปฏิทินบันทึกสิ่งนี้ไม่ได้"
+
+msgid "The day before at {time}"
+msgstr "วันก่อนหน้า เวลา {time}"
+
+msgid "The event is deleted."
+msgstr "ลบกิจกรรมแล้ว"
+
+msgid "Those of today, from your calendar"
+msgstr "กิจกรรมของวันนี้จากปฏิทิน"
+
+msgid "Time"
+msgstr "เวลา"
+
+msgid "Time for a break"
+msgstr "ได้เวลาพักแล้ว"
+
+msgid "Today"
+msgstr "วันนี้"
+
+msgid "Tomorrow"
+msgstr "พรุ่งนี้"
+
+msgid "What for"
+msgstr "สำหรับ"
+
+msgid "What is planned?"
+msgstr "มีกิจกรรมอะไร"
+
+msgid "When it begins"
+msgstr "เมื่อเริ่ม"
+
+msgid "When you choose “Later”"
+msgstr "เมื่อเลือก “ไว้ทีหลัง”"
+
+msgid "While you were away"
+msgstr "ระหว่างที่ไม่อยู่"
+
+msgid "Without a title"
+msgstr "ไม่มีชื่อ"
+
+msgid "Without one it rings once"
+msgstr "ถ้าไม่เลือกวัน จะดังครั้งเดียว"
+
+msgid "You have missed an alarm"
+msgstr "พลาดนาฬิกาปลุก"
+
+msgid "You have used the computer for {minutes} min. Look at something far away, and walk a little."
+msgstr "ใช้คอมพิวเตอร์มา {minutes} นาทีแล้ว มองไปไกลๆ และลุกเดินสักหน่อย"
+
+msgid "alarm clock wake up ring morning"
+msgstr "นาฬิกาปลุก ตั้งปลุก ปลุก ตื่น เช้า"
+
+msgid "alarm snooze later minutes"
+msgstr "ปลุกซ้ำ เลื่อนปลุก นาที"
+
+msgid "calendar appointment clock"
+msgstr "ปฏิทิน นัดหมาย นาฬิกา"
+
+msgid "screen time rest eyes health minutes"
+msgstr "เวลาหน้าจอ พัก สายตา สุขภาพ นาที"
+
+msgid "usage how long today programs health"
+msgstr "เวลาใช้งาน วันนี้ โปรแกรม สุขภาพ"
+
+msgid "{days} days before"
+msgstr "{days} วันก่อน"
+
+msgid "{day}, {time}"
+msgstr "{day} {time}"
+
+msgid "{from} – {until}"
+msgstr "{from} – {until}"
+
+msgid "{hours} h before"
+msgstr "{hours} ชม. ก่อน"
+
+msgid "{minutes} min after"
+msgstr "{minutes} นาทีหลังเริ่ม"
+
+msgid "{minutes} min before"
+msgstr "{minutes} นาทีก่อน"
+
+msgid "{number} planned"
+msgstr "{number} กิจกรรม"
+
+msgid "Delete"
+msgstr "ลบ"
+
+msgid "No reminder"
+msgstr "ไม่เตือน"

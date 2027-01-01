@@ -7,6 +7,7 @@ use plumora_look::surface::{Mode, Monitor, monitors};
 use plumora_look::words::to_say;
 
 use crate::here::{Here, Screens};
+use crate::pages::usage;
 use crate::rows::{amount, card, choice, fact, missing, number, one_of, one_of_said, percent, row, slider, toggle};
 
 const LIGHT: &str = to_say("Brightness");
@@ -21,7 +22,8 @@ const ORDER: &str = to_say("Its place among the others");
 const NIGHT_NAME: &str = to_say("Warmer light for the night");
 const WARMTH: &str = to_say("How warm");
 
-pub const FINDS: &[&str] = &[LIGHT, SCREENS_NAME, SIZE, RATE, SCALE, TURN, WAITS, USED, ORDER, NIGHT_NAME, WARMTH];
+pub const FINDS: &[&str] =
+    &[LIGHT, SCREENS_NAME, SIZE, RATE, SCALE, TURN, WAITS, USED, ORDER, NIGHT_NAME, WARMTH, usage::TITLE, usage::BREAK];
 
 /// How long somebody has to say that they still see something.
 const TRIAL: u32 = 15;
@@ -49,6 +51,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     for place in 0..known.all.len() {
         ui.keyed(place, |ui| wanted = screen(ui, here, &known.all, place).or(wanted.take()));
     }
+    usage::draw(ui, here);
     if let Some(wanted) = wanted {
         let word = SCREENS.kind.write(&lines(here.desktop.settings.get(&SCREENS), &wanted)).to_string();
         here.act(Act::Try { name: SCREENS.name.into(), word, seconds: TRIAL });

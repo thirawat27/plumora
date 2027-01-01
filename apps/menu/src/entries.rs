@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 
 use plumora_look::files::{FOLDER, of_file};
-use plumora_look::link::{Leave, TimerAct};
+use plumora_look::link::{AlarmAct, Leave, TimerAct};
 use plumora_look::programs::Program;
 use plumora_look::settings::MENU_FAVORITES;
 use plumora_look::surface::WindowId;
@@ -35,6 +35,8 @@ pub enum What {
     Leave(Leave),
     /// A new timer, or the end of one.
     Timer(TimerAct),
+    /// A new alarm.
+    Alarm(AlarmAct),
 }
 
 #[derive(Clone, Debug, PartialEq)]

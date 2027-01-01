@@ -3494,3 +3494,231 @@ msgstr "لقطة شاشة مؤشر"
 
 msgid "screenshot clipboard copy"
 msgstr "لقطة شاشة حافظة نسخ"
+
+msgid "Alarm"
+msgstr "منبه"
+
+msgid "Alarm at {time}"
+msgstr "منبه الساعة {time}"
+
+msgid "Alarms"
+msgstr "المنبهات"
+
+msgid "Alarms ring again after"
+msgstr "تكرار رنين المنبه بعد"
+
+msgid "All day"
+msgstr "طوال اليوم"
+
+msgid "All days of this event"
+msgstr "كل أيام هذا الحدث"
+
+msgid "An alarm rings at its time, and stays until you stop it."
+msgstr "يرن المنبه في وقته، ويبقى حتى توقفه."
+
+msgid "And {number} more"
+msgstr "و{number} أخرى"
+
+msgid "Beeps"
+msgstr "صفير"
+
+msgid "Bells"
+msgstr "أجراس"
+
+msgid "Counts how long you use the screen today. It never leaves this computer"
+msgstr "يحسب مدة استخدامك للشاشة اليوم، ولا يغادر ذلك هذا الحاسوب أبدًا"
+
+msgid "Event"
+msgstr "حدث"
+
+msgid "Every day"
+msgstr "كل يوم"
+
+msgid "Every month"
+msgstr "كل شهر"
+
+msgid "Every week"
+msgstr "كل أسبوع"
+
+msgid "Every year"
+msgstr "كل سنة"
+
+msgid "Five minutes away are a break. 0 is never"
+msgstr "الابتعاد خمس دقائق يُعد استراحة. 0 يعني أبدًا"
+
+msgid "Forget this alarm"
+msgstr "حذف هذا المنبه"
+
+msgid "From Monday to Friday"
+msgstr "من الاثنين إلى الجمعة"
+
+msgid "Hours and minutes, such as 7:30"
+msgstr "ساعات ودقائق، مثل 7:30"
+
+msgid "In its own way"
+msgstr "بطريقته الخاصة"
+
+msgid "It has no time"
+msgstr "بلا وقت محدد"
+
+msgid "It repeats. What is to be deleted?"
+msgstr "هذا الحدث يتكرر. ما الذي تريد حذفه؟"
+
+msgid "Later"
+msgstr "لاحقًا"
+
+msgid "Morning"
+msgstr "الصباح"
+
+msgid "New alarm"
+msgstr "منبه جديد"
+
+msgid "New event"
+msgstr "حدث جديد"
+
+msgid "Next day"
+msgstr "اليوم التالي"
+
+msgid "Next event instead of the date"
+msgstr "الحدث التالي بدل التاريخ"
+
+msgid "Next event on the bar"
+msgstr "الحدث التالي على الشريط"
+
+msgid "Nothing is counted. This window manager does not say whether somebody is there."
+msgstr "لا يُحسب شيء. مدير النوافذ هذا لا يُخبر إن كان أحد موجودًا."
+
+msgid "Nothing is planned"
+msgstr "لا شيء مخطط"
+
+msgid "On these days"
+msgstr "في هذه الأيام"
+
+msgid "Once"
+msgstr "مرة واحدة"
+
+msgid "One day before"
+msgstr "قبل يوم واحد"
+
+msgid "Only this day"
+msgstr "هذا اليوم فقط"
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Previous day"
+msgstr "اليوم السابق"
+
+msgid "Remind of a break after"
+msgstr "التذكير باستراحة بعد"
+
+msgid "Reminder"
+msgstr "التذكير"
+
+msgid "Repeats"
+msgstr "التكرار"
+
+msgid "Rings once, the next time that it is so late"
+msgstr "يرن مرة واحدة، عند حلول هذا الوقت"
+
+msgid "Screen time"
+msgstr "وقت الشاشة"
+
+msgid "Stop"
+msgstr "إيقاف"
+
+msgid "That day at {time}"
+msgstr "في اليوم نفسه الساعة {time}"
+
+msgid "The calendar could not keep this."
+msgstr "لم يتمكن التقويم من حفظ هذا."
+
+msgid "The day before at {time}"
+msgstr "في اليوم السابق الساعة {time}"
+
+msgid "The event is deleted."
+msgstr "حُذف الحدث."
+
+msgid "Those of today, from your calendar"
+msgstr "أحداث اليوم من تقويمك"
+
+msgid "Time"
+msgstr "الوقت"
+
+msgid "Time for a break"
+msgstr "حان وقت الاستراحة"
+
+msgid "Today"
+msgstr "اليوم"
+
+msgid "Tomorrow"
+msgstr "غدًا"
+
+msgid "What for"
+msgstr "الغرض"
+
+msgid "What is planned?"
+msgstr "ما الحدث؟"
+
+msgid "When it begins"
+msgstr "عند البدء"
+
+msgid "When you choose “Later”"
+msgstr "عند اختيار «لاحقًا»"
+
+msgid "While you were away"
+msgstr "أثناء غيابك"
+
+msgid "Without a title"
+msgstr "بلا عنوان"
+
+msgid "Without one it rings once"
+msgstr "بدون تحديد يوم يرن مرة واحدة"
+
+msgid "You have missed an alarm"
+msgstr "فاتك منبه"
+
+msgid "You have used the computer for {minutes} min. Look at something far away, and walk a little."
+msgstr "استخدمت الحاسوب لمدة {minutes} دقيقة. انظر إلى شيء بعيد، وامشِ قليلًا."
+
+msgid "alarm clock wake up ring morning"
+msgstr "منبه إيقاظ استيقاظ رنين صباح"
+
+msgid "alarm snooze later minutes"
+msgstr "منبه غفوة لاحقا دقائق"
+
+msgid "calendar appointment clock"
+msgstr "تقويم موعد ساعة"
+
+msgid "screen time rest eyes health minutes"
+msgstr "وقت الشاشة راحة عيون صحة دقائق"
+
+msgid "usage how long today programs health"
+msgstr "استخدام مدة اليوم برامج صحة"
+
+msgid "{days} days before"
+msgstr "قبل {days} أيام"
+
+msgid "{day}, {time}"
+msgstr "{day}، {time}"
+
+msgid "{from} – {until}"
+msgstr "{from} – {until}"
+
+msgid "{hours} h before"
+msgstr "قبل {hours} س"
+
+msgid "{minutes} min after"
+msgstr "بعد {minutes} د"
+
+msgid "{minutes} min before"
+msgstr "قبل {minutes} د"
+
+msgid "{number} planned"
+msgstr "{number} أحداث"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "No reminder"
+msgstr "بلا تذكير"

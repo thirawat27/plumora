@@ -145,6 +145,37 @@ In the start menu `timer 10 min` does the same, and `timer` alone shows those th
 and end when you log out. `plumora --json timers` has an object in each line, with `number`, `name`, `end` in seconds since
 1970, and `left`.
 
+## Alarms
+
+```sh
+plumora alarm 7:30                        # rings once, the next time that it is half past seven
+plumora alarm 7:30 mon tue wed Work       # on these days, and what it is for
+plumora alarms                            # all of them, each with a number
+plumora alarm later                       # the one that rings is silent for some minutes
+plumora alarm stop                        # ends it
+plumora alarm forget 2                    # takes this one out of the list
+```
+
+In the start menu `alarm 7:30`, `alarm 7:30 pm Tea` and `wake me at 6` make one that rings once. All of them stand on the page
+"Date and time" of the settings, with their days and sounds. An alarm rings for five minutes, and its notification stays until
+somebody stops it, also on the locked screen. It does not wake up a computer that sleeps or is off: then Plumora says once that
+you have missed it. It is as loud as the computer is.
+
+`plumora --json alarms` has an object in each line, with `number`, `time`, `days`, `date` for one that rings once, `sound`,
+`name` and `on`.
+
+## Calendar
+
+```sh
+plumora calendar                    # what is planned in the next days
+plumora calendar open meeting.ics   # puts the events of this file into the calendar
+```
+
+The calendar of the control panel shows them, and there you can add, change and delete events. Each one is a file in
+`~/.local/share/plumora/calendars`, in a folder for its calendar: iCalendar, as other programs read and write it. What Plumora
+does not know in such a file stays as it is, and only you can open the folder. A server, such as CalDAV, is not asked. `plumora --json calendar` has an object in
+each line, with `title`, `place`, `from`, `until`, `whole`, `repeats`, `reminder` in minutes, `calendar` and `file`.
+
 ## Leaving
 
 ```sh

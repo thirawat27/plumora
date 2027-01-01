@@ -3,25 +3,27 @@
 use alovira::{ResponseExt, TextField, TextStyle, Ui, Weight, Widgets, vec2};
 use jiff::civil::DateTime;
 use jiff::tz::{TimeZone, db};
-use plumora_look::settings::{BAR_DATE, BAR_SECONDS, HOURS};
+use plumora_look::settings::{BAR_DATE, BAR_EVENT, BAR_SECONDS, HOURS};
 use plumora_look::words::{self, to_say};
 use plumora_look::{hours, layout};
 
 use crate::clock::{Clock, read, set_from_network, set_time, set_zone};
 use crate::here::Here;
+use crate::pages::alarms;
 use crate::rows::{card, choice, fact, failed, one_of_said, row, switch, toggle};
 use crate::service::{Service, Why, change_on_bus, read_on_bus};
 
 const CLOCK: &str = to_say("Hours");
 const SECONDS: &str = to_say("Seconds");
 const DATE: &str = to_say("Date below the time");
+const EVENT: &str = to_say("Next event instead of the date");
 const ZONE: &str = to_say("Time zone");
 const NETWORK: &str = to_say("Time from the internet");
 const BY_HAND: &str = to_say("Set the time");
 /// As it is typed.
 const FORM: &str = "%Y-%m-%d %H:%M";
 
-pub const FINDS: &[&str] = &[NETWORK, BY_HAND, ZONE, CLOCK, SECONDS, DATE];
+pub const FINDS: &[&str] = &[NETWORK, BY_HAND, ZONE, CLOCK, SECONDS, DATE, EVENT, alarms::TITLE, alarms::LATER];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let told = here.computer.clock.get_or_insert_with(|| Service::new(|| read_on_bus(read))).look(ui);
@@ -52,7 +54,9 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         choice(ui, here, CLOCK, &HOURS, &hours);
         switch(ui, here, SECONDS, "", &BAR_SECONDS);
         switch(ui, here, DATE, "", &BAR_DATE);
+        switch(ui, here, EVENT, to_say("Those of today, from your calendar"), &BAR_EVENT);
     });
+    alarms::draw(ui, here);
     failed(ui, here, told.why.as_ref());
     let Some(clock) = &told.is else {
         card(ui, here, |ui, here| {

@@ -50,7 +50,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 137] = [
+pub const THINGS: [Thing; 142] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -73,8 +73,18 @@ pub const THINGS: [Thing; 137] = [
     thing("bar.joins", "bar", to_say("Windows of a program as one button"), to_say("group combine taskbar")),
     thing("bar.seconds", "time", to_say("Seconds of the clock"), to_say("time bar")),
     thing("bar.date", "time", to_say("Date on the bar"), to_say("day calendar clock")),
+    thing("bar.event", "time", to_say("Next event on the bar"), to_say("calendar appointment clock")),
     thing("bar.percent", "power", to_say("Battery in percent"), to_say("charge number bar")),
     thing("menu.favorites", "bar", to_say("Favorites of the start menu"), to_say("pinned apps launcher")),
+    thing("alarms.all", "time", to_say("Alarms"), to_say("alarm clock wake up ring morning")),
+    thing("alarms.later", "time", to_say("Alarms ring again after"), to_say("alarm snooze later minutes")),
+    thing("screen_time.count", "display", to_say("Screen time"), to_say("usage how long today programs health")),
+    thing(
+        "screen_time.break",
+        "display",
+        to_say("Remind of a break after"),
+        to_say("screen time rest eyes health minutes"),
+    ),
     thing("time.hours", "time", to_say("12 or 24 hours"), to_say("clock format am pm")),
     thing("", "display", to_say("Brightness"), to_say("screen light darker brighter")),
     thing("", "sound", to_say("Volume"), to_say("loud quiet mute audio")),
