@@ -4,6 +4,7 @@ use std::process::{Child, Command};
 use std::time::Duration;
 
 use alovira::Vec2;
+use alovira::access::AccessNode;
 use alovira::input::{Event, Key as Press, Modifiers};
 use alovira::vec2;
 use plumora_busy::{Process, State};
@@ -29,8 +30,14 @@ impl Window {
         Self { seen: Seen::new(size), tasks, desktop }
     }
 
-    fn draw(&mut self, events: Vec<Event>) {
-        self.seen.draw(events, |ui| self.tasks.draw_window(ui, &mut self.desktop));
+    fn draw(&mut self, events: Vec<Event>) -> Vec<AccessNode> {
+        self.seen.draw(events, |ui| self.tasks.draw_window(ui, &mut self.desktop))
+    }
+
+    /// Where the one with this name lies. That hangs on the fonts of the computer.
+    fn place(&mut self, name: &str) -> Vec2 {
+        let all = self.draw(Vec::new());
+        all.iter().find(|node| node.name == name).expect("nothing has this name").rect.center()
     }
 
     fn press(&mut self, key: Press) {
@@ -241,8 +248,8 @@ fn details_can_be_read_in_every_size() {
 fn columns_are_chosen_at_their_names() {
     let mut window = Window::new((860.0, 620.0), "en", processes(false));
     window.until("looked at", |tasks| tasks.look.is_some());
-    window.draw(Vec::new());
-    window.draw(vec![Event::PointerMoved(vec2(600.0, 237.0))]);
+    let head = window.place("Processor");
+    window.draw(vec![Event::PointerMoved(head)]);
     window.draw(vec![Event::SecondaryClick]);
     // After the first one come all columns, and the number is the second of them.
     window.choose(&[Press::Down, Press::Down, Press::Down, Press::Enter]);

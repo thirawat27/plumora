@@ -1,6 +1,7 @@
 use std::process::Command;
 use std::time::{Duration, Instant};
 
+use alovira::access::AccessNode;
 use alovira::context::Viewport;
 use alovira::input::{Event, Key as Press};
 use alovira::text::TextEngine;
@@ -20,13 +21,17 @@ struct Seen {
 
 impl Seen {
     fn new(size: (f32, f32)) -> Self {
-        Self { ctx: Context::new(TextEngine::new()), time: 0.0, size }
+        let mut ctx = Context::new(TextEngine::new());
+        ctx.set_accessibility(true);
+        Self { ctx, time: 0.0, size }
     }
 
-    fn draw(&mut self, events: Vec<Event>, mut show: impl FnMut(&mut Ui)) {
+    /// What a screen reader knows then.
+    fn draw(&mut self, events: Vec<Event>, mut show: impl FnMut(&mut Ui)) -> Vec<AccessNode> {
         self.time += 0.016;
         let size = vec2(self.size.0, self.size.1);
-        self.ctx.run(Viewport::new(size, 1.0), self.time, events, |ctx| Ui::root(ctx, &mut show));
+        let drawn = self.ctx.run(Viewport::new(size, 1.0), self.time, events, |ctx| Ui::root(ctx, &mut show));
+        drawn.access.unwrap_or_default()
     }
 }
 
