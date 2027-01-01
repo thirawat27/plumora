@@ -3,7 +3,7 @@
 use alovira::{Rect, Scroll, Ui, vec2};
 use plumora_look::link::{Act, State, Topic};
 use plumora_look::surface::OwnWindow;
-use plumora_look::{Buttons, Desktop, Program};
+use plumora_look::{Buttons, Desktop, Program, turn};
 
 use crate::here::{Computer, Here};
 use crate::pages::{PAGES, called};
@@ -118,12 +118,17 @@ impl Program for Control {
         let mut here = Here { desktop, computer, mark: *mark, is_mirrored, is_first: true };
         let title = here.say(page_of.title);
         let name = ui.name("title");
-        ui.at(name, part(from, whole.width() - end, 16.0, 0.0), |ui| here.title(ui, &title));
-        let name = ui.name(("page", *open));
-        ui.at(name, part(from, from + wide, TOP, 0.0), |ui| {
-            Scroll::vertical().show(ui, |ui| {
-                (page_of.draw)(ui, &mut here);
-                ui.space(AROUND);
+        let open = *open;
+        ui.at(name, part(from, whole.width() - end, 16.0, 0.0), |ui| {
+            turn(ui, "turn", open, |ui| here.title(ui, &title))
+        });
+        let name = ui.name(("page", open));
+        turn(ui, "turn", open, |ui| {
+            ui.at(name, part(from, from + wide, TOP, 0.0), |ui| {
+                Scroll::vertical().show(ui, |ui| {
+                    (page_of.draw)(ui, &mut here);
+                    ui.space(AROUND);
+                });
             });
         });
     }
