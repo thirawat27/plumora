@@ -22,6 +22,13 @@ pub fn panel(ui: &mut Ui, place: Rect, corners: f32) {
     panel_of(ui, place, corners, ground);
 }
 
+/// The same on the wallpaper itself, in the same layer. Nothing is blurred there, so nothing shines through. Without a
+/// `ground` of its own it is made of the same as the panels.
+pub fn card(ui: &mut Ui, place: Rect, corners: f32, ground: Option<Color>) {
+    let ground = ground.unwrap_or_else(|| ui.ctx.theme.color(&GROUND).alpha(1.0));
+    panel_of(ui, place, corners, ground);
+}
+
 pub(crate) fn panel_of(ui: &mut Ui, place: Rect, corners: f32, ground: Color) {
     const SHADOW: Color = Color::rgba(0.0, 0.0, 0.0, 0.22);
     let dark = ui.ctx.theme.dark;

@@ -10,6 +10,7 @@ mod language;
 mod now;
 mod po;
 mod usual;
+mod weeks;
 mod words;
 
 pub use calendars::{Beside, Calendar};
@@ -17,6 +18,7 @@ pub use dates::read_time;
 pub use language::Language;
 pub use now::{at, now, zone};
 pub use usual::Hours;
+pub use weeks::first_cell;
 pub use words::{Words, to_say};
 
 #[cfg(test)]

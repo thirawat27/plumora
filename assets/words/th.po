@@ -5927,3 +5927,50 @@ msgstr "แถบด้านบน"
 
 msgid "Thin bar at the top"
 msgstr "แถบบางด้านบน"
+msgid "Things on the desktop"
+msgstr "สิ่งของบนเดสก์ท็อป"
+
+msgid "Calendar"
+msgstr "ปฏิทิน"
+
+msgid "Next events"
+msgstr "นัดหมายถัดไป"
+
+msgid "Note"
+msgstr "โน้ต"
+
+msgid "New note"
+msgstr "โน้ตใหม่"
+
+msgid "Nothing is playing"
+msgstr "ไม่มีอะไรเล่นอยู่"
+
+msgid "Write something"
+msgstr "เขียนอะไรสักอย่าง"
+
+msgid "This note is not saved"
+msgstr "โน้ตนี้ยังไม่ได้บันทึก"
+
+msgid "This note cannot be read"
+msgstr "อ่านโน้ตนี้ไม่ได้"
+
+msgid "Right-click the desktop to put them where you want them"
+msgstr "คลิกขวาที่เดสก์ท็อปเพื่อวางตรงที่ต้องการ"
+
+msgid "The month, with today in it"
+msgstr "ทั้งเดือน พร้อมบอกว่าวันนี้วันไหน"
+
+msgid "What is planned in your calendar"
+msgstr "สิ่งที่วางแผนไว้ในปฏิทินของคุณ"
+
+msgid "What is playing, with its buttons"
+msgstr "สิ่งที่กำลังเล่น พร้อมปุ่มควบคุม"
+
+msgid "How busy the processor, the memory and the disk are"
+msgstr "หน่วยประมวลผล หน่วยความจำ และดิสก์ถูกใช้ไปแค่ไหน"
+
+msgid "You write on it right there, and its text is kept when it goes"
+msgstr "เขียนบนเดสก์ท็อปได้เลย และข้อความยังอยู่แม้เอาโน้ตออก"
+
+msgid "widgets calendar notes music processor memory events"
+msgstr "วิดเจ็ต ปฏิทิน โน้ต เพลง หน่วยประมวลผล หน่วยความจำ นัดหมาย การ์ด"

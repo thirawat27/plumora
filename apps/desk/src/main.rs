@@ -8,6 +8,7 @@ mod night;
 mod shelf;
 #[cfg(test)]
 mod testing;
+mod things;
 
 use std::process::ExitCode;
 

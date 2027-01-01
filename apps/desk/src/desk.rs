@@ -5,17 +5,20 @@ use std::collections::HashMap;
 use std::os::fd::BorrowedFd;
 use std::path::PathBuf;
 
-use alovira::{Ui, vec2};
+use alovira::{Rect, Ui, vec2};
 use plumora_look::corner::{bars, free};
-use plumora_look::link::{State, Topic};
-use plumora_look::settings::{Bar, DESKTOP_CLOCK, DESKTOP_ICONS, Hides};
+use plumora_look::link::{Act, State, Topic};
+use plumora_look::settings::{Bar, DESKTOP_CLOCK, DESKTOP_ICONS, DESKTOP_THINGS, Hides};
 use plumora_look::surface::{Brought, CarryEvent, Depth, Edges, Keys, Layer, Look, ScreenId};
 use plumora_look::{Ask, Backdrop, Desktop, Popup, Program};
 
 use crate::clock;
+use crate::icons::deeds::Deed;
+use crate::icons::grid::Grid;
 use crate::icons::{Icons, Room};
 use crate::night::Night;
 use crate::shelf::Shelf;
+use crate::things::state::Things;
 
 #[derive(Clone, Copy, Default, PartialEq, Eq)]
 enum Over {
@@ -32,10 +35,36 @@ pub struct Desk {
     night: Night,
     icons: Icons,
     shelf: Shelf,
+    things: Things,
     /// What somebody has pulled out of this program last, and whether that was from the shelf.
     away: (Vec<PathBuf>, bool),
     /// Where something lay last that somebody has pulled here.
     over: Over,
+}
+
+impl Desk {
+    /// The things, which lie above the icons and get what is done there first.
+    fn draw_things(&mut self, ui: &mut Ui, layer: &Layer, free: Rect, desktop: &mut Desktop) {
+        let did = self.things.draw(ui, desktop);
+        if did.is_pressed {
+            self.icons.leave(desktop);
+        }
+        if let Some(thing) = did.menu {
+            self.icons.open_thing(ui, layer, free, thing, desktop);
+        }
+        if let Some(moved) = did.moved {
+            self.icons.act(Deed::Things(vec![moved]), desktop);
+            ui.ctx.request_repaint();
+        }
+    }
+}
+
+/// The settings hear which things there are now.
+fn tell(icons: &mut Icons, desktop: &mut Desktop) {
+    let Some(there) = icons.things().news() else { return };
+    desktop.settings.set(&DESKTOP_THINGS, &there);
+    let word = there.iter().map(|thing| thing.word()).collect::<Vec<_>>().join(",");
+    desktop.act(Act::Set { name: DESKTOP_THINGS.name.into(), word });
 }
 
 impl Program for Desk {
@@ -73,7 +102,20 @@ impl Program for Desk {
         let clock = desktop.settings.get(&DESKTOP_CLOCK).then(|| clock::draw(ui, room, light, desktop));
         let is_first = desktop.screens.first().is_none_or(|screen| screen.id == layer.screen);
         let are_wanted = desktop.settings.get(&DESKTOP_ICONS);
-        self.icons.draw(ui, layer, Room { free: room, clock, light, is_theirs: is_first }, are_wanted, desktop);
+        let mut taken: Vec<Rect> = clock.into_iter().collect();
+        if is_first {
+            tell(&mut self.icons, desktop);
+            let things = self.icons.things();
+            things.follow(desktop.settings.get(&DESKTOP_THINGS));
+            taken.extend(self.things.lay(Grid::new(room, taken.clone(), desktop.words.is_from_right()), things));
+        }
+        let is_written = is_first && (ui.ctx.focus().is_some() || self.things.is_pulled());
+        let icons = Room { free: room, taken: &taken, light, is_theirs: is_first, is_written };
+        self.icons.draw(ui, layer, icons, are_wanted, desktop);
+        if is_first {
+            self.draw_things(ui, layer, room, desktop);
+            tell(&mut self.icons, desktop);
+        }
         Look::default()
     }
 
@@ -82,7 +124,16 @@ impl Program for Desk {
     }
 
     fn draw_popup(&mut self, ui: &mut Ui, desktop: &mut Desktop) -> Look {
-        self.icons.draw_menu(ui, desktop)
+        let (things, at) = (&mut self.things, self.icons.clicked());
+        let (look, does) = self.icons.draw_menu(ui, desktop, |desktop, there| things.offers(&desktop.words, there, at));
+        if let Some(does) = does {
+            let there = self.icons.things().there().to_vec();
+            if let Some(new) = self.things.does(does, at, &there) {
+                self.icons.act(Deed::Things(vec![new]), desktop);
+            }
+        }
+        tell(&mut self.icons, desktop);
+        look
     }
 
     fn popup_closed(&mut self) {
@@ -149,12 +200,13 @@ impl Program for Desk {
     }
 
     fn topics(&self) -> &[Topic] {
-        &[Topic::Shelf]
+        self.things.topics()
     }
 
     fn hear(&mut self, state: State, desktop: &mut Desktop) {
-        if let State::Shelf = state {
-            self.shelf.turn(desktop);
+        match state {
+            State::Shelf => self.shelf.turn(desktop),
+            state => self.things.hear(state),
         }
     }
 
@@ -168,6 +220,8 @@ impl Program for Desk {
     }
 
     fn see_windows(&mut self, desktop: &mut Desktop) {
+        // A window can lie above everything now, and then nothing is drawn here.
+        self.things.rest();
         self.shelf.see_windows(desktop);
     }
 
@@ -177,11 +231,12 @@ impl Program for Desk {
         }
     }
 
-    fn bell(&self) -> Option<BorrowedFd<'_>> {
-        self.icons.bell()
+    fn bells(&self) -> Vec<BorrowedFd<'_>> {
+        self.icons.bell().into_iter().chain(self.things.bell()).collect()
     }
 
     fn listen(&mut self, _: &mut Desktop) -> bool {
-        self.icons.listen()
+        // Both have to hear.
+        self.icons.listen() | self.things.listen()
     }
 }

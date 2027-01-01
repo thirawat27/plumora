@@ -36,6 +36,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `look.programs` | `true` | Programs of GTK, Qt and others get the colors, the font and the icons of the desktop, see [below](#programs-of-others) |
 | `desktop.icons` | `true` | Shows the files of the desktop folder on the wallpaper, see [below](#icons-on-the-desktop) |
 | `desktop.clock` | `false` | Shows a large clock with the date on the wallpaper |
+| `desktop.things` | `[]` | The cards on the wallpaper, such as `["calendar", "coming", "music", "computer", "note", "note-2"]`, see [below](#things-on-the-desktop) |
 | `shelf.edge` | `"left"` | At which edge of the screens the [shelf](#the-shelf) comes when you pull something there, or `"right"`. With `"never"` only its key opens it, at the right edge |
 | `clipboard.most` | `25` | How many of the things that you have copied are kept, up to 100. With `0` it is none, and what you copy goes with the program from which it is |
 | `shot.folder` | `"Screenshots"` | Where pictures of the screen are kept: a folder in the one for your pictures, or a whole path. The usual one is called as your language says it |
@@ -467,6 +468,28 @@ change, `plumora move open my.move` changes it, and `plumora move back` makes it
   and programs are not in it either, and neither are the lines that you have written yourself for the window manager.
 - Keys that run a command stay away unless you want them, because a file from somebody else could do anything with them. They
   are shown first. Only open a file that you trust.
+
+## Things on the desktop
+
+Right-click the desktop and open **Things on the desktop** to put a card there, right where you have clicked, or to take it away:
+
+| Card | What it shows |
+| --- | --- |
+| Calendar | The month with today in it, and the other months with the arrows |
+| Next events | What is planned in your calendar |
+| Music | What is playing, with its cover and its buttons |
+| This computer | How busy the processor, the memory and the disk are |
+| Note | What you write on it. There can be up to 20 |
+
+Pull a card to another place with the mouse or a finger, and a note by its upper part. `Escape` lets it go back. The cards keep to
+the lines of the icons, which make room for them, and no card comes over another one or over the clock. Each keeps its distance
+to the nearer edge of the screen, so it stays there on another screen as well. Where there is no room at all, a card waits until
+there is. They are only on the first screen. Right-click the desktop and choose **Undo** to take the last thing back.
+
+`desktop.things` only says which cards there are. Their places are in `~/.local/state/plumora/desktop-things`, and the texts of
+the notes in `~/.local/state/plumora/notes`, one file for each. A note that you remove keeps its text: it is still in the menu, and
+comes back with it. Once a note is empty, its file goes. Nobody looks at the computer, the calendar or the music while there is
+no card for it.
 
 ## Icons on the desktop
 

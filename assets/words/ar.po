@@ -5927,3 +5927,50 @@ msgstr "شريط في الأعلى"
 
 msgid "Thin bar at the top"
 msgstr "شريط رفيع في الأعلى"
+msgid "Things on the desktop"
+msgstr "أشياء سطح المكتب"
+
+msgid "Calendar"
+msgstr "التقويم"
+
+msgid "Next events"
+msgstr "المواعيد القادمة"
+
+msgid "Note"
+msgstr "ملاحظة"
+
+msgid "New note"
+msgstr "ملاحظة جديدة"
+
+msgid "Nothing is playing"
+msgstr "لا شيء قيد التشغيل"
+
+msgid "Write something"
+msgstr "اكتب شيئًا"
+
+msgid "This note is not saved"
+msgstr "لم تُحفظ هذه الملاحظة"
+
+msgid "This note cannot be read"
+msgstr "تتعذر قراءة هذه الملاحظة"
+
+msgid "Right-click the desktop to put them where you want them"
+msgstr "انقر بالزر الأيمن على سطح المكتب لتضعها حيث تريد"
+
+msgid "The month, with today in it"
+msgstr "الشهر كله مع تمييز اليوم"
+
+msgid "What is planned in your calendar"
+msgstr "ما هو مخطط في تقويمك"
+
+msgid "What is playing, with its buttons"
+msgstr "ما يُشغَّل الآن مع أزراره"
+
+msgid "How busy the processor, the memory and the disk are"
+msgstr "مدى انشغال المعالج والذاكرة والقرص"
+
+msgid "You write on it right there, and its text is kept when it goes"
+msgstr "تكتب عليها في مكانها، ويبقى نصها محفوظًا إذا أزلتها"
+
+msgid "widgets calendar notes music processor memory events"
+msgstr "أدوات ودجت تقويم ملاحظات موسيقى معالج ذاكرة مواعيد بطاقات"

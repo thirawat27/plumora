@@ -15,6 +15,7 @@ use crate::setting::{Named, Setting};
 use crate::shelf::SHELF_EDGE;
 use crate::shots::*;
 use crate::spaces::*;
+use crate::things::DESKTOP_THINGS;
 use crate::titles::*;
 use crate::videos::*;
 
@@ -239,7 +240,7 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 162] = [
+pub static ALL: [&dyn Named; 163] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -268,6 +269,7 @@ pub static ALL: [&dyn Named; 162] = [
     &GUESTS,
     &DESKTOP_ICONS,
     &DESKTOP_CLOCK,
+    &DESKTOP_THINGS,
     &SHELF_EDGE,
     &BARS,
     &BAR_PROGRAMS,

@@ -48,7 +48,7 @@ impl Stage {
         let layer = Layer { name: "desk", screen, depth, edges, size: (0, 0), keeps: -1, keys };
         for event in events.into_iter().map(Some).chain([None]) {
             self.time += 0.02;
-            let room = Room { free: AREA, clock: None, light: &Light::default(), is_theirs: true };
+            let room = Room { free: AREA, taken: &[], light: &Light::default(), is_theirs: true, is_written: false };
             self.ctx.run(Viewport::new(AREA.size(), 1.0), self.time, event, |ctx| {
                 Ui::root(ctx, |ui| self.icons.draw(ui, &layer, room, true, &mut self.desktop));
             });
@@ -235,13 +235,16 @@ fn a_new_folder_stands_where_somebody_clicked() {
     assert!(stage.place(name.to_str().unwrap()).distance(vec2(500.0, 300.0)) < 80.0);
     stage.hear([Event::Text("Work".into()), Event::Key(Key::Enter)]);
     assert!(stage.disk.path("Work").is_dir());
-    assert_eq!(stage.icons.places.of(OsStr::new("Work")), stage.icons.grid.map(|grid| grid.at(vec2(500.0, 300.0))));
+    assert_eq!(
+        stage.icons.places.of(OsStr::new("Work")),
+        stage.icons.grid.as_ref().map(|grid| grid.at(vec2(500.0, 300.0)))
+    );
 }
 
 #[test]
 fn a_new_shortcut_stands_where_somebody_clicked() {
     let mut stage = Stage::new("shortcut", &["a"]);
-    let grid = stage.icons.grid.unwrap();
+    let grid = stage.icons.grid.clone().unwrap();
     let cell = grid.at(vec2(500.0, 300.0));
     stage.icons.expected = Some((cell, stage.icons.names()));
     // Another file that comes first is none.
@@ -261,7 +264,7 @@ fn a_new_shortcut_stands_where_somebody_clicked() {
 fn many_files_leave_room_for_the_folder_with_the_others() {
     let names: Vec<String> = (0..60).map(|number| format!("file {number}")).collect();
     let mut stage = Stage::new("many", &names.iter().map(String::as_str).collect::<Vec<_>>());
-    let cells = stage.icons.grid.unwrap().cells().count();
+    let cells = stage.icons.grid.clone().unwrap().cells().count();
     assert_eq!((stage.icons.spots.len(), stage.icons.shown().len()), (cells, cells - 1));
     assert!(stage.icons.spots.last().is_some_and(|spot| spot.file.is_none()));
     stage.key("", Key::End);

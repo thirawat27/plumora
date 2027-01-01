@@ -10,22 +10,27 @@ const AROUND: f32 = 10.0;
 /// The number of a column, counted from where the language begins, and of a row.
 pub type Cell = (u32, u32);
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Grid {
     area: Rect,
     columns: u32,
     rows: u32,
     /// No icon stands there, such as below the clock.
-    taken: Option<Rect>,
+    taken: Vec<Rect>,
     is_from_right: bool,
 }
 
 impl Grid {
-    pub fn new(free: Rect, taken: Option<Rect>, is_from_right: bool) -> Self {
+    pub fn new(free: Rect, taken: Vec<Rect>, is_from_right: bool) -> Self {
         let area = free.shrink(AROUND.min(free.width() / 4.0).min(free.height() / 4.0));
         let count = |long: f32, one: f32| ((long / one) as u32).max(1);
         let (columns, rows) = (count(area.width(), CELL.x), count(area.height(), CELL.y));
         Self { area, columns, rows, taken, is_from_right }
+    }
+
+    /// How many columns and rows there are.
+    pub fn count(&self) -> (u32, u32) {
+        (self.columns, self.rows)
     }
 
     fn step(&self) -> Vec2 {
@@ -49,14 +54,14 @@ impl Grid {
     }
 
     pub fn has(&self, cell: Cell) -> bool {
-        let is_free = |taken: Rect| {
-            let place = self.place(cell);
+        let place = self.place(cell);
+        let is_free = |taken: &Rect| {
             place.max.x <= taken.min.x
                 || place.min.x >= taken.max.x
                 || place.min.y >= taken.max.y
                 || place.max.y <= taken.min.y
         };
-        cell.0 < self.columns && cell.1 < self.rows && self.taken.is_none_or(is_free)
+        cell.0 < self.columns && cell.1 < self.rows && self.taken.iter().all(is_free)
     }
 
     /// In the order in which they are filled.
@@ -126,7 +131,7 @@ mod tests {
 
     fn grid() -> Grid {
         // Four columns and three rows.
-        Grid::new(rect(0.0, 0.0, 440.0, 360.0), None, false)
+        Grid::new(rect(0.0, 0.0, 440.0, 360.0), Vec::new(), false)
     }
 
     #[test]
@@ -134,7 +139,7 @@ mod tests {
         let cells: Vec<_> = grid().cells().take(4).collect();
         assert_eq!((cells, grid().cells().count()), (vec![(0, 0), (0, 1), (0, 2), (1, 0)], 12));
         assert!(grid().place((0, 0)).min.x < grid().place((1, 0)).min.x);
-        let mirrored = Grid::new(rect(0.0, 0.0, 440.0, 360.0), None, true);
+        let mirrored = Grid::new(rect(0.0, 0.0, 440.0, 360.0), Vec::new(), true);
         assert!(mirrored.place((0, 0)).min.x > mirrored.place((1, 0)).min.x);
         for grid in [grid(), mirrored] {
             assert!(grid.cells().all(|cell| grid.at(grid.place(cell).center()) == cell));
@@ -153,7 +158,7 @@ mod tests {
 
     #[test]
     fn no_icon_stands_below_the_clock() {
-        let grid = Grid::new(rect(0.0, 0.0, 440.0, 360.0), Some(rect(300.0, 0.0, 140.0, 50.0)), false);
+        let grid = Grid::new(rect(0.0, 0.0, 440.0, 360.0), vec![rect(300.0, 0.0, 140.0, 50.0)], false);
         assert!(!grid.has((3, 0)) && grid.has((3, 1)) && grid.has((1, 0)));
         assert_eq!(grid.lay(&[Some((3, 0))]), [Some((0, 0))]);
     }
@@ -178,14 +183,14 @@ mod tests {
         assert_eq!(grid().beside((0, 0), &all, (0, 1)), Some((0, 2)));
         assert_eq!(grid().beside((0, 0), &all, (1, 0)), Some((2, 0)));
         assert_eq!(grid().beside((0, 0), &all, (-1, 0)), None);
-        let mirrored = Grid::new(rect(0.0, 0.0, 440.0, 360.0), None, true);
+        let mirrored = Grid::new(rect(0.0, 0.0, 440.0, 360.0), Vec::new(), true);
         assert_eq!(mirrored.beside((0, 0), &all, (-1, 0)), Some((2, 0)));
     }
 
     #[test]
     fn the_smallest_screen_has_a_cell() {
         for size in [1.0, 60.0, 101.0] {
-            let grid = Grid::new(rect(0.0, 0.0, size, size), None, false);
+            let grid = Grid::new(rect(0.0, 0.0, size, size), Vec::new(), false);
             assert_eq!((grid.cells().count(), grid.at(vec2(500.0, -3.0))), (1, (0, 0)));
         }
     }

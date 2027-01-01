@@ -18,7 +18,7 @@ impl Icons {
     }
 
     pub(super) fn new_shortcut(&mut self, desktop: &Desktop) {
-        let cell = self.grid.and_then(|grid| Some(grid.at(self.clicked)).filter(|cell| self.is_free(*cell)));
+        let cell = self.grid.as_ref().and_then(|grid| Some(grid.at(self.clicked)).filter(|cell| self.is_free(*cell)));
         self.expected = cell.map(|cell| (cell, self.names()));
         self.show_window(None, desktop);
     }

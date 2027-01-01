@@ -5,8 +5,11 @@ use std::ffi::OsString;
 use std::io;
 use std::path::PathBuf;
 
+use plumora_look::settings::Thing;
+
 use super::grid::Cell;
 use super::places::Places;
+use crate::things::ledger::Mark;
 use plumora_files::put;
 use plumora_files::{Trashed, restore, trash};
 
@@ -27,6 +30,8 @@ pub enum Deed {
     Restore(Vec<Trashed>),
     /// From one place to another, both with the name.
     Move(Vec<(PathBuf, PathBuf)>),
+    /// These things stand there, and those without a mark go away.
+    Things(Vec<(Thing, Option<Mark>)>),
 }
 
 struct Done {
@@ -100,6 +105,10 @@ fn perform(deed: Deed, places: &mut Places) -> Done {
             let old = new.iter().map(|(name, _)| (name.clone(), places.of(name))).collect();
             places.set(&new);
             Done { opposite: Some(Deed::Place(old)), failed: None }
+        }
+        Deed::Things(new) => {
+            let old = places.things.set(&new);
+            Done { opposite: Some(Deed::Things(old)), failed: None }
         }
         Deed::Rename { folder, from, to } => match put(&folder.join(&from), &folder.join(&to)) {
             Ok(()) => {

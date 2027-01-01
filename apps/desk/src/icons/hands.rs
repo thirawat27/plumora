@@ -106,7 +106,7 @@ impl Icons {
 
     /// Where the icons would go that are carried.
     pub(super) fn goal(&self, at: Vec2) -> Option<Vec<(OsString, Cell)>> {
-        let (grid, carry) = (self.grid?, self.carry.as_ref()?);
+        let (grid, carry) = (self.grid.as_ref()?, self.carry.as_ref()?);
         let (from, to) = (grid.at(carry.from), grid.at(at));
         let away = (to.0 as i32 - from.0 as i32, to.1 as i32 - from.1 as i32);
         let (mut own, mut others) = (Vec::new(), Vec::new());
@@ -203,7 +203,7 @@ impl Icons {
             match does.filter(|_| is) {
                 Some(Does::Paste) => (self.ask, self.pastes) = (Some(Ask::Paste), Some(None)),
                 Some(Does::NewFolder) => {
-                    self.clicked = self.grid.map_or(Vec2::ZERO, |grid| grid.place((0, 0)).center());
+                    self.clicked = self.grid.as_ref().map_or(Vec2::ZERO, |grid| grid.place((0, 0)).center());
                     self.does(ui, Does::NewFolder, desktop);
                 }
                 Some(does) => self.does(ui, does, desktop),
@@ -221,7 +221,7 @@ impl Icons {
         let next = match (way, from) {
             (Some(way), Some(from)) => {
                 let cells: Vec<Cell> = files.iter().map(|spot| spot.cell).collect();
-                self.grid.and_then(|grid| grid.beside(from, &cells, way)).or(Some(from))
+                self.grid.as_ref().and_then(|grid| grid.beside(from, &cells, way)).or(Some(from))
             }
             _ if to_end => files.last().map(|spot| spot.cell),
             _ => files.first().map(|spot| spot.cell),
