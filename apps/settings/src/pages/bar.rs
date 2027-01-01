@@ -1,13 +1,14 @@
 //! The bars.
 
 use alovira::{Icon, ResponseExt, Ui, Widgets, vec2};
+use plumora_look::ruled;
 use plumora_look::settings::{
     BAR_DATE, BAR_EVERYWHERE, BAR_JOINS, BAR_PERCENT, BAR_SECONDS, BAR_TITLES, BARS, Bar, DARK, Edge, Hides, Kind,
 };
 use plumora_look::words::to_say;
 
 use crate::here::Here;
-use crate::rows::{BETWEEN, amount, card, choice, ground, one_of, press, row, slider, switch};
+use crate::rows::{BETWEEN, SLIDER, amount, card, choice, ground, one_of, press, row, switch};
 use crate::small;
 
 const EDGE: &str = to_say("Edge of the screen");
@@ -112,10 +113,8 @@ fn one(ui: &mut Ui, here: &mut Here, bar: &mut Bar, can_go: bool, goes: impl FnO
     });
     let name = here.say(SIZE);
     row(ui, here, &name, "", |ui, _| {
-        let now = u32::try_from(bar.size).unwrap_or_default();
-        if let Some(size) = slider(ui, &name, now, 44, 88) {
-            bar.size = size.into();
-        }
+        let now = bar.size;
+        ruled(ui, &name, &mut bar.size, (44..=88, ""), SLIDER);
         amount(ui, &format!("{now} px"));
     });
 }
