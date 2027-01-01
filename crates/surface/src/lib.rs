@@ -20,6 +20,7 @@ mod idle;
 mod keyboard;
 mod layer;
 mod lock;
+mod marked;
 mod method;
 mod monitors;
 mod own;
@@ -49,6 +50,7 @@ pub use frames::{Frame, FrameButton, FrameEvent, FrameId, FrameStyle, FrameTab, 
 pub use idle::Idle;
 pub use keyboard::{Key, KeyEvent, Typing};
 pub use layer::{Depth, Edges, Keys, Layer, LayerId, Look, SHADOW};
+pub use marked::marked;
 pub use method::Written;
 pub use monitors::{Mode, Monitor, monitors};
 pub use own::{Deed, OwnWindow};

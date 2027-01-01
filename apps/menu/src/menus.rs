@@ -4,9 +4,9 @@
 use std::time::Instant;
 
 use alovira::Ui;
-use plumora_look::link::{State, Topic};
+use plumora_look::link::{Act, NoticeAct, State, Topic};
 use plumora_look::surface::{Layer, Look, MenuWanted};
-use plumora_look::{Desktop, Popup, Program};
+use plumora_look::{Desktop, Mender, Popup, Program};
 
 use crate::launcher::{Launcher, rest};
 use crate::leaving::{self, Leaving};
@@ -25,11 +25,20 @@ pub struct Menus {
     quick: Quick,
     window_menu: WindowMenu,
     overview: Overview,
+    mender: Mender,
 }
 
 impl Menus {
+    fn mend(&mut self, desktop: &mut Desktop) {
+        let Err(why) = self.mender.mend(desktop) else { return };
+        let title = desktop.words.say("The text stays as it is").to_string();
+        let (text, icon) = (desktop.words.say(why).to_string(), "input-keyboard".into());
+        desktop.act(Act::Notice(NoticeAct::Show { title, text, icon, is_urgent: false, file: None }));
+    }
+
     pub fn new() -> Self {
         Self {
+            mender: Mender::default(),
             launcher: Launcher::new(),
             leaving: Leaving::default(),
             quick: Quick::default(),
@@ -93,6 +102,8 @@ impl Program for Menus {
     fn ask_for(&mut self, what: &str, desktop: &mut Desktop) {
         if shots::ask(what) {
             // What is open belongs in the picture.
+        } else if what == "mend" {
+            self.mend(desktop);
         } else if what == LEAVE {
             self.hear(State::Leave(None), desktop);
         } else if self.leaving.is_open() {

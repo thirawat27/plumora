@@ -124,6 +124,21 @@ impl Board {
         self.lines.get(layout).map_or(&[], |lines| lines)
     }
 
+    /// What the keys that write this text in one layout write in another. Nothing if one of them writes nothing there.
+    pub fn other(&self, text: &str, from: usize, to: usize) -> Option<String> {
+        let to = u32::try_from(to).ok()?;
+        let other = |stroke: Stroke| {
+            let same = |(at, known): &(&(u32, char), &Stroke)| {
+                at.0 == to && (known.key, known.held) == (stroke.key, stroke.held)
+            };
+            // Another key may be the easier one for the same sign, but each key has its own signs in its caps.
+            let caps = self.lines.get(to as usize)?.iter().flatten().flat_map(|cap| &cap.signs);
+            let sign = caps.clone().find(|(_, known)| (known.key, known.held) == (stroke.key, stroke.held));
+            sign.map(|(sign, _)| *sign).or_else(|| self.signs.iter().find(same).map(|(at, _)| at.1))
+        };
+        text.chars().map(|sign| if sign == ' ' { Some(sign) } else { other(self.stroke(from, sign)?) }).collect()
+    }
+
     /// How to write this sign.
     pub fn stroke(&self, layout: usize, sign: char) -> Option<Stroke> {
         self.signs.get(&(u32::try_from(layout).ok()?, sign)).copied()

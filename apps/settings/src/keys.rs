@@ -64,6 +64,7 @@ pub const SYSTEM: &[Usual] = &[
     usual("super", "launcher", to_say("Start menu")),
     usual("super+return", "terminal", to_say("Terminal")),
     usual("super+space", "layout next", to_say("Next language of the keyboard")),
+    usual("super+ctrl+space", "ask mend", to_say("Write marked text in the other keyboard layout")),
     usual("super+equal", "zoom in", to_say("Show a part of the screen larger")),
     usual("super+minus", "zoom out", to_say("Less large")),
     usual("print", "run plumora shot", to_say("Picture of the screen")),

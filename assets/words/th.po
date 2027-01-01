@@ -3737,3 +3737,18 @@ msgstr "กาแฟ นำเสนอ หนัง ไม่พักเคร
 
 msgid "The computer stays awake"
 msgstr "เครื่องจะไม่พักหรือล็อกเอง"
+
+msgid "Write marked text in the other keyboard layout"
+msgstr "แก้ข้อความที่เลือกซึ่งพิมพ์ผิดภาษา"
+
+msgid "The text stays as it is"
+msgstr "ข้อความยังเหมือนเดิม"
+
+msgid "Mark the text first that was typed with the wrong layout."
+msgstr "เลือกข้อความที่พิมพ์ผิดภาษาก่อน"
+
+msgid "There is only one keyboard layout. Add another one in the settings."
+msgstr "มีภาษาของแป้นพิมพ์แค่ภาษาเดียว เพิ่มอีกภาษาได้ในการตั้งค่า"
+
+msgid "The marked text cannot be typed with one of your keyboard layouts."
+msgstr "ข้อความที่เลือกพิมพ์ด้วยภาษาเดียวของแป้นพิมพ์ไม่ได้"

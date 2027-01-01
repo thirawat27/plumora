@@ -3737,3 +3737,18 @@ msgstr "كافيين عرض تقديمي فيلم خمول نوم"
 
 msgid "The computer stays awake"
 msgstr "يبقى الحاسوب مستيقظًا"
+
+msgid "Write marked text in the other keyboard layout"
+msgstr "اكتب النص المحدد بتخطيط لوحة المفاتيح الآخر"
+
+msgid "The text stays as it is"
+msgstr "بقي النص كما هو"
+
+msgid "Mark the text first that was typed with the wrong layout."
+msgstr "حدّد أولًا النص المكتوب بالتخطيط الخطأ."
+
+msgid "There is only one keyboard layout. Add another one in the settings."
+msgstr "يوجد تخطيط واحد فقط للوحة المفاتيح. أضف آخر من الإعدادات."
+
+msgid "The marked text cannot be typed with one of your keyboard layouts."
+msgstr "لا يمكن كتابة النص المحدد بأحد تخطيطات لوحة مفاتيحك."

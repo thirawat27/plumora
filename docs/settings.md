@@ -198,6 +198,7 @@ Some keys ask the desktop itself for something. These are the usual ones, and `n
 | `print` | `run plumora shot` | A picture of the screen: choose a part or a window, and draw on it |
 | `shift+print` | `ask shot screen` | A picture of the whole screen, at once |
 | `alt+print` | `ask shot window` | A picture of the window that is used, at once |
+| `super+ctrl+space` | `ask mend` | Nothing: text that you have typed with the wrong layout and marked is typed anew with the next one of `keyboard.layouts`, such as `l;ylfu` that was meant to be `สวัสดี` |
 | `ctrl+alt+delete` | `ask leave` | The panel for logging out and switching off |
 | `super+tab` | `ask overview` | All windows and workspaces. Pull a window to another workspace, or between two of them for one of its own |
 
