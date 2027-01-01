@@ -11,6 +11,7 @@ license = "GPL-3.0-only"
 
 [workspace.dependencies]
 alovira = { version = "0.14.0", features = ["icons", "unstable"] }
+base64 = "0.23.1"
 bitflags = "2.13.4"
 futures-util = { version = "0.3", default-features = false }
 jiff = "1.1.1"
@@ -37,19 +38,23 @@ plumora-settings = { path = "crates/settings" }
 plumora-signs = { path = "services/signs" }
 plumora-sound = { path = "services/sound" }
 plumora-surface = { path = "crates/surface" }
+plumora-sync = { path = "services/sync" }
 plumora-words = { path = "crates/words" }
 pollster = "1.0.3"
 pulseaudio = "0.3.2"
+quick-xml = "0.41.0"
 raw-window-handle = "0.6.2"
 imagesize = "0.15.0"
 resvg = { version = "0.51.0", default-features = false }
 rustix = "1.1.7"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.158"
 sha-crypt = "0.6.0"
 signal-hook = "0.4"
 toml_edit = "0.25.22"
 unicode-segmentation = "1.14.0"
+ureq = { version = "3.6.1", default-features = false, features = ["platform-verifier", "rustls-no-provider"] }
 wayland-backend = { version = "0.3.17", features = ["client_system", "dlopen"] }
 wayland-client = "0.31.15"
 wayland-protocols = { version = "0.32.13", features = ["client", "staging", "unstable"] }

@@ -1,0 +1,25 @@
+[package]
+name = "plumora-sync"
+description = "Keeps calendars the same as those on a server, by CalDAV"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+base64.workspace = true
+plumora-base.workspace = true
+plumora-bus.workspace = true
+plumora-link.workspace = true
+quick-xml.workspace = true
+rustls.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ureq.workspace = true
+zbus.workspace = true
+
+[dev-dependencies]
+plumora-bus = { workspace = true, features = ["trial"] }
+
+[lints]
+workspace = true

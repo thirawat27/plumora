@@ -1,5 +1,6 @@
 //! How the parts of the desktop talk with the daemon: lines of JSON through a socket that only the same person can reach.
 
+mod accounts;
 mod bluetooth;
 mod calendar;
 mod clips;
@@ -23,6 +24,7 @@ mod trace;
 mod wire;
 mod work;
 
+pub use accounts::{Account, AccountAct, AccountStand, Accounts, FarCalendar};
 pub use bluetooth::{BlueDevice, BlueWhy, Bluetooth, BluetoothAct, Question};
 pub use calendar::{AlarmAct, CalendarAct, Days, Draft, EventId, Happening, Repeat, Ringing, Usage};
 pub use clips::{Clip, ClipAct, ClipWhat};

@@ -3,6 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::accounts::{AccountAct, Accounts};
 use crate::bluetooth::{Bluetooth, BluetoothAct};
 use crate::calendar::{AlarmAct, CalendarAct, Days, Happening, Ringing, Usage};
 use crate::clips::{Clip, ClipAct};
@@ -72,6 +73,7 @@ pub enum Act {
     Timer(TimerAct),
     Calendar(CalendarAct),
     Alarm(AlarmAct),
+    Account(AccountAct),
     /// The window of this program is used now. Without a name it is none.
     Using(String),
     Music(MusicAct),
@@ -135,6 +137,7 @@ pub enum Topic {
     Timers,
     Days,
     Coming,
+    Accounts,
     Ringing,
     Usage,
     Screen,
@@ -185,6 +188,8 @@ pub enum State {
     Days(Days),
     /// The next events, and those that take place now.
     Coming(Vec<Happening>),
+    /// The calendars on the internet.
+    Accounts(Accounts),
     /// The alarms that ring now, the last one first.
     Ringing(Vec<Ringing>),
     /// Nothing as long as nobody wants to know it.
@@ -240,6 +245,7 @@ impl State {
             Self::Timers(_) => Topic::Timers,
             Self::Days(_) => Topic::Days,
             Self::Coming(_) => Topic::Coming,
+            Self::Accounts(_) => Topic::Accounts,
             Self::Ringing(_) => Topic::Ringing,
             Self::Usage(_) => Topic::Usage,
             Self::Screen(_) => Topic::Screen,
