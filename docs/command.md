@@ -168,6 +168,23 @@ where it was: the next window asks. Old files are never replaced without a quest
 Commands of your own stand in the menu of files. They are kept in `~/.config/plumora/file-commands`, one in each line, such
 as `Make smaller = mogrify -resize 50% %F`. `%F` are all chosen files, `%f` is the first one.
 
+### To and from a phone
+
+```sh
+plumora send ~/Pictures/a.jpg       # a window with a code for the camera of the phone
+plumora receive                     # the phone chooses files, and they come into your folder for downloads
+```
+
+The same stands in the menu of a file as "Send to a phone", and in the menu of the window as "Get files from a phone". The
+phone needs no program of its own, only its browser and the same network. The address has a long word that nobody can guess,
+and leads to nothing but the files that you chose. It ends when you close the window, soon after the last file, or after ten
+minutes.
+
+What is sent is **not encrypted**. Somebody else in the same network could read along, so only use it in your own, not in that
+of a café. A firewall on the computer can keep the phone out: the window says which port it would have to let in. That port is
+another one each time. Plumora changes nothing about the firewall for it. Folders have to be packed into one file first. A
+file of the phone never replaces one that is there, and is only seen once it is whole.
+
 ## What runs
 
 ```sh

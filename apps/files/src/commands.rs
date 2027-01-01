@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 use plumora_base::write_whole;
-use plumora_look::programs::{own_folder, text_of};
+use plumora_look::programs::{StartError, own_folder, run, text_of};
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Own {
@@ -16,6 +16,7 @@ pub struct Own {
 
 /// Nobody makes more by hand.
 const LARGEST: u64 = 1 << 18;
+const SENDS: &str = "plumora-send";
 
 pub fn place() -> Option<PathBuf> {
     Some(own_folder(&|name| std::env::var_os(name), "XDG_CONFIG_HOME", ".config")?.join("plumora/file-commands"))
@@ -85,6 +86,16 @@ impl Own {
         _ = std::thread::Builder::new().name("command".into()).spawn(move || child.wait());
         Ok(())
     }
+}
+
+/// Opens the window with the code for these files.
+pub fn to_phone(files: Vec<PathBuf>) -> Result<(), StartError> {
+    let words = [plumora_base::place_of(SENDS).into(), "give".into()];
+    run(&words.into_iter().chain(files.into_iter().map(Into::into)).collect::<Vec<_>>())
+}
+
+pub fn from_phone() -> Result<(), StartError> {
+    run(&[plumora_base::place_of(SENDS).into(), "take".into()])
 }
 
 #[cfg(test)]

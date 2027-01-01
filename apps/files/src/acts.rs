@@ -218,6 +218,8 @@ impl Files {
                     self.tell_start(run_line(&format!("cd '{folder}'"), true), desktop);
                 }
             }
+            Does::Send => self.tell_start(crate::commands::to_phone(self.seen().paths()), desktop),
+            Does::Receive => self.tell_start(crate::commands::from_phone(), desktop),
             Does::OpenDrive(id) => {
                 self.busy.insert(id.clone());
                 self.drive(drives::Does::Open(id));

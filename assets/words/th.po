@@ -4945,3 +4945,75 @@ msgstr "ไม่พบโค้ด จึงหยุดแล้ว"
 
 msgid "Read the code"
 msgstr "อ่านโค้ด"
+
+msgid "Send to a phone"
+msgstr "ส่งไปยังโทรศัพท์"
+
+msgid "Get files from a phone"
+msgstr "รับไฟล์จากโทรศัพท์"
+
+msgid "This computer is in no network. Connect it to the Wi-Fi of the phone first."
+msgstr "เครื่องนี้ไม่ได้อยู่ในเครือข่ายใด เชื่อมต่อ Wi-Fi เดียวกับโทรศัพท์ก่อน"
+
+msgid "No address could be opened for the phone."
+msgstr "เปิดที่อยู่สำหรับโทรศัพท์ไม่ได้"
+
+msgid "Send files to the computer"
+msgstr "ส่งไฟล์ไปยังคอมพิวเตอร์"
+
+msgid "They come into its folder for downloads."
+msgstr "ไฟล์จะไปอยู่ในโฟลเดอร์ดาวน์โหลดของเครื่อง"
+
+msgid "Files from the computer"
+msgstr "ไฟล์จากคอมพิวเตอร์"
+
+msgid "Tap a button to keep the file."
+msgstr "แตะปุ่มเพื่อเก็บไฟล์"
+
+msgid "Download"
+msgstr "ดาวน์โหลด"
+
+msgid "Choose files"
+msgstr "เลือกไฟล์"
+
+msgid "Sent"
+msgstr "ส่งแล้ว"
+
+msgid "Failed"
+msgstr "ไม่สำเร็จ"
+
+msgid "“{name}” did not come through. Try it again."
+msgstr "“{name}” ส่งไม่สำเร็จ ลองใหม่อีกครั้ง"
+
+msgid "{done} of {count} files are on the phone."
+msgstr "อยู่ในโทรศัพท์แล้ว {done} จาก {count} ไฟล์"
+
+msgid "“{name}” is in your downloads."
+msgstr "“{name}” อยู่ในโฟลเดอร์ดาวน์โหลดแล้ว"
+
+msgid "{count} files"
+msgstr "{count} ไฟล์"
+
+msgid "The time is over. Nobody has used the address."
+msgstr "หมดเวลาแล้ว ไม่มีใครใช้ที่อยู่นี้"
+
+msgid "This is over. The address no longer works."
+msgstr "สิ้นสุดแล้ว ที่อยู่นี้ใช้ไม่ได้อีก"
+
+msgid "The last files are still on their way. Leave the window open."
+msgstr "ไฟล์สุดท้ายยังส่งไม่เสร็จ เปิดหน้าต่างนี้ไว้ก่อน"
+
+msgid "The code with the address for the phone"
+msgstr "รหัสที่มีที่อยู่สำหรับโทรศัพท์"
+
+msgid "Point the camera of the phone at the code. The phone has to be in the same network."
+msgstr "ส่องกล้องของโทรศัพท์ไปที่รหัส โทรศัพท์ต้องอยู่ในเครือข่ายเดียวกัน"
+
+msgid "It is not encrypted: others in this network could read along, so only use it in your own. The address ends with this window, or after ten minutes."
+msgstr "การส่งนี้ไม่ได้เข้ารหัส คนอื่นในเครือข่ายอาจอ่านได้ จึงควรใช้ในเครือข่ายของตัวเองเท่านั้น ที่อยู่จะใช้ไม่ได้เมื่อปิดหน้าต่างนี้หรือครบสิบนาที"
+
+msgid "If the phone finds nothing, a firewall on this computer may block port {port}, or the Wi-Fi keeps its devices apart."
+msgstr "ถ้าโทรศัพท์เปิดไม่ได้ ไฟร์วอลล์ในเครื่องนี้อาจปิดกั้นพอร์ต {port} หรือ Wi-Fi แยกอุปกรณ์ออกจากกัน"
+
+msgid "Copy the address"
+msgstr "คัดลอกที่อยู่"

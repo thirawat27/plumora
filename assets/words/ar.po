@@ -4945,3 +4945,75 @@ msgstr "لم يظهر رمز، فتوقف"
 
 msgid "Read the code"
 msgstr "قراءة الرمز"
+
+msgid "Send to a phone"
+msgstr "إرسال إلى هاتف"
+
+msgid "Get files from a phone"
+msgstr "استلام ملفات من هاتف"
+
+msgid "This computer is in no network. Connect it to the Wi-Fi of the phone first."
+msgstr "هذا الحاسوب غير متصل بأي شبكة. صِله أولًا بشبكة Wi-Fi التي يستخدمها الهاتف."
+
+msgid "No address could be opened for the phone."
+msgstr "تعذّر فتح عنوان للهاتف."
+
+msgid "Send files to the computer"
+msgstr "إرسال ملفات إلى الحاسوب"
+
+msgid "They come into its folder for downloads."
+msgstr "ستصل إلى مجلد التنزيلات فيه."
+
+msgid "Files from the computer"
+msgstr "ملفات من الحاسوب"
+
+msgid "Tap a button to keep the file."
+msgstr "اضغط زرًا لحفظ الملف."
+
+msgid "Download"
+msgstr "تنزيل"
+
+msgid "Choose files"
+msgstr "اختيار ملفات"
+
+msgid "Sent"
+msgstr "أُرسل"
+
+msgid "Failed"
+msgstr "فشل"
+
+msgid "“{name}” did not come through. Try it again."
+msgstr "لم يصل «{name}». حاول مرة أخرى."
+
+msgid "{done} of {count} files are on the phone."
+msgstr "وصل إلى الهاتف {done} من {count} من الملفات."
+
+msgid "“{name}” is in your downloads."
+msgstr "«{name}» في مجلد التنزيلات."
+
+msgid "{count} files"
+msgstr "عدد الملفات: {count}"
+
+msgid "The time is over. Nobody has used the address."
+msgstr "انتهى الوقت ولم يستخدم أحد العنوان."
+
+msgid "This is over. The address no longer works."
+msgstr "انتهى هذا. لم يعد العنوان يعمل."
+
+msgid "The last files are still on their way. Leave the window open."
+msgstr "ما زالت آخر الملفات في الطريق. اترك النافذة مفتوحة."
+
+msgid "The code with the address for the phone"
+msgstr "الرمز الذي يحمل العنوان للهاتف"
+
+msgid "Point the camera of the phone at the code. The phone has to be in the same network."
+msgstr "وجّه كاميرا الهاتف إلى الرمز. يجب أن يكون الهاتف في الشبكة نفسها."
+
+msgid "It is not encrypted: others in this network could read along, so only use it in your own. The address ends with this window, or after ten minutes."
+msgstr "هذا غير مشفّر: قد يقرؤه آخرون في هذه الشبكة، فلا تستخدمه إلا في شبكتك. ينتهي العنوان مع هذه النافذة أو بعد عشر دقائق."
+
+msgid "If the phone finds nothing, a firewall on this computer may block port {port}, or the Wi-Fi keeps its devices apart."
+msgstr "إذا لم يجد الهاتف شيئًا فقد يحجب جدار الحماية في هذا الحاسوب المنفذ {port}، أو أن شبكة Wi-Fi تعزل أجهزتها."
+
+msgid "Copy the address"
+msgstr "نسخ العنوان"
