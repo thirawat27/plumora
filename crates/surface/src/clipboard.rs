@@ -182,8 +182,6 @@ impl Clipboard {
                     self.drop_offer(&old);
                 }
             }
-            // Nobody here wants what it has.
-            wl_data_device::Event::Enter { id: Some(offer), .. } => self.drop_offer(&offer),
             _ => {}
         }
     }

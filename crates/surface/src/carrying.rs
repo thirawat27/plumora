@@ -101,6 +101,8 @@ pub(crate) struct Carrying {
     memory: Option<WlShm>,
     now: Option<Way>,
     over: Option<Over>,
+    /// What nobody here takes. Without its offer the window manager would end the whole way, so it stays until it leaves.
+    passes: Option<WlDataOffer>,
 }
 
 #[derive(Debug)]
@@ -218,7 +220,8 @@ impl Carrying {
 
     /// Whether this is what lies over a layer now.
     pub(crate) fn holds(&self, offer: &WlDataOffer) -> bool {
-        self.over.as_ref().is_some_and(|over| over.offer.as_ref() == Some(offer))
+        let over = self.over.as_ref().and_then(|over| over.offer.as_ref());
+        [over, self.passes.as_ref()].contains(&Some(offer))
     }
 
     /// `layer_of` knows to which layer a surface belongs, and `ways_of` how another program brings something.
@@ -228,6 +231,13 @@ impl Carrying {
         ways_of: impl Fn(&WlDataOffer) -> Ways,
         layer_of: impl Fn(&WlSurface) -> Option<LayerId>,
     ) -> Option<(LayerId, CarryEvent)> {
+        let is_end = matches!(
+            event,
+            wl_data_device::Event::Enter { .. } | wl_data_device::Event::Leave | wl_data_device::Event::Drop
+        );
+        if let Some(offer) = self.passes.take_if(|_| is_end) {
+            offer.destroy();
+        }
         match event {
             wl_data_device::Event::Enter { serial, surface, x, y, id } => {
                 let layer = layer_of(surface);
@@ -249,7 +259,10 @@ impl Carrying {
                     }
                 }
                 let at = (*x as f32, *y as f32);
-                let (layer, way) = (layer?, way?);
+                let Some((layer, way)) = layer.zip(way) else {
+                    self.passes.clone_from(id);
+                    return None;
+                };
                 self.over = Some(Over { layer, at, offer: id.clone(), way });
                 Some((layer, CarryEvent::Over(at.0, at.1)))
             }
