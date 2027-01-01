@@ -344,6 +344,12 @@ accent, font, icons, pointer and the buttons of titles.
   `qt6-gtk3`, on some systems in `qt6-qtbase-gui`). Whoever has set `QT_QPA_PLATFORMTHEME` or `QT_STYLE_OVERRIDE` keeps that.
   This counts from the next login on.
 
+## Two graphics cards
+
+On a computer with two of them the desktop uses the one with which the system has begun, which mostly saves energy. The menu of a
+program, on the bar and in the start menu, opens it with the other one. Programs whose file says that they want the faster one
+(`PrefersNonDefaultGPU`), such as many games, get it by themselves. Nothing of it is seen on a computer with only one.
+
 ## The look as a file
 
 `plumora look save my.look` writes how the desktop looks into one file, also the wallpaper, and `plumora look open my.look`

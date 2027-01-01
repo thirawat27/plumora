@@ -9,6 +9,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::thread;
 
+use crate::cards::{Card, other_card};
 use crate::exec::{Line, Target, Wrong, program_in};
 use crate::files::find_program;
 use crate::folders::home;
@@ -23,6 +24,8 @@ pub struct Start<'a> {
     pub targets: &'a [Target],
     /// With this token of `xdg-activation` its window may come to the front.
     pub token: Option<&'a str>,
+    /// It uses the graphics card that it would not use otherwise.
+    pub on_other_card: bool,
 }
 
 /// Why a program did not start. The words are for people; whoever has them in other languages asks for the kind.
@@ -79,14 +82,29 @@ impl Program {
         })?;
         let folder = self.folder.clone().filter(|it| it.is_dir()).unwrap_or_else(home);
         let mut token = how.token;
+        let card = self.card(how.on_other_card, other_card);
         for words in commands {
             // It counts only once.
-            self.run(words, &folder, token.take())?;
+            self.run(words, &folder, token.take(), card.as_ref())?;
         }
         Ok(())
     }
 
-    fn run(&self, mut words: Vec<OsString>, folder: &Path, token: Option<&str>) -> Result<(), StartError> {
+    /// The one that does not draw the desktop, if it is for this program.
+    fn card(&self, wants_other: bool, find: impl Fn() -> Option<Card>) -> Option<Card> {
+        if !wants_other && !self.is_heavy {
+            return None;
+        }
+        find().filter(|card| (self.is_heavy && card.is_strong) != wants_other)
+    }
+
+    fn run(
+        &self,
+        mut words: Vec<OsString>,
+        folder: &Path,
+        token: Option<&str>,
+        card: Option<&Card>,
+    ) -> Result<(), StartError> {
         let missing = |program: &str| StartError::Missing { name: self.name.clone(), program: program.to_string() };
         // A terminal or `env` starts all the same, and nobody would hear that the program is not there.
         if let Some(program) = program_in(&words).filter(|it| find_program(it, folder).is_none()) {
@@ -100,7 +118,9 @@ impl Program {
         }
         let first = words[0].to_string_lossy();
         let place = find_program(&first, folder).ok_or_else(|| missing(&first))?;
-        start(&place, &words, folder, token).map_err(|error| StartError::Failed { name: self.name.clone(), error })
+        let told = card.map(|card| &card.told[..]).unwrap_or_default();
+        start(&place, &words, folder, token, told)
+            .map_err(|error| StartError::Failed { name: self.name.clone(), error })
     }
 }
 
@@ -111,7 +131,7 @@ pub fn run(words: &[OsString]) -> Result<(), StartError> {
     let folder = home();
     let missing = || StartError::Missing { name: name.clone(), program: name.clone() };
     let place = find_program(&name, &folder).ok_or_else(missing)?;
-    start(&place, words, &folder, None).map_err(|error| StartError::Failed { name: name.clone(), error })
+    start(&place, words, &folder, None, &[]).map_err(|error| StartError::Failed { name: name.clone(), error })
 }
 
 /// Opens a file or a folder with the program that is chosen for it.
@@ -130,7 +150,13 @@ pub fn open(path: &Path) -> Result<(), StartError> {
     result
 }
 
-fn start(place: &PathBuf, words: &[OsString], folder: &Path, token: Option<&str>) -> io::Result<()> {
+fn start(
+    place: &PathBuf,
+    words: &[OsString],
+    folder: &Path,
+    token: Option<&str>,
+    told: &[(&str, String)],
+) -> io::Result<()> {
     let mut command = Command::new(place);
     command.arg0(&words[0]).args(&words[1..]).current_dir(folder);
     // The input of a part of the desktop is its connection to the window manager, which can do more than others may.
@@ -142,10 +168,35 @@ fn start(place: &PathBuf, words: &[OsString], folder: &Path, token: Option<&str>
     if let Some(token) = token {
         command.env("XDG_ACTIVATION_TOKEN", token);
     }
+    command.envs(told.iter().map(|(name, word)| (name, word)));
     // What ends the group of the desktop does not end the program.
     command.process_group(0);
     let mut child = command.spawn()?;
     // Somebody has to hear that it has ended, or it stays as a zombie. Without a thread it goes with the desktop.
     let _ = thread::Builder::new().name("program".into()).stack_size(64 << 10).spawn(move || child.wait());
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::Path;
+
+    use super::Card;
+    use crate::program::Program;
+
+    #[test]
+    fn only_what_wants_it_gets_the_other_card() {
+        let program = |more: &str| {
+            let text = format!("[Desktop Entry]\nType=Application\nName=A\nExec=a\n{more}");
+            Program::of_text("a", Path::new("a.desktop"), &text, &[]).unwrap()
+        };
+        let card = |is_strong| move || Some(Card { told: Vec::new(), is_strong });
+        let (usual, heavy) = (program(""), program("PrefersNonDefaultGPU=true\n"));
+        let gets = |program: &Program, other, is_strong| program.card(other, card(is_strong)).is_some();
+        assert_eq!([gets(&usual, false, true), gets(&usual, true, true)], [false, true]);
+        // Who chooses the other one for a game wants the one that saves energy.
+        assert_eq!([gets(&heavy, false, true), gets(&heavy, true, true)], [true, false]);
+        assert_eq!([gets(&heavy, false, false), gets(&heavy, true, false)], [false, true]);
+        assert!(usual.card(true, || None).is_none());
+    }
 }

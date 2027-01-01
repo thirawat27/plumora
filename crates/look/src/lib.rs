@@ -41,7 +41,7 @@ pub use canvas::{Canvas, Image};
 pub use desktop::{Desktop, hours, space_name};
 pub use door_keys::{DoorKeys, KEYBOARD};
 pub use field::Field;
-pub use installed::{Programs, start};
+pub use installed::{OTHER_CARD, Programs, start};
 pub use keypad::{ABOVE, Keypad};
 pub use light::Light;
 pub use mend::Mender;

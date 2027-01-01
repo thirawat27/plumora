@@ -1,5 +1,6 @@
 //! The programs that are installed: what they are called, whose windows they are, their icons, and how they start.
 
+mod cards;
 mod changes;
 mod choose;
 mod command;
@@ -20,6 +21,7 @@ mod theme;
 mod usual;
 mod window;
 
+pub use cards::{Card, other_card};
 pub use changes::Changes;
 pub use choose::{choose, choose_kind};
 pub use command::{can_run, commands, run_line};

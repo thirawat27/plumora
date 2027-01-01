@@ -189,6 +189,9 @@ fn inside(folder: &Path, names: &[String], deepest: usize) -> Option<PathBuf> {
     folders.iter().rev().find_map(|folder| inside(folder, names, deepest - 1))
 }
 
+/// In the menu of a program, on a computer with two of them.
+pub const OTHER_CARD: &str = plumora_words::to_say("Open with the other graphics card");
+
 /// Starts it, and says in the log why it does not.
 pub fn start(program: &Program, how: &Start) {
     if let Err(error) = program.start(how) {

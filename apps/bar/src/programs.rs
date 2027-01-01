@@ -2,10 +2,10 @@
 
 use plumora_base::complain;
 use plumora_look::link::Act;
-use plumora_look::programs::{Program, Start};
+use plumora_look::programs::{Program, Start, other_card};
 use plumora_look::settings::BAR_PROGRAMS;
 use plumora_look::surface::{Window, WindowId, Wish};
-use plumora_look::{Desktop, Item, Picture, picture, start};
+use plumora_look::{Desktop, Item, OTHER_CARD, Picture, picture, start};
 
 pub const LOGO: Picture = picture!("logo", "plumora");
 pub const OVERVIEW: Picture = picture!("icons", "overview");
@@ -36,6 +36,7 @@ pub fn installed<'a>(name: &str, desktop: &'a Desktop) -> Option<&'a Program> {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Does {
     Start { program: String, action: Option<String> },
+    OnOtherCard(String),
     Keep(String),
     Forget(String),
     Close(Vec<WindowId>),
@@ -49,6 +50,9 @@ pub fn menu(name: &str, windows: &[WindowId], desktop: &Desktop) -> Vec<Item<Doe
         let own = |action| Does::Start { program: program.id.clone(), action };
         let mut starts = vec![Item::choice(program.name.clone(), own(None))];
         starts.extend(program.actions.iter().map(|it| Item::choice(it.name.clone(), own(Some(it.id.clone())))));
+        if other_card().is_some() {
+            starts.push(Item::choice(words.say(OTHER_CARD), Does::OnOtherCard(program.id.clone())));
+        }
         groups.push(starts);
         let is_kept = chosen(desktop).contains(&program.id);
         groups.push(vec![if is_kept {
@@ -77,6 +81,11 @@ pub fn act(does: Does, desktop: &mut Desktop) {
         Does::Start { program, action } => {
             if let Some(program) = installed(&program, desktop) {
                 start(program, &Start { action: action.as_deref(), ..Start::default() });
+            }
+        }
+        Does::OnOtherCard(id) => {
+            if let Some(program) = installed(&id, desktop) {
+                start(program, &Start { on_other_card: true, ..Start::default() });
             }
         }
         Does::Keep(id) => {

@@ -41,6 +41,8 @@ pub struct Program {
     pub is_for_people: bool,
     pub actions: Vec<Action>,
     pub(crate) in_terminal: bool,
+    /// It wants the faster graphics card, such as a game.
+    pub(crate) is_heavy: bool,
     /// How it starts, as in the file.
     pub(crate) line: String,
     /// Where it starts.
@@ -134,6 +136,7 @@ fn of_entry(id: &str, path: &Path, entry: &Entry, languages: &[&str]) -> Option<
         is_for_people: (!part.yes("NoDisplay") || is_hidden_by_somebody(part)) && is_for_us(part),
         actions: actions(entry, part, languages),
         in_terminal: part.yes("Terminal"),
+        is_heavy: part.yes("PrefersNonDefaultGPU") || part.yes("X-KDE-RunOnDiscreteGpu"),
         folder: part.text("Path").map(PathBuf::from).filter(|it| it.is_absolute()),
         window: part.text("StartupWMClass").unwrap_or_default(),
         short: short(id, path).to_lowercase(),

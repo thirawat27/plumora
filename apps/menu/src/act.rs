@@ -4,10 +4,10 @@ use std::path::Path;
 
 use plumora_base::complain;
 use plumora_look::link::Act;
-use plumora_look::programs::{Edit, Folders, Program, Start, open};
+use plumora_look::programs::{Edit, Folders, Program, Start, open, other_card};
 use plumora_look::settings::{BAR_PROGRAMS, MENU_FAVORITES, Names, Setting};
 use plumora_look::surface::{WindowId, Wish};
-use plumora_look::{Desktop, Item, open_folder, open_settings, start};
+use plumora_look::{Desktop, Item, OTHER_CARD, open_folder, open_settings, start};
 
 use crate::entries::{Entry, What};
 use crate::sets::{forget_set, open_set};
@@ -24,6 +24,8 @@ pub enum Does {
         program: String,
         action: Option<String>,
     },
+    /// The program, with the graphics card that it would not use otherwise.
+    OnOtherCard(String),
     /// Whether it is among the favorites, or on the bar.
     Favorite(String, bool),
     OnBar(String, bool),
@@ -130,6 +132,9 @@ fn of_program(id: &str, desktop: &Desktop) -> Vec<Item<Does>> {
     let start = |action| Does::Start { program: id.to_string(), action };
     let mut all = vec![Item::choice(program.name.clone(), start(None))];
     all.extend(program.actions.iter().map(|action| Item::choice(action.name.clone(), start(Some(action.id.clone())))));
+    if other_card().is_some() {
+        all.push(Item::choice(words.say(OTHER_CARD), Does::OnOtherCard(id.to_string())));
+    }
     all.push(Item::Line);
     let is_favorite = has(&MENU_FAVORITES, id, desktop);
     let text = if is_favorite { words.say("Remove from the favorites") } else { words.say("Add to the favorites") };
@@ -155,6 +160,13 @@ pub fn act(does: Does, desktop: &mut Desktop, used: &mut Used) -> bool {
         Does::Copy(_) => true,
         Does::Start { program, action } => {
             start_program(&program, action.as_deref(), desktop, used);
+            true
+        }
+        Does::OnOtherCard(id) => {
+            if let Some(program) = installed(&id, desktop) {
+                start(program, &Start { on_other_card: true, ..Start::default() });
+                used.add(&id);
+            }
             true
         }
         Does::Favorite(id, is) => {
