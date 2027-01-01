@@ -2,7 +2,7 @@
 
 use std::sync::mpsc::{Receiver, TryRecvError, channel};
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use alovira::{ImageId, Motion, Ui};
 use plumora_base::complain;
@@ -12,11 +12,13 @@ use plumora_surface::WindowPicture;
 use crate::light::Light;
 use crate::paper::{NEXT, Paper, Pixels, ground, pixels};
 
-/// How often it looks whether a picture is ready.
-const READY: Duration = Duration::from_millis(30);
+/// How soon and how late it looks whether a picture is ready. Each look draws the whole screen, which keeps a slow
+/// computer from drawing the picture itself.
+const SOON: Duration = Duration::from_millis(30);
+const LATE: Duration = Duration::from_millis(200);
 
 /// More dots than this take a while, and so many times smaller is the picture before.
-const LARGE: u64 = 1600 * 900;
+const LARGE: u64 = 800 * 600;
 const SMALLER: u32 = 4;
 
 /// So many times smaller is one that is soft, and so many dots around each go into it.
@@ -36,6 +38,8 @@ pub struct Backdrop {
     is_above: bool,
     wanted: Option<(Paper, (u32, u32))>,
     comes: Option<Receiver<Comes>>,
+    /// When somebody began to wait for it.
+    since: Option<Instant>,
     light: Light,
     image: Option<ImageId>,
     /// Fades out below the new one.
@@ -91,19 +95,22 @@ impl Backdrop {
             } else if self.image.is_none() {
                 self.light = Light::of_color(ground);
             }
+            self.since = Some(Instant::now());
             self.comes = wanted.map(|(paper, size)| begin(paper, size, self.is_soft));
         }
         match self.comes.as_ref().map(Receiver::try_recv) {
             Some(Ok((size, pixels, light))) => {
                 self.light = light;
-                ui.ctx.request_repaint_after(READY);
+                ui.ctx.request_repaint_after(SOON);
                 let image = ui.ctx.add_image(size.0, size.1, pixels);
                 if let Some(old) = std::mem::replace(&mut self.old, self.image.take()) {
                     ui.ctx.remove_image(old);
                 }
                 (self.image, self.count) = (image, self.count + 1);
             }
-            Some(Err(TryRecvError::Empty)) => ui.ctx.request_repaint_after(READY),
+            Some(Err(TryRecvError::Empty)) => {
+                ui.ctx.request_repaint_after(rest(self.since.map(|since| since.elapsed())))
+            }
             Some(Err(TryRecvError::Disconnected)) => self.comes = None,
             None => {}
         }
@@ -128,6 +135,11 @@ impl Backdrop {
             ui.faded(there, |ui| ui.painter().image(place, 0.0, image));
         }
     }
+}
+
+/// Until the next look: the longer somebody has waited, the less another moment matters.
+fn rest(waited: Option<Duration>) -> Duration {
+    (waited.unwrap_or_default() / 4).clamp(SOON, LATE)
 }
 
 /// A large screen gets a small picture first, for which nobody has to wait.
@@ -199,7 +211,22 @@ fn soften_line(pixels: &mut Pixels, (from, step): (usize, usize), long: usize, a
 
 #[cfg(test)]
 mod tests {
-    use super::{AROUND, soften};
+    use std::time::Duration;
+
+    use super::{AROUND, LATE, SOON, rest, soften};
+
+    #[test]
+    fn it_looks_less_often_for_what_takes_long() {
+        let after = |waited| rest(Some(Duration::from_millis(waited)));
+        assert_eq!((after(0), after(400), after(60_000)), (SOON, Duration::from_millis(100), LATE));
+        // So that two seconds need no more than about twenty pictures.
+        let (mut waited, mut looks) = (Duration::ZERO, 0);
+        while waited < Duration::from_secs(2) {
+            waited += rest(Some(waited));
+            looks += 1;
+        }
+        assert!(looks <= 20, "{looks}");
+    }
 
     #[test]
     fn a_soft_picture_has_no_edges_and_the_same_colors() {
