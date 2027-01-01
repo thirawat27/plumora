@@ -43,12 +43,30 @@ pub fn color(color: [u8; 3]) -> Color {
     Color::hex(red << 16 | green << 8 | blue)
 }
 
+/// A line without corners through the middles of what the pointer has told. A quick hand is told only now and then.
+fn smooth(points: &[Vec2]) -> Vec<Vec2> {
+    let ([first, .., last], 3..) = (points, points.len()) else { return points.to_vec() };
+    let mut all = vec![*first];
+    for three in points.windows(3) {
+        let (from, over, to) = ((three[0] + three[1]) * 0.5, three[1], (three[1] + three[2]) * 0.5);
+        let steps = (from.distance(to) / 5.0).clamp(1.0, 12.0) as u32;
+        for step in 0..=steps {
+            let part = step as f32 / steps as f32;
+            let left = 1.0 - part;
+            all.push(from * (left * left) + over * (2.0 * left * part) + to * (part * part));
+        }
+    }
+    all.push(*last);
+    all
+}
+
 pub fn draw(ui: &mut Ui, mark: &Mark, onto: Onto) {
     let ink = color(mark.color);
     let thick = mark.thick * onto.scale;
     match &mark.shape {
         Shape::Pen(points) => {
             let points: Vec<Vec2> = points.iter().map(|point| onto.point(*point)).collect();
+            let points = smooth(&points);
             // One alone is a dot.
             for (from, to) in points.iter().zip(points.iter().skip(1).chain(points.last())) {
                 ui.painter().line(*from, *to, thick, ink);
@@ -105,4 +123,31 @@ pub fn finished(picture: &Picture, area: Area, marks: &[Mark], theme: alovira::T
         part.cover(&over.ok_or("the graphics card has failed")?);
     }
     Ok(part)
+}
+
+#[cfg(test)]
+mod tests {
+    use alovira::{Vec2, vec2};
+
+    use super::smooth;
+
+    #[test]
+    fn a_line_of_the_pen_has_no_corners_and_keeps_its_ends() {
+        let point = [vec2(3.0, 4.0)];
+        assert_eq!(smooth(&point), point);
+        let corner = [vec2(0.0, 0.0), vec2(60.0, 0.0), vec2(60.0, 60.0), vec2(120.0, 60.0)];
+        let line = smooth(&corner);
+        assert_eq!((line.first(), line.last()), (corner.first(), corner.last()));
+        let turn = |three: &[Vec2]| {
+            let (one, other) = (three[1] - three[0], three[2] - three[1]);
+            (one.x * other.x + one.y * other.y) / (one.length() * other.length())
+        };
+        let apart: Vec<Vec2> = line.iter().copied().fold(Vec::new(), |mut all, point| {
+            if all.last().is_none_or(|last: &Vec2| last.distance(point) > 0.01) {
+                all.push(point);
+            }
+            all
+        });
+        assert!(apart.windows(3).all(|three| turn(three) > 0.9), "{apart:?}");
+    }
 }
