@@ -1,8 +1,15 @@
-//! `plumora-portal`: programs ask `xdg-desktop-portal` for pictures of the screen, and that asks here. Nothing is given
-//! without a yes on the screen, each time.
+//! `plumora-portal`: programs ask `xdg-desktop-portal` for pictures of the screen, and to show it to others and let them
+//! use it, and that asks here. Nothing is given without a yes on the screen.
 
+mod bus;
+mod common;
+mod remote;
 mod request;
+mod screencast;
 mod screenshot;
+mod sessions;
+#[cfg(test)]
+mod trying;
 
 use std::io::Read;
 use std::process::ExitCode;
@@ -15,7 +22,8 @@ use plumora_base::{always, complain};
 const HELP: &str = "\
 plumora-portal
 
-Answers programs that ask the portal for a picture of the screen or a color from it. The session starts it.
+Answers programs that ask the portal for a picture of the screen, a color from it, to show it to others, or to let them
+use the computer. The session starts it.
 
   --with-input   ends when its input does
   --help         shows this
@@ -50,6 +58,6 @@ fn main() -> ExitCode {
     // The end of the program ends it.
     let (_sender, never) = channel::<()>();
     let place: request::Place = Arc::new(plumora_link::own_session);
-    always("the bus of the session", &never, || screenshot::live(None, Arc::clone(&place)));
+    always("the bus of the session", &never, || bus::live(None, Arc::clone(&place)));
     ExitCode::SUCCESS
 }

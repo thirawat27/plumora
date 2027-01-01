@@ -2671,9 +2671,12 @@ dependencies = [
 name = "plumora-portal"
 version = "1.0.0-alpha.0"
 dependencies = [
+ "futures-util",
  "plumora-base",
  "plumora-bus",
  "plumora-link",
+ "serde",
+ "serde_json",
  "zbus",
 ]
 

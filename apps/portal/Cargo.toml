@@ -10,9 +10,12 @@ publish = false
 plumora-base.workspace = true
 plumora-bus.workspace = true
 plumora-link.workspace = true
+serde_json.workspace = true
 zbus.workspace = true
 
 [dev-dependencies]
+futures-util.workspace = true
+serde.workspace = true
 plumora-bus = { workspace = true, features = ["trial"] }
 
 [lints]
