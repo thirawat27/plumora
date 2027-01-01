@@ -134,7 +134,7 @@ impl Sheet {
         let free = all.size() - vec2(1.0, 1.0) * 2.0 * (AROUND + PADDING) - vec2(0.0, foot);
         let (plan, fit) = match style {
             Switcher::Pictures => {
-                let most = (vec2(260.0, 146.0 + HEAD + 3.0 * INNER), HEAD + 3.0 * INNER);
+                let most = (vec2(316.0, 178.0 + HEAD + 3.0 * INNER), HEAD + 3.0 * INNER);
                 // A row is read more easily than a column, and a screen is wide.
                 (plan(free, count, most, BETWEEN).in_rows(free, count, BETWEEN), count)
             }
