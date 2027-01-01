@@ -73,6 +73,18 @@ within half a minute. A program counts once, with the workspace on the screen wh
 matter. Saving takes the place of a set with the same name. The start menu and the overview show these sets as well, a key gets
 one with `ask sets Work`, and `ask sets` shows all. In JSON such a set has `work` with `spaces`, `wallpaper` and `quiet`.
 
+## A window that was closed by mistake
+
+```sh
+plumora reopen          # opens the window again that was closed last. Once more, and the one before it comes
+```
+
+So does Super+Shift+T, a button at the bottom of the overview, and the search of the start menu, which finds the last ten with
+the word `closed`. The program starts again and its window goes to the same screen and workspace, and is as large as the screen, in
+front of all others or on all workspaces if it was. What was open in it is the matter of the program. Where exactly it stood and
+how large it was, the window manager knows alone: it brings that back if `windows.remember` is on, and the program has no other
+window. Only the names of the programs are kept, in the memory of the computer, until you log out.
+
 ## Notifications
 
 ```sh

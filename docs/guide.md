@@ -71,6 +71,7 @@ the settings. `plumora welcome` opens the window again.
 | Super+T | The windows of the workspace arrange themselves in the next way |
 | Super+Enter | A terminal |
 | Alt+F4 | Closes the window |
+| Super+Shift+T | Opens the window again that you have closed by mistake |
 | Super+V | What you have copied |
 | Super+. | Emoji and signs |
 | Print | A picture of the screen |

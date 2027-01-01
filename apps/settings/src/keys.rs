@@ -26,6 +26,7 @@ pub const WINDOWS: &[Usual] = &[
     usual("alt+shift+tab", "windows previous", to_say("Window before")),
     usual("alt+`", "windows same next", to_say("Next window of the same program")),
     usual("alt+f4", "close", to_say("Close the window")),
+    usual("super+shift+t", "ask reopen", to_say("Open the closed window again")),
     usual("alt+space", "menu", to_say("Menu of the window")),
     usual("alt+f7", "move", to_say("Move with the arrows")),
     usual("alt+f8", "resize", to_say("Change the size with the arrows")),
