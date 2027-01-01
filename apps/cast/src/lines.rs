@@ -1,17 +1,17 @@
 //! What can be turned on and off below the pictures, and the details of a video.
 
-use alovira::{Icon, Rect, Slider, TextStyle, Toggle, Ui, icons, rect, vec2};
+use alovira::{Icon, Rect, TextStyle, Toggle, Ui, icons, rect, vec2};
 use plumora_look::link::Uses;
 use plumora_look::settings::{
     Choice, Kind, Number, Setting, VIDEO_AFTER, VIDEO_FILES, VIDEO_QUALITY, VIDEO_RATE, VIDEO_SIZE,
 };
 use plumora_look::words::{Words, to_say};
-use plumora_look::{arrow, button, layout_line, one_of, told};
+use plumora_look::{RULED_HIGH, arrow, button, layout_line, one_of, ruled, told};
 
 use crate::chosen::Chosen;
 use crate::details::Details;
 
-pub const LINE: f32 = 46.0;
+const LINE: f32 = 46.0;
 const TEXT: TextStyle = TextStyle::new(14.0).max_lines(1);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -30,6 +30,13 @@ pub enum Line {
     Keeps,
     /// Shows the details of a video, or the pictures again.
     More,
+}
+
+impl Line {
+    /// One with numbers below its slider needs more room.
+    pub fn high(self) -> f32 {
+        if matches!(self, Self::Rate | Self::Quality | Self::Size | Self::After) { RULED_HIGH + 8.0 } else { LINE }
+    }
 }
 
 fn about(line: Line, has_more: bool) -> (Icon, &'static str) {
@@ -94,23 +101,35 @@ pub fn show(
         Line::Sound => drop(switch(ui, at, name, &mut chosen.sound)),
         Line::Microphone => drop(switch(ui, at, name, &mut chosen.microphone)),
         Line::Pointer => drop(switch(ui, at, name, &mut chosen.pointer)),
-        Line::Rate => number(ui, at, name, (&VIDEO_RATE, &mut details.rate), |rate| rate.to_string()),
-        Line::Quality => number(ui, at, name, (&VIDEO_QUALITY, &mut details.quality), percent),
-        Line::Size => number(ui, at, name, (&VIDEO_SIZE, &mut details.size), |now| match screen {
-            Some(size) => {
-                let (wide, high) = Details { size: now, ..Details::default() }.fitting(size);
-                format!("{wide} × {high}")
-            }
-            None => percent(now),
-        }),
+        Line::Rate => number(ui, at, name, (&VIDEO_RATE, &mut details.rate), ("", |rate| rate.to_string())),
+        Line::Quality => number(ui, at, name, (&VIDEO_QUALITY, &mut details.quality), ("", percent)),
+        Line::Size => number(
+            ui,
+            at,
+            name,
+            (&VIDEO_SIZE, &mut details.size),
+            ("%", |now| match screen {
+                Some(size) => {
+                    let (wide, high) = Details { size: now, ..Details::default() }.fitting(size);
+                    format!("{wide} × {high}")
+                }
+                None => percent(now),
+            }),
+        ),
         Line::Files => {
             let names = [to_say("The best one"), "MP4", "WebM"];
             choice(ui, at, name, (&VIDEO_FILES, &mut details.files), &names);
         }
-        Line::After => number(ui, at, name, (&VIDEO_AFTER, &mut details.after), |after| match after {
-            0 => words.say("At once").to_string(),
-            after => words.fill(to_say("{number} s"), &[("number", &after.to_string())]),
-        }),
+        Line::After => number(
+            ui,
+            at,
+            name,
+            (&VIDEO_AFTER, &mut details.after),
+            ("", |after| match after {
+                0 => words.say("At once").to_string(),
+                after => words.fill(to_say("{number} s"), &[("number", &after.to_string())]),
+            }),
+        ),
         Line::Keeps => drop(switch(ui, at, name, &mut chosen.keeps)),
         Line::More => {}
     }
@@ -126,7 +145,7 @@ fn number(
     (place, words): (Rect, &Words),
     name: &str,
     (setting, now): (&Setting<Number>, &mut i64),
-    said: impl FnOnce(i64) -> String,
+    (unit, said): (&str, impl FnOnce(i64) -> String),
 ) {
     const AMOUNT: f32 = 92.0;
     const APART: f32 = 14.0;
@@ -134,8 +153,8 @@ fn number(
     let wide = (0.5 * place.width()).min(300.0);
     let left = if is_mirrored { place.min.x + AMOUNT + APART } else { place.max.x - AMOUNT - APART - wide };
     let (id, range) = (ui.name(("number", name)), setting.kind.least..=setting.kind.most);
-    ui.at(id, rect(left, place.min.y + 9.0, wide, LINE - 18.0), |ui| {
-        ui.add(Slider::new(words.say(name), now, range).width(wide));
+    ui.at(id, rect(left, place.min.y + 0.5 * (place.height() - RULED_HIGH) + 1.0, wide, RULED_HIGH), |ui| {
+        ruled(ui, words.say(name), now, (range, unit), wide);
     });
     let text = layout_line(ui, &said(*now), &TEXT, AMOUNT);
     let left = if is_mirrored { place.min.x } else { place.max.x - text.size.x };

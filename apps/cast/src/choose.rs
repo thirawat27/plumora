@@ -17,7 +17,7 @@ use crate::asker::Asker;
 use crate::cards::{Cards, HEADING, NAME};
 use crate::chosen::Chosen;
 use crate::details::Details;
-use crate::lines::{LINE, Line, show};
+use crate::lines::{Line, show};
 use crate::sources::called;
 
 const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.45);
@@ -251,7 +251,8 @@ impl Choose<'_> {
         let text = layout(ui, &text, &TEXT, Some(beside));
         let head = (title.size.y + 4.0 + text.size.y).max(SIGN);
         let lines = self.lines();
-        let low = lines.len() as f32 * LINE + if lines.is_empty() { 0.0 } else { 18.0 };
+        let below: f32 = lines.iter().map(|line| line.high()).sum();
+        let low = below + if lines.is_empty() { 0.0 } else { 18.0 };
         let cards = if self.has_more {
             Cards::of((false, false), desktop, inner)
         } else {
@@ -290,7 +291,7 @@ impl Choose<'_> {
         }
         y += list + if lines.is_empty() { 0.0 } else { 18.0 };
         if !lines.is_empty() {
-            ground(ui, rect(place.min.x + PAD, y, inner, lines.len() as f32 * LINE));
+            ground(ui, rect(place.min.x + PAD, y, inner, below));
         }
         let size = self.chosen.all.first().and_then(|of| match of {
             CastOf::Screen(id) => desktop.screens.iter().find(|screen| screen.id == *id)?.size,
@@ -301,12 +302,12 @@ impl Choose<'_> {
                 let between = ui.surface.text().fade(0.08);
                 ui.painter().fill(rect(place.min.x + PAD + 14.0, y, inner - 28.0, 1.0), 0.0, between);
             }
-            let at = rect(place.min.x + PAD + 14.0, y, inner - 28.0, LINE);
+            let at = rect(place.min.x + PAD + 14.0, y, inner - 28.0, line.high());
             if show(ui, at, line, (&mut self.chosen, self.wanted.uses), (&desktop.words, self.has_more, size)) {
                 self.has_more = !self.has_more;
                 ui.ctx.request_repaint();
             }
-            y += LINE;
+            y += line.high();
         }
 
         let yes = match self.asks {
