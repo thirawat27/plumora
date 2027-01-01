@@ -82,7 +82,7 @@ fn ask(out: &mut impl Write, wanted: ShotWanted) -> Result<(), Failure> {
     let done = ask_shot(&place, wanted).map_err(|error| Failure::Failed(format!("there is no picture: {error}")))?;
     match done {
         ShotDone::Saved(file) => writeln!(out, "{}", file.display())?,
-        ShotDone::Copied => {}
+        ShotDone::Copied | ShotDone::Film(_) => {}
         ShotDone::Color([red, green, blue]) => writeln!(out, "#{red:02X}{green:02X}{blue:02X}")?,
         ShotDone::Left => return Err(Failure::Failed("nobody wanted it any more".into())),
     }

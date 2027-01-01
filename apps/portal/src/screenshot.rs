@@ -62,7 +62,7 @@ fn answer(done: Result<ShotDone, String>) -> Answer {
             // Numbers have nothing that could go wrong.
             color.try_into().map_or_else(|_| (FAILED, Values::new()), |color| given("color", color))
         }
-        Ok(ShotDone::Left | ShotDone::Copied) => (LEFT, Values::new()),
+        Ok(ShotDone::Left | ShotDone::Copied | ShotDone::Film(_)) => (LEFT, Values::new()),
         Err(error) => {
             complain!("plumora-portal: no picture for a program: {error}");
             (FAILED, Values::new())

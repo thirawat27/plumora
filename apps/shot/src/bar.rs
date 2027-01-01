@@ -110,6 +110,8 @@ pub enum Does {
     Windows,
     Whole,
     Later(u32),
+    /// A video instead of a picture.
+    Film,
     Clear,
     /// The marks go away by themselves, or stay.
     Fade,
@@ -130,6 +132,8 @@ pub struct Stand {
     pub can_redo: bool,
     /// Another program gets it, so there is no other way for it.
     pub is_asked: bool,
+    /// It is a part of a screen that still looks like this.
+    pub can_film: bool,
 }
 
 pub enum Look {
@@ -185,7 +189,11 @@ impl Bar {
             )
         });
         let leave = vec![item(Does::Leave, Look::Icon(Icon::Close), words.say("Cancel"))];
-        Self(if is_asked { vec![ways, leave] } else { vec![ways, later.into(), leave] })
+        Self(if is_asked {
+            vec![ways, leave]
+        } else {
+            vec![ways, later.into(), vec![both(Does::Film, icons::VIDEO, to_say("Record"))], leave]
+        })
     }
 
     /// For drawing on it.
@@ -193,6 +201,9 @@ impl Bar {
         let icon = |does, icon, name, keys| with_keys(desktop, does, icon, name, keys);
         let mut ends = vec![icon(Does::Leave, Icon::Close, to_say("Cancel"), "Esc")];
         if !stand.is_asked {
+            if stand.can_film {
+                ends.push(item(Does::Film, Look::Icon(icons::VIDEO), desktop.words.say("Record this part")));
+            }
             ends.push(icon(Does::Copy, icons::COPY, to_say("Copy"), "Ctrl+C"));
             ends.push(icon(Does::Save, icons::SAVE, to_say("Save"), "Ctrl+S"));
         }

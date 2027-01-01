@@ -6,7 +6,7 @@ use std::os::fd::BorrowedFd;
 use alovira::input::Key;
 use alovira::{Cursor, Rect, Sense, Ui, Vec2, rect, vec2};
 use plumora_base::{Area, Bell, Heard};
-use plumora_look::surface::{Keys, Layer, Look, WindowId};
+use plumora_look::surface::{Keys, Layer, Look, ScreenId, WindowId};
 use plumora_look::{Desktop, Field, Program};
 
 use crate::area::{Grip, between, grip, moved, pulled};
@@ -36,6 +36,8 @@ pub enum End {
     /// Everything anew, so many seconds later.
     Later(u32),
     Window(WindowId),
+    /// A video instead, of what is chosen.
+    Film,
 }
 
 struct Typed {
@@ -95,6 +97,12 @@ impl View {
         Some((&shot.picture, self.part.unwrap_or(shot.picture.all()), self.marks.all()))
     }
 
+    /// Of which screen somebody has chosen what.
+    pub fn part(&self) -> Option<(ScreenId, Area)> {
+        let shot = self.shots.get(self.used).filter(|shot| !shot.is_window)?;
+        Some((shot.screen, self.part?))
+    }
+
     fn show(&mut self, number: usize, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) {
         let all = ui.area();
         let shot = &mut self.shots[number];
@@ -149,7 +157,7 @@ impl View {
     fn show_bar(&mut self, ui: &mut Ui, all: Rect, part: Option<Rect>, desktop: &Desktop) {
         let accent = ui.ctx.theme.accent;
         let (can_undo, can_redo) = (self.marks.can_undo(), self.marks.can_redo());
-        self.stand = Stand { can_undo, can_redo, ..self.stand };
+        self.stand = Stand { can_undo, can_redo, can_film: self.part().is_some(), ..self.stand };
         let bar = match part {
             Some(_) => Bar::drawing(desktop, accent, self.stand),
             None => Bar::choosing(desktop, !self.shows_windows, self.who.is_some()),
@@ -292,6 +300,7 @@ impl View {
             Does::Save => self.end = Some(End::Save),
             Does::Finish => self.end = Some(End::Finish),
             Does::Leave => self.end = Some(End::Left),
+            Does::Film => self.end = Some(End::Film),
             Does::Later(seconds) => self.end = Some(End::Later(seconds)),
             // Only for the screen itself.
             Does::Clear | Does::Fade | Does::Use | Does::Fold | Does::Move => {}

@@ -109,6 +109,7 @@ impl Live {
             | Does::Windows
             | Does::Whole
             | Does::Later(_)
+            | Does::Film
             | Does::Move => {}
         }
         self.bell.0.send(());

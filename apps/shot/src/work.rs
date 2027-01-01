@@ -5,7 +5,7 @@ use std::thread::{JoinHandle, spawn};
 use std::time::{Duration, Instant, SystemTime};
 
 use plumora_base::complain;
-use plumora_look::link::{Act, NoticeAct, ShotDone, ShotTo, ShotWanted, ShotWhat, Talk, socket};
+use plumora_look::link::{Act, NoticeAct, ShotDone, ShotTo, ShotWanted, ShotWhat, Talk, VideoWhat, socket};
 use plumora_look::settings::{ACCENT, CLIPS, DARK, FONT, SHOT_COPY, SHOT_POINTER};
 use plumora_look::surface::{Client, Copied, Copies, Event, ScreenId, WindowId};
 use plumora_look::{Desktop, png, run_on, theme, words};
@@ -184,6 +184,9 @@ impl Work {
             run_on(&mut self.client, &mut view)?;
             end = view.end();
         }
+        if end == End::Film {
+            return Ok(Ok((ShotDone::Film(self.film(&view)), None)));
+        }
         let part = match (end, view.chosen()) {
             (End::Later(seconds), _) => return Ok(Err(seconds)),
             (End::Left | End::Window(_), _) | (_, None) => return Ok(Ok((ShotDone::Left, None))),
@@ -194,6 +197,14 @@ impl Work {
         let (picture, area, marks) = part;
         let picture = finished(picture, area, marks, theme)?;
         self.finish(&picture, end).map(Ok)
+    }
+
+    /// The part that is chosen, or somebody chooses anew.
+    fn film(&self, view: &View) -> VideoWhat {
+        let Some((screen, part)) = view.part() else { return VideoWhat::Choose };
+        let screen = self.desktop.screens.iter().find(|known| known.id == screen);
+        let of = [part.x, part.y, part.width, part.height].map(|it| it.max(0).cast_unsigned());
+        screen.map_or(VideoWhat::Choose, |screen| VideoWhat::Part(screen.name.clone(), of))
     }
 
     /// To where it belongs.
