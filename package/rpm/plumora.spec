@@ -26,6 +26,10 @@ Requires: libwayland-client0
 Requires: systemd
 Requires: xwayland
 Recommends: google-noto-coloremoji-fonts
+Recommends: gstreamer-plugins-bad
+Recommends: gstreamer-plugins-base
+Recommends: gstreamer-plugins-good
+Recommends: gstreamer-utils
 %else
 Requires: dbus-tools
 Requires: libwayland-client
@@ -34,7 +38,15 @@ Requires: systemd-pam
 Requires: vulkan-loader
 Requires: xorg-x11-server-Xwayland
 Recommends: google-noto-color-emoji-fonts
+Recommends: gstreamer1
+Recommends: gstreamer1-plugins-bad-free
+Recommends: gstreamer1-plugins-base
+Recommends: gstreamer1-plugins-good
 %endif
+# To show the screen to others, to make videos of it, and to join a Wi-Fi with a code.
+Recommends: pipewire
+Recommends: wireplumber
+Recommends: zbar
 
 %description
 A desktop for Wayland with its own window manager.

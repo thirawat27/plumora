@@ -9,7 +9,14 @@ license=(GPL-3.0-only Apache-2.0)
 depends=(dbus gcc-libs glibc hwdata lcms2 libdisplay-info libdrm libglvnd libinput libliftoff libxcb libxkbcommon mesa
     noto-fonts pango pixman polkit seatd systemd-libs vulkan-driver vulkan-icd-loader wayland xcb-util-errors
     xcb-util-renderutil xcb-util-wm xkeyboard-config xorg-xwayland)
-optdepends=('noto-fonts-emoji: emoji in color')
+optdepends=('noto-fonts-emoji: emoji in color'
+    'pipewire: show the screen to others'
+    'wireplumber: show the screen to others'
+    'gstreamer: videos of the screen'
+    'gst-plugins-base: videos of the screen'
+    'gst-plugins-good: videos of the screen'
+    'gst-plugins-bad: videos of the screen as MP4'
+    'zbar: join a Wi-Fi with a code')
 options=(!strip !debug)
 
 package() {
