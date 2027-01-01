@@ -25,6 +25,8 @@ pub struct Plans {
     asked: Option<(Date, Date)>,
     open: Option<Date>,
     form: Option<Form>,
+    /// Somebody has left it with Escape before it was saved. It comes back when they open it again.
+    kept: Option<Form>,
     /// The month is open to choose a day for the form.
     is_choosing: bool,
     last: Option<Last>,
@@ -49,12 +51,18 @@ impl Plans {
         (self.open.is_some(), self.form.is_some(), self.is_choosing)
     }
 
+    /// What stands in the form.
+    #[cfg(test)]
+    pub fn title(&self) -> Option<&str> {
+        self.form.as_ref().map(Form::title)
+    }
+
     /// One layer back. Says whether there was one.
     pub fn leave(&mut self) -> bool {
         if self.is_choosing {
             self.is_choosing = false;
         } else if self.form.is_some() {
-            self.form = None;
+            self.kept = self.form.take().filter(Form::is_changed);
         } else if self.open.is_some() {
             (self.open, self.last) = (None, None);
         } else {
@@ -119,8 +127,15 @@ impl Plans {
         }
         match day::show(ui, here, area, (open, &planned, is_known, self.last)) {
             Some(Asks::Leave) => (self.open, self.last) = (None, None),
-            Some(Asks::New) => self.form = Some(Form::new(open, now, here)),
-            Some(Asks::Change(number)) => self.form = planned.get(number).map(|it| Form::of(it, here)),
+            Some(Asks::New) => {
+                let mut form = self.kept_or(Form::new(open, now, here));
+                form.go(open);
+                self.form = Some(form);
+            }
+            Some(Asks::Change(number)) => {
+                let form = planned.get(number).map(|it| Form::of(it, here));
+                self.form = form.map(|form| self.kept_or(form));
+            }
             Some(Asks::Back) => {
                 here.act(Act::Calendar(CalendarAct::Back));
                 self.last = None;
@@ -128,6 +143,14 @@ impl Plans {
             None => return,
         }
         ui.ctx.request_repaint();
+    }
+
+    /// What was written before, if it was about the same.
+    fn kept_or(&mut self, form: Form) -> Form {
+        match self.kept.take().filter(|kept| kept.is_like(&form)) {
+            Some(kept) => kept.again(),
+            None => form,
+        }
     }
 
     /// The daemon tells what is planned in the weeks that are shown.

@@ -88,6 +88,29 @@ impl Form {
         }
     }
 
+    /// Somebody has written something that is not saved.
+    pub fn is_changed(&self) -> bool {
+        match &self.was {
+            Some((_, was)) => self.to().as_ref() != Some(was),
+            None => !self.title.trim().is_empty(),
+        }
+    }
+
+    /// It opens once more, and the letters go there.
+    pub fn again(self) -> Self {
+        Self { asks: false, is_new: true, ..self }
+    }
+
+    #[cfg(test)]
+    pub fn title(&self) -> &str {
+        &self.title
+    }
+
+    /// Whether it is about the same event, or a new one.
+    pub fn is_like(&self, other: &Self) -> bool {
+        self.was == other.was
+    }
+
     pub fn day(&self) -> Date {
         self.day
     }

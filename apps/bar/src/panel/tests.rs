@@ -222,7 +222,7 @@ fn a_day_shows_what_is_planned_and_escape_goes_back_one_by_one() {
     let until = today.last_of_month().checked_add(jiff::ToSpan::days(14)).unwrap();
     seen.hear(State::Days(Days { from: first, until, all: vec![it], trouble: String::new() }));
     let place = seen.place();
-    let mut click = |x: f32, y: f32| {
+    let click = |seen: &mut Seen, x: f32, y: f32| {
         // Measured from the lower right corner, where the month is.
         let at = vec2((place.x + place.width) as f32 - 14.0 - x, (place.y + place.height) as f32 - 14.0 - y);
         seen.draw(vec![Event::PointerMoved(at)]);
@@ -231,13 +231,28 @@ fn a_day_shows_what_is_planned_and_escape_goes_back_one_by_one() {
         seen.draw(Vec::new());
     };
     // Some day in the third week, the button for a new event, and the day in its form.
-    click(180.0, 110.0);
-    click(26.0, 228.0);
-    click(260.0, 150.0);
+    click(&mut seen, 180.0, 110.0);
+    click(&mut seen, 26.0, 228.0);
+    click(&mut seen, 260.0, 150.0);
     assert_eq!(seen.panel.plans.is_open(), (true, true, true));
     for is in [(true, true, false), (true, false, false), (false, false, false)] {
         assert!(!seen.key(Key::Escape));
         assert_eq!(seen.panel.plans.is_open(), is);
+    }
+    // What was written in a form that somebody has left with Escape is there again.
+    click(&mut seen, 180.0, 110.0);
+    click(&mut seen, 26.0, 228.0);
+    seen.draw(vec![Event::Text("Dentist".into())]);
+    assert_eq!(seen.panel.plans.title(), Some("Dentist"));
+    // The first one leaves the field, and the next one the form.
+    for is in [Some("Dentist"), None] {
+        assert!(!seen.key(Key::Escape));
+        assert_eq!(seen.panel.plans.title(), is);
+    }
+    click(&mut seen, 26.0, 228.0);
+    assert_eq!(seen.panel.plans.title(), Some("Dentist"));
+    for _ in 0..3 {
+        assert!(!seen.key(Key::Escape));
     }
     assert!(seen.key(Key::Escape));
 }
