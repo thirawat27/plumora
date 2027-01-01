@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use alovira::{Rect, Ui};
 use plumora_look::surface::{Brought, CarryEvent, Look, OwnWindow};
 use plumora_look::words::to_say;
-use plumora_look::{Answer, Ask, Buttons, Desktop, Menu, Popup, Program, follow_arrows};
+use plumora_look::{Answer, Ask, Buttons, Desktop, Menu, Popup, Program, follow_arrows, turn};
 
 use crate::does::Does;
 use crate::does::Which;
@@ -141,7 +141,8 @@ impl Program for Files {
         self.goals.clear();
         self.room = whole.area;
         ui.reachable(!is_asked, |ui| self.draw_all(ui, whole, desktop));
-        self.dialogs(ui, whole, desktop);
+        let is_asked = self.is_asked();
+        turn(ui, "dialogs", is_asked, |ui| self.dialogs(ui, whole, desktop));
     }
 
     fn popup(&self) -> Option<Popup> {
