@@ -5,12 +5,15 @@ mod battery;
 mod chimes;
 mod cleaner;
 mod clips;
+mod crashes;
 mod door;
 mod hub;
 mod keeper;
 mod login;
 mod reader;
 mod reminders;
+mod spent;
+mod starter;
 mod tablet;
 mod timers;
 mod usage;
@@ -27,6 +30,7 @@ use battery::Warner;
 use chimes::Chimes;
 use cleaner::Cleaner;
 use clips::Clips;
+use crashes::{Crashes, Opens};
 use hub::Hub;
 use keeper::Keeper;
 use login::Login;
@@ -48,12 +52,16 @@ use plumora_sound::Sound;
 use plumora_words::{Language, Words, to_say};
 use reader::Reader;
 use reminders::Says;
+use spent::Spends;
 use tablet::Tablets;
 use timers::Timers;
 use usage::Usage;
 
 /// Then it ends when nobody holds the other side of its input any more, which is how the session takes it along.
 const WITH_INPUT: &str = "--with-input";
+
+/// The page of the settings about programs that have ended by themselves.
+const DETAILS: &str = "problems";
 
 fn main() -> ExitCode {
     match run() {
@@ -69,6 +77,11 @@ fn main() -> ExitCode {
 fn state_folder() -> PathBuf {
     let folder = own_folder(&|name| env::var_os(name), "XDG_STATE_HOME", ".local/state");
     folder.unwrap_or_else(env::temp_dir).join("plumora")
+}
+
+fn open_settings(page: &str) -> Result<(), String> {
+    let words = [plumora_base::place_of("plumora-settings").into(), page.into()];
+    plumora_programs::run(&words).map_err(|error| error.to_string())
 }
 
 /// Where other programs can find the calendars, and share them.
@@ -142,12 +155,21 @@ fn run() -> Result<(), String> {
     let says = Arc::new(Says::new());
     let alarms = Alarms::start(state_folder().join("alarms"), Arc::clone(&notices), Arc::clone(&says), tell());
     let alarms = alarms.map_err(|error| error.to_string())?;
-    let rings = Arc::clone(&alarms);
+    let passes = Arc::clone(&hub);
+    let details = move || if passes.pass(&State::Page(DETAILS.into())) { Ok(()) } else { open_settings(DETAILS) };
+    let opens = Opens { program: starter::start, details: Box::new(details) };
+    let place = state_folder().join("crashes");
+    let crashes = Crashes::start(place, Arc::clone(&notices), Arc::clone(&says), tell(), opens);
+    let hears = Arc::clone(&crashes);
+    plumora_programs::on_crash(move |crashed| hears.hear(crashed));
+    let (rings, breaks) = (Arc::clone(&alarms), Arc::clone(&crashes));
     let login = Login::new(Arc::clone(&notices));
-    let opens = Arc::clone(&login);
+    let pages = Arc::clone(&login);
     notices.on_answer(move |tag, button| {
-        rings.answer(&tag, button.as_deref());
-        opens.answer(&tag, button.as_deref());
+        if !breaks.answer(&tag, button.as_deref()) {
+            rings.answer(&tag, button.as_deref());
+            pages.answer(&tag, button.as_deref());
+        }
     });
     let usage = Usage::start(state_folder().join("usage"), Arc::clone(&notices), Arc::clone(&says), tell());
     let usage = Arc::new(usage.map_err(|error| error.to_string())?);
@@ -156,6 +178,7 @@ fn run() -> Result<(), String> {
     let rings = Arc::clone(&alarms);
     let (leaves, buttons, cleaner) = (Arc::clone(&leaving), Buttons::start(None), Cleaner::start());
     let sounds = Arc::clone(&chimes);
+    let breaks = Arc::clone(&crashes);
     let tells = tell();
     let tablets = Tablets::start(move |is| tells(State::Tablet(is)));
     let follow = move |settings: &Settings| {
@@ -164,6 +187,7 @@ fn run() -> Result<(), String> {
         own.3.follow(settings);
         rings.follow(settings);
         counts.follow(settings);
+        breaks.follow(settings);
         own.1.set_most(settings.get(&CLIPS) as usize);
         leaves.sleep_deep(settings.get(&SLEEP_DEEP));
         cleaner.set(ways::old(settings));
@@ -215,6 +239,7 @@ fn run() -> Result<(), String> {
             complain!("plumora-daemon: a timer is over, and nobody hears it: {why}");
         }
     };
+    let spends = Spends::start(tell());
     let timers = Timers::start(ring, tell());
     let passes = Arc::clone(&hub);
     let heard = move |state: &State| if passes.pass(state) { Ok(()) } else { Err("nobody hears it".to_string()) };
@@ -239,6 +264,16 @@ fn run() -> Result<(), String> {
             Ok(())
         }
         Act::Music(does) => player.act(does),
+        Act::Crash(does) => crashes.act(does),
+        Act::Start(name) => starter::start(&name),
+        Act::Startup => {
+            starter::begin(&spends);
+            Ok(())
+        }
+        Act::Spend => {
+            spends.look();
+            Ok(())
+        }
         Act::Screen(light) => screen.act(light),
         Act::Frame(frame) => {
             // They still come for a moment after the last one who followed them has gone.
@@ -253,6 +288,7 @@ fn run() -> Result<(), String> {
         Act::Raise(program) => heard(&State::Raise(program)),
         Act::Leave(leave) => heard(&State::Leave(leave)),
         Act::Leaving(does) => leaving.act(does),
+        Act::Work(does) => heard(&State::Work(does)),
         Act::Panel => heard(&State::Panel),
         Act::Keypad(is) => heard(&State::Keypad(is)),
     };

@@ -1,7 +1,7 @@
 //! What every page needs: the words, the settings, and how the computer is.
 
 use alovira::{Rect, TextStyle, Ui, Weight, vec2};
-use plumora_look::link::{Act, Bluetooth, Light, Network, NoticeStand, Power, Sound, State, Usage};
+use plumora_look::link::{Act, Bluetooth, Crash, Light, Network, NoticeStand, Power, Sound, Spent, State, Usage};
 use plumora_look::programs::{Kind, Startup};
 use plumora_look::settings::{Choice, Setting, Switch, Text};
 use plumora_look::surface::Monitor;
@@ -93,6 +93,11 @@ pub struct Computer {
     pub alarm: Option<Edited>,
     /// How long the screen was used today, if that is counted.
     pub usage: Option<Usage>,
+    /// The programs that have ended by themselves, and the number of the one whose details are shown.
+    pub crashes: Vec<Crash>,
+    pub opened_crash: Option<u32>,
+    /// What the programs of the login have needed until they were there.
+    pub spent: Spent,
     pub people: Option<Service<Vec<Person>>>,
     pub form: Option<Form>,
     /// Nothing without a reader.
@@ -123,6 +128,8 @@ impl Computer {
             State::Power(power) => self.power = Some(power),
             State::NoticeStand(stand) => self.notices = Some(stand),
             State::Usage(usage) => self.usage = usage,
+            State::Crashes(crashes) => self.crashes = crashes,
+            State::Spent(spent) => self.spent = spent,
             State::Ways(ways) => self.sleeps_deep = ways.sleeps_deep,
             State::Screen(light) => self.screen = light,
             _ => {}

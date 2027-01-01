@@ -5,6 +5,7 @@ mod busy;
 mod calendar;
 mod clean;
 mod clips;
+mod crashes;
 mod daemon;
 mod events;
 mod failure;
@@ -23,7 +24,7 @@ use std::os::unix::process::CommandExt;
 use std::process::{Command, ExitCode};
 
 use plumora_base::complain;
-use plumora_link::{Act, AlarmAct, ClipAct, MusicAct, SoundAct, TimerAct};
+use plumora_link::{Act, AlarmAct, ClipAct, CrashAct, MusicAct, SoundAct, TimerAct};
 use plumora_settings::{AWAKE, READER, TABLET};
 
 use failure::Failure;
@@ -52,6 +53,12 @@ plumora <command>
   shot ... --after 5       waits so many seconds first. `--pointer` shows the pointer in it
   color                    copies the color of a point on the screen that you choose
   busy                     lists the programs that run, and what each of them needs now
+  busy all                 what the programs have needed since the login: processor, most memory and disk
+  busy login               how long the programs of the login took until their window was there
+  busy sensors             temperatures, fans and watts, as far as the computer tells them
+  crashes                  shows the programs that have ended by themselves, the newest first
+  crashes <number>         shows all that is known of this one, to copy it into a report
+  crashes forget <number>  takes this one out of the list. `crashes clear` forgets them all
   clean                    shows what is old in the trash, the downloads and what programs keep
   clean now                takes it away. Downloads go into the trash
   timer <time> [name]      tells you after this time: `10 min`, or `1:30` for minutes and seconds
@@ -75,6 +82,9 @@ plumora <command>
   sets                     shows the sets of programs that are opened together
   sets open <name>         opens all programs of this one
   sets keep <name> <program>...   makes one, or changes it
+  sets choose              shows all of them, to switch to one
+  sets save <name>         keeps how it is now: programs, workspaces, wallpaper and do not disturb
+  sets switch <name>       closes what does not belong to it, and brings all that back
   sets forget <name>       forgets it. The programs stay
   panel                    opens the control panel, or closes it
   play                     goes on with the music or the film, or stops it for a while
@@ -139,6 +149,9 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["shot", how @ ..] => shots::take(&mut out, how)?,
         ["color"] => shots::color(&mut out)?,
         ["busy"] => busy::list(&mut out, json)?,
+        ["busy", "all"] => busy::sums(&mut out, json)?,
+        ["busy", "login"] => busy::login(&mut out, json)?,
+        ["busy", "sensors"] => busy::sensors(&mut out, json)?,
         ["program", name] => programs::start(name)?,
         ["startup"] => programs::startup_list(&mut out, json)?,
         ["startup", "run"] => programs::startup_run(),
@@ -149,6 +162,10 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["clips"] => clips::list(&mut out, json)?,
         ["clips", "clear"] => clips::act(ClipAct::ForgetAll)?,
         ["clips", number] => clips::take(number)?,
+        ["crashes"] => crashes::list(&mut out, json)?,
+        ["crashes", "clear"] => daemon::act(Act::Crash(CrashAct::ForgetAll))?,
+        ["crashes", "forget", number] => crashes::forget(number)?,
+        ["crashes", number] => crashes::one(&mut out, number)?,
         ["clean"] => clean::list(&mut out, json)?,
         ["clean", "now"] => clean::now(&mut out)?,
         ["timer", "stop", number] => timers::stop(number)?,
@@ -182,6 +199,9 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["look", "open", file] => looks::open(file)?,
         ["sets"] => sets::list(&mut out, json)?,
         ["sets", "open", name] => sets::open(name)?,
+        ["sets", "choose"] => sets::choose()?,
+        ["sets", "switch", name] => sets::switch(name)?,
+        ["sets", "save", name] => sets::save(name)?,
         ["sets", "keep", name, programs @ ..] => sets::keep(name, programs)?,
         ["sets", "forget", name] => sets::forget(name)?,
         ["check"] => setting::check(&mut out)?,

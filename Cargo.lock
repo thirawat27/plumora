@@ -2380,6 +2380,7 @@ dependencies = [
  "jiff",
  "plumora-base",
  "plumora-bluetooth",
+ "plumora-busy",
  "plumora-calendar",
  "plumora-files",
  "plumora-guests",

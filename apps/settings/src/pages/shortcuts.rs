@@ -1,7 +1,7 @@
 //! Which keys do what.
 
 use alovira::{Icon, ResponseExt, TextField, Ui, Widgets};
-use plumora_look::settings::{KEYS, Kind};
+use plumora_look::settings::{KEYS, Kind, PROGRAM_SETS};
 use plumora_look::words::to_say;
 
 use crate::here::{Asked, Here};
@@ -13,6 +13,7 @@ use crate::rows::{amount, card, one_of_said, row};
 
 const OWN: &str = to_say("Your own");
 const PROGRAM: &str = to_say("Keys for a program");
+const SETS: &str = to_say("Keys for a set");
 const COMMAND: &str = to_say("Keys for a command");
 const OF_WINDOWS: &str = to_say("Windows");
 const OF_PLACES: &str = to_say("Workspaces and screens");
@@ -22,6 +23,7 @@ pub const FINDS: &[&str] = &[
     to_say("Shortcuts"),
     hands::HAND,
     PROGRAM,
+    SETS,
     COMMAND,
     WINDOWS[0].name,
     WINDOWS[3].name,
@@ -43,6 +45,8 @@ pub const FINDS: &[&str] = &[
 /// How the command of Plumora starts a program, whatever its file says.
 const START: &str = "run plumora program ";
 const RUN: &str = "run ";
+/// How a key asks for a set.
+const SET: &str = "ask sets ";
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let mut lines = here.desktop.settings.get(&KEYS);
@@ -149,11 +153,12 @@ fn press(ui: &mut Ui, here: &mut Here, does: &str, now: Option<&str>) {
 fn own(ui: &mut Ui, here: &mut Here, lines: &mut Lines) {
     let (mut gone, mut turned) = (None, None);
     let when = ["When pressed", "When let go"].map(|text| here.say(text));
-    let is_own = |does: &str| does.starts_with(RUN) && !is_usual(does);
+    let is_own = |does: &str| (does.starts_with(RUN) || does.starts_with(SET)) && !is_usual(does);
     let mine: Vec<_> = lines.iter().enumerate().filter(|(_, (_, does))| is_own(does)).collect();
     for (place, (keys, does)) in mine {
         let program = does.strip_prefix(START).and_then(|id| here.desktop.programs.called(id));
-        let name = program.map_or_else(|| does[RUN.len()..].to_string(), |program| program.name.clone());
+        let rest = does.strip_prefix(SET).or(does.strip_prefix(RUN)).unwrap_or(does);
+        let name = program.map_or_else(|| rest.to_string(), |program| program.name.clone());
         ui.keyed(("own", does), |ui| {
             row(ui, here, &name, "", |ui, here| {
                 let tip = here.say("Remove");
@@ -203,6 +208,22 @@ fn own(ui: &mut Ui, here: &mut Here, lines: &mut Lines) {
             here.computer.keys = Some(Asked { does: format!("{START}{id}"), keys: None });
         }
     });
+    let sets: Vec<String> = here.desktop.settings.get(&PROGRAM_SETS).into_iter().map(|set| set.name).collect();
+    let waits_for_set = new(SET, None);
+    if !sets.is_empty() || waits_for_set.is_some() {
+        let name = here.say(SETS);
+        row(ui, here, &name, "", |ui, here| {
+            if let Some(does) = waits_for_set {
+                return press(ui, here, &does, None);
+            }
+            let mut place = usize::MAX;
+            if one_of_said(ui, &name, &mut place, &sets)
+                && let Some(set) = sets.get(place)
+            {
+                here.computer.keys = Some(Asked { does: format!("{SET}{set}"), keys: None });
+            }
+        });
+    }
     let name = here.say(COMMAND);
     let id = ui.name("command");
     let mut typed: String = ui.ctx.get(id);

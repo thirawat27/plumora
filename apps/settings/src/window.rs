@@ -56,6 +56,8 @@ impl Program for Control {
             Topic::NoticeStand,
             Topic::Ways,
             Topic::Usage,
+            Topic::Crashes,
+            Topic::Spent,
         ]
     }
 

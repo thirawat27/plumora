@@ -5,9 +5,9 @@ use alovira::{Icon, Rect, Scroll, TextStyle, Ui, Weight, rect, vec2};
 use plumora_busy::percent;
 use plumora_files::shown;
 use plumora_look::words::to_say;
-use plumora_look::{Desktop, Icon as Drawing, Picture, button, layout, picture, show_icon};
+use plumora_look::{Desktop, Icon as Drawing, Picture, button, layout, layout_line, picture, show_icon};
 
-use crate::rows::{Key, Order, Row};
+use crate::rows::{Key, Order, Row, long};
 
 const HIGH: f32 = 46.0;
 const HEAD: f32 = 30.0;
@@ -19,19 +19,27 @@ const COLUMNS: [(Order, &str, f32); 3] = [
     (Order::Memory, to_say("Memory"), 118.0),
     (Order::Processor, to_say("Processor"), 134.0),
 ];
+/// What the numbers are called when they are added up.
+const SUMS: [&str; 3] = [to_say("Disk in all"), to_say("Most memory"), to_say("Processor time")];
 const NAME: &str = to_say("Name");
 const DESKTOP: Picture = picture!("icons", "display");
 const SYSTEM: Picture = picture!("icons", "computer");
 const TITLE: TextStyle = TextStyle::new(12.5).weight(Weight::Semibold).max_lines(1);
 
 /// Which order somebody wants now, if another one was clicked.
-pub fn head(ui: &mut Ui, place: Rect, order: Order, is_turned: bool, desktop: &Desktop) -> Option<Order> {
+pub fn head(
+    ui: &mut Ui,
+    place: Rect,
+    (order, is_turned): (Order, bool),
+    is_sum: bool,
+    desktop: &Desktop,
+) -> Option<Order> {
     let is_mirrored = desktop.words.is_from_right();
     let mut wanted = None;
     let mut one = |ui: &mut Ui, place: Rect, is: Order, name: &str, at_end: bool| {
         let name = desktop.words.say(name);
         let response = button(ui, ("order", name), place.expand2(vec2(0.0, -2.0)), false);
-        let text = layout(ui, name, &TITLE, Some(place.width() - 26.0));
+        let text = layout_line(ui, name, &TITLE, place.width() - 26.0);
         let ink = if order == is { ui.surface.text() } else { ui.surface.secondary() };
         // The numbers end where the name of their column ends.
         let from_left = at_end == is_mirrored;
@@ -49,7 +57,8 @@ pub fn head(ui: &mut Ui, place: Rect, order: Order, is_turned: bool, desktop: &D
         }
     };
     let mut from = 0.0;
-    for (is, name, wide) in COLUMNS {
+    for ((is, name, wide), sum) in COLUMNS.into_iter().zip(SUMS) {
+        let name = if is_sum { sum } else { name };
         one(ui, column(place, from, wide, is_mirrored), is, name, true);
         from += wide;
     }
@@ -81,6 +90,18 @@ pub fn show(ui: &mut Ui, rows: &[Row], chosen: Option<&Key>, desktop: &Desktop) 
     clicked
 }
 
+fn numbers(row: &Row, desktop: &Desktop) -> [String; 3] {
+    let need = &row.need;
+    let moved = need.disk.0 + need.disk.1;
+    let disk = match (moved, row.spent) {
+        (0, _) => "–".into(),
+        (_, Some(_)) => shown(moved),
+        (_, None) => desktop.words.fill("{size}/s", &[("size", &shown(moved))]),
+    };
+    let processor = row.spent.map_or_else(|| percent(need.processor), |spent| long(spent, &desktop.words));
+    [disk, shown(need.memory), processor]
+}
+
 fn line(ui: &mut Ui, row: &Row, is_chosen: bool, desktop: &Desktop) -> bool {
     let is_mirrored = desktop.words.is_from_right();
     let place = ui.allocate(vec2(ui.available_width(), HIGH)).expand2(vec2(0.0, -1.0));
@@ -89,20 +110,11 @@ fn line(ui: &mut Ui, row: &Row, is_chosen: bool, desktop: &Desktop) -> bool {
         ui.painter().fill(place, 10.0, color);
     }
     let response = button(ui, &row.key, place, false);
-    let need = &row.need;
-    let numbers = [
-        if need.disk == (0, 0) {
-            "–".into()
-        } else {
-            desktop.words.fill("{size}/s", &[("size", &shown(need.disk.0 + need.disk.1))])
-        },
-        shown(need.memory),
-        percent(need.processor),
-    ];
+    let numbers = numbers(row, desktop);
     let mut from = 0.0;
     for ((_, _, wide), text) in COLUMNS.iter().zip(&numbers) {
         let cell = column(place, from, *wide, is_mirrored);
-        let text = layout(ui, text, &TextStyle::new(13.5).max_lines(1), Some(wide - 8.0));
+        let text = layout_line(ui, text, &TextStyle::new(13.5).max_lines(1), wide - 8.0);
         let left = if is_mirrored { cell.min.x + 8.0 } else { cell.max.x - 8.0 - text.size.x };
         let ink = ui.surface.secondary();
         ui.painter().text(vec2(left, cell.center().y - 0.5 * text.size.y), &text, ink);

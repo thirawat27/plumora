@@ -38,6 +38,7 @@ pub const FINDS: &[&str] = &[
     ROLES[8].1,
     ROLES[9].1,
     sets::TITLE,
+    sets::WORK,
     KINDS,
     entries::TITLE,
 ];

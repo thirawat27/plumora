@@ -14,7 +14,7 @@ use plumora_surface::{
 };
 use plumora_words::{Hours, Language, Words};
 
-use crate::installed::Programs;
+use crate::installed::{Programs, tell_crashes};
 
 /// Whether somebody wants twelve hours or 24. If nobody has chosen, the language says it.
 pub fn hours(settings: &Settings, words: &Words) -> Hours {
@@ -104,6 +104,7 @@ impl Desktop {
         let told = |error: String| complain!("plumora: {error}");
         let settings = settings.map_err(told).unwrap_or_default();
         let words = Words::of(Language::of_session());
+        tell_crashes();
         Self {
             follower: plumora_link::socket()
                 .map(|place| Follower::new(place, &Self::topics(topics)))

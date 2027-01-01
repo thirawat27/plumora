@@ -6,14 +6,16 @@ use std::time::{Duration, Instant};
 use alovira::input::Key as Press;
 use alovira::{Rect, Segmented, TextField, TextStyle, Ui, Weight, Widgets, vec2};
 use plumora_busy::{Look, Watch};
+use plumora_look::link::{Act, Spent, State, Topic};
 use plumora_look::surface::OwnWindow;
-use plumora_look::words::to_say;
-use plumora_look::{Buttons, Desktop, Program, around, follow_arrows, layout};
+use plumora_look::words::{at, now, to_say};
+use plumora_look::{Buttons, Desktop, Program, around, follow_arrows, layout, spot, told_text};
 
 use crate::ending::Ending;
 use crate::gauges::{self, Gauges};
 use crate::list;
-use crate::rows::{Key, Order, Row, arrange, processes, programs};
+use crate::rows::{Key, Order, Row, arrange, processes, programs, sums};
+use crate::sensors;
 
 /// The name of its .desktop file.
 pub const NAME: &str = "plumora-tasks";
@@ -24,6 +26,12 @@ const TOP: f32 = 64.0;
 const BAR: f32 = 36.0;
 const GAP: f32 = 12.0;
 const FOOT: f32 = 58.0;
+/// The line below what was added up.
+const NOTE: f32 = 40.0;
+/// Of the room beside what is looked for.
+const WIDE_TABS: f32 = 0.64;
+/// While somebody looks at it, the daemon adds up more often.
+const ADD_UP: Duration = Duration::from_secs(10);
 
 #[derive(Default)]
 pub struct Tasks {
@@ -38,15 +46,35 @@ pub struct Tasks {
     is_turned: bool,
     chosen: Option<Key>,
     ending: Option<Ending>,
+    /// What the daemon has added up since the login, and when it was asked for it.
+    spent: Option<Spent>,
+    asked: Option<Instant>,
 }
 
+/// What the window shows below its gauges.
+const TABS: [&str; 4] = [to_say("Programs"), to_say("Processes"), to_say("Since login"), to_say("Sensors")];
+const SUMS: usize = 2;
+const SENSORS: usize = 3;
+
 impl Program for Tasks {
+    fn topics(&self) -> &[Topic] {
+        &[Topic::Spent]
+    }
+
+    fn hear(&mut self, state: State, _: &mut Desktop) {
+        if let State::Spent(spent) = state {
+            self.spent = Some(spent);
+        }
+    }
+
     fn window(&self, desktop: &Desktop) -> Option<OwnWindow> {
         let title = desktop.words.say(TITLE).to_string();
         Some(OwnWindow { program: NAME, title, size: (860, 620), least: (620, 400) })
     }
 
     fn draw_window(&mut self, ui: &mut Ui, desktop: &mut Desktop) {
+        // There is nothing to choose between them, so that the keys move all of it.
+        let by = if self.tab == SENSORS { sensors::moved(ui) } else { 0.0 };
         follow_arrows(ui);
         self.follow(ui, desktop);
         let whole = ui.area();
@@ -71,13 +99,19 @@ impl Program for Tasks {
         top += gauges::HIGH + GAP;
         self.bar(ui, &part, (start, end), top, desktop);
         top += BAR + 6.0;
+        if self.tab == SENSORS {
+            let sensed = self.look.as_ref().and_then(|(_, look)| look.sensed.as_ref());
+            let name = ui.name("sensors");
+            ui.at(name, part(start, end, top + 6.0, whole.max.y), |ui| sensors::show(ui, sensed, by, desktop));
+            return;
+        }
         let head = part(start, end, top, top + list::high_of_head());
-        if let Some(order) = list::head(ui, head, self.order, self.is_turned, desktop) {
+        if let Some(order) = list::head(ui, head, (self.order, self.is_turned), self.tab == SUMS, desktop) {
             self.is_turned = order == self.order && !self.is_turned;
             self.order = order;
         }
         top += list::high_of_head();
-        let foot = whole.max.y - FOOT;
+        let foot = whole.max.y - if self.tab == SUMS { NOTE } else { FOOT };
         let rows = self.rows(desktop);
         let name = ui.name(("list", self.tab));
         let clicked =
@@ -85,13 +119,22 @@ impl Program for Tasks {
         if let Some(key) = clicked.inner {
             self.chosen = Some(key);
         }
-        self.foot(ui, &rows, part(start, end, foot, whole.max.y), desktop);
+        let foot = part(start, end, foot, whole.max.y);
+        if self.tab == SUMS {
+            self.note(ui, foot, desktop);
+        } else {
+            self.foot(ui, &rows, foot, desktop);
+        }
     }
 }
 
 impl Tasks {
     /// Takes the newest look, and comes back when there is another one.
-    fn follow(&mut self, ui: &mut Ui, desktop: &Desktop) {
+    fn follow(&mut self, ui: &mut Ui, desktop: &mut Desktop) {
+        if self.tab == SUMS && self.asked.is_none_or(|asked| asked.elapsed() >= ADD_UP) {
+            self.asked = Some(Instant::now());
+            desktop.act(Act::Spend);
+        }
         let installed = desktop.programs.all();
         let watch = self.watch.get_or_insert_with(|| {
             self.installed = installed.len();
@@ -101,6 +144,7 @@ impl Tasks {
             self.installed = installed.len();
             watch.set_programs(installed.to_vec());
         }
+        watch.want_sensors(self.tab == SENSORS);
         let (number, look) = watch.now();
         if let Some(look) = look
             && self.look.as_ref().is_none_or(|(known, _)| *known != number)
@@ -121,7 +165,11 @@ impl Tasks {
     fn rows(&self, desktop: &Desktop) -> Vec<Row> {
         let Some((_, look)) = &self.look else { return Vec::new() };
         let called = |id: &str| desktop.programs.called(id).cloned();
-        let mut rows = if self.tab == 0 { programs(look, &called, &desktop.words) } else { processes(look) };
+        let mut rows = match self.tab {
+            0 => programs(look, &called, &desktop.words),
+            SUMS => self.spent.as_ref().map(|spent| sums(spent, &called, &desktop.words)).unwrap_or_default(),
+            _ => processes(look),
+        };
         arrange(&mut rows, self.order, self.is_turned, &self.wanted);
         rows
     }
@@ -134,22 +182,59 @@ impl Tasks {
         top: f32,
         desktop: &Desktop,
     ) {
-        let half = 0.5 * (end - start - GAP);
-        let names = [to_say("Programs"), to_say("Processes")].map(|name| desktop.words.say(name));
+        let room = end - start - GAP;
+        let wide = (WIDE_TABS * room).round();
+        let mut names = TABS.map(|name| desktop.words.say(name));
+        let is_mirrored = desktop.words.is_from_right();
+        if is_mirrored {
+            names.reverse();
+        }
         let name = ui.name("kind");
         let before = self.tab;
-        ui.at(name, part(start, start + half, top, top + BAR), |ui| {
-            ui.add(Segmented::new(&mut self.tab, &names).width(half));
+        ui.at(name, part(start, start + wide, top, top + BAR), |ui| {
+            // It always begins at the left.
+            let turned = |tab: usize| if is_mirrored { TABS.len() - 1 - tab } else { tab };
+            let mut tab = turned(self.tab);
+            let tabs = ui.add(Segmented::new(&mut tab, &names).width(wide));
+            self.tab = turned(tab);
+            // It needs the arrows to the sides for itself.
+            spot(ui, &tabs, true);
         });
         if before != self.tab {
             (self.chosen, self.ending) = (None, None);
         }
+        if self.tab == SENSORS {
+            return;
+        }
+        let rest = room - wide;
         let name = ui.name("search");
         let hint = desktop.words.say("Find a program");
-        ui.at(name, part(end - half, end, top, top + BAR), |ui| {
-            around(ui, Rect::from_min_size(ui.cursor(), vec2(half, BAR)));
-            ui.add(TextField::new(hint, &mut self.wanted).search().width(half));
+        ui.at(name, part(end - rest, end, top, top + BAR), |ui| {
+            around(ui, Rect::from_min_size(ui.cursor(), vec2(rest, BAR)));
+            ui.add(TextField::new(hint, &mut self.wanted).search().width(rest));
         });
+    }
+
+    /// Since when it is counted, or why there is nothing.
+    fn note(&self, ui: &mut Ui, place: Rect, desktop: &Desktop) {
+        let words = &desktop.words;
+        let said = match self.spent.as_ref().and_then(|spent| at(spent.since)) {
+            Some(since) => {
+                let hours = plumora_look::hours(&desktop.settings, words);
+                let (day, today) = (since.date(), now().date());
+                let time = words.time(since.time(), hours, false);
+                let whole = || words.fill("{day}, {time}", &[("day", &words.near(day, today)), ("time", &time)]);
+                let since = if day == today { time.clone() } else { whole() };
+                words.fill("Added up since {time}. It is forgotten when you log out", &[("time", &since)])
+            }
+            None => words.say("Nothing is added up, because the daemon of the desktop is not there.").into(),
+        };
+        let text = layout(ui, &said, &TextStyle::new(12.5).max_lines(1), Some(place.width()));
+        let left = if words.is_from_right() { place.max.x - text.size.x } else { place.min.x };
+        let at = vec2(left, place.center().y - 0.5 * text.size.y);
+        let ink = ui.surface.secondary();
+        ui.painter().text(at, &text, ink);
+        told_text(ui, "since", Rect::from_min_size(at, text.size), &said);
     }
 
     fn foot(&mut self, ui: &mut Ui, rows: &[Row], place: Rect, desktop: &Desktop) {

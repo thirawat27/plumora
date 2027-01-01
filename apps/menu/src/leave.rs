@@ -7,7 +7,7 @@ use plumora_look::link::{Block, Leave, NotLeft, Ways, WhyNot};
 use plumora_look::surface::{Window, WindowId};
 
 /// So long nobody hears of a program that takes its time to close.
-const MOMENT: Duration = Duration::from_millis(1500);
+pub const MOMENT: Duration = Duration::from_millis(1500);
 /// The answer about the computer comes at once, or it is not needed.
 const ANSWER: Duration = Duration::from_millis(1500);
 
@@ -130,9 +130,7 @@ impl Stage {
     /// Where somebody has to go for this window: to its question, if its program has just asked one.
     pub fn question(&self, window: WindowId, windows: &[Window]) -> WindowId {
         let Self::Closes(leaves, _) = self else { return window };
-        let Some(own) = windows.iter().find(|it| it.id == window) else { return window };
-        let is_new = |it: &&Window| it.program == own.program && !leaves.asked.contains(&it.id);
-        windows.iter().filter(is_new).map(|it| it.id).max().unwrap_or(window)
+        question(&leaves.asked, window, windows)
     }
 
     /// When to look again although nothing happens.
@@ -147,12 +145,24 @@ impl Stage {
     /// The windows that are still open, once that is worth a word.
     pub fn stay<'a>(&self, windows: &'a [Window], now: Instant) -> Vec<&'a Window> {
         let Self::Closes(leaves, since) = self else { return Vec::new() };
-        if now < *since + MOMENT {
-            return Vec::new();
-        }
-        let known: Vec<&Window> = windows.iter().filter(|window| leaves.asked.contains(&window.id)).collect();
-        if known.is_empty() { windows.iter().collect() } else { known }
+        stay(&leaves.asked, *since, windows, now)
     }
+}
+
+/// Of the windows that were `asked` to close, this one may have a newer one with a question.
+pub fn question(asked: &[WindowId], window: WindowId, windows: &[Window]) -> WindowId {
+    let Some(own) = windows.iter().find(|it| it.id == window) else { return window };
+    let is_new = |it: &&Window| it.program == own.program && !asked.contains(&it.id);
+    windows.iter().filter(is_new).map(|it| it.id).max().unwrap_or(window)
+}
+
+/// Those that were `asked` and are still open, or what else there is, once that is worth a word.
+pub fn stay<'a>(asked: &[WindowId], since: Instant, windows: &'a [Window], now: Instant) -> Vec<&'a Window> {
+    if now < since + MOMENT {
+        return Vec::new();
+    }
+    let known: Vec<&Window> = windows.iter().filter(|window| asked.contains(&window.id)).collect();
+    if known.is_empty() { windows.iter().collect() } else { known }
 }
 
 #[cfg(test)]

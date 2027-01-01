@@ -8,8 +8,10 @@ use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::thread;
+use std::time::Instant;
 
 use crate::cards::{Card, other_card};
+use crate::crashed::{self, Crashed};
 use crate::exec::{Line, Target, Wrong, program_in};
 use crate::files::find_program;
 use crate::folders::home;
@@ -66,6 +68,11 @@ impl Error for StartError {}
 impl Program {
     /// Starts it and does not wait. A program that takes only one file starts once for each.
     pub fn start(&self, how: &Start) -> Result<(), StartError> {
+        self.start_seen(how).map(drop)
+    }
+
+    /// The same, and says which numbers its processes have.
+    pub fn start_seen(&self, how: &Start) -> Result<Vec<u32>, StartError> {
         let name = || self.name.clone();
         let line = match how.action {
             None => &self.line,
@@ -83,11 +90,12 @@ impl Program {
         let folder = self.folder.clone().filter(|it| it.is_dir()).unwrap_or_else(home);
         let mut token = how.token;
         let card = self.card(how.on_other_card, other_card);
+        let mut all = Vec::with_capacity(commands.len());
         for words in commands {
             // It counts only once.
-            self.run(words, &folder, token.take(), card.as_ref())?;
+            all.push(self.run(words, &folder, token.take(), card.as_ref())?);
         }
-        Ok(())
+        Ok(all)
     }
 
     /// The one that does not draw the desktop, if it is for this program.
@@ -104,12 +112,14 @@ impl Program {
         folder: &Path,
         token: Option<&str>,
         card: Option<&Card>,
-    ) -> Result<(), StartError> {
+    ) -> Result<u32, StartError> {
         let missing = |program: &str| StartError::Missing { name: self.name.clone(), program: program.to_string() };
         // A terminal or `env` starts all the same, and nobody would hear that the program is not there.
-        if let Some(program) = program_in(&words).filter(|it| find_program(it, folder).is_none()) {
-            return Err(missing(program));
+        let mut file = None;
+        if let Some(program) = program_in(&words) {
+            file = Some(find_program(program, folder).ok_or_else(|| missing(program))?);
         }
+        let is_terminal = self.in_terminal || self.categories.iter().any(|it| it == "TerminalEmulator");
         if self.in_terminal {
             let wanted = std::env::var("TERMINAL").ok();
             let before = terminal::before(wanted.as_deref(), |it| find_program(it, folder).is_some());
@@ -119,8 +129,14 @@ impl Program {
         let first = words[0].to_string_lossy();
         let place = find_program(&first, folder).ok_or_else(|| missing(&first))?;
         let told = card.map(|card| &card.told[..]).unwrap_or_default();
-        start(&place, &words, folder, token, told)
-            .map_err(|error| StartError::Failed { name: self.name.clone(), error })
+        let who = Who {
+            program: self.id.clone(),
+            name: self.name.clone(),
+            file: file.unwrap_or_else(|| place.clone()),
+            says_own: !is_terminal,
+        };
+        let started = start(&place, &words, folder, (token, told), who);
+        started.map_err(|error| StartError::Failed { name: self.name.clone(), error })
     }
 }
 
@@ -131,7 +147,10 @@ pub fn run(words: &[OsString]) -> Result<(), StartError> {
     let folder = home();
     let missing = || StartError::Missing { name: name.clone(), program: name.clone() };
     let place = find_program(&name, &folder).ok_or_else(missing)?;
-    start(&place, words, &folder, None, &[]).map_err(|error| StartError::Failed { name: name.clone(), error })
+    let called = place.file_name().unwrap_or_default().to_string_lossy().into_owned();
+    let who = Who { program: String::new(), name: called, file: place.clone(), says_own: false };
+    let started = start(&place, words, &folder, (None, &[]), who);
+    started.map(drop).map_err(|error| StartError::Failed { name: name.clone(), error })
 }
 
 /// Opens a file or a folder with the program that is chosen for it.
@@ -150,13 +169,23 @@ pub fn open(path: &Path) -> Result<(), StartError> {
     result
 }
 
+/// Who it is, for when it ends by itself.
+struct Who {
+    program: String,
+    name: String,
+    file: PathBuf,
+    /// The number with which it ends is its own, and not that of something in it.
+    says_own: bool,
+}
+
+/// It is told a token, and how it finds its card.
 fn start(
-    place: &PathBuf,
+    place: &Path,
     words: &[OsString],
     folder: &Path,
-    token: Option<&str>,
-    told: &[(&str, String)],
-) -> io::Result<()> {
+    (token, told): (Option<&str>, &[(&str, String)]),
+    who: Who,
+) -> io::Result<u32> {
     let mut command = Command::new(place);
     command.arg0(&words[0]).args(&words[1..]).current_dir(folder);
     // The input of a part of the desktop is its connection to the window manager, which can do more than others may.
@@ -172,9 +201,18 @@ fn start(
     // What ends the group of the desktop does not end the program.
     command.process_group(0);
     let mut child = command.spawn()?;
+    let process = child.id();
+    let begun = Instant::now();
     // Somebody has to hear that it has ended, or it stays as a zombie. Without a thread it goes with the desktop.
-    let _ = thread::Builder::new().name("program".into()).stack_size(64 << 10).spawn(move || child.wait());
-    Ok(())
+    let _ = thread::Builder::new().name("program".into()).stack_size(64 << 10).spawn(move || {
+        let Ok(ended) = child.wait() else { return };
+        let after = begun.elapsed();
+        if let Some(why) = crashed::why(ended, after, who.says_own) {
+            let Who { program, name, file, .. } = who;
+            crashed::tell(Crashed { program, name, file, process, why, after });
+        }
+    });
+    Ok(process)
 }
 
 #[cfg(test)]

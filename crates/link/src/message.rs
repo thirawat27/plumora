@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 use crate::bluetooth::{Bluetooth, BluetoothAct};
 use crate::calendar::{AlarmAct, CalendarAct, Days, Happening, Ringing, Usage};
 use crate::clips::{Clip, ClipAct};
+use crate::crashes::{Crash, CrashAct};
 use crate::leave::{Leave, LeaveAct, Ways};
 use crate::music::{Music, MusicAct};
 use crate::network::{Network, NetworkAct};
@@ -13,8 +14,10 @@ use crate::notices::{Notice, NoticeAct, NoticeStand};
 use crate::power::{Light, Power, PowerAct};
 use crate::signs::{Badge, Sign, SignAct, SignMenu};
 use crate::sound::{Sound, SoundAct};
+use crate::spent::Spent;
 use crate::timers::{Timer, TimerAct};
 use crate::trace::Frame;
+use crate::work::WorkAct;
 
 pub const VERSION: u32 = 2;
 
@@ -70,6 +73,13 @@ pub enum Act {
     /// The window of this program is used now. Without a name it is none.
     Using(String),
     Music(MusicAct),
+    Crash(CrashAct),
+    /// Starts the program with this id, or with a word for what it does, as the start menu does.
+    Start(String),
+    /// Starts all that belongs to the login.
+    Startup,
+    /// Looks again at what the programs have needed, because somebody wants to see it.
+    Spend,
     /// The screen of the computer itself, so bright.
     Screen(u32),
     /// Tells whoever follows the frames about this one.
@@ -83,6 +93,8 @@ pub enum Act {
     /// Shows how somebody can leave, or begins with this one at once.
     Leave(Option<Leave>),
     Leaving(LeaveAct),
+    /// Switches to another set of work, or shows them. It fails when there is no start menu.
+    Work(WorkAct),
     /// Opens the control panel, or closes it. It fails when there is no bar.
     Panel,
     /// Opens the keyboard on the screen, closes it, or does whatever it is not now. It fails when there is no bar.
@@ -130,7 +142,10 @@ pub enum Topic {
     Menu,
     Leave,
     Ways,
+    Work,
     Music,
+    Crashes,
+    Spent,
     Panel,
     Keypad,
     Tablet,
@@ -180,8 +195,14 @@ pub enum State {
     /// Somebody wants to leave.
     Leave(Option<Leave>),
     Ways(Ways),
+    /// Somebody wants another set of work.
+    Work(WorkAct),
     /// Nothing when no program plays.
     Music(Option<Music>),
+    /// The programs that have ended by themselves, the newest first.
+    Crashes(Vec<Crash>),
+    /// Once in a while, and when somebody asks for it.
+    Spent(Spent),
     /// Somebody wants to open the control panel, or to close it.
     Panel,
     /// The same with the keyboard on the screen.
@@ -218,7 +239,10 @@ impl State {
             Self::Menu(_) => Topic::Menu,
             Self::Leave(_) => Topic::Leave,
             Self::Ways(_) => Topic::Ways,
+            Self::Work(_) => Topic::Work,
             Self::Music(_) => Topic::Music,
+            Self::Crashes(_) => Topic::Crashes,
+            Self::Spent(_) => Topic::Spent,
             Self::Panel => Topic::Panel,
             Self::Keypad(_) => Topic::Keypad,
             Self::Tablet(_) => Topic::Tablet,

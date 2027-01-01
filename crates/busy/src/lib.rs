@@ -1,17 +1,21 @@
-//! What runs on the computer, and how much each program needs of it.
+//! What runs on the computer, how much each program needs of it, and how warm it gets.
 
 mod end;
+mod ledger;
 mod part;
 mod process;
 mod reader;
+mod sensors;
 mod watch;
 mod whole;
 mod work;
 
 pub use end::{How, end};
+pub use ledger::{Ledger, Spent};
 pub use part::{percent, tenths};
 pub use process::Process;
 pub use reader::{Need, Reader, Reading};
+pub use sensors::{Fan, Flow, Heat, Place, Sensed, Sensors, Watts};
 pub use watch::{Look, Watch};
 pub use whole::Whole;
 pub use work::{Of, Work, works};

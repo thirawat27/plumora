@@ -78,6 +78,10 @@ fn whose(process: &Process, by_id: &HashMap<u32, &Process>, known: &HashMap<u32,
     }
 }
 
+pub fn begins_programs(process: &Process) -> bool {
+    is_one(process, &FIRST)
+}
+
 fn is_one(process: &Process, names: &[&str]) -> bool {
     is_called(process.name.trim_start_matches(['(', '.']), names)
 }

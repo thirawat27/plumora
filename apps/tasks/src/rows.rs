@@ -1,6 +1,9 @@
 //! What the list shows: the programs or all processes, in the order that somebody wants.
 
+use std::time::Duration;
+
 use plumora_busy::{Look, Need, Of, Process, tenths};
+use plumora_look::link::{Begun, Spender, Spending, Spent};
 use plumora_look::programs::Program;
 use plumora_look::words::{Words, to_say};
 
@@ -32,6 +35,8 @@ pub struct Row {
     /// What its icon is called.
     pub icon: String,
     pub need: Need,
+    /// How long it has worked since the login. Then what it needs is not that of now, but all of it.
+    pub spent: Option<Duration>,
     /// Whether somebody may end it: not the desktop, and not what belongs to others.
     pub can_end: bool,
 }
@@ -59,9 +64,58 @@ pub fn programs(look: &Look, called: &dyn Fn(&str) -> Option<Program>, words: &W
             0 | 1 => String::new(),
             count => words.fill(COUNT, &[("count", &count.to_string())]),
         };
-        Row { key, name, note, icon, need: work.need, can_end }
+        Row { key, name, note, icon, need: work.need, spent: None, can_end }
     };
     look.works.iter().map(of).collect()
+}
+
+/// What each program has needed since the login, and how long it took if it began with it.
+pub fn sums(spent: &Spent, called: &dyn Fn(&str) -> Option<Program>, words: &Words) -> Vec<Row> {
+    let of = |one: &Spending| {
+        let (key, name, icon) = match &one.of {
+            Spender::Program(id) => {
+                let program = called(id);
+                let icon = program.as_ref().map(|it| it.icon.clone()).filter(|icon| !icon.is_empty());
+                let name = program.map_or_else(|| id.clone(), |program| program.name);
+                (Key::Program(id.clone()), name, icon.unwrap_or_else(|| id.clone()))
+            }
+            Spender::Other(name) => (Key::Other(name.clone()), name.clone(), name.clone()),
+            Spender::Desktop => (Key::Desktop, words.say(DESKTOP).to_string(), String::new()),
+            Spender::System => (Key::System, words.say(SYSTEM).to_string(), String::new()),
+        };
+        let begun = match &one.of {
+            Spender::Program(id) => spent.begun.iter().find(|begun| begun.program == *id),
+            _ => None,
+        };
+        let note = begun.map(|begun| started(begun, words)).unwrap_or_default();
+        let time = Duration::from_millis(one.processor);
+        let need = Need { processor: time.as_secs_f32(), memory: one.memory, disk: (one.read, one.written) };
+        Row { key, name, note, icon, need, spent: Some(time), can_end: false }
+    };
+    spent.all.iter().map(of).collect()
+}
+
+fn started(begun: &Begun, words: &Words) -> String {
+    match begun.window {
+        Some(window) => {
+            let time = long(Duration::from_millis(window), words);
+            words.fill("Began with the login, and its window was there after {time}", &[("time", &time)])
+        }
+        None => words.say("Began with the login").into(),
+    }
+}
+
+/// `1 h 5 min`, `12 min` or `3.4 s`.
+pub fn long(time: Duration, words: &Words) -> String {
+    let (seconds, minutes) = (time.as_secs_f32(), time.as_secs() / 60);
+    match minutes {
+        0 => words.fill("{seconds} s", &[("seconds", &format!("{seconds:.1}"))]),
+        1..60 => words.fill("{minutes} min", &[("minutes", &minutes.to_string())]),
+        _ => {
+            let (hours, minutes) = ((minutes / 60).to_string(), (minutes % 60).to_string());
+            words.fill("{hours} h {minutes} min", &[("hours", &hours), ("minutes", &minutes)])
+        }
+    }
 }
 
 /// One for each process of this person, and of others.
@@ -84,6 +138,7 @@ pub fn processes(look: &Look) -> Vec<Row> {
             note,
             icon,
             need: *need,
+            spent: None,
             can_end: !matches!(of, None | Some(Of::Desktop | Of::System)),
         }
     };
@@ -132,7 +187,7 @@ mod tests {
     fn row(name: &str, processor: f32, memory: u64) -> Row {
         let need = Need { processor, memory, disk: (memory, 0) };
         let key = Key::Other(name.into());
-        Row { key, name: name.into(), note: String::new(), icon: String::new(), need, can_end: true }
+        Row { key, name: name.into(), note: String::new(), icon: String::new(), need, spent: None, can_end: true }
     }
 
     #[test]

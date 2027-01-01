@@ -6,6 +6,7 @@ use std::time::Instant;
 
 use alovira::Ui;
 use alovira::input::Key;
+use plumora_look::link::WorkAct;
 use plumora_look::settings::PROGRAM_SETS;
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Space, Window, WindowId, Wish};
 use plumora_look::{Desktop, Field};
@@ -27,6 +28,8 @@ const FAR: f32 = 8.0;
 pub struct Overview {
     open: Option<Open>,
     closed: Option<Instant>,
+    /// A set of work that somebody has chosen on the shelf.
+    goes: Option<WorkAct>,
 }
 
 struct Open {
@@ -53,6 +56,11 @@ impl Overview {
 
     pub fn close(&mut self) {
         self.closed = self.open.take().map(|_| Instant::now()).or(self.closed);
+    }
+
+    /// What comes after it, once.
+    pub fn goes(&mut self) -> Option<WorkAct> {
+        self.goes.take()
     }
 
     /// By the words of a key, as in `super+tab = ask overview`. Says whether they were for it.
@@ -154,6 +162,10 @@ impl Overview {
             shelf::Act::Keep(name) => keep_set(&name, programs, desktop),
             shelf::Act::Forget(name) => forget_set(&name, desktop),
             shelf::Act::Stop => {}
+            shelf::Act::Open(name) if is_of_work(&name, desktop) => {
+                self.goes = Some(WorkAct::Switch(name));
+                self.close();
+            }
             shelf::Act::Open(name) => {
                 open_set(&name, desktop, &mut Used::of_session());
                 self.close();
@@ -190,6 +202,10 @@ impl Overview {
             Does::Remove(space) => desktop.remove_space(space),
         }
     }
+}
+
+fn is_of_work(name: &str, desktop: &Desktop) -> bool {
+    desktop.settings.get(&PROGRAM_SETS).iter().any(|set| set.name == name && set.work.is_some())
 }
 
 impl Open {

@@ -50,6 +50,7 @@ fn about(icon: &str) -> Option<Picture> {
         "language" => picture!("notices", "language"),
         "network" => picture!("notices", "network"),
         "timer" => picture!("notices", "timer"),
+        "warning" => WARNING,
         _ => return None,
     })
 }

@@ -3,7 +3,7 @@
 use std::path::Path;
 
 use plumora_base::complain;
-use plumora_look::link::Act;
+use plumora_look::link::{Act, WorkAct};
 use plumora_look::programs::{Edit, Folders, Program, Start, open, other_card};
 use plumora_look::settings::{BAR_PROGRAMS, MENU_FAVORITES, Names, Setting};
 use plumora_look::surface::{WindowId, Wish};
@@ -65,7 +65,7 @@ pub fn choose(what: &What, desktop: &mut Desktop, used: &mut Used) {
             Ok(())
         }
         // Whoever draws does these.
-        What::Copy(_) | What::Leave(_) => Ok(()),
+        What::Copy(_) | What::Leave(_) | What::Work(_) => Ok(()),
     };
     if let Err(error) = done {
         complain!("plumora-menu: {error}");
@@ -109,6 +109,13 @@ pub fn items(entry: &Entry, desktop: &Desktop) -> Vec<Item<Does>> {
             let forget = Item::choice(words.say("Forget this set"), Does::Forget(name.clone()));
             vec![open(what), Item::Line, forget]
         }
+        What::Work(WorkAct::Switch(name)) => vec![
+            Item::choice(words.say("Switch to it"), Does::Choose(what.clone())),
+            Item::choice(words.say("Only open its programs"), Does::Choose(What::Set(name.clone()))),
+            Item::Line,
+            Item::choice(words.say("Forget this set"), Does::Forget(name.clone())),
+        ],
+        What::Work(_) => vec![open(what)],
         What::Folder(path) => vec![open(what), Item::Line, copy(path)],
         What::File(path) => {
             let mut all = vec![open(what)];

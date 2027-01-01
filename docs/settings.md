@@ -50,7 +50,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `bar.event` | `false` | The next event of the day stands there instead of the date, as long as there is one. An upright bar has no room for it |
 | `bar.percent` | `true` | Shows how full the battery is, beside its sign |
 | `menu.favorites` | `["browser", "files", "terminal", "editor", "store"]` | The programs that the start menu shows first, by the same names as `bar.programs` |
-| `programs.sets` | `[]` | Programs that are opened together: `["Work = firefox, org.gnome.Geary"]`. The overview makes them |
+| `programs.sets` | `[]` | Programs that are opened together: `["Work = firefox, org.gnome.Geary"]`. The overview makes them. A set of work is a table: `{ name = "Work", programs = ["firefox"], spaces = [2], wallpaper = "Sky", quiet = true }`, where all but the name can be missing. `ask sets` keeps how everything is now as one |
 | `time.hours` | `"usual"` | `"12"` or `"24"` hours, or `"usual"` for what your language does |
 | `alarms.all` | `[]` | Alarms, such as `["07:30 mon tue wed thu fri = Work"]`, see [below](#alarms) |
 | `alarms.later` | `10` | After how many minutes an alarm rings again when you choose "Later", from 1 to 60 |
@@ -99,6 +99,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `screens.night_warmth` | `4000` | How warm they are then, from 1500 to 6000 kelvins. Less is warmer |
 | `screen_time.count` | `false` | Counts how long you use the screen today, and with which programs. It stays on this computer, and only until the day is over |
 | `screen_time.break` | `0` | After how many minutes without a break the desktop reminds you of one, up to 240. 0 is never. Five minutes away are a break |
+| `crashes.tell` | `true` | Tells you when a program ends by itself, and keeps what is known of it on this computer, for the page "Problems" and `plumora crashes`. Without it nothing is kept |
 | `notices.quiet` | `false` | Do not disturb: messages are only kept, and only urgent ones pop up |
 | `notices.quiet_hours` | `false` | The same every day between the two hours below |
 | `notices.quiet_from` | `22` | The hour at which that begins, from 0 to 23 |
@@ -193,6 +194,7 @@ Some keys ask the desktop itself for something. These are the usual ones, and `n
 | Keys | Action | What opens |
 | --- | --- | --- |
 | `alt+f2` | `ask run` | A field for a command. Enter runs it, and Tab runs it in a terminal |
+| none | `ask sets` | The sets of work, to switch to one or to keep a new one. `ask sets Work` switches to this one |
 | `super+v` | `ask clips` | What you have copied, to paste it again |
 | `super+.` | `ask emoji` | Emoji by their names in English, Thai and Arabic. Enter copies one |
 | `ctrl+shift+escape` | `run plumora tasks` | The task manager |

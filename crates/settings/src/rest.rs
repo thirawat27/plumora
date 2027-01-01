@@ -58,3 +58,6 @@ pub static USAGE_COUNT: Setting<Switch> = Setting { name: "screen_time.count", k
 
 /// After how many minutes without a break it reminds of one. 0 is never.
 pub static USAGE_BREAK: Setting<Number> = Setting { name: "screen_time.break", kind: minutes(0) };
+
+/// Whether somebody hears of a program that ends by itself. Else nothing is kept of it either.
+pub static CRASHES: Setting<Switch> = Setting { name: "crashes.tell", kind: Switch(true) };

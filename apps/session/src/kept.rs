@@ -11,6 +11,8 @@ use std::{io, thread};
 use rustix::io::Errno;
 use rustix::process::{Pid, PidfdFlags, Signal, WaitId, WaitIdOptions, pidfd_open, pidfd_send_signal, waitid};
 
+use crate::crashed;
+
 /// Before it is started again. A window manager that ends takes them along, and then so does the session.
 const PAUSE: Duration = Duration::from_secs(1);
 
@@ -78,6 +80,7 @@ impl Kept {
     fn go_on(&self, turn: u64, begin: &mut impl FnMut() -> io::Result<Running>) {
         let mut starts = Starts::default();
         while starts.may_start(Instant::now()) {
+            let begun = Instant::now();
             match begin().and_then(|running| self.run(running)) {
                 Ok(ended) => {
                     if self.state().turn != turn {
@@ -88,6 +91,7 @@ impl Kept {
                         continue;
                     }
                     plumora_base::complain!("plumora-session: {} has ended: {ended}", self.name);
+                    crashed::tell(self.name, &ended, begun.elapsed());
                 }
                 Err(error) => {
                     plumora_base::complain!("plumora-session: cannot start {}: {error}", self.name);

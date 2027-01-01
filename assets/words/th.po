@@ -3767,3 +3767,240 @@ msgstr "แบตเตอรี่เหลือ {level}%"
 
 msgid "Plug the computer in, or save what is open."
 msgstr "เสียบสายชาร์จ หรือบันทึกงานที่เปิดอยู่"
+
+msgid "Details"
+msgstr "รายละเอียด"
+
+msgid "Several programs have ended by themselves"
+msgstr "หลายโปรแกรมปิดไปเอง"
+
+msgid "{name} ends again and again"
+msgstr "{name} ปิดไปเองซ้ำ ๆ"
+
+msgid "It has ended by itself {count} times."
+msgstr "ปิดไปเองแล้ว {count} ครั้ง"
+
+msgid "{name} did not start"
+msgstr "{name} เปิดไม่ขึ้น"
+
+msgid "Something that it needs is missing or broken."
+msgstr "สิ่งที่โปรแกรมต้องใช้ขาดไปหรือเสีย"
+
+msgid "{name} has ended by itself"
+msgstr "{name} ปิดไปเอง"
+
+msgid "What was not saved in it may be lost."
+msgstr "งานที่ยังไม่ได้บันทึกอาจหายไป"
+
+msgid "Open again"
+msgstr "เปิดอีกครั้ง"
+
+msgid "Problems"
+msgstr "ปัญหา"
+
+msgid "Tell when a program ends by itself"
+msgstr "บอกเมื่อโปรแกรมปิดไปเอง"
+
+msgid "crash crashes error broken closed report"
+msgstr "แครช ค้าง ข้อผิดพลาด พัง เด้ง รายงาน"
+
+msgid "Programs that have ended by themselves"
+msgstr "โปรแกรมที่ปิดไปเอง"
+
+msgid "Crashes"
+msgstr "โปรแกรมแครช"
+
+msgid "What is known of it stays on this computer, and is never sent"
+msgstr "ข้อมูลอยู่ในเครื่องนี้เท่านั้น ไม่ถูกส่งไปไหน"
+
+msgid "No program has ended by itself."
+msgstr "ไม่มีโปรแกรมที่ปิดไปเอง"
+
+msgid "Nothing is kept as long as this is off."
+msgstr "ไม่เก็บอะไรไว้ตราบที่ปิดอยู่"
+
+msgid "Forget all of them"
+msgstr "ลืมทั้งหมด"
+
+msgid "{count} times"
+msgstr "{count} ครั้ง"
+
+msgid "Forget it"
+msgstr "ลืมรายการนี้"
+
+msgid "Program file"
+msgstr "ไฟล์โปรแกรม"
+
+msgid "Ended with"
+msgstr "จบด้วย"
+
+msgid "It ran for"
+msgstr "ทำงานอยู่นาน"
+
+msgid "Its memory is kept in"
+msgstr "หน่วยความจำของโปรแกรมเก็บไว้ที่"
+
+msgid "For a report to those who make it"
+msgstr "สำหรับรายงานถึงผู้พัฒนา"
+
+msgid "Without names of files and without what you have typed"
+msgstr "ไม่มีชื่อไฟล์และสิ่งที่คุณพิมพ์"
+
+msgid "Copied"
+msgstr "คัดลอกแล้ว"
+
+msgid "It used memory that is not its own"
+msgstr "ใช้หน่วยความจำที่ไม่ใช่ของตัวเอง"
+
+msgid "It found a mistake in itself and stopped"
+msgstr "พบข้อผิดพลาดในตัวเองจึงหยุด"
+
+msgid "It asked for something that the processor cannot do"
+msgstr "สั่งสิ่งที่หน่วยประมวลผลทำไม่ได้"
+
+msgid "It did something that it may not do"
+msgstr "ทำสิ่งที่ไม่ได้รับอนุญาต"
+
+msgid "Something that it needs is missing or broken"
+msgstr "สิ่งที่โปรแกรมต้องใช้ขาดไปหรือเสีย"
+
+msgid "It has ended with a mistake"
+msgstr "จบลงด้วยข้อผิดพลาด"
+
+msgid "A part of the desktop"
+msgstr "ส่วนหนึ่งของเดสก์ท็อป"
+
+msgid "Window after {time}, {processor} of the processor"
+msgstr "หน้าต่างขึ้นใน {time} ใช้หน่วยประมวลผล {processor}"
+
+msgid "{processor} of the processor, no window"
+msgstr "ใช้หน่วยประมวลผล {processor} ไม่มีหน้าต่าง"
+
+msgid "Disk in all"
+msgstr "ดิสก์รวม"
+
+msgid "Most memory"
+msgstr "แรมสูงสุด"
+
+msgid "Processor time"
+msgstr "เวลาประมวลผล"
+
+msgid "Began with the login, and its window was there after {time}"
+msgstr "เปิดตอนล็อกอิน หน้าต่างขึ้นใน {time}"
+
+msgid "Began with the login"
+msgstr "เปิดตอนล็อกอิน"
+
+msgid "This computer tells only administrators how much it needs, and nothing of temperatures and fans."
+msgstr "เครื่องนี้บอกวัตต์ให้ผู้ดูแลระบบเท่านั้น และไม่บอกอุณหภูมิกับพัดลม"
+
+msgid "This computer tells nothing of temperatures, fans and watts. A virtual machine mostly does not."
+msgstr "เครื่องนี้ไม่บอกอุณหภูมิ พัดลม และวัตต์ เครื่องเสมือนมักเป็นแบบนี้"
+
+msgid "How much the processor needs is told only to administrators."
+msgstr "วัตต์ของหน่วยประมวลผล ระบบบอกให้ผู้ดูแลเท่านั้น"
+
+msgid "This computer does not tell how much it needs."
+msgstr "เครื่องนี้ไม่บอกว่าใช้ไฟกี่วัตต์"
+
+msgid "This computer does not tell how warm it is."
+msgstr "เครื่องนี้ไม่บอกอุณหภูมิ"
+
+msgid "This computer tells of no fan."
+msgstr "เครื่องนี้ไม่บอกว่ามีพัดลม"
+
+msgid "Temperatures"
+msgstr "อุณหภูมิ"
+
+msgid "Fans"
+msgstr "พัดลม"
+
+msgid "Watts"
+msgstr "วัตต์"
+
+msgid "Mainboard"
+msgstr "เมนบอร์ด"
+
+msgid "Something else"
+msgstr "อื่น ๆ"
+
+msgid "too much from {degrees} on"
+msgstr "สูงเกินไปตั้งแต่ {degrees}"
+
+msgid "stands still"
+msgstr "หยุดอยู่"
+
+msgid "{count} a minute"
+msgstr "{count} รอบ/นาที"
+
+msgid "The whole computer"
+msgstr "ทั้งเครื่อง"
+
+msgid "out of the battery"
+msgstr "จากแบตเตอรี่"
+
+msgid "is charged with it"
+msgstr "กำลังชาร์จ"
+
+msgid "Sensors"
+msgstr "เซนเซอร์"
+
+msgid "Since login"
+msgstr "ตั้งแต่ล็อกอิน"
+
+msgid "Added up since {time}. It is forgotten when you log out"
+msgstr "รวมตั้งแต่ {time} และลืมเมื่อออกจากระบบ"
+
+msgid "Nothing is added up, because the daemon of the desktop is not there."
+msgstr "ไม่มีข้อมูลสะสม เพราะโปรแกรมเบื้องหลังของเดสก์ท็อปไม่ทำงาน"
+
+msgid "Sets of work"
+msgstr "ชุดงาน"
+
+msgid "Switch to it"
+msgstr "สลับไปที่ชุดนี้"
+
+msgid "Only open its programs"
+msgstr "เปิดเฉพาะโปรแกรมในชุด"
+
+msgid "Switch, or keep what is open now"
+msgstr "สลับชุด หรือเก็บสิ่งที่เปิดอยู่ตอนนี้"
+
+msgid "switch activity save session workspace"
+msgstr "สลับ กิจกรรม บันทึก เซสชัน พื้นที่ทำงาน"
+
+msgid "Arrange everything as you need it for your work, and keep it. Later one step brings it back."
+msgstr "จัดทุกอย่างให้พร้อมสำหรับงานของคุณแล้วเก็บไว้ ภายหลังเรียกกลับมาได้ในขั้นตอนเดียว"
+
+msgid "Windows that do not belong to it are closed. You are asked before anything is lost."
+msgstr "หน้าต่างที่ไม่อยู่ในชุดจะถูกปิด และจะถามคุณก่อนที่จะมีอะไรหายไป"
+
+msgid "Only opens {programs}"
+msgstr "เปิดเฉพาะ {programs}"
+
+msgid "Keep what is open now"
+msgstr "เก็บสิ่งที่เปิดอยู่ตอนนี้"
+
+msgid "Programs, workspaces, wallpaper and do not disturb"
+msgstr "โปรแกรม พื้นที่ทำงาน ภาพพื้นหลัง และการห้ามรบกวน"
+
+msgid "The programs are kept with their workspaces, the wallpaper, and whether nothing pops up. It takes the place of a set with the same name."
+msgstr "เก็บโปรแกรมพร้อมพื้นที่ทำงาน ภาพพื้นหลัง และการห้ามรบกวน หากมีชุดชื่อเดียวกันอยู่แล้วจะถูกแทนที่"
+
+msgid "Name, such as Work or Photos"
+msgstr "ชื่อ เช่น งาน หรือ รูปภาพ"
+
+msgid "Keep"
+msgstr "เก็บไว้"
+
+msgid "Leave them open"
+msgstr "เปิดทิ้งไว้"
+
+msgid "Programs with their workspaces, the wallpaper and do not disturb, in one step."
+msgstr "โปรแกรมพร้อมพื้นที่ทำงาน ภาพพื้นหลัง และการห้ามรบกวน ในขั้นตอนเดียว"
+
+msgid "Choose or keep…"
+msgstr "เลือกหรือเก็บชุด…"
+
+msgid "Keys for a set"
+msgstr "คีย์ลัดสำหรับชุด"

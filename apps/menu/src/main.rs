@@ -22,6 +22,7 @@ mod timers;
 mod used;
 mod view;
 mod windows;
+mod work;
 
 use std::process::ExitCode;
 

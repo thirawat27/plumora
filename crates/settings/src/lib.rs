@@ -32,7 +32,7 @@ pub use looks::{pack, unpack};
 pub use manager::*;
 pub use notices::*;
 pub use rest::*;
-pub use sets::{PROGRAM_SETS, ProgramSet, Sets, keep};
+pub use sets::{PROGRAM_SETS, ProgramSet, Sets, Work, keep};
 pub use setting::{Named, Setting};
 pub use shots::*;
 pub use spaces::*;

@@ -4,10 +4,11 @@
 use std::time::Instant;
 
 use alovira::Ui;
-use plumora_look::link::{Act, NoticeAct, State, Topic};
+use plumora_look::link::{Act, NoticeAct, State, Topic, WorkAct};
 use plumora_look::surface::{Layer, Look, MenuWanted};
 use plumora_look::{Desktop, Mender, Popup, Program};
 
+use crate::entries::Goes;
 use crate::launcher::{Launcher, rest};
 use crate::leaving::{self, Leaving};
 use crate::quick::{self, Quick};
@@ -15,6 +16,7 @@ use crate::shots;
 use crate::windows::menu::{self as window_menu, WindowMenu};
 use crate::windows::overview::{self, Overview};
 use crate::windows::switcher;
+use crate::work::{self, Works};
 
 /// How a key asks for the panel, as in `ctrl+alt+delete = ask leave`.
 const LEAVE: &str = "leave";
@@ -22,6 +24,7 @@ const LEAVE: &str = "leave";
 pub struct Menus {
     launcher: Launcher,
     leaving: Leaving,
+    works: Works,
     quick: Quick,
     window_menu: WindowMenu,
     overview: Overview,
@@ -41,6 +44,7 @@ impl Menus {
             mender: Mender::default(),
             launcher: Launcher::new(),
             leaving: Leaving::default(),
+            works: Works::default(),
             quick: Quick::default(),
             window_menu: WindowMenu::default(),
             overview: Overview::default(),
@@ -53,12 +57,24 @@ impl Menus {
         self.window_menu.close();
         self.overview.close();
     }
+
+    fn work(&mut self, does: WorkAct, desktop: &mut Desktop) {
+        // Nothing comes over the panel on which somebody leaves.
+        if !self.leaving.is_open() {
+            self.works.act(does, desktop);
+        }
+        if self.works.is_open() {
+            self.launcher.give_way(desktop);
+            self.close_small();
+        }
+    }
 }
 
 impl Program for Menus {
     fn layers(&self, desktop: &Desktop) -> Vec<Layer> {
         let mut layers = self.launcher.layers(desktop);
         layers.extend(self.leaving.layers(desktop));
+        layers.extend(self.works.layers(desktop));
         layers.extend(self.quick.layers());
         layers.extend(self.overview.layers(desktop));
         layers.extend(self.window_menu.layers());
@@ -71,12 +87,15 @@ impl Program for Menus {
     }
 
     fn topics(&self) -> &[Topic] {
-        &[Topic::Menu, Topic::Leave, Topic::Ways, Topic::Timers, Topic::Clips]
+        &[Topic::Menu, Topic::Leave, Topic::Ways, Topic::Work, Topic::Timers, Topic::Clips]
     }
 
     fn hear(&mut self, state: State, desktop: &mut Desktop) {
         if let State::Clips(_) = &state {
             return self.quick.hear(state);
+        }
+        if let State::Work(does) = state {
+            return self.work(does, desktop);
         }
         self.launcher.know(&state);
         let was_open = self.leaving.is_open();
@@ -87,14 +106,20 @@ impl Program for Menus {
             self.launcher.give_way(desktop);
         }
         if self.leaving.is_open() || self.launcher.is_open() {
+            self.works.close();
             self.close_small();
         }
+    }
+
+    fn see_windows(&mut self, desktop: &mut Desktop) {
+        self.works.see_windows(desktop);
     }
 
     fn ask_for_menu(&mut self, desktop: &mut Desktop) {
         if self.leaving.is_open() {
             return self.leaving.close();
         }
+        self.works.close();
         self.close_small();
         self.launcher.ask_for_menu(desktop);
     }
@@ -108,6 +133,11 @@ impl Program for Menus {
             self.hear(State::Leave(None), desktop);
         } else if self.leaving.is_open() {
             // Nothing comes over it.
+        } else if let Some(does) = work::asked(what) {
+            let is_open = self.works.is_open() && does == WorkAct::Choose;
+            if is_open { self.works.close() } else { self.work(does, desktop) }
+        } else if self.works.is_open() {
+            // Nor over this one.
         } else if self.overview.ask(what, desktop) {
             if self.overview.is_open() {
                 self.quick.close();
@@ -122,7 +152,7 @@ impl Program for Menus {
     }
 
     fn ask_for_window_menu(&mut self, wanted: MenuWanted, desktop: &mut Desktop) {
-        if self.leaving.is_open() {
+        if self.leaving.is_open() || self.works.is_open() {
             return;
         }
         self.window_menu.ask(wanted);
@@ -141,6 +171,9 @@ impl Program for Menus {
         if layer.name == leaving::NAME {
             return self.leaving.draw(layer, ui, desktop);
         }
+        if layer.name == work::NAME {
+            return self.works.draw(layer, ui, desktop);
+        }
         if layer.name == quick::NAME {
             return self.quick.draw(ui, desktop);
         }
@@ -148,14 +181,20 @@ impl Program for Menus {
             return self.window_menu.draw(ui, desktop);
         }
         if layer.name == overview::NAME {
-            return self.overview.draw(layer, ui, desktop);
+            let look = self.overview.draw(layer, ui, desktop);
+            if let Some(does) = self.overview.goes() {
+                self.work(does, desktop);
+            }
+            return look;
         }
         if layer.name == switcher::NAME {
             return switcher::draw(ui, desktop);
         }
         let look = self.launcher.draw(layer, ui, desktop);
-        if let Some(marked) = self.launcher.wants_to_leave() {
-            self.leaving.show(marked, Some(layer.screen), desktop);
+        match self.launcher.goes() {
+            Some(Goes::Leave(marked)) => self.leaving.show(marked, Some(layer.screen), desktop),
+            Some(Goes::Work(does)) => self.work(does, desktop),
+            None => {}
         }
         look
     }
@@ -164,6 +203,7 @@ impl Program for Menus {
         let own = [
             (self.launcher.is_open(), self.launcher.closed()),
             (self.leaving.is_open(), self.leaving.closed()),
+            (self.works.is_busy(), self.works.closed()),
             (self.quick.is_open(), self.quick.closed()),
             (self.window_menu.is_open(), self.window_menu.closed()),
             (self.overview.is_open(), self.overview.closed()),

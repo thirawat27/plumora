@@ -3,16 +3,18 @@
 use std::path::PathBuf;
 
 use plumora_look::files::{FOLDER, of_file};
-use plumora_look::link::{AlarmAct, Leave, TimerAct};
+use plumora_look::link::{AlarmAct, Leave, TimerAct, WorkAct};
 use plumora_look::programs::Program;
-use plumora_look::settings::MENU_FAVORITES;
+use plumora_look::settings::{MENU_FAVORITES, PROGRAM_SETS, ProgramSet};
 use plumora_look::surface::WindowId;
-use plumora_look::words::Words;
+use plumora_look::words::{Words, to_say};
 use plumora_look::{Desktop, Picture};
 
 use crate::disk::Disk;
 use crate::files::folder_of;
 use crate::kinds::{Part, kind_of};
+use crate::pictures::SET;
+use crate::sets::about;
 use crate::used::Used;
 
 /// So many of the programs that were started last are below the favorites.
@@ -33,6 +35,8 @@ pub enum What {
     /// Programs that are opened together, by the name of all of them.
     Set(String),
     Leave(Leave),
+    /// Another set of work, or all of them.
+    Work(WorkAct),
     /// A new timer, or the end of one.
     Timer(TimerAct),
     /// A new alarm.
@@ -71,6 +75,27 @@ pub fn of_program(program: &Program) -> Entry {
         title: program.name.clone(),
         about: program.generic.clone(),
     }
+}
+
+/// What comes after the menu.
+pub enum Goes {
+    /// Somebody wants to leave, and may already know how.
+    Leave(Option<Leave>),
+    Work(WorkAct),
+}
+
+pub fn of_set(set: &ProgramSet, desktop: &Desktop) -> Entry {
+    let what = match set.work {
+        Some(_) => What::Work(WorkAct::Switch(set.name.clone())),
+        None => What::Set(set.name.clone()),
+    };
+    Entry { what, sign: Sign::Picture(SET), title: set.name.clone(), about: about(set, desktop) }
+}
+
+/// The panel with all of them, by this name.
+pub fn of_all_sets(title: &str, words: &Words) -> Entry {
+    let (title, about) = (words.say(title).to_string(), words.say("Switch, or keep what is open now").to_string());
+    Entry { what: What::Work(WorkAct::Choose), sign: Sign::Picture(SET), title, about }
 }
 
 pub fn of_file_at(path: PathBuf, is_folder: bool, home: Option<&PathBuf>) -> Entry {
@@ -114,6 +139,11 @@ pub fn of_part(part: Part, desktop: &Desktop, used: &Used, disk: &Disk) -> Vec<S
         Part::All => shelf(in_order(shown().map(of_program).collect())),
         Part::Kind(kind) => {
             shelf(in_order(shown().filter(|program| kind_of(program) == kind).map(of_program).collect()))
+        }
+        Part::Sets => {
+            let sets = desktop.settings.get(&PROGRAM_SETS);
+            let all = of_all_sets(to_say("Choose or keep…"), &desktop.words);
+            shelf(sets.iter().map(|set| of_set(set, desktop)).chain([all]).collect())
         }
         Part::Places => shelf(disk.places.iter().map(|place| of_place(place, &desktop.words)).collect()),
         Part::Recent => {

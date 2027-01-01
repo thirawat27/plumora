@@ -3,9 +3,11 @@
 use std::io::Write;
 
 use plumora_base::complain;
-use plumora_settings::{Kind, PROGRAM_SETS, ProgramSet, Sets, keep as put};
+use plumora_link::{Act, WorkAct};
+use plumora_settings::{Kind, PROGRAM_SETS, ProgramSet, Sets, Work, keep as put};
 use serde_json::json;
 
+use crate::daemon::act;
 use crate::failure::Failure;
 use crate::programs::start;
 use crate::setting::{change, load};
@@ -13,9 +15,14 @@ use crate::setting::{change, load};
 pub fn list(out: &mut impl Write, json: bool) -> Result<(), Failure> {
     for set in load()?.get(&PROGRAM_SETS) {
         if json {
-            writeln!(out, "{}", json!({ "name": set.name, "programs": set.programs }))?;
+            let mut line = json!({ "name": set.name, "programs": set.programs });
+            if let Some(work) = &set.work {
+                line["work"] = json!({ "spaces": work.spaces, "wallpaper": work.wallpaper, "quiet": work.quiet });
+            }
+            writeln!(out, "{line}")?;
         } else {
-            writeln!(out, "{}  {}", set.name, set.programs.join(" "))?;
+            let kind = if set.work.is_some() { "  (work)" } else { "" };
+            writeln!(out, "{}{kind}  {}", set.name, set.programs.join(" "))?;
         }
     }
     Ok(())
@@ -44,6 +51,28 @@ pub fn keep(name: &str, programs: &[&str]) -> Result<(), Failure> {
     let mut sets = load()?.get(&PROGRAM_SETS);
     put(&mut sets, set);
     write(&sets)
+}
+
+/// Lets somebody choose one on the screen.
+pub fn choose() -> Result<(), Failure> {
+    act(Act::Work(WorkAct::Choose))
+}
+
+/// Windows that do not belong to it are asked to close first, and the screen shows those that stay.
+pub fn switch(name: &str) -> Result<(), Failure> {
+    if known(name)?.iter().any(|set| set.name == name && set.work.is_none()) {
+        let why = format!("{name} only opens programs: `plumora sets open`, or `plumora sets save` for how it is now");
+        return Err(Failure::Asked(why));
+    }
+    act(Act::Work(WorkAct::Switch(name.into())))
+}
+
+/// The start menu knows the windows, so it does it.
+pub fn save(name: &str) -> Result<(), Failure> {
+    if ProgramSet::of_work(name, [], Work::default()).is_none() {
+        return Err(Failure::Asked("a set has to have a name".into()));
+    }
+    act(Act::Work(WorkAct::Save(name.trim().into())))
 }
 
 pub fn forget(name: &str) -> Result<(), Failure> {

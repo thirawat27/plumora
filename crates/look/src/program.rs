@@ -67,6 +67,9 @@ pub trait Program {
         false
     }
 
+    /// A window or a workspace has come, has changed or has gone, also while nothing is on the screen.
+    fn see_windows(&mut self, _: &mut Desktop) {}
+
     /// What is open beside a layer now, such as a menu.
     fn popup(&self) -> Option<Popup> {
         None

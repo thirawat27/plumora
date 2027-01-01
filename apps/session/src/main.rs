@@ -3,6 +3,7 @@
 
 mod asked;
 mod companions;
+mod crashed;
 mod door;
 mod kept;
 mod locker;
@@ -67,6 +68,7 @@ fn run() -> Result<(), String> {
     // This is not for the services of the person, which may outlive the session.
     surroundings.extend(own_place::data());
     let door = Arc::new(door);
+    crashed::follow(&manager.places().wayland);
     let companions = companions::start(&surroundings, &door);
     let locker = Locker::new(&surroundings, Arc::clone(&door));
     let shots = Shots::new(&surroundings, door, Arc::clone(&locker));

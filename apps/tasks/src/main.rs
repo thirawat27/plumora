@@ -5,6 +5,7 @@ mod gauges;
 mod list;
 mod only;
 mod rows;
+mod sensors;
 mod window;
 
 use std::process::ExitCode;

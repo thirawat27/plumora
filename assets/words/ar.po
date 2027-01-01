@@ -3767,3 +3767,240 @@ msgstr "البطارية عند {level}٪"
 
 msgid "Plug the computer in, or save what is open."
 msgstr "صِل الجهاز بالشاحن أو احفظ ما هو مفتوح."
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "Several programs have ended by themselves"
+msgstr "أُغلقت عدة برامج من تلقاء نفسها"
+
+msgid "{name} ends again and again"
+msgstr "يتكرر إغلاق {name} من تلقاء نفسه"
+
+msgid "It has ended by itself {count} times."
+msgstr "أُغلق من تلقاء نفسه {count} مرات."
+
+msgid "{name} did not start"
+msgstr "لم يبدأ {name}"
+
+msgid "Something that it needs is missing or broken."
+msgstr "شيء يحتاج إليه مفقود أو معطوب."
+
+msgid "{name} has ended by itself"
+msgstr "أُغلق {name} من تلقاء نفسه"
+
+msgid "What was not saved in it may be lost."
+msgstr "قد يضيع ما لم يُحفظ فيه."
+
+msgid "Open again"
+msgstr "فتح من جديد"
+
+msgid "Problems"
+msgstr "المشكلات"
+
+msgid "Tell when a program ends by itself"
+msgstr "التنبيه عند إغلاق برنامج من تلقاء نفسه"
+
+msgid "crash crashes error broken closed report"
+msgstr "انهيار تعطل خطأ توقف تقرير"
+
+msgid "Programs that have ended by themselves"
+msgstr "البرامج التي أُغلقت من تلقاء نفسها"
+
+msgid "Crashes"
+msgstr "الانهيارات"
+
+msgid "What is known of it stays on this computer, and is never sent"
+msgstr "ما يُعرف عنه يبقى على هذا الحاسوب ولا يُرسل أبدًا"
+
+msgid "No program has ended by itself."
+msgstr "لم يُغلق أي برنامج من تلقاء نفسه."
+
+msgid "Nothing is kept as long as this is off."
+msgstr "لا يُحفظ شيء ما دام هذا متوقفًا."
+
+msgid "Forget all of them"
+msgstr "نسيانها كلها"
+
+msgid "{count} times"
+msgstr "{count} مرات"
+
+msgid "Forget it"
+msgstr "نسيانه"
+
+msgid "Program file"
+msgstr "ملف البرنامج"
+
+msgid "Ended with"
+msgstr "انتهى بـ"
+
+msgid "It ran for"
+msgstr "عمل مدة"
+
+msgid "Its memory is kept in"
+msgstr "ذاكرته محفوظة في"
+
+msgid "For a report to those who make it"
+msgstr "لتقرير إلى صانعيه"
+
+msgid "Without names of files and without what you have typed"
+msgstr "من دون أسماء الملفات وما كتبته"
+
+msgid "Copied"
+msgstr "نُسخ"
+
+msgid "It used memory that is not its own"
+msgstr "استخدم ذاكرة ليست له"
+
+msgid "It found a mistake in itself and stopped"
+msgstr "وجد خطأ في نفسه فتوقف"
+
+msgid "It asked for something that the processor cannot do"
+msgstr "طلب ما لا يستطيع المعالج فعله"
+
+msgid "It did something that it may not do"
+msgstr "فعل ما لا يُسمح له به"
+
+msgid "Something that it needs is missing or broken"
+msgstr "شيء يحتاج إليه مفقود أو معطوب"
+
+msgid "It has ended with a mistake"
+msgstr "انتهى بخطأ"
+
+msgid "A part of the desktop"
+msgstr "جزء من سطح المكتب"
+
+msgid "Window after {time}, {processor} of the processor"
+msgstr "ظهرت النافذة بعد {time}، واستغرق المعالج {processor}"
+
+msgid "{processor} of the processor, no window"
+msgstr "استغرق المعالج {processor}، بلا نافذة"
+
+msgid "Disk in all"
+msgstr "كل القرص"
+
+msgid "Most memory"
+msgstr "أقصى ذاكرة"
+
+msgid "Processor time"
+msgstr "زمن المعالج"
+
+msgid "Began with the login, and its window was there after {time}"
+msgstr "بدأ مع تسجيل الدخول وظهرت نافذته بعد {time}"
+
+msgid "Began with the login"
+msgstr "بدأ مع تسجيل الدخول"
+
+msgid "This computer tells only administrators how much it needs, and nothing of temperatures and fans."
+msgstr "هذا الحاسوب لا يخبر بما يستهلكه إلا المسؤولين، ولا يخبر بشيء عن الحرارة والمراوح."
+
+msgid "This computer tells nothing of temperatures, fans and watts. A virtual machine mostly does not."
+msgstr "هذا الحاسوب لا يخبر بشيء عن الحرارة والمراوح والواط. وهذا حال معظم الأجهزة الافتراضية."
+
+msgid "How much the processor needs is told only to administrators."
+msgstr "ما يستهلكه المعالج لا يُخبر به إلا المسؤولون."
+
+msgid "This computer does not tell how much it needs."
+msgstr "هذا الحاسوب لا يخبر بما يستهلكه."
+
+msgid "This computer does not tell how warm it is."
+msgstr "هذا الحاسوب لا يخبر بحرارته."
+
+msgid "This computer tells of no fan."
+msgstr "هذا الحاسوب لا يخبر عن أي مروحة."
+
+msgid "Temperatures"
+msgstr "درجات الحرارة"
+
+msgid "Fans"
+msgstr "المراوح"
+
+msgid "Watts"
+msgstr "الواط"
+
+msgid "Mainboard"
+msgstr "اللوحة الأم"
+
+msgid "Something else"
+msgstr "شيء آخر"
+
+msgid "too much from {degrees} on"
+msgstr "الحد الأقصى {degrees}"
+
+msgid "stands still"
+msgstr "متوقفة"
+
+msgid "{count} a minute"
+msgstr "{count} دورة/دقيقة"
+
+msgid "The whole computer"
+msgstr "الحاسوب كله"
+
+msgid "out of the battery"
+msgstr "من البطارية"
+
+msgid "is charged with it"
+msgstr "قيد الشحن"
+
+msgid "Sensors"
+msgstr "المستشعرات"
+
+msgid "Since login"
+msgstr "منذ الدخول"
+
+msgid "Added up since {time}. It is forgotten when you log out"
+msgstr "مجموع منذ {time}، ويُنسى عند تسجيل الخروج"
+
+msgid "Nothing is added up, because the daemon of the desktop is not there."
+msgstr "لا يُجمع شيء لأن خدمة سطح المكتب لا تعمل."
+
+msgid "Sets of work"
+msgstr "مجموعات العمل"
+
+msgid "Switch to it"
+msgstr "الانتقال إليها"
+
+msgid "Only open its programs"
+msgstr "فتح برامجها فقط"
+
+msgid "Switch, or keep what is open now"
+msgstr "انتقل أو احفظ ما هو مفتوح الآن"
+
+msgid "switch activity save session workspace"
+msgstr "تبديل نشاط حفظ جلسة مساحة عمل"
+
+msgid "Arrange everything as you need it for your work, and keep it. Later one step brings it back."
+msgstr "رتّب كل شيء كما تحتاجه لعملك ثم احفظه، وستعيده لاحقًا بخطوة واحدة."
+
+msgid "Windows that do not belong to it are closed. You are asked before anything is lost."
+msgstr "تُغلق النوافذ التي لا تنتمي إليها، وتُسأل قبل أن يضيع أي شيء."
+
+msgid "Only opens {programs}"
+msgstr "تفتح فقط {programs}"
+
+msgid "Keep what is open now"
+msgstr "احفظ ما هو مفتوح الآن"
+
+msgid "Programs, workspaces, wallpaper and do not disturb"
+msgstr "البرامج ومساحات العمل والخلفية وعدم الإزعاج"
+
+msgid "The programs are kept with their workspaces, the wallpaper, and whether nothing pops up. It takes the place of a set with the same name."
+msgstr "تُحفظ البرامج مع مساحات عملها والخلفية وحالة عدم الإزعاج، وتحل محل مجموعة بالاسم نفسه."
+
+msgid "Name, such as Work or Photos"
+msgstr "الاسم، مثل العمل أو الصور"
+
+msgid "Keep"
+msgstr "احتفاظ"
+
+msgid "Leave them open"
+msgstr "اتركها مفتوحة"
+
+msgid "Programs with their workspaces, the wallpaper and do not disturb, in one step."
+msgstr "البرامج مع مساحات عملها والخلفية وعدم الإزعاج، بخطوة واحدة."
+
+msgid "Choose or keep…"
+msgstr "اختيار أو حفظ…"
+
+msgid "Keys for a set"
+msgstr "مفاتيح لمجموعة"

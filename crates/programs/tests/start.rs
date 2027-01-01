@@ -8,11 +8,12 @@ use std::os::unix::net::UnixStream;
 use std::os::unix::process::ExitStatusExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitStatus};
+use std::sync::mpsc::channel;
 use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
-use plumora_programs::{Program, Start, StartError, Target, run};
+use plumora_programs::{Program, Start, StartError, Target, Why, on_crash, run};
 
 struct Disk {
     folder: PathBuf,
@@ -259,4 +260,24 @@ fn a_command_without_a_file_starts_or_says_why_not() {
     for wrong in [vec![], vec![OsString::from("no-such-program")]] {
         assert!(matches!(run(&wrong), Err(StartError::Missing { .. })));
     }
+}
+
+#[test]
+fn somebody_hears_of_one_that_ends_by_itself() {
+    let (tell, heard) = channel();
+    let tell = Mutex::new(tell);
+    on_crash(move |crashed| tell.lock().unwrap().send(crashed).unwrap());
+    let disk = Disk::new("crash");
+    let script = disk.script("it", "kill -$1 $$; sleep 20");
+    let start = |signal: &str| {
+        disk.program(&format!("Exec=env SECRET=word {script} {signal}")).start(&Start::default()).unwrap();
+    };
+    // Only the second one was nobody's wish.
+    start("TERM");
+    start("SEGV");
+    let crashed = heard.recv_timeout(Duration::from_secs(10)).unwrap();
+    assert_eq!((crashed.program.as_str(), crashed.name.as_str(), crashed.why), ("it", "It", Why::Signal(11)));
+    assert_eq!(crashed.file, PathBuf::from(&script));
+    assert!(!format!("{crashed:?}").contains("word"));
+    assert!(heard.recv_timeout(Duration::from_millis(300)).is_err());
 }

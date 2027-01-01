@@ -9,7 +9,7 @@ publish = false
 [dependencies]
 jiff = { workspace = true, features = ["serde"] }
 plumora-base.workspace = true
-rustix = { workspace = true, features = ["net", "process"] }
+rustix = { workspace = true, features = ["net", "process", "system"] }
 serde.workspace = true
 serde_json.workspace = true
 

@@ -4,22 +4,23 @@ use std::path::PathBuf;
 use std::sync::mpsc::Receiver;
 use std::time::{Duration, Instant};
 
-use alovira::{Rect, Ui, rect};
+use alovira::{Ui, rect};
 use plumora_base::complain;
 use plumora_look::corner::{bars, free, place};
-use plumora_look::link::{Act, Leave, State, Timer, Ways};
+use plumora_look::link::{Act, State, Timer, Ways};
 use plumora_look::settings::{self, SIMPLE, Simple};
-use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Side, Window};
+use plumora_look::surface::{Depth, Edges, Keys, Layer, Look, ScreenId, Side, Window};
 use plumora_look::{Answer, Desktop, Field, Menu, Popup, Program, open_settings, panel};
 
 use crate::act::{Does, act, choose, items};
 use crate::disk::{self, Disk};
-use crate::entries::{Entry, Shelf, What, of_part};
+use crate::entries::{Entry, Goes, Shelf, What, of_part};
 use crate::files::{File, Files};
 use crate::found::{find, ways_out};
 use crate::grid::{Grid, Way};
 use crate::keys::{Wanted, take_keys};
 use crate::kinds::{Part, parts};
+use crate::leaving::area;
 use crate::timers;
 use crate::used::Used;
 use crate::view::{self, Foot, Pressed, ROW, ROWS, Sheet, TILES};
@@ -47,8 +48,8 @@ pub struct Launcher {
     /// When it was used for the last time.
     closed: Option<Instant>,
     known: Known,
-    /// Somebody wants to leave, and may already know how.
-    leaves: Option<Option<Leave>>,
+    /// Somebody has chosen something that has a panel of its own.
+    goes: Option<Goes>,
 }
 
 /// What else can be found: how somebody can leave now, and the timers that run.
@@ -101,7 +102,7 @@ impl Launcher {
             echoes: Vec::new(),
             began,
             known: Known::default(),
-            leaves: None,
+            goes: None,
             has_heard: false,
             closed: None,
         }
@@ -125,9 +126,9 @@ impl Launcher {
         }
     }
 
-    /// Whether somebody has just chosen here to leave, once.
-    pub fn wants_to_leave(&mut self) -> Option<Option<Leave>> {
-        self.leaves.take()
+    /// What somebody has just chosen here, once.
+    pub fn goes(&mut self) -> Option<Goes> {
+        self.goes.take()
     }
 
     /// Something else is on the screen now.
@@ -154,6 +155,11 @@ impl Launcher {
     fn close(&mut self, desktop: &mut Desktop) {
         self.leave();
         self.tell(desktop);
+    }
+
+    fn go(&mut self, goes: Goes, desktop: &mut Desktop) {
+        self.goes = Some(goes);
+        self.close(desktop);
     }
 
     fn leave(&mut self) {
@@ -222,14 +228,9 @@ impl Program for Launcher {
             ui.ctx.request_repaint_after(AGAIN);
         }
         match chosen {
-            Some(Chosen::Entry(What::Leave(leave))) => {
-                self.leaves = Some(Some(leave));
-                self.close(desktop);
-            }
-            Some(Chosen::Leave) => {
-                self.leaves = Some(None);
-                self.close(desktop);
-            }
+            Some(Chosen::Entry(What::Leave(leave))) => self.go(Goes::Leave(Some(leave)), desktop),
+            Some(Chosen::Leave) => self.go(Goes::Leave(None), desktop),
+            Some(Chosen::Entry(What::Work(does))) => self.go(Goes::Work(does), desktop),
             Some(Chosen::Entry(what)) => {
                 if let What::Copy(text) = &what {
                     ui.ctx.copy_text(text.clone());
@@ -263,6 +264,11 @@ impl Program for Launcher {
             Answer::Chosen(does) => {
                 if let Does::Copy(text) = &does {
                     ui.ctx.copy_text(text.clone());
+                }
+                match &does {
+                    Does::Choose(What::Work(does)) => self.goes = Some(Goes::Work(does.clone())),
+                    Does::Choose(What::Leave(leave)) => self.goes = Some(Goes::Leave(Some(*leave))),
+                    _ => {}
                 }
                 act(does, desktop, &mut self.used)
             }
@@ -461,11 +467,6 @@ impl Open {
             None => {}
         }
     }
-}
-
-fn area(place: Rect) -> Area {
-    let (x, y) = (place.min.x.round(), place.min.y.round());
-    Area::new(x as i32, y as i32, (place.max.x.round() - x) as i32, (place.max.y.round() - y) as i32)
 }
 
 #[cfg(test)]

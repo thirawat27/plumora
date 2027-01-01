@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 use plumora_programs::Program;
 
 use crate::reader::{Reader, Reading};
+use crate::sensors::{Sensed, Sensors};
 use crate::work::{Work, works};
 
 /// The first two looks come soon after each other, because one alone says little.
@@ -17,6 +18,8 @@ const SOON: Duration = Duration::from_millis(400);
 pub struct Look {
     pub reading: Reading,
     pub works: Vec<Work>,
+    /// Only if somebody wants it: a part that sleeps could wake up for it.
+    pub sensed: Option<Sensed>,
     /// When the next one is there.
     pub next: Instant,
 }
@@ -28,23 +31,28 @@ struct State {
     programs: Arc<Vec<Program>>,
     number: u64,
     look: Option<Arc<Look>>,
+    wants_sensors: bool,
 }
 
 impl Watch {
     pub fn begin(programs: Vec<Program>, every: Duration) -> Self {
-        let state = Arc::new(Mutex::new(State { programs: programs.into(), number: 0, look: None }));
+        let state =
+            Arc::new(Mutex::new(State { programs: programs.into(), number: 0, look: None, wants_sensors: false }));
         let weak = Arc::downgrade(&state);
         thread::spawn(move || {
             let user = rustix::process::getuid().as_raw();
-            let (mut reader, mut wait) = (Reader::default(), SOON);
+            let (mut reader, mut sensors, mut wait) = (Reader::default(), Sensors::default(), SOON);
             loop {
                 let Some(state) = weak.upgrade() else { return };
-                let programs = Arc::clone(&lock(&state).programs);
+                let now = lock(&state);
+                let (programs, wants_sensors) = (Arc::clone(&now.programs), now.wants_sensors);
+                drop(now);
                 let reading = reader.read();
                 let works = works(&reading, &programs, user);
+                let sensed = wants_sensors.then(|| sensors.read());
                 let next = Instant::now() + wait;
                 let mut now = lock(&state);
-                (now.number, now.look) = (now.number + 1, Some(Arc::new(Look { reading, works, next })));
+                (now.number, now.look) = (now.number + 1, Some(Arc::new(Look { reading, works, sensed, next })));
                 drop(now);
                 drop(state);
                 thread::sleep(wait);
@@ -57,6 +65,11 @@ impl Watch {
     /// Others are installed now.
     pub fn set_programs(&self, programs: Vec<Program>) {
         lock(&self.0).programs = programs.into();
+    }
+
+    /// From the next look on.
+    pub fn want_sensors(&self, is: bool) {
+        lock(&self.0).wants_sensors = is;
     }
 
     /// The last look, and which one it is, from 1 on. The first one knows nothing of what is done in a second.

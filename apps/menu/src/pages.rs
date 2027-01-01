@@ -11,7 +11,7 @@ pub struct Page {
     pub icon: Picture,
 }
 
-pub const PAGES: [Page; 22] = [
+pub const PAGES: [Page; 23] = [
     Page { name: "personalize", title: to_say("Personalize"), icon: picture!("icons", "palette") },
     Page { name: "bar", title: to_say("Bar"), icon: picture!("icons", "bar") },
     Page { name: "windows", title: to_say("Windows"), icon: picture!("icons", "windows-arranged") },
@@ -33,6 +33,7 @@ pub const PAGES: [Page; 22] = [
     Page { name: "time", title: to_say("Date and time"), icon: picture!("icons", "clock") },
     Page { name: "language", title: to_say("Language and region"), icon: picture!("icons", "language") },
     Page { name: "storage", title: to_say("Storage"), icon: picture!("icons", "disk") },
+    Page { name: "problems", title: to_say("Problems"), icon: picture!("icons", "warning") },
     Page { name: "about", title: to_say("About"), icon: picture!("icons", "computer") },
 ];
 
@@ -50,7 +51,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 144] = [
+pub const THINGS: [Thing; 146] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -256,6 +257,7 @@ pub const THINGS: [Thing; 144] = [
     thing("", "startup", to_say("Programs at the login"), to_say("autostart")),
     thing("", "programs", to_say("Usual programs"), to_say("default apps")),
     thing("programs.sets", "programs", to_say("Sets of programs"), to_say("group of apps open together session")),
+    thing("", "programs", to_say("Sets of work"), to_say("switch activity save session workspace")),
     thing("", "programs", to_say("Kinds of files"), to_say("open with file types")),
     thing("", "programs", to_say("Programs in the start menu"), to_say("hide rename edit command launcher")),
     thing("", "network", to_say("Hotspot"), to_say("share internet tethering")),
@@ -310,10 +312,16 @@ pub const THINGS: [Thing; 144] = [
     ),
     thing("", "storage", to_say("What needs the most now"), to_say("slow busy memory processor programs")),
     thing("", "storage", to_say("Disks"), to_say("free space full")),
+    thing(
+        "crashes.tell",
+        "problems",
+        to_say("Tell when a program ends by itself"),
+        to_say("crash crashes error broken closed report"),
+    ),
 ];
 
 pub fn called(name: &str) -> Option<&'static Page> {
-    static ALL: [Page; 22] = PAGES;
+    static ALL: [Page; 23] = PAGES;
     ALL.iter().find(|page| page.name == name)
 }
 

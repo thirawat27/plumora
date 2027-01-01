@@ -213,12 +213,9 @@ impl Stage {
                 self.desktop.screens = client.screens();
                 self.follow(client, program);
             }
-            Event::Windows => {
-                self.desktop.windows = client.windows();
-                self.make_stale();
-            }
-            Event::Spaces => {
-                self.desktop.spaces = client.spaces();
+            Event::Windows | Event::Spaces => {
+                (self.desktop.windows, self.desktop.spaces) = (client.windows(), client.spaces());
+                program.see_windows(&mut self.desktop);
                 self.make_stale();
             }
             Event::Blur => self.make_stale(),

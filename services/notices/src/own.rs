@@ -15,7 +15,7 @@ pub const OWN: &str = "plumora";
 /// The owner of those with a tag. No program on a bus can have such a name.
 const HERE: &str = "here";
 
-/// One that stays until somebody has seen it.
+/// One that stays until somebody has seen it, or is short.
 #[derive(Clone, Debug, Default)]
 pub struct Own {
     /// There is only one with the same tag.
@@ -27,6 +27,8 @@ pub struct Own {
     /// It comes also when nobody wants to be disturbed.
     pub is_urgent: bool,
     /// One that is called [`Button::WHOLE`] is a click on the notice itself.
+    /// It goes from the screen after the usual time. In the list it stays, with its buttons.
+    pub is_short: bool,
     pub buttons: Vec<Button>,
     /// Something else is heard for it already.
     pub is_silent: bool,
@@ -114,7 +116,8 @@ pub fn came(own: &Own) -> Came {
         own.buttons.iter().cloned().partition(|button| button.name == Button::WHOLE);
     let notice = Notice { buttons, opens: !whole.is_empty(), is_silent: own.is_silent, ..shown };
     let owner = Some(HERE.into());
-    Came { notice, owner, stays: Stays::UntilClosed, is_transient: false, is_resident: false }
+    let stays = if own.is_short { Stays::Usual } else { Stays::UntilClosed };
+    Came { notice, owner, stays, is_transient: false, is_resident: false }
 }
 
 /// One without a tag. Nobody waits for what becomes of it.

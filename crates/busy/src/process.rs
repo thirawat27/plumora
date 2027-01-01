@@ -19,6 +19,8 @@ pub struct Process {
     pub file: String,
     /// For how long it has worked, in the ticks of the kernel.
     pub ticks: u64,
+    /// The same of its children that have ended, and of theirs.
+    pub waited: u64,
     /// In bytes, without what it shares with others.
     pub memory: u64,
     /// What it has read from the disks and written to them, if we may know it.
@@ -56,6 +58,7 @@ fn stat(text: &str) -> Option<Process> {
         name: text.get(name + 1..rest)?.to_string(),
         parent: of(1)? as u32,
         ticks: of(11)? + of(12)?,
+        waited: of(13)? + of(14)?,
         began: of(19)?,
         ..Process::default()
     })

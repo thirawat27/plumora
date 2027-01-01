@@ -8,8 +8,10 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use plumora_base::complain;
-use plumora_link::{Drawn, Sign};
-use plumora_programs::{Changes, Defaults, Folders, Icons, Kind, Program, Role, Start, installed, kinds, of_window};
+use plumora_link::{Act, Crash, CrashAct, Drawn, Ended, Sign, Talk, socket};
+use plumora_programs::{
+    Changes, Defaults, Folders, Icons, Kind, Program, Role, Start, Why, installed, kinds, of_window, on_crash,
+};
 use plumora_words::Language;
 
 use crate::pictures::{Icon, PROGRAM};
@@ -197,6 +199,37 @@ pub fn start(program: &Program, how: &Start) {
     if let Err(error) = program.start(how) {
         complain!("plumora: {error}");
     }
+}
+
+/// Tells the daemon of the programs that this one has started and that end by themselves.
+pub(crate) fn tell_crashes() {
+    on_crash(|crashed| {
+        let how = match crashed.why {
+            Why::Signal(number) => Ended::Signal(number),
+            Why::Code(number) => Ended::Code(number),
+        };
+        let crash = Crash {
+            number: 0,
+            program: crashed.program,
+            name: crashed.name,
+            file: crashed.file.to_string_lossy().into_owned(),
+            process: crashed.process,
+            how,
+            time: 0,
+            long: crashed.after.as_secs(),
+            times: 1,
+            is_part: false,
+            record: None,
+        };
+        // A connection of its own: that of the desktop belongs to the thread that draws.
+        let told = socket().and_then(|place| {
+            let told = Talk::begin(&place).and_then(|mut talk| talk.act(Act::Crash(CrashAct::Tell(crash))));
+            told.map_err(|error| error.to_string())
+        });
+        if let Err(error) = told {
+            complain!("plumora: nobody hears that a program has ended by itself: {error}");
+        }
+    });
 }
 
 fn read(folders: &Folders, languages: &[String]) -> Vec<Program> {

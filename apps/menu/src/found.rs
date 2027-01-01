@@ -10,12 +10,13 @@ use plumora_look::surface::Window;
 use plumora_look::words::{Words, to_say};
 use plumora_search::{Field, Query, answer};
 
-use crate::entries::{Entry, Sign, What, of_file_at, of_program};
+use crate::entries::{Entry, Sign, What, of_all_sets, of_file_at, of_program, of_set};
 use crate::files::File;
 use crate::leave::choices;
 use crate::leave_view::KINDS;
 use crate::pages::{PAGES, THINGS, called};
-use crate::pictures::{ANSWER, SET};
+use crate::pictures::ANSWER;
+use crate::sets::WORK;
 use crate::used::Used;
 
 /// More of one kind would hide the others.
@@ -23,6 +24,8 @@ const MOST_PROGRAMS: usize = 12;
 const MOST_WINDOWS: usize = 6;
 const MOST_PAGES: usize = 5;
 const MOST_SETS: usize = 5;
+/// What people may write for the panel with all sets.
+const WORDS: &str = to_say("switch activity save session workspace");
 /// For each time that somebody has started a program, up to ten times.
 const USED: u32 = 80;
 
@@ -97,7 +100,7 @@ fn windows(query: &Query, all: &[Window]) -> Ranked {
     best(found.filter(|(_, entry)| !entry.title.is_empty()).collect(), MOST_WINDOWS)
 }
 
-/// The sets of programs, by their names.
+/// The sets, by their names, and the panel with all of them.
 fn sets(query: &Query, desktop: &Desktop) -> Ranked {
     let words = &desktop.words;
     let found = desktop.settings.get(&PROGRAM_SETS).into_iter().filter_map(|set| {
@@ -106,12 +109,16 @@ fn sets(query: &Query, desktop: &Desktop) -> Ranked {
             Field::new(words.say(to_say("Sets of programs")), 60),
             Field::new("Sets of programs", 55),
         ];
-        let rank = query.rank(&fields)?;
-        let names = set.programs.iter().filter_map(|id| Some(desktop.programs.called(id)?.name.as_str()));
-        let about = names.collect::<Vec<_>>().join(" · ");
-        Some((rank, Entry { what: What::Set(set.name.clone()), sign: Sign::Picture(SET), title: set.name, about }))
+        Some((query.rank(&fields)?, of_set(&set, desktop)))
     });
-    best(found.collect(), MOST_SETS)
+    let all = [
+        Field::new(words.say(WORK), 79),
+        Field::new(WORK, 74),
+        Field::new(words.say(WORDS), 50),
+        Field::new(WORDS, 45),
+    ];
+    let all = query.rank(&all).map(|rank| (rank, of_all_sets(WORK, words)));
+    best(found.chain(all).collect(), MOST_SETS)
 }
 
 /// The pages of the settings and what is on them, in the language of the person and in English.

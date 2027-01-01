@@ -3,8 +3,10 @@
 use std::time::Instant;
 
 use alovira::input::Key;
-use alovira::{Color, Rect, Ui, rect};
-use plumora_look::link::{Act, Leave, LeaveAct, NotLeft, SessionAct, State, Ways, WhyNot, ask_session, own_session};
+use alovira::{Color, Rect, Ui};
+use plumora_look::link::{
+    Act, CrashAct, Leave, LeaveAct, NotLeft, SessionAct, State, Ways, WhyNot, ask_session, own_session,
+};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Wish};
 use plumora_look::{Desktop, panel};
 
@@ -12,7 +14,7 @@ use crate::leave::{Does, Stage, Step, choices, way};
 use crate::leave_view::{self as view, CORNERS, Sheet};
 
 pub const NAME: &str = "plumora-leave";
-const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.45);
+pub const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.45);
 
 #[derive(Default)]
 pub struct Leaving {
@@ -108,7 +110,11 @@ impl Leaving {
     fn take(&mut self, step: Option<Step>, desktop: &mut Desktop) {
         match step {
             None => {}
-            Some(Step::Close(windows)) => windows.into_iter().for_each(|window| desktop.wish(window, Wish::Close)),
+            Some(Step::Close(windows)) => {
+                // First, so that nobody hears of a program that breaks on the way out.
+                desktop.act(Act::Crash(CrashAct::Leaving));
+                windows.into_iter().for_each(|window| desktop.wish(window, Wish::Close));
+            }
             Some(Step::Go { leave, .. }) if leave.is_of_session() => {
                 let act = if leave == Leave::Lock { SessionAct::Lock { away: false } } else { SessionAct::End };
                 let asked = own_session().and_then(|place| ask_session(&place, act).map_err(|error| error.to_string()));
@@ -136,24 +142,7 @@ impl Leaving {
     }
 
     pub fn layers(&self, desktop: &Desktop) -> Vec<Layer> {
-        let Some(open) = &self.open else { return Vec::new() };
-        let mut screens: Vec<ScreenId> = desktop.screens.iter().map(|screen| screen.id).collect();
-        // The one with the panel may have been unplugged.
-        let chosen = open.screen.filter(|chosen| screens.contains(chosen)).or(screens.first().copied());
-        if screens.is_empty() {
-            screens.push(ScreenId::default());
-        }
-        let layer = |screen| Layer {
-            name: NAME,
-            screen,
-            depth: Depth::Overlay,
-            edges: Edges { top: true, bottom: true, left: true, right: true },
-            size: (0, 0),
-            // It also lies over the bars.
-            keeps: -1,
-            keys: if chosen.is_none_or(|chosen| chosen == screen) { Keys::Always } else { Keys::Never },
-        };
-        screens.into_iter().map(layer).collect()
+        self.open.as_ref().map(|open| over_all(NAME, open.screen, desktop)).unwrap_or_default()
     }
 
     pub fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
@@ -227,8 +216,29 @@ impl Open {
     }
 }
 
+/// Something that lies over all screens, and has the keyboard on the `chosen` one.
+pub fn over_all(name: &'static str, chosen: Option<ScreenId>, desktop: &Desktop) -> Vec<Layer> {
+    let mut screens: Vec<ScreenId> = desktop.screens.iter().map(|screen| screen.id).collect();
+    // The one with the panel may have been unplugged.
+    let chosen = chosen.filter(|chosen| screens.contains(chosen)).or(screens.first().copied());
+    if screens.is_empty() {
+        screens.push(ScreenId::default());
+    }
+    let layer = |screen| Layer {
+        name,
+        screen,
+        depth: Depth::Overlay,
+        edges: Edges { top: true, bottom: true, left: true, right: true },
+        size: (0, 0),
+        // It also lies over the bars.
+        keeps: -1,
+        keys: if chosen.is_none_or(|chosen| chosen == screen) { Keys::Always } else { Keys::Never },
+    };
+    screens.into_iter().map(layer).collect()
+}
+
 /// Where the mark is after this key.
-fn go(marked: usize, key: Key, (count, columns): (usize, usize), is_mirrored: bool) -> usize {
+pub fn go(marked: usize, key: Key, (count, columns): (usize, usize), is_mirrored: bool) -> usize {
     let last = count.saturating_sub(1);
     let (on, back) = if is_mirrored { (Key::Left, Key::Right) } else { (Key::Right, Key::Left) };
     match key {
@@ -243,9 +253,9 @@ fn go(marked: usize, key: Key, (count, columns): (usize, usize), is_mirrored: bo
     }
 }
 
-fn area(place: Rect) -> Area {
-    let place = rect(place.min.x.round(), place.min.y.round(), place.width().round(), place.height().round());
-    Area::new(place.min.x as i32, place.min.y as i32, place.width() as i32, place.height() as i32)
+pub fn area(place: Rect) -> Area {
+    let (x, y) = (place.min.x.round(), place.min.y.round());
+    Area::new(x as i32, y as i32, (place.max.x.round() - x) as i32, (place.max.y.round() - y) as i32)
 }
 
 #[cfg(test)]

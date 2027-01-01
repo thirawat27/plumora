@@ -25,6 +25,7 @@ pub mod phones;
 mod power;
 mod printers;
 mod privacy;
+mod problems;
 mod programs;
 mod sets;
 mod shortcuts;
@@ -60,7 +61,7 @@ const DEVICES: &str = to_say("Devices");
 const SYSTEM: &str = to_say("System");
 
 /// Those of a group come one after the other.
-pub static PAGES: [Page; 22] = [
+pub static PAGES: [Page; 23] = [
     Page {
         name: "personalize",
         title: to_say("Personalize"),
@@ -230,6 +231,14 @@ pub static PAGES: [Page; 22] = [
         draw: storage::draw,
     },
     Page {
+        name: "problems",
+        title: to_say("Problems"),
+        group: SYSTEM,
+        icon: picture!("icons", "warning"),
+        finds: problems::FINDS,
+        draw: problems::draw,
+    },
+    Page {
         name: "about",
         title: to_say("About"),
         group: SYSTEM,
@@ -254,13 +263,32 @@ mod tests {
     use alovira::{Context, Ui, vec2};
     use plumora_look::Desktop;
     use plumora_look::link::{
-        Battery, BlueDevice, Bluetooth, Device, Flow, Guard, Hotspot, Kind, Level, Light, Net, NetId, Network,
-        NoticeStand, Plan, Power, Question, Radio, Sender, Sound, Stand,
+        Battery, BlueDevice, Bluetooth, Crash, Device, Ended, Flow, Guard, Hotspot, Kind, Level, Light, Net, NetId,
+        Network, NoticeStand, Plan, Power, Question, Radio, Sender, Sound, Stand,
     };
     use plumora_look::words::{Language, Words};
 
     use super::PAGES;
     use crate::here::{Computer, Here};
+
+    fn crash() -> Crash {
+        let (name, file) = ("Mail".to_string(), "/usr/bin/mail".to_string());
+        let how = Ended::Signal(11);
+        let program = String::new();
+        Crash {
+            number: 1,
+            program,
+            name,
+            file,
+            process: 7,
+            how,
+            time: 0,
+            long: 9,
+            times: 2,
+            is_part: false,
+            record: None,
+        }
+    }
 
     fn full() -> Computer {
         let level = Level { loud: 70, is_silent: false };
@@ -298,6 +326,8 @@ mod tests {
                 ..NoticeStand::default()
             }),
             hotspot: Some(["Mine".into(), "secret".into()]),
+            crashes: vec![crash()],
+            opened_crash: Some(1),
             ..Computer::default()
         }
     }

@@ -10,6 +10,7 @@ publish = false
 jiff.workspace = true
 plumora-base.workspace = true
 plumora-bluetooth.workspace = true
+plumora-busy.workspace = true
 plumora-calendar.workspace = true
 plumora-files.workspace = true
 plumora-guests.workspace = true

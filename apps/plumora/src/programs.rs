@@ -4,13 +4,23 @@ use std::io::Write;
 use std::process::Command;
 
 use plumora_base::complain;
+use plumora_link::Act;
 use plumora_programs::{Defaults, Folders, Role, Start, installed, own_folder, startup};
 use plumora_settings::Settings;
 use serde_json::json;
 
+use crate::daemon;
 use crate::failure::Failure;
 
+/// The daemon does it where there is one, because it stays and hears what becomes of the program.
 pub fn start(name: &str) -> Result<(), Failure> {
+    match daemon::talk() {
+        Ok(mut talk) => Ok(talk.act(Act::Start(name.into()))?),
+        Err(_) => start_here(name),
+    }
+}
+
+fn start_here(name: &str) -> Result<(), Failure> {
     let folders = Folders::of_session();
     let all = installed(&folders, &[]);
     let defaults = Defaults::read(&folders);
@@ -52,6 +62,9 @@ fn welcome() {
 /// One that does not start does not hold up the others.
 pub fn startup_run() {
     welcome();
+    if daemon::act(Act::Startup).is_ok() {
+        return;
+    }
     for one in startup(&Folders::of_session(), &[]).into_iter().filter(|one| one.is_on) {
         if let Err(error) = one.program.start(&Start::default()) {
             complain!("plumora: {error}");

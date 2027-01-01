@@ -4,6 +4,8 @@ use alovira::{Icon, icons};
 use plumora_look::programs::Program;
 use plumora_look::words::to_say;
 
+use crate::sets::WORK;
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Part {
     #[default]
@@ -11,6 +13,8 @@ pub enum Part {
     All,
     /// By its number in [`KINDS`].
     Kind(usize),
+    /// Of programs, and of work.
+    Sets,
     Places,
     Recent,
 }
@@ -46,7 +50,7 @@ pub fn parts(programs: &[Program]) -> Vec<Part> {
     let used: Vec<usize> = programs.iter().filter(|program| program.is_shown).map(kind_of).collect();
     let kinds = (0..KINDS.len()).filter(|number| used.contains(number)).map(Part::Kind);
     let first = [Part::Favorites, Part::All].into_iter();
-    first.chain(kinds).chain([Part::Places, Part::Recent]).collect()
+    first.chain(kinds).chain([Part::Sets, Part::Places, Part::Recent]).collect()
 }
 
 impl Part {
@@ -55,6 +59,7 @@ impl Part {
             Self::Favorites => to_say("Favorites"),
             Self::All => to_say("All apps"),
             Self::Kind(number) => KINDS[number].title,
+            Self::Sets => WORK,
             Self::Places => to_say("Places"),
             Self::Recent => to_say("Recent files"),
         }
@@ -65,6 +70,7 @@ impl Part {
             Self::Favorites => icons::STAR,
             Self::All => icons::APPS,
             Self::Kind(number) => KINDS[number].icon,
+            Self::Sets => icons::WINDOW,
             Self::Places => icons::FOLDER,
             Self::Recent => icons::HISTORY,
         }

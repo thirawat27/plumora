@@ -216,7 +216,7 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 141] = [
+pub static ALL: [&dyn Named; 142] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -280,6 +280,7 @@ pub static ALL: [&dyn Named; 141] = [
     &NIGHT_WARMTH,
     &USAGE_COUNT,
     &USAGE_BREAK,
+    &CRASHES,
     &QUIET,
     &QUIET_HOURS,
     &QUIET_FROM,

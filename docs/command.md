@@ -34,7 +34,8 @@ plumora setting bar.all '[{ edge = "left", size = 72 }]'
 `plumora settings` opens the window with the settings, and `plumora settings sound` opens it at a page. If it is open already,
 it shows that page and comes to the front. The pages are `personalize`, `bar`, `windows`, `access`, `display`, `sound`,
 `mouse`, `keyboard`, `shortcuts`, `network`, `bluetooth`, `printers`, `power`, `programs`, `startup`, `notices`, `people`,
-`privacy`, `time`, `language`, `storage` and `about`.
+`privacy`, `time`, `language`, `storage`,
+`problems` and `about`.
 
 ## Programs
 
@@ -44,7 +45,8 @@ plumora program browser     # the one that you have chosen for this
 plumora startup             # the programs that start with the login
 ```
 
-A key for a program, as the page "Shortcuts" makes it, uses the first one. `plumora startup run` starts the programs of the
+The desktop starts it, as the start menu would, so that what you have set in a terminal does not count for it. A key for a
+program, as the page "Shortcuts" makes it, uses the first one. `plumora startup run` starts the programs of the
 login once more. The session does that by itself.
 
 ## Programs that belong together
@@ -54,11 +56,22 @@ plumora sets                                    # those that you have, with thei
 plumora sets keep Work firefox org.gnome.Geary  # makes one, or changes the one with this name
 plumora sets open Work                          # opens all of its programs
 plumora sets forget Work                        # forgets it. The programs stay
+plumora sets save Work                          # keeps how everything is now, as a set of work
+plumora sets switch Work                        # brings all of that back
+plumora sets choose                             # shows them on the screen, to switch to one
 ```
 
 The overview (Super+Tab) makes one of the windows of a workspace, and opens it again. The search of the start menu finds it by
 its name. Both leave out a program that has a window there already. `plumora --json sets` has an object in each line, with
 `name` and `programs`.
+
+A set of work also has the workspace of each program, the wallpaper, and whether nothing pops up. Switching to it asks all windows
+to close that do not belong to it. If some stay, mostly because something is not saved, the screen names them as at leaving, and
+nothing else happens until you go there, stay, or leave them open. None is ever closed against its question. Then the wallpaper and
+do not disturb change, the programs without a window start, and each one comes to its workspace, as long as its window is there
+within half a minute. A program counts once, with the workspace on the screen where it is, and what it has open in it is its own
+matter. Saving takes the place of a set with the same name. The start menu and the overview show these sets as well, a key gets
+one with `ask sets Work`, and `ask sets` shows all. In JSON such a set has `work` with `spaces`, `wallpaper` and `quiet`.
 
 ## Notifications
 
@@ -109,13 +122,53 @@ a notice always says that there is one. Where the pictures go is in [the setting
 ## What runs
 
 ```sh
-plumora tasks    # opens the task manager, as Ctrl+Shift+Esc does
-plumora busy     # lists the programs that run, the busiest first
+plumora tasks           # opens the task manager, as Ctrl+Shift+Esc does
+plumora busy            # lists the programs that run, the busiest first
+plumora busy all        # what the programs have needed since the login, added up
+plumora busy login      # how long the programs of the login took
+plumora busy sensors    # temperatures, fans and watts
 ```
 
 All processes of a program count together, and so do those of the desktop and those of the system. `plumora --json busy` has
 an object in each line, with `name`, `id`, `processor` in percent of the whole computer, `memory`, `read` and `written` in
 bytes, and `processes`.
+
+`busy all` shows how long each program has worked, the most memory that it had at once, and how much it has read from the
+disks and written to them. Programs that have ended count as well. The daemon looks once a minute, so that the last minute of a
+program that has ended can be missing. It keeps this only in the memory of the computer, and begins anew with each login.
+
+`busy login` shows when the first window of a program was there, and how long the program has worked in the first 30 seconds.
+It knows that 30 seconds after the login. A program without a window in the first minute has "no window". The page "Programs at
+the login" of the settings shows the same, beside the switch that leaves a program out.
+
+`busy sensors` shows nothing where the computer tells nothing, as a virtual machine. How much the processor needs is told only
+to administrators on most systems. With a battery in use, the line "out of the battery" is what the whole computer needs.
+
+## Programs that end by themselves
+
+```sh
+plumora crashes             # those that have done so, the newest first, each with a number
+plumora crashes 3           # all that is known of this one, to copy it into a report
+plumora crashes forget 3    # takes this one out of the list
+plumora crashes clear       # forgets them all
+plumora setting crashes.tell off    # tells nothing and keeps nothing from now on
+```
+
+When a program breaks, a short notice says so, with a button that opens it again. One that does it again and again is told
+twice and no more. Nothing is said of a program that somebody has ended, and nothing while you log out.
+
+What is kept is its name, the file that ran, the signal or the number with which it ended, when that was, for how long it ran
+and how often it has happened. What the program was given, such as the names of files, and its surroundings are never kept,
+because both can be private. If systemd-coredump has kept its memory, the place of that is named. The last 50 are in
+`~/.local/state/plumora/crashes`, which only you can read, and none of it is ever sent anywhere.
+
+Plumora sees the end of what it has started itself: from the bar, the start menu, the desktop, a key, a notice, at the login
+or with `plumora program`. It does not see that of a program that you start in a terminal, and that of one which was already
+open when the part that had started it began anew, as after `plumora restart`. A program that hands itself on to a process
+in the background, or that lives on in another that was open before, is not seen either.
+
+`plumora --json crashes` has an object in each line, with `number`, `name`, `id`, `file`, `signal` or `code`, `time` in seconds
+since 1970, `times`, `ran` in seconds, `desktop` for a part of the desktop itself, and `record`.
 
 ## Old files
 

@@ -4,8 +4,8 @@ use std::path::Path;
 
 use alovira::access::{AccessNode, Role};
 use alovira::{
-    Banner, Color, ComboBox, Corners, Icon, Insets, Motion, Rect, ResponseExt, Sense, Slider, TextField, TextStyle,
-    Toggle, Ui, Vec2, Weight, Widgets, rect, vec2,
+    Banner, Button, Color, ComboBox, Corners, Icon, Insets, Motion, Rect, ResponseExt, Sense, Slider, TextField,
+    TextStyle, Toggle, Ui, Vec2, Weight, Widgets, rect, vec2,
 };
 pub use plumora_look::ground;
 use plumora_look::programs::{home, themes};
@@ -104,6 +104,19 @@ pub fn row<R>(
         ui.ctx.request_relayout();
     }
     placed.inner.inner
+}
+
+/// One of several things with the same buttons. So that a reader says which one they belong to, it says the name as well.
+pub fn thing(ui: &mut Ui, here: &mut Here, name: &str, note: &str, controls: impl FnOnce(&mut Ui, &mut Here)) {
+    let id = ui.name(("thing", name));
+    let place = Rect::from_min_size(ui.cursor(), vec2(ui.available_width(), HIGH));
+    ui.describe(|| AccessNode::new(id, Role::Label, place, name));
+    row(ui, here, name, note, controls);
+}
+
+/// A button with only a picture, which says what it is for.
+pub fn sign(ui: &mut Ui, icon: Icon, name: &str) -> bool {
+    ui.add(Button::icon_only(icon).name(name)).tooltip(ui, name).clicked
 }
 
 /// Only words, which cannot be changed.

@@ -72,6 +72,7 @@ pub const SYSTEM: &[Usual] = &[
     usual("alt+print", "ask shot window", to_say("Picture of the window, at once")),
     usual("", "run plumora color", to_say("Copy a color from the screen")),
     usual("super+tab", "ask overview", to_say("Overview")),
+    usual("", "ask sets", to_say("Sets of work")),
     usual("alt+f2", "ask run", to_say("Run a command")),
     usual("super+v", "ask clips", to_say("What you have copied")),
     usual("super+.", "ask emoji", to_say("Emoji")),
