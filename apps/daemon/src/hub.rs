@@ -9,7 +9,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread;
 
 use plumora_base::complain;
-use plumora_link::{Act, Ask, Lines, State, Told, Topic, VERSION, line};
+use plumora_link::{Act, Ask, Cast, Lines, State, Told, Topic, VERSION, line};
 
 /// So many lines may wait for somebody. One who does not read is left behind, and the others do not notice.
 const MOST: usize = 256;
@@ -23,6 +23,8 @@ struct Inside {
     /// By a number that is never used again.
     listeners: BTreeMap<u64, Listener>,
     last: u64,
+    /// What is shown to others now, by whom.
+    casts: BTreeMap<u64, Cast>,
 }
 
 struct Listener {
@@ -105,7 +107,12 @@ impl Hub {
             own
         };
         let ended = self.listen(own, socket, act);
-        self.inside().listeners.remove(&own);
+        {
+            let mut inside = self.inside();
+            inside.listeners.remove(&own);
+            inside.casts.remove(&own);
+        }
+        self.look_for_casts();
         self.look_for_tracers();
         ended
     }
@@ -125,6 +132,10 @@ impl Hub {
                     Ask::Follow(topics) => {
                         self.follow(own, topics);
                         self.look_for_tracers();
+                    }
+                    Ask::Cast(cast) => {
+                        self.inside().casts.insert(own, cast);
+                        self.look_for_casts();
                     }
                     Ask::Act(number, what) => self.answer(own, &Told::Answer(number, act(what))),
                 }
@@ -150,6 +161,12 @@ impl Hub {
         listener.topics = topics;
     }
 
+    /// What is shown to others ends with whoever shows it, also when that one crashes.
+    fn look_for_casts(&self) {
+        let all = self.inside().casts.values().cloned().collect();
+        self.tell(State::Casts(all));
+    }
+
     /// The programs measure their pictures only while somebody follows them.
     fn look_for_tracers(&self) {
         let is_traced = self.inside().listeners.values().any(|it| it.topics.contains(&Topic::Frames));
@@ -173,8 +190,9 @@ mod tests {
     use std::os::unix::net::UnixStream;
     use std::sync::Arc;
     use std::thread;
+    use std::time::Duration;
 
-    use plumora_link::{Ask, Lines, State, Told, Topic, line};
+    use plumora_link::{Ask, Cast, CastKind, Lines, State, Told, Topic, line};
 
     use super::{Hub, MOST};
 
@@ -212,6 +230,36 @@ mod tests {
         let menu = [Told::State(State::Menu(None))];
         assert_eq!(follow(&[&[Topic::Settings, Topic::Menu]]), menu);
         assert_eq!(follow(&[&[Topic::Settings], &[Topic::Settings, Topic::Menu]]), menu);
+    }
+
+    #[test]
+    fn what_is_shown_to_others_ends_with_whoever_shows_it() {
+        let hub = Arc::new(Hub::default());
+        hub.tell(State::Settings(String::new()));
+        let mut shows = join(&hub);
+        let cast = |what: &str| Cast {
+            number: 7,
+            kind: CastKind::Shows,
+            who: "Meet".into(),
+            what: vec![what.into()],
+            since: 0,
+        };
+        let now = |wanted: &[Cast]| {
+            for _ in 0..200 {
+                let is = hub.inside().states.get(&Topic::Casts).cloned();
+                if is == Some(State::Casts(wanted.to_vec())) {
+                    return;
+                }
+                thread::sleep(Duration::from_millis(10));
+            }
+            panic!("it does not become {wanted:?}");
+        };
+        for what in ["DP-1", "Notes"] {
+            shows.write_all(line(&Ask::Cast(cast(what))).as_bytes()).unwrap();
+            now(&[cast(what)]);
+        }
+        drop(shows);
+        now(&[]);
     }
 
     #[test]

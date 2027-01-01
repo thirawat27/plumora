@@ -1,7 +1,9 @@
 //! Asking the session itself for something.
 
+use std::collections::VecDeque;
 use std::io::{self, Read, Write};
 use std::net::Shutdown;
+use std::os::fd::{AsFd, BorrowedFd, OwnedFd};
 use std::os::unix::net::UnixStream;
 use std::path::Path;
 use std::time::Duration;
@@ -10,6 +12,7 @@ use rustix::net::sockopt::socket_peercred;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 
+use crate::casts::{CastDoes, CastTold, CastWanted};
 use crate::leave::SessionAct;
 use crate::shots::{ShotDone, ShotWanted};
 use crate::wire::{Lines, line};
@@ -67,6 +70,92 @@ fn hear<T: DeserializeOwned>(mut socket: &UnixStream) -> io::Result<T> {
     }
 }
 
+/// Something that is shown for as long as somebody wants it.
+pub struct CastAsked(UnixStream);
+
+impl CastAsked {
+    pub fn new(place: &Path, wanted: CastWanted) -> io::Result<Self> {
+        begin(place, &SessionAct::Cast(wanted), None).map(Self)
+    }
+
+    /// What is told of it, for a thread of its own.
+    pub fn hears(&self) -> io::Result<CastHears> {
+        Ok(CastHears { socket: self.0.try_clone()?, lines: Lines::default(), heard: VecDeque::new() })
+    }
+
+    /// What somebody does from far away.
+    pub fn does(&self, does: &CastDoes) -> io::Result<()> {
+        (&self.0).write_all(line(does).as_bytes())
+    }
+
+    /// It ends.
+    pub fn leave(&self) {
+        // It has ended already if this does not work.
+        let _ = self.0.shutdown(Shutdown::Both);
+    }
+}
+
+pub struct CastHears {
+    socket: UnixStream,
+    lines: Lines,
+    heard: VecDeque<CastTold>,
+}
+
+impl CastHears {
+    /// Waits for what is told next. It fails after the last one.
+    pub fn hear(&mut self) -> io::Result<CastTold> {
+        loop {
+            if let Some(told) = self.heard.pop_front() {
+                return Ok(told);
+            }
+            match self.lines.read(&self.socket) {
+                Ok(told) => self.heard.extend(told),
+                Err(error) if error.kind() == io::ErrorKind::Interrupted => {}
+                Err(error) => return Err(error),
+            }
+        }
+    }
+}
+
+/// The other side, for the program that shows it. Whoever asked is its output.
+pub struct CastSays {
+    socket: UnixStream,
+    lines: Lines,
+}
+
+impl CastSays {
+    pub fn new(output: OwnedFd) -> io::Result<Self> {
+        let socket = UnixStream::from(output);
+        // Nobody waits for what somebody may do.
+        socket.set_nonblocking(true)?;
+        Ok(Self { socket, lines: Lines::default() })
+    }
+
+    pub fn file(&self) -> BorrowedFd<'_> {
+        self.socket.as_fd()
+    }
+
+    /// Whoever does not read it in time is not there any more.
+    pub fn say(&self, told: &CastTold) -> io::Result<()> {
+        (&self.socket).write_all(line(told).as_bytes())
+    }
+
+    /// What has been done since the last time. It fails when nobody is there any more.
+    pub fn done(&mut self) -> io::Result<Vec<CastDoes>> {
+        let mut all = Vec::new();
+        loop {
+            match self.lines.read(&self.socket) {
+                Ok(done) => all.extend(done),
+                Err(error) if error.kind() == io::ErrorKind::WouldBlock => return Ok(all),
+                Err(error) if error.kind() == io::ErrorKind::Interrupted => {}
+                // What came before the end still counts.
+                Err(_) if !all.is_empty() => return Ok(all),
+                Err(error) => return Err(error),
+            }
+        }
+    }
+}
+
 /// For the session: what somebody asks who has come through its socket.
 pub fn hear_session(socket: UnixStream) -> io::Result<(SessionAct, Asker)> {
     socket.set_read_timeout(Some(PATIENCE))?;
@@ -85,6 +174,12 @@ impl Asker {
     /// Why it was not done, if it was not.
     pub fn answer<T: Serialize>(mut self, done: Result<T, String>) -> io::Result<()> {
         self.0.write_all(line(&done).as_bytes())
+    }
+
+    /// For a program that talks with whoever asked from now on.
+    pub fn give(self) -> io::Result<OwnedFd> {
+        self.0.set_read_timeout(None)?;
+        Ok(self.0.into())
     }
 
     /// The number of its process.

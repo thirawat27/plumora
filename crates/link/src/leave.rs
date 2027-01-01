@@ -2,6 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::casts::CastWanted;
 use crate::shots::ShotWanted;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -112,4 +113,7 @@ pub enum SessionAct {
     ///
     /// [`ShotDone`]: crate::ShotDone
     Shot(ShotWanted),
+    /// Shows a screen or a window to somebody, or makes a video of it. What is said after it are
+    /// [`CastTold`](crate::CastTold) in the one direction and [`CastDoes`](crate::CastDoes) in the other.
+    Cast(CastWanted),
 }

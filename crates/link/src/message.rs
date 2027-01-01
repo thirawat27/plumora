@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 use crate::accounts::{AccountAct, Accounts};
 use crate::bluetooth::{Bluetooth, BluetoothAct};
 use crate::calendar::{AlarmAct, CalendarAct, Days, Happening, Ringing, Usage};
+use crate::casts::{Cast, CastAct};
 use crate::clips::{Clip, ClipAct};
 use crate::crashes::{Crash, CrashAct};
 use crate::leave::{Leave, LeaveAct, Ways};
@@ -32,6 +33,8 @@ pub enum Ask {
     Follow(Vec<Topic>),
     /// The answer has the same number.
     Act(u64, Act),
+    /// This goes on for as long as whoever says it stays connected, or until it says something else.
+    Cast(Cast),
 }
 
 /// Something that the daemon does.
@@ -105,6 +108,8 @@ pub enum Act {
     Panel,
     /// Opens the keyboard on the screen, closes it, or does whatever it is not now. It fails when there is no bar.
     Keypad(Option<bool>),
+    /// It fails when nothing is shown to anybody.
+    Cast(CastAct),
 }
 
 /// From the daemon.
@@ -158,6 +163,8 @@ pub enum Topic {
     Tablet,
     Camera,
     Airplane,
+    Casts,
+    CastAct,
 }
 
 /// How something is, always all of it.
@@ -223,6 +230,10 @@ pub enum State {
     Tablet(bool),
     /// The names of the programs that have a camera open. One that nobody knows has an empty name.
     Camera(Vec<String>),
+    /// What others see of the screens now, and the videos that are made.
+    Casts(Vec<Cast>),
+    /// Somebody wants something of one of them.
+    CastAct(CastAct),
     /// Whether all radios are off because somebody wanted that. Nothing for a computer without any.
     Airplane(Option<bool>),
 }
@@ -265,6 +276,8 @@ impl State {
             Self::Tablet(_) => Topic::Tablet,
             Self::Camera(_) => Topic::Camera,
             Self::Airplane(_) => Topic::Airplane,
+            Self::Casts(_) => Topic::Casts,
+            Self::CastAct(_) => Topic::CastAct,
         }
     }
 }
