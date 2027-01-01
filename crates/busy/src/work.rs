@@ -16,6 +16,8 @@ const RUNNERS: [&str; 16] = [
 const OWN: [&str; 3] = ["plumora", "luminus", "Xwayland"];
 /// Those of them that people open and close like any other program.
 const OPENED: [&str; 3] = ["plumora-files", "plumora-settings", "plumora-tasks"];
+/// Those of them that begin only helpers of their own, such as what writes a video of the screen.
+const HELPED: [&str; 1] = ["plumora-cast"];
 /// They begin the programs of a person, and are none of these programs themselves.
 const FIRST: [&str; 4] = ["systemd", "dbus-daemon", "dbus-broker", "init"];
 
@@ -84,6 +86,7 @@ fn whose(process: &Process, by_id: &HashMap<u32, &Process>, known: &HashMap<u32,
         // The numbers can have changed while they were read, and then it could go round.
         let above = by_id.get(&at.parent).filter(|above| above.user == user && seen.insert(above.id));
         match above {
+            Some(above) if is_one(above, &HELPED) => return Of::Desktop,
             Some(above) if !is_one(above, &OWN) && !is_one(above, &FIRST) => at = above,
             _ => return Of::Other(name(at)),
         }
@@ -224,6 +227,8 @@ mod tests {
             process(50, 3, "plumora-files"),
             // Nobody has installed what it is called.
             process(51, 3, "plumora-tasks"),
+            process(52, 3, "plumora-cast"),
+            process(53, 52, "gst-launch-1.0"),
         ];
         let need = Need { processor: 0.1, memory: 10, disk: (1, 2) };
         let reading = Reading { all: all.into_iter().map(|process| (process, need)).collect(), ..Reading::default() };
@@ -236,7 +241,7 @@ mod tests {
             (program("plumora-files"), vec![50]),
             (Of::Other("player".into()), vec![10, 11]),
             (Of::Other("systemd".into()), vec![2]),
-            (Of::Desktop, vec![3, 12, 51]),
+            (Of::Desktop, vec![3, 12, 51, 52, 53]),
             (Of::System, vec![40]),
         ];
         assert_eq!(is, wanted);
