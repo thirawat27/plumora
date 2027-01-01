@@ -78,7 +78,7 @@ impl Program {
 }
 
 /// Each line, and whether it belongs to the program itself and not to one of its actions.
-fn lines(text: &str) -> impl Iterator<Item = (&str, bool)> {
+pub(crate) fn lines(text: &str) -> impl Iterator<Item = (&str, bool)> {
     let mut is_inside = false;
     text.lines().map(move |line| {
         let is_head = line.trim_start().starts_with('[');
@@ -90,7 +90,7 @@ fn lines(text: &str) -> impl Iterator<Item = (&str, bool)> {
 }
 
 /// `Name` of `Name[th]=ไฟล์`.
-fn key(line: &str) -> &str {
+pub(crate) fn key(line: &str) -> &str {
     let key = line.split_once('=').map_or("", |(key, _)| key.trim());
     key.split('[').next().unwrap_or(key)
 }

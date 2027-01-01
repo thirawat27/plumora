@@ -12,9 +12,10 @@ use std::time::Duration;
 
 use plumora_base::complain;
 use plumora_files::Ears;
+use plumora_look::programs::desktop_folder;
 use rustix::event::{EventfdFlags, eventfd};
 
-use super::files::{File, folder, names, read};
+use super::files::{File, names, read};
 
 /// What comes so soon after the first change belongs to it.
 const PAUSE: Duration = Duration::from_millis(120);
@@ -68,7 +69,7 @@ fn ring(bell: &OwnedFd) {
 fn follow(languages: &[String], tell: &Sender<Seen>, bell: &OwnedFd) {
     let mut last = None;
     loop {
-        let folder = folder(&|name| var_os(name));
+        let folder = desktop_folder(&|name| var_os(name));
         let names = names(&|name| var_os(name));
         // Before the look at the folder, so that nothing is missed between the two.
         let ears = Ears::new(folder.as_deref(), names.as_deref());

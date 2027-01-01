@@ -10,11 +10,10 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use plumora_files::{as_people_read, title};
-use plumora_look::programs::{Program, named_folder, own_folder, text_of};
+use plumora_look::programs::{Program, own_folder};
 
 /// More are never read. Nobody finds anything among so many.
 const MOST: usize = 5000;
-const LARGEST: u64 = 1 << 20;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Kind {
@@ -40,15 +39,6 @@ pub enum Order {
     Kind,
     /// The last one first.
     Time,
-}
-
-/// The folder on the desktop, by `user-dirs.dirs`. Somebody who wants none has the home folder there, and then there is
-/// nothing.
-pub fn folder(variable: &dyn Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
-    let home = variable("HOME").map(PathBuf::from).filter(|home| home.is_absolute())?;
-    let named = names(variable).and_then(|file| text_of(&file, LARGEST)).unwrap_or_default();
-    let folder = named_folder(&named, "DESKTOP", &home).unwrap_or_else(|| home.join("Desktop"));
-    (folder.components().ne(home.components())).then_some(folder)
 }
 
 /// The file that says it.
@@ -101,28 +91,13 @@ pub fn sort(files: &mut [File], order: Order) {
 
 #[cfg(test)]
 mod tests {
-    use std::ffi::{OsStr, OsString};
+    use std::ffi::OsStr;
     use std::fs::{self, Permissions};
     use std::os::unix::ffi::OsStrExt;
     use std::os::unix::fs::{PermissionsExt, symlink};
 
-    use super::{Kind, Order, folder, read, sort};
+    use super::{Kind, Order, read, sort};
     use crate::testing::Disk;
-
-    #[test]
-    fn the_folder_is_the_one_that_somebody_has_chosen() {
-        let disk = Disk::new("user-dirs");
-        let of = |text: Option<&str>| {
-            fs::create_dir_all(disk.path(".config")).unwrap();
-            let file = disk.path(".config/user-dirs.dirs");
-            text.map_or_else(|| _ = fs::remove_file(&file), |text| fs::write(&file, text).unwrap());
-            folder(&|name| (name == "HOME").then(|| OsString::from(&disk.0)))
-        };
-        assert_eq!(of(None), Some(disk.path("Desktop")));
-        assert_eq!(of(Some("XDG_DESKTOP_DIR=\"$HOME/เดสก์ท็อป\"\n")), Some(disk.path("เดสก์ท็อป")));
-        assert_eq!(of(Some("XDG_DESKTOP_DIR=\"$HOME/\"\n")), None);
-        assert_eq!(folder(&|_| None), None);
-    }
 
     #[test]
     fn everything_in_the_folder_is_there_but_what_is_hidden() {
