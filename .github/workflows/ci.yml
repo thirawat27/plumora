@@ -66,18 +66,23 @@ jobs:
             target/plumora/${{ matrix.distribution }}/machine/pictures
           retention-days: 7
 
-  # The archive for all distributions, on a computer with ARM. Its containers need no virtual machine.
+  # The archive for all distributions and the package of Alpine, on a computer with ARM. Their containers need no virtual
+  # machine.
   arm:
     needs: code
+    strategy:
+      fail-fast: false
+      matrix:
+        distribution: [any, alpine]
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - run: rustup toolchain install 1.101.0 --profile minimal && rustup default 1.101.0
-      - run: cargo plumora machine any
+      - run: cargo plumora machine ${{ matrix.distribution }}
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: any-arm
-          path: target/plumora/any/plumora*
+          name: ${{ matrix.distribution }}-arm
+          path: target/plumora/${{ matrix.distribution }}/plumora*
           retention-days: 7

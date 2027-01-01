@@ -3,7 +3,7 @@ pkgname=plumora-greeter
 pkgver=$PLUMORA_VERSION
 pkgrel=1
 pkgdesc='The login screen of the Plumora desktop, for greetd'
-arch=(x86_64)
+arch=(x86_64 aarch64)
 url='https://github.com/thirawat27/plumora'
 license=(GPL-3.0-only)
 depends=("plumora=$pkgver-$pkgrel" greetd)
