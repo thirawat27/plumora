@@ -1,28 +1,25 @@
 //! Hears what programs send and what somebody does with it, and tells how it is.
 
-use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant, SystemTime};
 
-use plumora_base::plain;
 use plumora_bus::BUS;
-use plumora_link::{Drawn, Notice, NoticeAct, NoticeStand, State, Weight};
+use plumora_link::{NoticeAct, NoticeStand, State};
 use zbus::{Connection, Message};
 
 use crate::board::{Board, Why};
 use crate::bus::{self, NAME};
 use crate::events::Event;
-use crate::read::{Came, Stays};
+use crate::own::{self, Owns, Tags};
+use crate::read::Came;
 use crate::ways::Ways;
 
 /// At least between two times that all is told: programs often send several at once.
 const TOGETHER: Duration = Duration::from_millis(30);
 /// How often it looks at the clock while there are hours to look for. The computer may have slept.
 const CLOCK: Duration = Duration::from_secs(60);
-/// The name under which the desktop itself says something.
-const OWN: &str = "plumora";
 /// Longer answers are cut.
 const LONGEST: usize = 4000;
 
@@ -32,6 +29,9 @@ pub type Clock = Box<dyn Fn() -> u8 + Send>;
 struct Keeper<'a> {
     connection: Connection,
     board: &'a mut Board,
+    /// Those of the desktop itself.
+    tags: Tags,
+    owns: &'a Owns,
     ways: &'a Mutex<Ways>,
     clock: &'a Clock,
     tell: &'a dyn Fn(State),
@@ -47,7 +47,7 @@ pub fn run(
     address: Option<&str>,
     events: &Sender<Event>,
     heard: &Receiver<Event>,
-    (ways, is_there): &(Arc<Mutex<Ways>>, Arc<AtomicBool>),
+    (ways, is_there, owns): &(Arc<Mutex<Ways>>, Arc<AtomicBool>, Owns),
     (clock, tell): (&Clock, &dyn Fn(State)),
 ) {
     let mut board = Board::default();
@@ -63,6 +63,8 @@ pub fn run(
         let mut keeper = Keeper {
             connection,
             board: &mut board,
+            tags: Tags::default(),
+            owns,
             ways,
             clock,
             tell,
@@ -72,6 +74,7 @@ pub fn run(
             told: Instant::now(),
         };
         keeper.follow_ways();
+        keeper.ring();
         is_there.store(true, Ordering::Relaxed);
         keeper.follow(heard);
         is_there.store(false, Ordering::Relaxed);
@@ -103,6 +106,8 @@ impl Keeper<'_> {
                 Ok(Event::Back(number)) => self.board.close(number, Why::Program),
                 Ok(Event::Heard(message)) => self.hear(&message),
                 Ok(Event::Does(does)) => self.act(does),
+                Ok(Event::Ring) => self.ring(),
+                Ok(Event::TakeBack(tag)) => self.board.close(self.tags.number(&tag), Why::Program),
                 Ok(Event::Ways) => self.follow_ways(),
                 Err(RecvTimeoutError::Timeout) => {}
             }
@@ -113,6 +118,16 @@ impl Keeper<'_> {
         self.board.set_hour((self.clock)());
         let time = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).unwrap_or_default();
         self.board.come(came, replaces, Instant::now(), time.as_secs().cast_signed())
+    }
+
+    /// Shows those that wait.
+    fn ring(&mut self) {
+        for own in self.owns.take() {
+            // It comes to the front again, and does not only change.
+            self.board.close(self.tags.number(&own.tag), Why::Program);
+            let number = self.come(own::came(&own), 0);
+            self.tags.add(number, own.tag);
+        }
     }
 
     fn follow_ways(&mut self) {
@@ -127,6 +142,9 @@ impl Keeper<'_> {
         }
         self.board.look(now);
         for (owner, word) in self.board.take_words() {
+            if self.tags.hear(&owner, &word, self.owns) {
+                continue;
+            }
             if let Err(error) = bus::say(&self.connection, &owner, &word) {
                 plumora_base::complain!(
                     "plumora-daemon: a program does not hear what was done with its notice: {error}"
@@ -169,7 +187,7 @@ impl Keeper<'_> {
     fn act(&mut self, does: NoticeAct) {
         let done = match does {
             NoticeAct::Show { title, text, is_urgent, icon, file } => {
-                self.come(own((&title, &text), is_urgent, icon, file), 0);
+                self.come(own::plain_one(&title, &text, is_urgent, &icon, file), 0);
                 Ok(())
             }
             NoticeAct::Close(number) => {
@@ -195,16 +213,4 @@ impl Keeper<'_> {
             plumora_base::complain!("plumora-daemon: {why}");
         }
     }
-}
-
-/// One of the desktop itself. No program waits for what becomes of it.
-fn own((title, text): (&str, &str), is_urgent: bool, icon: String, file: Option<PathBuf>) -> Came {
-    let from = plumora_link::Sender { program: OWN.into(), name: "Plumora".into() };
-    let weight = if is_urgent { Weight::Urgent } else { Weight::default() };
-    let (title, text) = (plain(title, 1, 200), plain(text, 12, 600));
-    let file = file.filter(|file| file.is_absolute());
-    let drawn = |name: String| Drawn { name, ..Drawn::default() };
-    let picture = file.as_ref().and_then(|file| file.to_str()).map(|file| drawn(file.into()));
-    let notice = Notice { from, title, text, weight, icon: drawn(icon), picture, file, ..Notice::default() };
-    Came { notice, owner: None, stays: Stays::Usual, is_transient: false, is_resident: false }
 }

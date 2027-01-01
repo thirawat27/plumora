@@ -5,8 +5,8 @@ use std::sync::mpsc::{Receiver, channel};
 use std::time::{Duration, Instant};
 
 use plumora_bus::Trial;
-use plumora_link::{Notice, NoticeAct, NoticeStand, State};
-use plumora_notices::{Notices, Way, Ways};
+use plumora_link::{Button, Notice, NoticeAct, NoticeStand, State};
+use plumora_notices::{Notices, Own, Way, Ways};
 use zbus::message::Type;
 use zbus::{Connection, Message, MessageStream, Variant, connection};
 
@@ -212,4 +212,58 @@ fn without_a_bus_nothing_is_promised() {
     let notices = Notices::start(Some(nowhere), Box::new(|| 0), move |state| teller.send(state).unwrap());
     assert_eq!(wait(&told, stand), NoticeStand::default());
     assert!(notices.act(NoticeAct::CloseAll).is_err());
+}
+
+#[test]
+fn the_desktop_hears_what_somebody_does_with_its_own() {
+    let bus = Trial::new();
+    // Whatever it has to say in its first moments is not lost.
+    let (notices, told) = start(&bus);
+    let (answer, heard) = channel();
+    notices.on_answer(move |tag, button| answer.send((tag, button)).unwrap());
+    let ring = |tag: &str| {
+        let button = Button { name: "later".into(), text: "Later".into() };
+        let (tag, title) = (tag.to_string(), "Up".to_string());
+        notices.ring(Own { tag, title, is_urgent: true, buttons: vec![button], ..Own::default() });
+    };
+    ring("a");
+    let first = wait(&told, |state| popups(state)?.pop());
+    assert_eq!((first.title.as_str(), first.buttons.len()), ("Up", 1));
+    // The same once more takes its place, and nobody has done anything with the first one.
+    ring("a");
+    let second = wait(&told, |state| popups(state)?.pop().filter(|it| it.number != first.number));
+    notices.act(NoticeAct::Choose { number: second.number, button: "later".into(), token: None }).unwrap();
+    let next = || heard.recv_timeout(Duration::from_secs(5)).unwrap();
+    assert_eq!(next(), ("a".to_string(), Some("later".to_string())));
+    wait(&told, |state| popups(state)?.is_empty().then_some(()));
+    ring("b");
+    let third = wait(&told, |state| popups(state)?.pop());
+    notices.act(NoticeAct::Close(third.number)).unwrap();
+    assert_eq!(next(), ("b".to_string(), None));
+    ring("c");
+    wait(&told, |state| popups(state)?.pop());
+    notices.take_back("c");
+    wait(&told, |state| popups(state)?.is_empty().then_some(()));
+    assert!(heard.recv_timeout(Duration::from_millis(100)).is_err());
+}
+
+#[test]
+fn an_urgent_one_of_the_desktop_stays() {
+    let bus = Trial::new();
+    let (notices, told) = start(&bus);
+    notices.set_ways(Ways { seconds: 1, ..Ways::default() });
+    wait(&told, |state| stand(state).filter(|stand| stand.is_ours));
+    let show = |title: &str, is_urgent| {
+        let show =
+            NoticeAct::Show { title: title.into(), text: String::new(), is_urgent, icon: String::new(), file: None };
+        while notices.act(show.clone()).is_err() {
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    };
+    show("tea", true);
+    wait(&told, |state| (popups(state)?.len() == 1).then_some(()));
+    show("mail", false);
+    wait(&told, |state| (popups(state)?.len() == 2).then_some(()));
+    let left = wait(&told, |state| popups(state).filter(|popups| popups.len() == 1));
+    assert_eq!(left[0].title, "tea");
 }

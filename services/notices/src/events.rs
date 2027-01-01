@@ -15,6 +15,10 @@ pub enum Event {
     /// The bus has ended.
     Ended,
     Does(NoticeAct),
+    /// The desktop itself has something to show.
+    Ring,
+    /// The desktop takes the one with this tag back.
+    TakeBack(String),
     /// Somebody has chosen something else in the settings.
     Ways,
 }
