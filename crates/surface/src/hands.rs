@@ -4,12 +4,17 @@ use wayland_client::protocol::wl_data_device::{self, WlDataDevice};
 use wayland_client::protocol::wl_data_device_manager::WlDataDeviceManager;
 use wayland_client::protocol::wl_data_offer::{self, WlDataOffer};
 use wayland_client::protocol::wl_data_source::{self, WlDataSource};
+use wayland_client::protocol::wl_surface::WlSurface;
 use wayland_client::protocol::wl_touch::{self, WlTouch};
 use wayland_client::{Connection, Dispatch, QueueHandle, delegate_noop, event_created_child};
 use wayland_protocols::wp::text_input::zv3::client::zwp_text_input_manager_v3::ZwpTextInputManagerV3;
 use wayland_protocols::wp::text_input::zv3::client::zwp_text_input_v3::{self, ZwpTextInputV3};
 
 use crate::carrying::CarryEvent;
+use crate::protocol::typing::zwp_virtual_keyboard_manager_v1::ZwpVirtualKeyboardManagerV1;
+use crate::protocol::typing::zwp_virtual_keyboard_v1::ZwpVirtualKeyboardV1;
+use crate::protocol::writing::zwp_input_method_manager_v2::ZwpInputMethodManagerV2;
+use crate::protocol::writing::zwp_input_method_v2::{self, ZwpInputMethodV2};
 use crate::state::{Event, State};
 
 impl Dispatch<WlTouch, ()> for State {
@@ -18,9 +23,10 @@ impl Dispatch<WlTouch, ()> for State {
             // As a click it opens popups, and moves windows.
             (state.last, state.pointer.click) = (Some(serial), Some(serial));
         }
-        if let Some((id, told)) = state.touch.told(event, |surface| state.layers.of(surface)) {
-            state.events.push(Event::Touch(id, told));
-        }
+        let layer_of = |surface: &WlSurface| state.layers.of(surface);
+        let rolled = state.touch.rolled(&event, layer_of);
+        let told = state.touch.told(event, layer_of);
+        state.events.extend(rolled.into_iter().chain(told).map(|(id, told)| Event::Touch(id, told)));
     }
 }
 
@@ -94,3 +100,19 @@ impl Dispatch<WlDataSource, ()> for State {
 
 delegate_noop!(State: WlDataDeviceManager);
 delegate_noop!(State: ZwpTextInputManagerV3);
+delegate_noop!(State: ZwpVirtualKeyboardManagerV1);
+delegate_noop!(State: ZwpVirtualKeyboardV1);
+delegate_noop!(State: ZwpInputMethodManagerV2);
+
+impl Dispatch<ZwpInputMethodV2, ()> for State {
+    fn event(
+        state: &mut Self,
+        _: &ZwpInputMethodV2,
+        event: zwp_input_method_v2::Event,
+        (): &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        state.events.extend(state.writer.told(&event).map(Event::Writes));
+    }
+}

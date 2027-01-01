@@ -12,6 +12,7 @@ use wayland_client::protocol::wl_seat::WlSeat;
 use wayland_client::{Connection, EventQueue, Proxy};
 use wayland_protocols::ext::session_lock::v1::client::ext_session_lock_v1::ExtSessionLockV1;
 
+use crate::board::{Board, Stroke};
 use crate::captures::{Captures, WindowPicture};
 use crate::carrying::{Carried, Carrying};
 use crate::clipboard::Clipboard;
@@ -35,6 +36,7 @@ use crate::target::Target;
 use crate::touch::Touch;
 use crate::waiting::wait;
 use crate::windows::{Choosing, Window, WindowId, Windows, Wish};
+use crate::writer::Writer;
 
 #[derive(Debug)]
 pub struct Client {
@@ -68,6 +70,7 @@ impl Client {
             keyboard: Keyboard::default(),
             touch: Touch::default(),
             method: Method::default(),
+            writer: Writer::default(),
             windows: Windows::default(),
             spaces: Spaces::default(),
             captures: Captures::default(),
@@ -331,6 +334,30 @@ impl Client {
     /// Where somebody writes on a layer, for the input method and its list of words. Nothing when nobody does any more.
     pub fn write_at(&mut self, id: LayerId, caret: Option<Area>) {
         self.state.method.write_at(id, caret);
+    }
+
+    /// From now on [`press`](Self::press) presses the keys of this board for whoever has the keyboard, and the next finger
+    /// may come down before the last is lifted. Without a board nobody does. Only the programs of the desktop may do it.
+    pub fn take_board(&mut self, board: Option<&Board>) -> Result<(), Error> {
+        let State { writer, touch, .. } = &mut self.state;
+        touch.roll(board.is_some());
+        let Some(board) = board else {
+            writer.let_go();
+            return Ok(());
+        };
+        let seat = self.seat.as_ref().ok_or_else(|| Error::Unable("wl_seat".into()))?;
+        writer.take(board, (&self.offered, seat), &self.queue.handle())
+    }
+
+    pub fn press(&mut self, stroke: Stroke, down: bool) {
+        self.state.writer.press(stroke, down);
+    }
+
+    /// Whether [`Event::Writes`] comes.
+    pub fn follow_writing(&mut self, is: bool) {
+        if let Some(seat) = &self.seat {
+            self.state.writer.follow(is, (&self.offered, seat), &self.queue.handle());
+        }
     }
 
     /// Whether others can still have what was copied here.

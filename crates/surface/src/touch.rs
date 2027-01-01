@@ -1,4 +1,4 @@
-//! A finger on a touch screen. Only the first one counts.
+//! A finger on a touch screen. Only the first one counts, but on a keyboard the last.
 
 use wayland_client::protocol::wl_seat::{Capability, WlSeat};
 use wayland_client::protocol::wl_surface::WlSurface;
@@ -22,6 +22,8 @@ pub(crate) struct Touch {
     device: Option<WlTouch>,
     /// With the number of the finger.
     on: Option<(i32, LayerId)>,
+    /// The next finger may come down before this one is lifted.
+    rolls: bool,
 }
 
 impl Touch {
@@ -38,6 +40,22 @@ impl Touch {
         } else if self.device.is_none() {
             self.device = Some(seat.get_touch(handle, ()));
         }
+    }
+
+    pub(crate) fn roll(&mut self, is: bool) {
+        self.rolls = is;
+    }
+
+    /// Whoever types fast has the next finger down before the last is up. The next one counts from then on, and this is
+    /// the end of the last. The event itself has to be told after it.
+    pub(crate) fn rolled(
+        &mut self,
+        event: &wl_touch::Event,
+        layer_of: impl Fn(&WlSurface) -> Option<LayerId>,
+    ) -> Option<(LayerId, TouchEvent)> {
+        let wl_touch::Event::Down { surface, .. } = event else { return None };
+        let on = self.on.take_if(|(_, on)| self.rolls && layer_of(surface) == Some(*on));
+        on.map(|(_, layer)| (layer, TouchEvent::Up))
     }
 
     /// What an event says, and for which layer. `layer_of` knows to which one a surface belongs.

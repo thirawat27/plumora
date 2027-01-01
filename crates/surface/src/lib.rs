@@ -1,6 +1,7 @@
 //! Surfaces of Wayland, and the words with the window manager. A program opens layers on the screens, waits for what
 //! happens to them, and draws into them with whatever it likes: [`Target`] is what a graphics card needs.
 
+mod board;
 mod captures;
 mod carrying;
 mod client;
@@ -33,7 +34,9 @@ mod touch;
 mod waiting;
 mod warmth;
 mod windows;
+mod writer;
 
+pub use board::{Board, Cap, Stroke};
 pub use captures::WindowPicture;
 pub use carrying::{Carried, CarriedPicture, CarryEvent};
 pub use client::Client;

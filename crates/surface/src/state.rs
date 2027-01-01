@@ -53,6 +53,7 @@ use crate::screens::{ScreenId, Screens};
 use crate::spaces::Spaces;
 use crate::touch::{Touch, TouchEvent};
 use crate::windows::{MenuWanted, WindowId, Windows};
+use crate::writer::Writer;
 
 /// Of a program that wants to lock the screens.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -80,6 +81,8 @@ pub enum Event {
     Key(LayerId, KeyEvent),
     /// An input method has written something.
     Written(LayerId, Written),
+    /// Whether somebody writes in any program now, after [`follow_writing`](crate::Client::follow_writing).
+    Writes(bool),
     /// About files that somebody pulls away: see [`carry`](crate::Client::carry).
     Carried(LayerId, CarryEvent),
     /// The text that this layer has asked for is there: [`pasted`](crate::Client::pasted) has it.
@@ -119,6 +122,7 @@ pub(crate) struct State {
     pub(crate) keyboard: Keyboard,
     pub(crate) touch: Touch,
     pub(crate) method: Method,
+    pub(crate) writer: Writer,
     pub(crate) windows: Windows,
     pub(crate) spaces: Spaces,
     pub(crate) captures: Captures,
