@@ -262,6 +262,10 @@ The calendar of the control panel shows them, and there you can add, change and 
 does not know in such a file stays as it is, and only you can open the folder. `plumora --json calendar` has an object in
 each line, with `title`, `place`, `from`, `until`, `whole`, `repeats`, `reminder` in minutes, `calendar` and `file`.
 
+In the start menu a sentence with a time makes an event of an hour, with a reminder ten minutes before it: `meeting tomorrow at
+10`, `lunch friday 12:30`, or `ประชุมกับทีมวันศุกร์บ่าย 2`. Above everything else stands what it will be, with its day and time, and
+Enter makes it. Without a day it is today, or tomorrow if that time has passed. All of it is understood on this computer.
+
 Calendars on a server with CalDAV, such as Nextcloud, iCloud and Fastmail, have a folder each in the same place, so you can read
 and change them without the internet. Every 15 minutes, after each change and when the network is back, Plumora makes both sides
 the same. If an event was changed on both, both stay, and nothing is lost. If a calendar

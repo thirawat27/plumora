@@ -58,11 +58,7 @@ pub struct Form {
 impl Form {
     pub fn new(day: Date, now: &ZonedDateTime, here: &Here) -> Self {
         let hour = if day == now.date() { (now.hour() + 1).min(23) } else { 9 };
-        let from = day.to_datetime(time(hour, 0, 0, 0));
-        let until = from.checked_add(1.hour()).unwrap_or(from);
-        let (title, repeats) = (String::new(), Repeat::Never);
-        let is = Draft { title, from, until, is_whole: false, repeats, reminder: Some(10) };
-        Self::with(None, &is, here)
+        Self::with(None, &Draft::at(String::new(), day.to_datetime(time(hour, 0, 0, 0))), here)
     }
 
     pub fn of(it: &Happening, here: &Here) -> Self {

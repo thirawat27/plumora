@@ -1,5 +1,6 @@
 //! What stands in the calendar, the alarms, and how long somebody looks at the screen.
 
+use jiff::ToSpan;
 use jiff::civil::{Date, DateTime};
 use serde::{Deserialize, Serialize};
 
@@ -39,6 +40,14 @@ pub struct Draft {
     pub repeats: Repeat,
     /// So many minutes before it begins, or after that if it is less than nothing.
     pub reminder: Option<i32>,
+}
+
+impl Draft {
+    /// What is usual as long as nobody says more: an hour, and a reminder ten minutes before it.
+    pub fn at(title: String, from: DateTime) -> Self {
+        let until = from.checked_add(1.hour()).unwrap_or(from);
+        Self { title, from, until, is_whole: false, repeats: Repeat::Never, reminder: Some(10) }
+    }
 }
 
 /// One time that an event takes place.

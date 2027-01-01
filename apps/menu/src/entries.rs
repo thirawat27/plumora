@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 
 use plumora_look::files::{FOLDER, of_file};
-use plumora_look::link::{AlarmAct, Leave, TimerAct, WorkAct};
+use plumora_look::link::{Act, AlarmAct, Leave, TimerAct, WorkAct};
 use plumora_look::programs::Program;
 use plumora_look::settings::{Alarm, MENU_FAVORITES, PROGRAM_SETS, ProgramSet};
 use plumora_look::surface::WindowId;
@@ -43,6 +43,8 @@ pub enum What {
     Alarm(AlarmAct),
     /// The same on a day that was said.
     Dated(Alarm),
+    /// Something that the daemon does.
+    Act(Box<Act>),
 }
 
 #[derive(Clone, Debug, PartialEq)]

@@ -75,6 +75,12 @@ pub fn choose(what: &What, desktop: &mut Desktop, used: &mut Used) {
             }
             Ok(())
         }
+        What::Act(does) => {
+            if !desktop.act(Act::clone(does)) {
+                complain!("plumora-menu: this cannot be done without plumora-daemon");
+            }
+            Ok(())
+        }
         // Whoever draws does these.
         What::Copy(_) | What::Leave(_) | What::Work(_) => Ok(()),
     };
@@ -137,7 +143,7 @@ pub fn items(entry: &Entry, desktop: &Desktop) -> Vec<Item<Does>> {
             all.extend([Item::Line, copy(path)]);
             all
         }
-        What::Leave(_) | What::Timer(_) | What::Alarm(_) | What::Dated(_) => {
+        What::Leave(_) | What::Timer(_) | What::Alarm(_) | What::Dated(_) | What::Act(_) => {
             vec![Item::choice(entry.title.clone(), Does::Choose(what.clone()))]
         }
         What::Copy(text) => vec![Item::choice(words.say("Copy"), Does::Copy(text.clone()))],

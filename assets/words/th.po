@@ -4655,3 +4655,6 @@ msgstr "{name} ไม่ให้ต่อปฏิทินด้วยรห�
 
 msgid "Enter the address of the server"
 msgstr "ใส่ที่อยู่เซิร์ฟเวอร์เอง"
+
+msgid "New event: {title}"
+msgstr "กิจกรรมใหม่: {title}"

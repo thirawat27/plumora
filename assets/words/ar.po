@@ -4655,3 +4655,6 @@ msgstr "{name} لا يسمح بالتقويم بكلمة مرور"
 
 msgid "Enter the address of the server"
 msgstr "إدخال عنوان الخادم"
+
+msgid "New event: {title}"
+msgstr "حدث جديد: {title}"
