@@ -16,7 +16,11 @@ impl Home {
     /// With which number it ends, and what it says.
     fn run(&self, words: &str) -> (i32, String) {
         let mut command = Command::new(env!("CARGO_BIN_EXE_plumora"));
-        command.env("XDG_CONFIG_HOME", &self.0).env("XDG_RUNTIME_DIR", &self.0).args(words.split_whitespace());
+        command
+            .env("XDG_CONFIG_HOME", &self.0)
+            .env("XDG_RUNTIME_DIR", &self.0)
+            .env_remove("WAYLAND_SOCKET")
+            .args(words.split_whitespace());
         let ended = command.output().unwrap();
         let said = String::from_utf8([ended.stdout, ended.stderr].concat()).unwrap();
         (ended.status.code().unwrap(), said.trim_end().to_string())
@@ -116,5 +120,14 @@ fn nobody_leaves_without_a_desktop() {
     for words in ["leave", "leave off", "restart"] {
         let (code, said) = home.run(words);
         assert_eq!((code, said.contains("answers")), (1, true), "{words}: {said}");
+    }
+}
+
+#[test]
+fn screens_need_a_desktop() {
+    let home = Home::new("screens");
+    for words in ["screens", "--json screens", "screens DP-1", "screens DP-1 off"] {
+        let (code, said) = home.run(words);
+        assert_eq!((code, said.contains("cannot be seen")), (1, true), "{words}: {said}");
     }
 }
