@@ -35,6 +35,26 @@ pub(crate) fn panel_of(ui: &mut Ui, place: Rect, corners: f32, ground: Color) {
     }
 }
 
+/// A panel with a line around it that can be seen on everything.
+pub fn edged(ui: &mut Ui, place: Rect, corners: f32) {
+    panel(ui, place, corners);
+    let line = edge(ui);
+    ui.painter().stroke(place, Corners::Round(corners), 1.5, line);
+}
+
+/// The line around what nobody has chosen.
+pub fn edge(ui: &Ui) -> Color {
+    if ui.ctx.theme.dark { Color::WHITE.fade(0.4) } else { ui.ctx.theme.accent.fade(0.6) }
+}
+
+/// Marks the one among others that Enter means.
+pub fn mark(ui: &mut Ui, place: Rect) {
+    let accent = ui.ctx.theme.accent;
+    let tint = accent.fade(if ui.ctx.theme.dark { 0.3 } else { 0.16 });
+    ui.painter().fill(place, Corners::Round(ROUND), tint);
+    ui.painter().stroke(place.shrink(1.0), Corners::Round(ROUND - 1.0), 2.0, accent);
+}
+
 /// Of a card that lies in a window or in a panel. White buttons and thumbs can be seen on it.
 pub fn ground(ui: &mut Ui, place: Rect) {
     let (color, line) = if ui.ctx.theme.dark {
