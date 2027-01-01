@@ -5,7 +5,7 @@ use std::path::PathBuf;
 use plumora_look::files::{FOLDER, of_file};
 use plumora_look::link::{AlarmAct, Leave, TimerAct, WorkAct};
 use plumora_look::programs::Program;
-use plumora_look::settings::{MENU_FAVORITES, PROGRAM_SETS, ProgramSet};
+use plumora_look::settings::{Alarm, MENU_FAVORITES, PROGRAM_SETS, ProgramSet};
 use plumora_look::surface::WindowId;
 use plumora_look::words::{Words, to_say};
 use plumora_look::{Desktop, Picture};
@@ -41,6 +41,8 @@ pub enum What {
     Timer(TimerAct),
     /// A new alarm.
     Alarm(AlarmAct),
+    /// The same on a day that was said.
+    Dated(Alarm),
 }
 
 #[derive(Clone, Debug, PartialEq)]

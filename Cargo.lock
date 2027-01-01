@@ -2697,6 +2697,9 @@ dependencies = [
 [[package]]
 name = "plumora-search"
 version = "1.0.0-alpha.0"
+dependencies = [
+ "jiff",
+]
 
 [[package]]
 name = "plumora-session"

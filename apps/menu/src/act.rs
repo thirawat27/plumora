@@ -5,7 +5,7 @@ use std::path::Path;
 use plumora_base::complain;
 use plumora_look::link::{Act, WorkAct};
 use plumora_look::programs::{Edit, Folders, Program, Start, open, other_card};
-use plumora_look::settings::{BAR_PROGRAMS, MENU_FAVORITES, Names, Setting};
+use plumora_look::settings::{ALARMS, Alarms, BAR_PROGRAMS, Kind, MENU_FAVORITES, Names, Setting, keep_alarm};
 use plumora_look::surface::{WindowId, Wish};
 use plumora_look::{Desktop, Item, OTHER_CARD, open_folder, open_settings, start};
 
@@ -60,6 +60,17 @@ pub fn choose(what: &What, desktop: &mut Desktop, used: &mut Used) {
         }
         What::Alarm(does) => {
             if !desktop.act(Act::Alarm(does.clone())) {
+                complain!("plumora-menu: there are no alarms without plumora-daemon");
+            }
+            Ok(())
+        }
+        What::Dated(alarm) => {
+            let mut all = desktop.settings.get(&ALARMS);
+            let has_room = keep_alarm(&mut all, alarm.clone());
+            let set = Act::Set { name: ALARMS.name.into(), word: Alarms.write(&all).to_string() };
+            if !has_room {
+                complain!("plumora-menu: there are too many alarms");
+            } else if !desktop.act(set) {
                 complain!("plumora-menu: there are no alarms without plumora-daemon");
             }
             Ok(())
@@ -126,7 +137,7 @@ pub fn items(entry: &Entry, desktop: &Desktop) -> Vec<Item<Does>> {
             all.extend([Item::Line, copy(path)]);
             all
         }
-        What::Leave(_) | What::Timer(_) | What::Alarm(_) => {
+        What::Leave(_) | What::Timer(_) | What::Alarm(_) | What::Dated(_) => {
             vec![Item::choice(entry.title.clone(), Does::Choose(what.clone()))]
         }
         What::Copy(text) => vec![Item::choice(words.say("Copy"), Does::Copy(text.clone()))],

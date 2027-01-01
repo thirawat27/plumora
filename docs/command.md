@@ -236,10 +236,10 @@ plumora alarm stop                        # ends it
 plumora alarm forget 2                    # takes this one out of the list
 ```
 
-In the start menu `alarm 7:30`, `alarm 7:30 pm Tea` and `wake me at 6` make one that rings once. All of them stand on the page
-"Date and time" of the settings, with their days and sounds. An alarm rings for five minutes, and its notification stays until
-somebody stops it, also on the locked screen. It does not wake up a computer that sleeps or is off: then Plumora says once that
-you have missed it. It is as loud as the computer is.
+In the start menu `alarm 7:30`, `alarm 7:30 pm Tea`, `wake me tomorrow at 6` and `ปลุก 7 โมงครึ่ง` make one that rings once. All
+of them stand on the page "Date and time" of the settings, with their days and sounds. An alarm rings for five minutes, and its
+notification stays until somebody stops it, also on the locked screen. It does not wake up a computer that sleeps or is off: then
+Plumora says once that you have missed it. It is as loud as the computer is.
 
 `plumora --json alarms` has an object in each line, with `number`, `time`, `days`, `date` for one that rings once, `sound`,
 `name` and `on`.

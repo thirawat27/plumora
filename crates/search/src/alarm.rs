@@ -1,6 +1,10 @@
 //! What somebody types who wants to be woken at a time: `alarm 7:30`, `wake me at 6 am`, or `ตั้งปลุก 7:30`.
 
+use jiff::civil::{Date, DateTime, Time};
+
+use crate::day::days;
 use crate::fold::{digit, fold};
+use crate::when::{Use, When, is_repeated, tidy, when, without_day};
 
 /// Longer ones before those that are a part of them.
 const NAMES: [&str; 13] = [
@@ -25,10 +29,47 @@ const EVENING: [&str; 4] = ["pm", "p.m.", "م", "مساء"];
 /// Behind the time in Thai.
 const HOUR: [&str; 2] = ["น.", "น"];
 
-/// When, and what for. The name can be empty.
-pub fn alarm(text: &str) -> Option<(i8, i8, String)> {
-    let text = text.trim();
-    let rest = NAMES.iter().find_map(|name| without(text, name))?;
+/// When an alarm is to ring, and what for.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Wake {
+    pub hour: i8,
+    pub minute: i8,
+    /// The day, if somebody has said one. Else it is the next time that a clock shows this.
+    pub date: Option<Date>,
+    /// It can be empty.
+    pub name: String,
+}
+
+pub fn wake(text: &str, now: DateTime) -> Option<Wake> {
+    let rest = named(text.trim())?;
+    if let Some(When { at, has_day, rest }) = when(rest, now, Use::Alarm) {
+        let time = at.time();
+        let date = has_day.then(|| at.date());
+        return Some(Wake { hour: time.hour(), minute: time.minute(), date, name: rest });
+    }
+    if is_repeated(rest) {
+        return None;
+    }
+    // Behind the word for an alarm a number is enough.
+    let (day, left) = without_day(rest);
+    let (hour, minute, name) = after(&left)?;
+    let time = Time::new(hour, minute, 0, 0).ok()?;
+    let date = match day {
+        Some(day) => {
+            Some(days(day, now.date()).find(|day| day.to_datetime(time) > now).or_else(|| now.date().tomorrow().ok())?)
+        }
+        None => None,
+    };
+    Some(Wake { hour, minute, date, name: tidy(&name) })
+}
+
+/// What stands behind the word for an alarm.
+fn named(text: &str) -> Option<&str> {
+    NAMES.iter().find_map(|name| without(text, name))
+}
+
+/// A number or a time at the start, and the rest.
+fn after(rest: &str) -> Option<(i8, i8, String)> {
     let mut words = rest.split_whitespace().skip_while(|word| is_one_of(word, &SMALL)).peekable();
     let first: String = words.next()?.chars().map(|sign| digit(sign).unwrap_or(sign)).collect();
     // `7:30pm` is one word, and `7:30 pm` two.
@@ -71,7 +112,16 @@ fn without<'a>(text: &'a str, name: &str) -> Option<&'a str> {
 
 #[cfg(test)]
 mod tests {
-    use super::alarm;
+    use jiff::civil::{DateTime, date};
+
+    use super::{Wake, wake};
+
+    /// A Friday.
+    const NOW: DateTime = date(2027, 1, 1).at(8, 0, 0, 0);
+
+    fn alarm(text: &str) -> Option<(i8, i8, String)> {
+        wake(text, NOW).filter(|wake| wake.date.is_none()).map(|wake| (wake.hour, wake.minute, wake.name))
+    }
 
     #[test]
     fn a_time_is_read_as_people_write_it() {
@@ -91,6 +141,35 @@ mod tests {
             ["alarm", "alarm 10 min", "alarm 10min", "alarm 25:00", "alarm 13 pm", "7:30", "alarms 7", "alarm x"];
         for other in others {
             assert_eq!(alarm(other), None, "{other}");
+        }
+    }
+    #[test]
+    fn a_plain_sentence_is_enough() {
+        for (text, hour, minute, day, name) in [
+            ("ปลุก 7 โมง", 7, 0, None, ""),
+            ("ปลุกหน่อย 6 โมงครึ่ง", 6, 30, None, ""),
+            ("ปลุกตีห้า", 5, 0, None, ""),
+            ("ปลุกตอนเที่ยง กินยา", 12, 0, None, "กินยา"),
+            ("wake me at 7", 7, 0, None, ""),
+            ("wake me up at half past 6", 6, 30, None, ""),
+            ("ปลุกพรุ่งนี้ 6 โมงครึ่ง", 6, 30, Some(2), ""),
+            ("ปลุกพรุ่งนี้เย็น 6 โมง", 18, 0, Some(2), ""),
+            ("wake me tomorrow at 7", 7, 0, Some(2), ""),
+            ("wake me at 3 tomorrow", 3, 0, Some(2), ""),
+            ("alarm 5 tomorrow", 5, 0, Some(2), ""),
+            ("alarm monday 7:30 Work", 7, 30, Some(4), "Work"),
+            ("ปลุกวันที่ 5 ตี 4 ไปสนามบิน", 4, 0, Some(5), "ไปสนามบิน"),
+            // That has passed today.
+            ("ปลุกวันนี้ 7 โมง", 7, 0, Some(2), ""),
+            ("alarm today 7", 7, 0, Some(2), ""),
+        ] {
+            let date = day.map(|day| date(2027, 1, day));
+            assert_eq!(wake(text, NOW), Some(Wake { hour, minute, date, name: name.into() }), "{text}");
+        }
+        for other in
+            ["ปลุก", "ปลุกใจ", "ปลุกทุกวัน 7 โมง", "alarm every day 7:30", "ปลุกพรุ่งนี้", "alarm 10 min", "ปลุกอีก 10 นาที"]
+        {
+            assert_eq!(wake(other, NOW), None, "{other}");
         }
     }
 }
