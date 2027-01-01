@@ -25,6 +25,8 @@ const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.45);
 const READS: Duration = Duration::from_millis(600);
 const WIDE: f32 = 720.0;
 const PAD: f32 = 24.0;
+/// On a screen that is lower than this everything lies closer together.
+const LOW: f32 = 680.0;
 const SIGN: f32 = 44.0;
 const HIGH: f32 = 36.0;
 const TITLE: TextStyle = TextStyle::new(18.0).weight(Weight::Semibold).max_lines(2);
@@ -243,33 +245,36 @@ impl Choose<'_> {
         }
         let is_read = self.since.get_or_insert_with(Instant::now).elapsed() >= READS;
         let is_mirrored = desktop.words.is_from_right();
+        let is_low = all.height() < LOW;
+        let (pad, gap) = if is_low { (20.0, 12.0) } else { (PAD, 18.0) };
         let wide = WIDE.min(all.width() - 16.0);
-        let inner = wide - 2.0 * PAD;
+        let inner = wide - 2.0 * pad;
         let (icon, title, text) = self.title(desktop);
         let beside = inner - SIGN - 16.0;
         let title = layout(ui, &title, &TITLE, Some(beside));
         let text = layout(ui, &text, &TEXT, Some(beside));
         let head = (title.size.y + 4.0 + text.size.y).max(SIGN);
         let lines = self.lines();
-        let below: f32 = lines.iter().map(|line| line.high()).sum();
-        let low = below + if lines.is_empty() { 0.0 } else { 18.0 };
-        let cards = if self.has_more {
-            Cards::of((false, false), desktop, inner)
-        } else {
-            Cards::of((self.wanted.screens, self.wanted.windows), desktop, inner)
-        };
-        let most = (all.height() - 48.0 - head - low - HIGH - 2.0 * PAD - 36.0).max(120.0);
-        let list = if self.has_more { VIDEO_STYLES_HIGH } else { cards.high.min(most) };
-        let between = if list > 0.0 { 18.0 } else { 0.0 };
-        let high = (2.0 * PAD + head + between + list + low + 20.0 + HIGH).ceil();
+        let below: f32 = lines.iter().map(|line| line.high(is_low)).sum();
+        let low = below + if lines.is_empty() { 0.0 } else { gap };
+        let foot = gap + 2.0 + HIGH;
+        let most = all.height() - 16.0 - 2.0 * pad - head - gap - low - foot;
+        let wanted = if self.has_more { (false, false) } else { (self.wanted.screens, self.wanted.windows) };
+        let cards = Cards::of(wanted, desktop, inner, most.max(120.0));
+        let list = if self.has_more { VIDEO_STYLES_HIGH } else { cards.high.min(most.max(120.0)) };
+        let between = if list > 0.0 { gap } else { 0.0 };
+        // What does not fit all the same is rolled, and the answers stay.
+        let room = (all.height() - 16.0 - 2.0 * pad - head - between - foot).max(80.0);
+        let middle = list + low;
+        let high = (2.0 * pad + head + between + middle.min(room) + foot).ceil();
         let (left, top) = (all.center().x - 0.5 * wide, all.center().y - 0.5 * high);
         let place = rect(left.round(), top.round().max(8.0), wide, high);
         panel(ui, place, 18.0);
         let at = |from: f32, wide: f32| {
-            if is_mirrored { place.max.x - PAD - from - wide } else { place.min.x + PAD + from }
+            if is_mirrored { place.max.x - pad - from - wide } else { place.min.x + pad + from }
         };
 
-        let mut y = place.min.y + PAD;
+        let mut y = place.min.y + pad;
         let (ink, quiet, accent) = (ui.surface.text(), ui.surface.secondary(), ui.ctx.theme.accent);
         let sign = rect(at(0.0, SIGN), y, SIGN, SIGN);
         ui.painter().fill(sign, 14.0, accent.fade(0.16));
@@ -280,34 +285,19 @@ impl Choose<'_> {
         ui.painter().text(vec2(lay(text.size.x), y + title.size.y + 4.0), &text, quiet);
         y += head + between;
 
-        if self.has_more {
-            let details = &mut self.chosen.details;
-            let now = [details.rate, details.quality, details.size];
-            if let Some(style) = video_styles(ui, &desktop.words, rect(place.min.x + PAD, y, inner, list), now) {
-                [details.rate, details.quality, details.size] = style;
-            }
-        } else if cards.high > 0.0 {
-            self.cards(ui, rect(place.min.x + PAD, y, inner, list), &cards, desktop);
-        }
-        y += list + if lines.is_empty() { 0.0 } else { 18.0 };
-        if !lines.is_empty() {
-            ground(ui, rect(place.min.x + PAD, y, inner, below));
-        }
-        let size = self.chosen.all.first().and_then(|of| match of {
-            CastOf::Screen(id) => desktop.screens.iter().find(|screen| screen.id == *id)?.size,
-            CastOf::Window(_) => None,
-        });
-        for (number, line) in lines.into_iter().enumerate() {
-            if number > 0 {
-                let between = ui.surface.text().fade(0.08);
-                ui.painter().fill(rect(place.min.x + PAD + 14.0, y, inner - 28.0, 1.0), 0.0, between);
-            }
-            let at = rect(place.min.x + PAD + 14.0, y, inner - 28.0, line.high());
-            if show(ui, at, line, (&mut self.chosen, self.wanted.uses), (&desktop.words, self.has_more, size)) {
-                self.has_more = !self.has_more;
-                ui.ctx.request_repaint();
-            }
-            y += line.high();
+        let whole = rect(place.min.x + pad, y, inner, middle.min(room));
+        let parts = (lines, list, gap, is_low);
+        if middle > room {
+            let (roll, scroll) = rolls(whole, 0.6 * pad);
+            let id = ui.name("middle");
+            ui.at(id, roll, |ui| {
+                scroll.id("middle").show(ui, |ui| {
+                    let whole = ui.allocate(vec2(ui.available_width(), middle));
+                    self.middle(ui, whole, parts, &cards, desktop);
+                });
+            });
+        } else {
+            self.middle(ui, whole, parts, &cards, desktop);
         }
 
         let yes = match self.asks {
@@ -315,7 +305,7 @@ impl Choose<'_> {
             Asks::Change => to_say("Show this"),
             Asks::Video => to_say("Record"),
         };
-        let y = place.max.y - PAD - HIGH;
+        let y = place.max.y - pad - HIGH;
         let own = 150.0_f32.min(0.5 * (inner - 10.0));
         for (number, name, is_yes) in [(1.0, to_say("Cancel"), false), (0.0, yes, true)] {
             let from = inner - own - number * (own + 10.0);
@@ -335,6 +325,49 @@ impl Choose<'_> {
                     }
                 }
             }
+        }
+    }
+
+    /// The pictures or the kinds of videos, and what can be turned on and off below them.
+    fn middle(
+        &mut self,
+        ui: &mut Ui,
+        place: Rect,
+        (lines, list, gap, is_low): (Vec<Line>, f32, f32, bool),
+        cards: &Cards,
+        desktop: &mut Desktop,
+    ) {
+        let top = rect(place.min.x, place.min.y, place.width(), list);
+        if self.has_more {
+            let details = &mut self.chosen.details;
+            let now = [details.rate, details.quality, details.size];
+            if let Some(style) = video_styles(ui, &desktop.words, top, now) {
+                [details.rate, details.quality, details.size] = style;
+            }
+        } else if cards.high > 0.0 {
+            self.cards(ui, top, cards, desktop);
+        }
+        if lines.is_empty() {
+            return;
+        }
+        let mut y = top.max.y + gap;
+        ground(ui, rect(place.min.x, y, place.width(), place.max.y - y));
+        let size = self.chosen.all.first().and_then(|of| match of {
+            CastOf::Screen(id) => desktop.screens.iter().find(|screen| screen.id == *id)?.size,
+            CastOf::Window(_) => None,
+        });
+        let inner = place.width() - 28.0;
+        for (number, line) in lines.into_iter().enumerate() {
+            if number > 0 {
+                let between = ui.surface.text().fade(0.08);
+                ui.painter().fill(rect(place.min.x + 14.0, y, inner, 1.0), 0.0, between);
+            }
+            let at = rect(place.min.x + 14.0, y, inner, line.high(is_low));
+            if show(ui, at, line, (&mut self.chosen, self.wanted.uses), (&desktop.words, self.has_more, size)) {
+                self.has_more = !self.has_more;
+                ui.ctx.request_repaint();
+            }
+            y = at.max.y;
         }
     }
 
