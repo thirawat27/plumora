@@ -10,7 +10,7 @@ use plumora_look::surface::{Keys, Layer, Look, ScreenId, WindowId};
 use plumora_look::{Desktop, Field, Program};
 
 use crate::area::{Grip, between, grip, moved, pulled};
-use crate::bar::{self, Bar, Does, Stand, THICK, TOOLS, Tool, beside, ink};
+use crate::bar::{self, Bar, Does, Stand, THICK, TOOLS, Tool, beside, by_number, ink};
 use crate::draw::{LETTERS, Onto, draw};
 use crate::frame;
 use crate::marks::{Mark, Marks, Shape};
@@ -162,7 +162,7 @@ impl View {
             Some(_) => Bar::drawing(desktop, accent, self.stand),
             None => Bar::choosing(desktop, !self.shows_windows, self.who.is_some()),
         };
-        let size = bar.size(ui);
+        let size = bar.size(ui, all.width() - 16.0);
         let below = rect(all.center().x, all.max.y - 90.0, 0.0, 0.0);
         let place = beside(part.unwrap_or(below), size, all);
         if let Some(does) = bar.show(ui, place, desktop) {
@@ -307,7 +307,8 @@ impl View {
         }
     }
 
-    fn follow_keys(&mut self, ui: &mut Ui) {
+    fn follow_keys(&mut self, ui: &mut Ui, desktop: &mut Desktop) {
+        let number = desktop.number.take();
         if self.typed.is_some() {
             if ui.ctx.input.take_key(Key::Enter) {
                 self.write_down();
@@ -335,10 +336,8 @@ impl View {
         if input.take_shortcut('z') {
             does = Some(if is_size { Does::Redo } else { Does::Undo });
         }
-        for ((tool, ..), digit) in TOOLS.iter().zip('1'..='9') {
-            if self.part.is_some() && input.take_key(Key::Char(digit)) {
-                does = Some(Does::Tool(*tool));
-            }
+        if let Some(tool) = by_number(&TOOLS, input, number).filter(|_| self.part.is_some()) {
+            does = Some(Does::Tool(tool));
         }
         if let Some(does) = does.filter(|does| !self.stand.is_asked || !matches!(does, Does::Copy | Does::Save)) {
             self.act(does);
@@ -402,7 +401,7 @@ impl Program for View {
 
     fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
         if layer.keys == Keys::Always {
-            self.follow_keys(ui);
+            self.follow_keys(ui, desktop);
         }
         if let Some(number) = self.shots.iter().position(|shot| shot.screen == layer.screen) {
             self.show(number, layer, ui, desktop);

@@ -104,6 +104,19 @@ fn each_tool_has_its_key_and_draws() {
     assert_eq!(shapes, all);
 }
 
+/// The layer hears only what is written there, and the desktop knows which key it was.
+#[test]
+fn a_tool_has_its_key_in_every_layout() {
+    let mut seen = Seen::new("th");
+    seen.desktop.number = Some(4);
+    seen.press(Key::Char('ภ'));
+    assert_eq!((seen.live.stand.tool, seen.desktop.number), (ALL[3].0, None));
+    seen.press(Key::Char('ภ'));
+    seen.desktop.number = Some(9);
+    seen.press(Key::Char('ต'));
+    assert_eq!(seen.live.stand.tool, ALL[3].0);
+}
+
 #[test]
 fn shift_makes_it_round_and_escape_leaves_what_is_begun_first() {
     let mut seen = Seen::new("en");

@@ -1,6 +1,9 @@
 //! The bar below the picture: what somebody draws with, and where the picture goes.
 
+use std::ops::Range;
+
 use alovira::access::{AccessNode, Role};
+use alovira::input::{Input, Key};
 use alovira::{Color, Corners, Icon, Rect, Response, Sense, TextStyle, Ui, Vec2, Weight, icons, rect, vec2};
 use plumora_look::words::to_say;
 use plumora_look::{Desktop, button, layout, panel};
@@ -15,6 +18,8 @@ pub const BETWEEN: f32 = 2.0;
 const GAP: f32 = 11.0;
 const DOT: f32 = 24.0;
 pub const HIGH: f32 = ONE + 2.0 * PAD;
+/// From one line to the next, where the screen is too narrow for one.
+const LINE: f32 = ONE + 4.0;
 pub const CORNERS: f32 = 18.0;
 const WORD: TextStyle = TextStyle::new(13.0).weight(Weight::Medium).max_lines(1);
 const TIP: TextStyle = TextStyle::new(12.5).max_lines(1);
@@ -62,6 +67,13 @@ pub const TOOLS: [(Tool, Icon, &str); 8] = [
     (Tool::Text, icons::TEXT, to_say("Text")),
     (Tool::Hide, icons::EYE_OFF, to_say("Make illegible")),
 ];
+
+/// The tool whose number somebody has pressed. `number` is what stands on the key, where the layout writes something else.
+pub fn by_number(tools: &[(Tool, Icon, &str)], input: &mut Input, number: Option<u8>) -> Option<Tool> {
+    let written = ('1'..='9').zip(1..).filter(|(sign, _)| input.take_key(Key::Char(*sign))).map(|(_, number)| number);
+    let number: u8 = written.last().or(number)?;
+    tools.get(usize::from(number).checked_sub(1)?).map(|(tool, ..)| *tool)
+}
 
 /// The first color is that of the desktop.
 pub const COLORS: [Option<[u8; 3]>; 6] = [
@@ -246,14 +258,20 @@ impl Bar {
         }
     }
 
-    pub fn size(&self, ui: &mut Ui) -> Vec2 {
-        let groups = self.0.iter().filter(|group| !group.is_empty());
-        let mut wide = 2.0 * PAD - GAP;
-        for group in groups {
+    /// How much of a line each group takes, with the line before it.
+    fn widths(&self, ui: &mut Ui) -> Vec<f32> {
+        let own = |group: &Vec<Item>| {
             let own: f32 = group.iter().map(|item| Self::width_of(ui, item) + BETWEEN).sum();
-            wide += own - BETWEEN + GAP;
-        }
-        vec2(wide.ceil(), HIGH)
+            own - BETWEEN + GAP
+        };
+        self.0.iter().map(own).collect()
+    }
+
+    /// As large as it has to be, and not wider than `room`. Then it has more than one line.
+    pub fn size(&self, ui: &mut Ui, room: f32) -> Vec2 {
+        let widths = self.widths(ui);
+        let lines = lines(&widths, room);
+        vec2(longest(&widths, &lines).ceil(), HIGH + lines.len().saturating_sub(1) as f32 * LINE)
     }
 
     /// Says what somebody has clicked.
@@ -267,21 +285,29 @@ impl Bar {
         // So that nothing is drawn below it.
         let id = ui.name("bar");
         let ground = ui.interact(id, place, sense);
-        let (mut does, mut from) = (None, PAD);
+        let (mut does, mut from, mut top) = (None, PAD, place.min.y);
+        let widths = self.widths(ui);
+        let lines = lines(&widths, place.width());
         let is_mirrored = desktop.words.is_from_right();
         let quiet = ui.surface.secondary();
         let mut tip = None;
         for (number, group) in self.0.iter().enumerate() {
-            if number > 0 {
+            if number > 0 && lines.iter().any(|line| line.start == number) {
+                (from, top) = (PAD, top + LINE);
+            } else if number > 0 {
                 let x = from - BETWEEN + 0.5 * GAP;
                 let x = if is_mirrored { place.max.x - x } else { place.min.x + x };
-                ui.painter().fill(rect(x.round(), place.min.y + 14.0, 1.0, HIGH - 28.0), 0.0, quiet.fade(0.35));
+                ui.painter().fill(rect(x.round(), top + 14.0, 1.0, HIGH - 28.0), 0.0, quiet.fade(0.35));
                 from += GAP - BETWEEN;
+            }
+            // Where it ends stays at the end.
+            if lines.len() > 1 && number + 1 == self.0.len() {
+                from = place.width() - PAD - widths[number] + GAP;
             }
             for item in group {
                 let wide = Self::width_of(ui, item);
                 let left = if is_mirrored { place.max.x - from - wide } else { place.min.x + from };
-                let at = rect(left, place.min.y + PAD, wide, ONE);
+                let at = rect(left, top + PAD, wide, ONE);
                 from += wide + BETWEEN;
                 if show_item(ui, at, item, is_mirrored, &mut tip) {
                     does = Some(item.does);
@@ -293,6 +319,34 @@ impl Bar {
         }
         (does, ground)
     }
+}
+
+/// Which groups are on which line, if none is longer than `room`. The lines are about as long as each other.
+fn lines(widths: &[f32], room: f32) -> Vec<Range<usize>> {
+    let fill = |room: f32| {
+        let mut lines: Vec<Range<usize>> = Vec::new();
+        for number in 0..widths.len() {
+            match lines.last_mut() {
+                Some(line) if longest(widths, &[line.start..number + 1]) <= room => line.end = number + 1,
+                _ => lines.push(number..number + 1),
+            }
+        }
+        lines
+    };
+    let mut best = fill(room);
+    // As narrow as that many lines can be.
+    loop {
+        let less = fill(longest(widths, &best) - 1.0);
+        if less.len() > best.len() || longest(widths, &less) >= longest(widths, &best) {
+            return best;
+        }
+        best = less;
+    }
+}
+
+fn longest(widths: &[f32], lines: &[Range<usize>]) -> f32 {
+    let long = |line: &Range<usize>| widths[line.clone()].iter().sum::<f32>() - GAP + 2.0 * PAD;
+    lines.iter().map(long).fold(0.0, f32::max)
 }
 
 fn show_item<'a>(ui: &mut Ui, at: Rect, item: &'a Item, mirrored: bool, tip: &mut Option<(Rect, &'a str)>) -> bool {
@@ -400,7 +454,22 @@ pub fn beside(part: Rect, bar: Vec2, all: Rect) -> Rect {
 mod tests {
     use alovira::{rect, vec2};
 
-    use super::beside;
+    use super::{beside, lines};
+
+    #[test]
+    fn a_bar_that_is_too_long_gets_lines_of_about_the_same_length() {
+        let widths = [300.0, 160.0, 90.0, 120.0, 80.0, 80.0];
+        assert_eq!(lines(&widths, 900.0), [0..6]);
+        assert_eq!(lines(&widths, 800.0), [0..2, 2..6]);
+        assert_eq!(lines(&widths, 461.0), [0..2, 2..6]);
+        assert_eq!(lines(&widths, 320.0), [0..1, 1..3, 3..6]);
+        // What is measured and what is drawn have the same lines.
+        for room in [320.0_f32, 461.0, 640.0, 900.0] {
+            let all = lines(&widths, room);
+            assert_eq!(lines(&widths, super::longest(&widths, &all).ceil()), all);
+        }
+        assert!(lines(&[], 100.0).is_empty());
+    }
 
     #[test]
     fn the_bar_lies_where_there_is_room() {
