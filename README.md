@@ -11,11 +11,15 @@
 <table>
 <tr>
 <td width="50%"><img src="docs/screenshots/menu.webp" alt="The start menu above the bar"><br>The start menu</td>
-<td width="50%"><img src="docs/screenshots/windows.webp" alt="Windows and the start menu in Arabic"><br>Languages written from right to left, here Arabic</td>
+<td width="50%"><img src="docs/screenshots/windows.webp" alt="All windows and workspaces at once, in Arabic"><br>The overview, here in Arabic</td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/screenshots/settings.webp" alt="The settings in Thai, in light mode"><br>The settings, here in Thai</td>
 <td width="50%"><img src="docs/screenshots/settings-dark.webp" alt="The settings of windows in dark mode"><br>Dark mode</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/files.webp" alt="Pictures in the file manager, and icons on the desktop"><br>The files</td>
+<td width="50%"><img src="docs/screenshots/panel.webp" alt="The control panel with notifications and the calendar"><br>The control panel</td>
 </tr>
 </table>
 
@@ -44,7 +48,8 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
   other names, and take back what you did. A large clock is there for whoever wants it.
 - **The settings**, with one search for all pages: how the desktop looks, the bar, windows, what makes it easier to
   use, displays, sound, the mouse and the touchpad, the keyboard, shortcuts, the network, Bluetooth, printers, power, the
-  usual programs, programs at the login, notifications, the people of the computer, privacy, the time, the language,
+  usual programs, programs at the login, notifications, the people of the computer and their fingerprints, which programs use
+  the camera and the microphone, privacy, the time, the language,
   storage, and about the computer. What you choose for the desktop is kept [in one file](docs/settings.md).
 - **Locked screens** (Super+L): your password, or whatever else PAM asks for, opens them. They also lock before the computer
   sleeps and when nobody is there, and stay locked whatever breaks.
