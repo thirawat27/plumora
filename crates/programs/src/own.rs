@@ -3,10 +3,30 @@
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 
+use crate::files::text_of;
+
+/// Nobody has a larger `user-dirs.dirs`.
+const LARGEST: u64 = 64 << 10;
+
 /// A folder of the person that a variable names, or else this one in the home folder.
 pub fn own_folder(variable: &dyn Fn(&str) -> Option<OsString>, name: &str, usual: &str) -> Option<PathBuf> {
     let path = |name| variable(name).map(PathBuf::from).filter(|path| path.is_absolute());
     path(name).or_else(|| Some(path("HOME")?.join(usual)))
+}
+
+/// Where a program keeps something that it makes: in the folder of the person for such things, or where somebody wants it.
+/// `word` and `usual` are that folder, as in `PICTURES` and `Pictures`. `chosen` is beside them, or a whole path.
+pub fn kept_in(
+    variable: &dyn Fn(&str) -> Option<OsString>,
+    (word, usual): (&str, &str),
+    chosen: &str,
+) -> Option<PathBuf> {
+    let home = variable("HOME").map(PathBuf::from).filter(|home| home.is_absolute())?;
+    let named = own_folder(variable, "XDG_CONFIG_HOME", ".config").map(|folder| folder.join("user-dirs.dirs"));
+    let named = named.and_then(|file| text_of(&file, LARGEST)).unwrap_or_default();
+    let all = named_folder(&named, word, &home).unwrap_or_else(|| home.join(usual));
+    // A path that begins at the root takes the place of all before it.
+    Some(chosen.strip_prefix("~/").map_or_else(|| all.join(chosen), |below| home.join(below)))
 }
 
 /// The folder for something in the text of `user-dirs.dirs`, from a line such as `XDG_MUSIC_DIR="$HOME/Music"`.

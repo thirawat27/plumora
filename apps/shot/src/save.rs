@@ -8,27 +8,19 @@ use std::{fs, process};
 
 use plumora_base::write_whole;
 use plumora_files::{numbered, put};
-use plumora_look::programs::{named_folder, own_folder, text_of};
+use plumora_look::programs::kept_in;
 use plumora_look::settings::{Kind, SHOT_FOLDER, Settings};
 use plumora_look::words::Words;
 
-/// Nobody has a larger `user-dirs.dirs`.
-const LARGEST: u64 = 64 << 10;
 /// A program has read its picture by then.
 const KEPT: Duration = Duration::from_mins(10);
 
 /// The folder that the settings name. The usual one is called as the language says it.
 pub fn folder(settings: &Settings, words: &Words, variable: &dyn Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
-    let home = variable("HOME").map(PathBuf::from).filter(|home| home.is_absolute())?;
-    let named = own_folder(variable, "XDG_CONFIG_HOME", ".config").map(|folder| folder.join("user-dirs.dirs"));
-    let named = named.and_then(|file| text_of(&file, LARGEST)).unwrap_or_default();
-    let pictures = named_folder(&named, "PICTURES", &home).unwrap_or_else(|| home.join("Pictures"));
     let chosen = settings.get(&SHOT_FOLDER);
-    if chosen == SHOT_FOLDER.kind.usual() {
-        return Some(pictures.join(words.say("Screenshots")));
-    }
-    // A path that begins at the root takes the place of all before it.
-    Some(chosen.strip_prefix("~/").map_or_else(|| pictures.join(&chosen), |below| home.join(below)))
+    let usual = words.say("Screenshots");
+    let chosen = if chosen == SHOT_FOLDER.kind.usual() { usual } else { &chosen };
+    kept_in(variable, ("PICTURES", "Pictures"), chosen)
 }
 
 /// Without colons, which some file systems do not have. `time` is like `2026-12-31 14.05.09`.

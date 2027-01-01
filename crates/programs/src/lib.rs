@@ -34,7 +34,7 @@ pub use folders::{Folders, home};
 pub use icons::Icons;
 pub use icons::themes;
 pub use kinds::{Kind, kind_of, kinds};
-pub use own::{named_folder, own_folder};
+pub use own::{kept_in, named_folder, own_folder};
 pub use program::{Action, Program, installed};
 pub use sessions::{Session, sessions};
 pub use start::{Start, StartError, open, run};
