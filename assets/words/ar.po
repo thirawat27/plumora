@@ -3722,3 +3722,9 @@ msgstr "حذف"
 
 msgid "No reminder"
 msgstr "بلا تذكير"
+
+msgid "OK"
+msgstr "حسنًا"
+
+msgid "One moment …"
+msgstr "لحظة من فضلك …"

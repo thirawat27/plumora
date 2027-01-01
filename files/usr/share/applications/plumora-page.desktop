@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Question
+Name[th]=คำถาม
+Name[ar]=سؤال
+Exec=plumora page
+Icon=dialog-question
+Type=Application
+NoDisplay=true
+OnlyShowIn=Plumora;

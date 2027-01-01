@@ -3722,3 +3722,9 @@ msgstr "ลบ"
 
 msgid "No reminder"
 msgstr "ไม่เตือน"
+
+msgid "OK"
+msgstr "ตกลง"
+
+msgid "One moment …"
+msgstr "รอสักครู่ …"

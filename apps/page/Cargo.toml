@@ -1,0 +1,15 @@
+[package]
+name = "plumora-page"
+description = "Windows with which a script asks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+alovira.workspace = true
+plumora-base.workspace = true
+plumora-look.workspace = true
+
+[lints]
+workspace = true

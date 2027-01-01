@@ -65,6 +65,11 @@ plumora <command>
   alarms                   shows all of them
   calendar                 shows the next events
   calendar open <file>     puts the events of an .ics file into the calendar
+  page ask <title> [text]  asks yes or no in a window, and ends with 0 or 1. For scripts
+  page tell <title> [text]     only tells it
+  page write <title> [text]    asks for a line, and writes it. `page secret` does not show it
+  page choose <title> [one]... asks which of these, or of the lines that it reads, and writes it
+  page wait <title>        shows how far a script is, which writes a number up to 100 or what it does now
   look save <file>         writes how the desktop looks into one file, with the wallpaper
   look open <file>         makes the desktop look like that
   sets                     shows the sets of programs that are opened together
@@ -129,6 +134,7 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["settings", page] => window("plumora-settings", &[page])?,
         ["welcome"] => window("plumora-settings", &["--welcome"])?,
         ["tasks"] => window("plumora-tasks", &[])?,
+        ["page", rest @ ..] => window("plumora-page", rest)?,
         ["shot", how @ ..] => shots::take(&mut out, how)?,
         ["color"] => shots::color(&mut out)?,
         ["busy"] => busy::list(&mut out, json)?,

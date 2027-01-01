@@ -277,6 +277,24 @@ plumora events | while read -r line; do echo "$line"; done
 {"event":"setting","name":"look.dark","value":true}
 ```
 
+### Asking somebody
+
+`plumora page` opens a window for a script. It says at its foot which program asks.
+
+```sh
+plumora page tell "The film is cut" "It is in your videos."
+plumora page ask "Delete the old pictures?" "They are gone then." --yes Delete --no Keep && rm -r old
+name=$(plumora page write "What is it called?" --start "Holiday")
+key=$(plumora page secret "The key of the archive")
+size=$(plumora page choose "How large?" small medium large)
+ls *.mp4 | plumora page choose --many "Which films?"      # what it reads, line by line, if nothing is named
+for n in $(seq 0 10 100); do echo "$n"; echo "Part $n"; sleep 1; done | plumora page wait "Cutting the film"
+```
+
+What was written or chosen comes out as it is, one line for each. It ends with 1 if somebody did not want to, and then nothing
+comes out. `wait` closes by itself when its input ends; a line with a number is how far it is, and any other says what is done
+now. A word that begins with `--` stands behind a `--`.
+
 The command ends with 0 when all went well, with 1 when something failed, and with 2 when it was not asked properly.
 
 ## When something is slow

@@ -2553,6 +2553,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "plumora-page"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "alovira",
+ "plumora-base",
+ "plumora-look",
+]
+
+[[package]]
 name = "plumora-player"
 version = "1.0.0-alpha.0"
 dependencies = [
