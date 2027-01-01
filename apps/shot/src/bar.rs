@@ -1,13 +1,16 @@
 //! The bar below the picture: what somebody draws with, and where the picture goes.
 
 use alovira::access::{AccessNode, Role};
-use alovira::{Color, Corners, Icon, Rect, TextStyle, Ui, Vec2, Weight, icons, rect, vec2};
+use alovira::{Color, Corners, Icon, Rect, Response, Sense, TextStyle, Ui, Vec2, Weight, icons, rect, vec2};
 use plumora_look::words::to_say;
 use plumora_look::{Desktop, button, layout, panel};
 
-const ONE: f32 = 36.0;
-const PAD: f32 = 6.0;
-const BETWEEN: f32 = 2.0;
+use crate::frame::parts;
+use crate::marks::Shape;
+
+pub const ONE: f32 = 36.0;
+pub const PAD: f32 = 6.0;
+pub const BETWEEN: f32 = 2.0;
 /// Around the line between two groups.
 const GAP: f32 = 11.0;
 const DOT: f32 = 24.0;
@@ -28,6 +31,24 @@ pub enum Tool {
     Marker,
     Text,
     Hide,
+    Ellipse,
+    /// Shows where the pointer is, and draws nothing.
+    Light,
+}
+
+impl Tool {
+    /// What begins here, if it does not need more than that.
+    pub fn shape(self, at: Vec2) -> Option<Shape> {
+        Some(match self {
+            Self::Pen => Shape::Pen(vec![at]),
+            Self::Line => Shape::Line(at, at),
+            Self::Arrow => Shape::Arrow(at, at),
+            Self::Box => Shape::Box(at, at),
+            Self::Ellipse => Shape::Ellipse(at, at),
+            Self::Marker => Shape::Marker(at, at),
+            Self::Choose | Self::Text | Self::Hide | Self::Light => return None,
+        })
+    }
 }
 
 /// The key of each is its number here.
@@ -51,6 +72,12 @@ pub const COLORS: [Option<[u8; 3]>; 6] = [
     Some([0x16; 3]),
     Some([255; 3]),
 ];
+
+/// Red, green and blue of the color with this number.
+pub fn ink(color: usize, accent: Color) -> [u8; 3] {
+    COLORS.get(color).copied().flatten().unwrap_or_else(|| parts(accent))
+}
+
 const COLOR_NAMES: [&str; 6] = [
     to_say("Color of the desktop"),
     to_say("Red"),
@@ -83,10 +110,18 @@ pub enum Does {
     Windows,
     Whole,
     Later(u32),
+    Clear,
+    /// The marks go away by themselves, or stay.
+    Fade,
+    /// The clicks go to the programs, or draw.
+    Use,
+    Fold,
+    /// Nothing by itself: there somebody can take the bar.
+    Move,
 }
 
 /// What is on the bar now.
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Stand {
     pub tool: Tool,
     pub color: usize,
@@ -97,30 +132,37 @@ pub struct Stand {
     pub is_asked: bool,
 }
 
-enum Look {
+pub enum Look {
     Icon(Icon),
     Dot(Color),
     Thick(f32),
     Word(String),
     /// An icon with a word, for what somebody has to find at once.
     Both(Icon, String),
+    /// Shows that the bar can be moved.
+    Grip,
 }
 
-struct Item {
-    does: Does,
-    look: Look,
-    name: String,
-    is_on: bool,
-    is_off: bool,
+pub struct Item {
+    pub does: Does,
+    pub look: Look,
+    pub name: String,
+    pub is_on: bool,
+    pub is_off: bool,
     /// It is what most people want.
-    is_first: bool,
+    pub is_first: bool,
 }
 
 /// With lines between the groups.
-pub struct Bar(Vec<Vec<Item>>);
+pub struct Bar(pub Vec<Vec<Item>>);
 
-fn item(does: Does, look: Look, name: &str) -> Item {
+pub fn item(does: Does, look: Look, name: &str) -> Item {
     Item { does, look, name: name.to_string(), is_on: false, is_off: false, is_first: false }
+}
+
+/// A button with an icon that a key does as well.
+pub fn with_keys(desktop: &Desktop, does: Does, icon: Icon, name: &str, keys: &str) -> Item {
+    item(does, Look::Icon(icon), &format!("{} (\u{2066}{keys}\u{2069})", desktop.words.say(name)))
 }
 
 impl Bar {
@@ -148,8 +190,22 @@ impl Bar {
 
     /// For drawing on it.
     pub fn drawing(desktop: &Desktop, accent: Color, stand: Stand) -> Self {
+        let icon = |does, icon, name, keys| with_keys(desktop, does, icon, name, keys);
+        let mut ends = vec![icon(Does::Leave, Icon::Close, to_say("Cancel"), "Esc")];
+        if !stand.is_asked {
+            ends.push(icon(Does::Copy, icons::COPY, to_say("Copy"), "Ctrl+C"));
+            ends.push(icon(Does::Save, icons::SAVE, to_say("Save"), "Ctrl+S"));
+        }
+        ends.push(Item { is_first: true, ..icon(Does::Finish, icons::CHECK, to_say("Done"), "Enter") });
+        let mut all = Self::tools(desktop, &TOOLS, accent, stand);
+        all.push(ends);
+        Self(all)
+    }
+
+    /// What somebody draws with, and the way back.
+    pub fn tools(desktop: &Desktop, tools: &[(Tool, Icon, &str)], accent: Color, stand: Stand) -> Vec<Vec<Item>> {
         let words = &desktop.words;
-        let tools = TOOLS.iter().zip(1..).map(|((tool, icon, name), number)| Item {
+        let tools = tools.iter().zip(1..).map(|((tool, icon, name), number)| Item {
             is_on: *tool == stand.tool,
             ..item(Does::Tool(*tool), Look::Icon(*icon), &format!("{} ({number})", words.say(name)))
         });
@@ -161,26 +217,19 @@ impl Bar {
             is_on: number == stand.thick,
             ..item(Does::Thick(number), Look::Thick(*thick), words.say(name))
         });
-        let icon = |does, icon, name: &str, keys: &str| {
-            item(does, Look::Icon(icon), &format!("{} (\u{2066}{keys}\u{2069})", words.say(name)))
-        };
+        let icon = |does, icon, name, keys| with_keys(desktop, does, icon, name, keys);
         let back = vec![
             Item { is_off: !stand.can_undo, ..icon(Does::Undo, icons::UNDO, to_say("Undo"), "Ctrl+Z") },
             Item { is_off: !stand.can_redo, ..icon(Does::Redo, icons::REDO, to_say("Redo"), "Ctrl+Y") },
         ];
-        let mut ends = vec![icon(Does::Leave, Icon::Close, to_say("Cancel"), "Esc")];
-        if !stand.is_asked {
-            ends.push(icon(Does::Copy, icons::COPY, to_say("Copy"), "Ctrl+C"));
-            ends.push(icon(Does::Save, icons::SAVE, to_say("Save"), "Ctrl+S"));
-        }
-        ends.push(Item { is_first: true, ..icon(Does::Finish, icons::CHECK, to_say("Done"), "Enter") });
-        Self(vec![tools.collect(), colors.collect(), thick.collect(), back, ends])
+        vec![tools.collect(), colors.collect(), thick.collect(), back]
     }
 
     fn width_of(ui: &mut Ui, item: &Item) -> f32 {
         match &item.look {
             Look::Dot(_) | Look::Thick(_) => DOT,
             Look::Icon(_) => ONE,
+            Look::Grip => 16.0,
             Look::Word(word) => layout(ui, word, &WORD, None).size.x + 16.0,
             Look::Both(_, word) => layout(ui, word, &WORD, None).size.x + 46.0,
         }
@@ -198,10 +247,15 @@ impl Bar {
 
     /// Says what somebody has clicked.
     pub fn show(&self, ui: &mut Ui, place: Rect, desktop: &Desktop) -> Option<Does> {
+        self.show_on(ui, place, desktop, Sense::Hover).0
+    }
+
+    /// The same, and what happens to the bar itself beside its buttons.
+    pub fn show_on(&self, ui: &mut Ui, place: Rect, desktop: &Desktop, sense: Sense) -> (Option<Does>, Response) {
         panel(ui, place, CORNERS);
         // So that nothing is drawn below it.
         let id = ui.name("bar");
-        ui.interact(id, place, alovira::Sense::Hover);
+        let ground = ui.interact(id, place, sense);
         let (mut does, mut from) = (None, PAD);
         let is_mirrored = desktop.words.is_from_right();
         let quiet = ui.surface.secondary();
@@ -226,11 +280,15 @@ impl Bar {
         if let Some((at, name)) = tip {
             show_tip(ui, at, place, name);
         }
-        does
+        (does, ground)
     }
 }
 
 fn show_item<'a>(ui: &mut Ui, at: Rect, item: &'a Item, mirrored: bool, tip: &mut Option<(Rect, &'a str)>) -> bool {
+    if matches!(item.look, Look::Grip) {
+        show_grip(ui, at.center());
+        return false;
+    }
     let accent = ui.ctx.theme.accent;
     if item.is_first {
         ui.painter().fill(at, Corners::Round(12.0), accent);
@@ -262,6 +320,7 @@ fn show_item<'a>(ui: &mut Ui, at: Rect, item: &'a Item, mirrored: bool, tip: &mu
             let half = vec2(6.0, 0.0);
             ui.painter().line(middle - half, middle + half, thick.min(7.0), ink);
         }
+        Look::Grip => {}
         Look::Word(text) => word(ui, text, if mirrored { at.max.x - 8.0 } else { at.min.x + 8.0 }),
         Look::Both(icon, text) => {
             let (icon_at, text_at) =
@@ -274,15 +333,31 @@ fn show_item<'a>(ui: &mut Ui, at: Rect, item: &'a Item, mirrored: bool, tip: &mu
         Look::Both(_, word) => word,
         _ => &item.name,
     };
-    ui.describe(|| AccessNode::new(response.id, Role::Button, at, name));
+    ui.describe(|| {
+        let node = AccessNode::new(response.id, Role::Button, at, name).disabled(item.is_off);
+        match item.does {
+            Does::Tool(_) | Does::Color(_) | Does::Thick(_) => node.selected(item.is_on),
+            Does::Fade => node.toggled(item.is_on),
+            _ => node,
+        }
+    });
     if (response.hovered || response.focused) && !item.name.is_empty() {
         *tip = Some((at, &item.name));
     }
     response.clicked && !item.is_off
 }
 
+/// Three times two dots.
+fn show_grip(ui: &mut Ui, middle: Vec2) {
+    let ink = ui.surface.secondary();
+    for (x, y) in [-2.5, 2.5].into_iter().flat_map(|x| [-5.0, 0.0, 5.0].map(|y| (x, y))) {
+        let dot = Rect::from_center_size(middle + vec2(x, y), Vec2::splat(2.5));
+        ui.painter().fill(dot, Corners::Capsule, ink);
+    }
+}
+
 /// What a button is, over the bar.
-fn show_tip(ui: &mut Ui, at: Rect, bar: Rect, name: &str) {
+pub fn show_tip(ui: &mut Ui, at: Rect, bar: Rect, name: &str) {
     let text = layout(ui, name, &TIP, None);
     let size = text.size + vec2(20.0, 12.0);
     let all = ui.area();

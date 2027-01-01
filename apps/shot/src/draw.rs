@@ -1,5 +1,7 @@
 //! Shows what somebody has drawn, on the screen and in the finished picture alike.
 
+use std::f32::consts::TAU;
+
 use alovira::{Color, Corners, Rect, TextStyle, Ui, Vec2, Weight, rect, vec2};
 use plumora_base::Area;
 use plumora_look::{Canvas, layout};
@@ -87,6 +89,17 @@ pub fn draw(ui: &mut Ui, mark: &Mark, onto: Onto) {
             let (one, other) = (onto.point(*one), onto.point(*other));
             let place = Rect::from_min_max(one.min(other), one.max(other)).expand(0.5 * thick);
             ui.painter().stroke(place, Corners::Round(1.6 * thick), thick, ink);
+        }
+        Shape::Ellipse(one, other) => {
+            let (one, other) = (onto.point(*one), onto.point(*other));
+            let (middle, half) = ((one + other) * 0.5, (other - one) * 0.5);
+            // So many that nobody sees where they meet.
+            let count = (half.length() * 0.6).clamp(24.0, 160.0) as u32;
+            let point = |number: u32| {
+                let (sine, cosine) = (number as f32 / count as f32 * TAU).sin_cos();
+                middle + vec2(half.x * cosine, half.y * sine)
+            };
+            (0..count).for_each(|number| ui.painter().line(point(number), point(number + 1), thick, ink));
         }
         Shape::Marker(from, to) => {
             ui.painter().line(onto.point(*from), onto.point(*to), MARKER * thick, ink.fade(THIN));
