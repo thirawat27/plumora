@@ -124,7 +124,8 @@ impl<'a> Choose<'a> {
             Asks::Show => {
                 // Without pictures it is all that it wants.
                 let uses = (self.wanted.uses.any() && self.is_asked_for_pictures()).then_some(Line::Uses);
-                uses.into_iter().chain(self.wanted.can_remember.then_some(Line::Remembers)).collect()
+                let clipboard = self.wanted.uses.clipboard.then_some(Line::Clipboard);
+                uses.into_iter().chain(clipboard).chain(self.wanted.can_remember.then_some(Line::Remembers)).collect()
             }
         }
     }

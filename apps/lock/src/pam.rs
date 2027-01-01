@@ -13,6 +13,8 @@ use std::ptr::null_mut;
 const SERVICES: [&str; 6] = ["plumora-lock", "login", "system-login", "system-auth", "password-auth", "common-auth"];
 /// Ours for fingers alone, and the module that knows them.
 const FINGER: &str = "plumora-finger";
+/// Ours for security keys alone.
+const KEY: &str = "plumora-key";
 const FINGERS: &str = "pam_fprintd";
 const FOLDERS: [&str; 3] = ["/etc/pam.d", "/usr/lib/pam.d", "/usr/share/pam.d"];
 
@@ -85,7 +87,16 @@ impl Pam {
 
     /// For nothing but a finger.
     pub fn for_finger() -> Result<Self, String> {
-        Self::with(FINGER, Some(&plumora_base::prefix().join("share/plumora/pam")))
+        Self::own(FINGER)
+    }
+
+    /// For nothing but a security key.
+    pub fn for_key() -> Result<Self, String> {
+        Self::own(KEY)
+    }
+
+    fn own(service: &'static str) -> Result<Self, String> {
+        Self::with(service, Some(&plumora_base::prefix().join("share/plumora/pam")))
     }
 
     fn with(service: &'static str, own: Option<&Path>) -> Result<Self, String> {

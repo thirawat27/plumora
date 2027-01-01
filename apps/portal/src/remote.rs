@@ -1,6 +1,6 @@
 //! Using the computer from far away, and seeing it if the program wants that, too.
 
-use plumora_link::{Began, CastDoes, Uses};
+use plumora_link::{Began, CastDoes, CastWanted, Uses};
 use zbus::message::Header;
 use zbus::wire::OwnedFd;
 use zbus::{Connection, OwnedObjectPath, fdo};
@@ -18,6 +18,7 @@ fn given(began: &Began, values: &mut Values) {
     let keys = if began.uses.keys { KEYS } else { 0 };
     let pointer = if began.uses.pointer { POINTER } else { 0 };
     put(values, "devices", keys | pointer);
+    put(values, "clipboard_enabled", began.uses.clipboard);
 }
 
 #[zbus::interface(name = "org.freedesktop.impl.portal.RemoteDesktop")]
@@ -47,8 +48,10 @@ impl RemoteDesktop {
         is_from_portal(&header, connection).await?;
         // Without a word from it, it gets all.
         let types = option(&options, "types").unwrap_or(KEYS | POINTER);
-        let uses = Uses { keys: types & KEYS != 0, pointer: types & POINTER != 0 };
-        Ok(self.0.want(&session, &options, |wanted| wanted.uses = uses))
+        let uses = Uses { keys: types & KEYS != 0, pointer: types & POINTER != 0, clipboard: false };
+        // It can have asked for the clipboard before.
+        let change = |wanted: &mut CastWanted| wanted.uses = Uses { clipboard: wanted.uses.clipboard, ..uses };
+        Ok(self.0.want(&session, &options, change))
     }
 
     #[expect(clippy::too_many_arguments, reason = "the portal asks like this")]

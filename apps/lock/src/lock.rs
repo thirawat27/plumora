@@ -17,9 +17,10 @@ use plumora_look::{Backdrop, Desktop, DoorKeys, Program};
 
 use crate::alarm;
 use crate::asked::{Asked, Next, Stand};
-use crate::checker::{Checker, Word};
+use crate::checker::{Checker, Way, Word};
 use crate::finger::{self, Finger};
 use crate::hint;
+use crate::key::{self, Key};
 use crate::pam::takes_fingers;
 use crate::view::{self, Around, Does};
 
@@ -31,6 +32,12 @@ pub enum Event {
     Says(u32, Word),
     /// Of the checker that waits for a finger.
     Finger(Word),
+    /// Of the checker that waits for a security key.
+    Key(Word),
+    /// A security key was plugged in, or has gone.
+    Plugged(bool),
+    /// It is time to ask the key again.
+    AskKey,
     /// It is time to look for a reader again.
     Look,
     /// The reader had time enough to come first.
@@ -47,6 +54,7 @@ pub struct Lock {
     asked: Asked,
     checker: Option<Checker>,
     finger: Finger,
+    key: Key,
     /// Of the last checker. An older one may still say something.
     number: u32,
     since: Instant,
@@ -70,6 +78,7 @@ impl Lock {
             asked: Asked::default(),
             checker: None,
             finger: Finger::default(),
+            key: Key::default(),
             number: 0,
             since: Instant::now(),
             is_locked: false,
@@ -86,7 +95,7 @@ impl Lock {
         self.asked.begin();
         self.number += 1;
         let (number, bell) = (self.number, self.bell.clone());
-        let checker = Checker::begin(false, move |word| {
+        let checker = Checker::begin(Way::Usual, move |word| {
             bell.send(Event::Says(number, word));
         });
         self.checker = checker.map_err(|error| self.asked.stand = Stand::Broken(error.to_string())).ok();
@@ -126,6 +135,22 @@ impl Lock {
         }
     }
 
+    /// How the process that waits for a key tells it here.
+    fn of_key(&self) -> impl Fn(Word) + Send + 'static {
+        let bell = self.bell.clone();
+        move |word| {
+            bell.send(Event::Key(word));
+        }
+    }
+
+    fn hear_key(&mut self, word: Word, desktop: &mut Desktop) {
+        match self.key.hear(word) {
+            key::Next::Nothing => {}
+            key::Next::Again(time) => self.later(time, Event::AskKey),
+            key::Next::Unlock => self.unlock(desktop),
+        }
+    }
+
     /// Somebody has typed all of it.
     fn answer(&mut self, desktop: &mut Desktop) {
         if self.asked.stand == Stand::Open {
@@ -158,7 +183,7 @@ impl Lock {
 
     fn unlock(&mut self, desktop: &mut Desktop) {
         self.checker = None;
-        self.finger = Finger::default();
+        (self.finger, self.key) = (Finger::default(), Key::default());
         hint::say(false);
         desktop.unlock();
     }
@@ -182,6 +207,10 @@ impl Program for Lock {
             complain!("plumora-lock: nobody hears that the screens are locked: {error}");
         }
         drop(hint::tell(true));
+        let bell = self.bell.clone();
+        key::watch(move |is_there| {
+            bell.send(Event::Plugged(is_there));
+        });
         if takes_fingers() {
             self.look_for_finger();
             self.later(LATE, Event::Late);
@@ -235,6 +264,18 @@ impl Program for Lock {
                     self.hear_finger(word, desktop);
                     continue;
                 }
+                Event::Key(word) => {
+                    self.hear_key(word, desktop);
+                    continue;
+                }
+                Event::Plugged(is_there) => {
+                    self.key.plugged(is_there, self.of_key());
+                    continue;
+                }
+                Event::AskKey => {
+                    self.key.begin(self.of_key());
+                    continue;
+                }
                 Event::Look => {
                     self.look_for_finger();
                     continue;
@@ -260,6 +301,7 @@ impl Program for Lock {
                 Next::Unlock => self.unlock(desktop),
             }
         }
+        self.asked.has_key = self.key.waits;
         is_new
     }
 

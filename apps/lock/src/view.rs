@@ -109,6 +109,9 @@ fn notes(desktop: &Desktop, asked: &Asked) -> Vec<(String, bool)> {
         }
         None => {}
     }
+    if asked.has_key {
+        notes.push((words.say("Or touch your security key.").to_string(), false));
+    }
     match &asked.stand {
         Stand::Wrong => notes.push((words.say("That was not right. Try again.").to_string(), true)),
         Stand::Broken(why) => {

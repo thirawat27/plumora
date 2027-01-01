@@ -151,7 +151,7 @@ fn somebody_far_away_uses_it_until_the_portal_ends_it() {
     assert_eq!(select(&portal, CAST, "SelectSources", HashMap::from([("types", Variant::from(1_u32))])), GIVEN);
     let answer = start(&portal, REMOTE);
     let (wanted, mut says) = hear(&trying);
-    let all = Uses { keys: true, pointer: true };
+    let all = Uses { keys: true, pointer: true, clipboard: false };
     assert_eq!((wanted.uses, wanted.screens, wanted.windows), (all, true, false));
     // Before somebody has allowed it, nothing comes through that could do it.
     says.say(&began(all, None)).unwrap();
@@ -193,7 +193,7 @@ fn a_program_far_away_needs_no_bus() {
     assert!(hands(&portal).is_err(), "nobody has allowed it");
     let answer = start(&portal, REMOTE);
     let (_, mut says) = hear(&trying);
-    says.say(&began(Uses { keys: true, pointer: true }, None)).unwrap();
+    says.say(&began(Uses { keys: true, pointer: true, clipboard: false }, None)).unwrap();
     answer.join().unwrap();
     assert!(hands(&trying.connect(None)).is_err(), "it is not the portal");
     let mut distant = Distant::new(hands(&portal).unwrap().into());
@@ -211,6 +211,25 @@ fn a_program_far_away_needs_no_bus() {
 }
 
 #[test]
+fn the_clipboard_is_asked_for_with_the_rest() {
+    let trying = Trying::new("board");
+    let portal = trying.connect(Some(PORTAL));
+    create(&portal, REMOTE).unwrap();
+    let board = "org.freedesktop.impl.portal.Clipboard";
+    call(&portal, (PLACE, board, "RequestClipboard"), &(path(SESSION), Options::new())).unwrap();
+    select(&portal, REMOTE, "SelectDevices", HashMap::from([("types", Variant::from(2_u32))]));
+    let answer = start(&portal, REMOTE);
+    let (wanted, says) = hear(&trying);
+    assert_eq!(wanted.uses, Uses { keys: false, pointer: true, clipboard: true });
+    // Somebody has allowed all but this.
+    says.say(&began(Uses { keys: false, pointer: true, clipboard: false }, None)).unwrap();
+    let (_, values) = answer.join().unwrap();
+    assert_eq!(option(&values, "clipboard_enabled"), Some(false));
+    let read = call(&portal, (PLACE, board, "SelectionRead"), &(path(SESSION), "text/plain"));
+    assert!(read.unwrap_err().to_string().contains("may not use the clipboard"));
+}
+
+#[test]
 fn nobody_else_gets_in() {
     let trying = Trying::new("in");
     let other = trying.connect(None);
@@ -219,7 +238,7 @@ fn nobody_else_gets_in() {
     create(&portal, REMOTE).unwrap();
     let answer = start(&portal, REMOTE);
     let (_, mut says) = hear(&trying);
-    says.say(&began(Uses { keys: true, pointer: true }, None)).unwrap();
+    says.say(&began(Uses { keys: true, pointer: true, clipboard: false }, None)).unwrap();
     answer.join().unwrap();
     let about = (path(SESSION), Options::new(), 30_i32, 1_u32);
     assert!(call(&other, (PLACE, REMOTE, "NotifyKeyboardKeycode"), &about).is_err());

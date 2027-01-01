@@ -3,7 +3,7 @@
 
 use std::time::{Duration, Instant};
 
-use crate::checker::{Checker, Word};
+use crate::checker::{Checker, Way, Word};
 
 /// Who has waited so long had a reader.
 const LONG: Duration = Duration::from_secs(10);
@@ -40,7 +40,7 @@ impl Finger {
     pub fn begin(&mut self, tell: impl Fn(Word) + Send + 'static) {
         self.since = Some(Instant::now());
         // Without it the password still opens the screens.
-        self.checker = Checker::begin(true, tell).ok();
+        self.checker = Checker::begin(Way::Finger, tell).ok();
     }
 
     pub fn hear(&mut self, word: Word) -> Next {

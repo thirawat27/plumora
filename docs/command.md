@@ -450,6 +450,11 @@ when you press Super+L, before the computer sleeps, when nobody has used it for 
 (`loginctl lock-session`). They only open here: `loginctl unlock-session` does nothing. Should the program that asks for the
 password break, the screens are black for a moment, and stay locked until it is back.
 
+A security key (FIDO2 or U2F) opens them, too, once you have added it in the settings on the page with the people: plug it in
+and touch it. It needs `pam_u2f` and `pamu2fcfg`. Such a key stands for the password, so do not leave it in the computer. Keys
+that are only in `~/.config/Yubico` do not count here, because they may be meant as a second step after the password. For the
+login itself, set up `pam_u2f` in PAM as your distribution says it.
+
 It asks PAM as `plumora-lock`, if there is such a file in `/etc/pam.d`, and else as `login` or the usual one of your
 distribution. On a computer without PAM nothing is locked, because nobody could open it again, and the command says so.
 

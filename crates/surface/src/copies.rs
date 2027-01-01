@@ -24,7 +24,7 @@ use crate::waiting::wait;
 
 const PICTURE: &str = "image/png";
 /// Programs that keep passwords say so with it, and Firefox does for the fields of passwords.
-const SECRET: &str = "x-kde-passwordManagerHint";
+pub(crate) const SECRET: &str = "x-kde-passwordManagerHint";
 /// Says that something comes from here.
 const OURS: &str = "application/x-plumora-kept";
 /// More is not kept: a text of so many bytes, and a picture.

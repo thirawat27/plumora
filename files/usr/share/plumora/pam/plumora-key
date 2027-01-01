@@ -1,0 +1,4 @@
+# Whoever has locked the screens can touch a security key that is plugged in, if it was added in the settings.
+# Those of ~/.config/Yubico are not enough here: they can stand for a second step after the password.
+auth    required pam_u2f.so authfile=.local/share/plumora/keys openasuser cue
+account required pam_permit.so

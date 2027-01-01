@@ -4908,6 +4908,9 @@ msgstr "แสดงสิ่งนี้"
 msgid "Record"
 msgstr "อัดหน้าจอ"
 
+msgid "It can use what is copied"
+msgstr "ใช้สิ่งที่คัดลอกร่วมกันได้"
+
 msgid "It can use the mouse and the keyboard"
 msgstr "ใช้เมาส์และแป้นพิมพ์ได้"
 
@@ -5822,3 +5825,30 @@ msgstr "เรื่องส่วนตัวจะไม่เด้งขึ
 
 msgid "Record this part"
 msgstr "อัดหน้าจอส่วนนี้"
+
+msgid "Security keys"
+msgstr "กุญแจความปลอดภัย"
+
+msgid "Security key {number}"
+msgstr "กุญแจความปลอดภัย {number}"
+
+msgid "Add a security key"
+msgstr "เพิ่มกุญแจความปลอดภัย"
+
+msgid "PIN of the key, if it has one"
+msgstr "PIN ของกุญแจ ถ้ามี"
+
+msgid "It needs pam_u2f and pamu2fcfg, which are not installed here"
+msgstr "ต้องมี pam_u2f และ pamu2fcfg ซึ่งเครื่องนี้ยังไม่ได้ติดตั้ง"
+
+msgid "Touch the key as soon as it blinks"
+msgstr "แตะกุญแจเมื่อไฟกะพริบ"
+
+msgid "Plug it in first"
+msgstr "เสียบกุญแจก่อน"
+
+msgid "Whoever touches one of them while it is plugged in opens the locked screens without the password, so take it with you."
+msgstr "ใครที่แตะกุญแจขณะเสียบอยู่จะปลดล็อกหน้าจอได้โดยไม่ต้องใช้รหัสผ่าน จึงควรพกกุญแจติดตัวไว้"
+
+msgid "Or touch your security key."
+msgstr "หรือแตะกุญแจความปลอดภัย"

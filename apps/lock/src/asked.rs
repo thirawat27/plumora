@@ -45,6 +45,8 @@ pub struct Asked {
     pub told: String,
     /// What the reader waits for, where there is one.
     pub finger: Option<finger::Stand>,
+    /// A security key waits until somebody touches it.
+    pub has_key: bool,
     /// The answer was given before PAM has asked for it, such as while it waits for a finger.
     pub is_given: bool,
 }
