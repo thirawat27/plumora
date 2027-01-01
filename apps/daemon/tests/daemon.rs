@@ -165,6 +165,7 @@ fn the_command_for_the_panel_reaches_the_bar() {
     let daemon = Daemon::start("panel");
     let (mut command, mut bar) = (Talk::begin(&daemon.socket()).unwrap(), Talk::begin(&daemon.socket()).unwrap());
     assert!(command.act(Act::Panel).is_err());
+    assert!(command.act(Act::Reopen).is_err());
     bar.follow(&[Topic::Panel, Topic::Menu]).unwrap();
     // When it hears this, it is in the list.
     command.act(Act::Menu(None)).unwrap();

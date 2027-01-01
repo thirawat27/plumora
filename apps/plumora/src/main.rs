@@ -102,6 +102,7 @@ plumora <command>
   sets save <name>         keeps how it is now: programs, workspaces, wallpaper and do not disturb
   sets switch <name>       closes what does not belong to it, and brings all that back
   sets forget <name>       forgets it. The programs stay
+  reopen                   opens the window again that was closed last, where it was
   panel                    opens the control panel, or closes it
   play                     goes on with the music or the film, or stops it for a while
   pause                    stops it for a while
@@ -206,6 +207,7 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["calendar", "add", address, name] => accounts::add(address, name)?,
         ["calendar", "remove", number] => accounts::remove(number)?,
         ["calendar", "sync"] => accounts::act(AccountAct::Now)?,
+        ["reopen"] => daemon::act(Act::Reopen)?,
         ["panel"] => daemon::act(Act::Panel)?,
         ["play"] => daemon::act(Act::Music(MusicAct::Play))?,
         ["pause"] => daemon::act(Act::Music(MusicAct::Pause))?,
