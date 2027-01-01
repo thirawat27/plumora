@@ -112,6 +112,8 @@ pub fn show(
 /// Where the icons go that somebody carries.
 pub fn show_goal(ui: &mut Ui, cell: Rect) {
     let place = cell.shrink(AROUND);
-    ui.painter().fill(place, Corners::Round(CORNERS), Color::WHITE.fade(0.14));
-    ui.painter().stroke(place, Corners::Round(CORNERS), 1.5, Color::WHITE.fade(0.6));
+    // White alone is not seen on a light wallpaper.
+    let accent = ui.ctx.theme.accent;
+    ui.painter().fill(place, Corners::Round(CORNERS), accent.fade(0.2));
+    ui.painter().stroke(place, Corners::Round(CORNERS), 1.5, accent.lerp(Color::WHITE, 0.25));
 }
