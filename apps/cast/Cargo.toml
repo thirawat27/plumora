@@ -1,0 +1,17 @@
+[package]
+name = "plumora-cast"
+description = "Shows screens and windows to others when somebody allows it, lets them use the computer, and makes videos"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+alovira.workspace = true
+plumora-base.workspace = true
+plumora-files.workspace = true
+plumora-look.workspace = true
+rustix = { workspace = true, features = ["event", "pipe", "process"] }
+
+[lints]
+workspace = true

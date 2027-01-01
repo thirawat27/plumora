@@ -4855,3 +4855,123 @@ msgstr "ตัวอย่างจะกลับมาเมื่อเหล
 
 msgid "It is on another computer. The space key shows it."
 msgstr "ไฟล์นี้อยู่ในคอมพิวเตอร์เครื่องอื่น กด Space เพื่อดู"
+
+msgid "Stop the video"
+msgstr "หยุดอัดวิดีโอ"
+
+msgid "Show something else"
+msgstr "แสดงอย่างอื่นแทน"
+
+msgid "End it"
+msgstr "ยุติ"
+
+msgid "{program} can use this computer"
+msgstr "{program} ควบคุมเครื่องนี้ได้"
+
+msgid "{program} shows {what}"
+msgstr "{program} กำลังแสดง {what}"
+
+msgid "Record a video"
+msgstr "อัดวิดีโอ"
+
+msgid "Choose what is in it. A red sign on the bar ends it."
+msgstr "เลือกสิ่งที่จะอยู่ในวิดีโอ กดป้ายสีแดงบนแถบเพื่อหยุด"
+
+msgid "What {program} sees from now on"
+msgstr "สิ่งที่ {program} จะเห็นนับจากนี้"
+
+msgid "Until then it sees what it has seen so far."
+msgstr "ระหว่างนี้ยังเห็นเหมือนเดิม"
+
+msgid "{program} wants to use this computer"
+msgstr "{program} ต้องการควบคุมเครื่องนี้"
+
+msgid "It can move the pointer and write, as somebody who sits here. A sign on the bar ends it."
+msgstr "โปรแกรมนี้จะขยับเมาส์และพิมพ์ได้เหมือนคนที่นั่งอยู่ตรงนี้ กดป้ายบนแถบเพื่อยุติ"
+
+msgid "{program} wants to see and use this computer"
+msgstr "{program} ต้องการดูและควบคุมเครื่องนี้"
+
+msgid "Somebody far away sees the whole screen, and everything that comes onto it. A sign on the bar ends it."
+msgstr "คนที่อยู่ไกลจะเห็นทั้งจอและทุกอย่างที่ขึ้นมาบนจอ กดป้ายบนแถบเพื่อยุติ"
+
+msgid "{program} wants to show your screen"
+msgstr "{program} ต้องการแสดงหน้าจอของคุณ"
+
+msgid "Others see what you choose here, and everything that happens there. A sign on the bar ends it."
+msgstr "คนอื่นจะเห็นสิ่งที่คุณเลือกที่นี่และทุกอย่างที่เกิดขึ้นในนั้น กดป้ายบนแถบเพื่อยุติ"
+
+msgid "Show this"
+msgstr "แสดงสิ่งนี้"
+
+msgid "Record"
+msgstr "อัด"
+
+msgid "It can use the mouse and the keyboard"
+msgstr "ใช้เมาส์และแป้นพิมพ์ได้"
+
+msgid "Allow it the next time without asking"
+msgstr "ครั้งหน้าอนุญาตเลยโดยไม่ต้องถาม"
+
+msgid "With what the computer plays"
+msgstr "มีเสียงที่เครื่องเล่นอยู่"
+
+msgid "With the microphone"
+msgstr "มีเสียงจากไมโครโฟน"
+
+msgid "With the pointer"
+msgstr "มีตัวชี้เมาส์"
+
+msgid "Whole screens"
+msgstr "ทั้งจอ"
+
+msgid "This needs GStreamer with its good plugins. Install them, and try again."
+msgstr "ต้องมี GStreamer พร้อมปลั๊กอินชุด good ติดตั้งแล้วลองใหม่"
+
+msgid "Screen recordings"
+msgstr "วิดีโอหน้าจอ"
+
+msgid "Screen recording"
+msgstr "วิดีโอหน้าจอ"
+
+msgid "The video is saved"
+msgstr "บันทึกวิดีโอแล้ว"
+
+msgid "There is no video"
+msgstr "ไม่ได้วิดีโอ"
+
+msgid "Folder for videos of the screen"
+msgstr "โฟลเดอร์สำหรับวิดีโอหน้าจอ"
+
+msgid "recording record film save"
+msgstr "อัด อัดหน้าจอ บันทึก วิดีโอ"
+
+msgid "Videos have what the computer plays in them"
+msgstr "วิดีโอมีเสียงที่เครื่องเล่นอยู่ด้วย"
+
+msgid "recording record audio"
+msgstr "อัด อัดหน้าจอ เสียง"
+
+msgid "Videos have the microphone in them"
+msgstr "วิดีโอมีเสียงจากไมโครโฟนด้วย"
+
+msgid "recording record voice"
+msgstr "อัด อัดหน้าจอ เสียงพูด"
+
+msgid "The pointer is in videos of the screen"
+msgstr "มีตัวชี้เมาส์ในวิดีโอหน้าจอ"
+
+msgid "recording record cursor"
+msgstr "อัด อัดหน้าจอ เคอร์เซอร์"
+
+msgid "Video of the screen: begin and end"
+msgstr "อัดวิดีโอหน้าจอ: เริ่มและหยุด"
+
+msgid "Videos of the screen"
+msgstr "วิดีโอหน้าจอ"
+
+msgid "In your videos, or a whole path such as ~/Films"
+msgstr "ในโฟลเดอร์วิดีโอของคุณ หรือใส่ที่อยู่เต็ม เช่น ~/Films"
+
+msgid "You can also choose it for each of them"
+msgstr "เลือกแยกแต่ละครั้งได้ด้วย"

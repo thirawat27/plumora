@@ -50,8 +50,9 @@ pub fn listen(
                     shots.take(&wanted, asker)
                 }
                 SessionAct::Cast(mut wanted) => {
-                    if wanted.who.is_none() {
-                        wanted.who = stranger(&companions, asker.process());
+                    // Only the portal knows who asks, and keeps what was allowed for the next time.
+                    if let Some(name) = stranger(&companions, asker.process()) {
+                        (wanted.who, wanted.remembered) = (Some(name), None);
                     }
                     casts.begin(&wanted, asker)
                 }

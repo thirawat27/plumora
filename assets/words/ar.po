@@ -4855,3 +4855,123 @@ msgstr "تعود المعاينة عندما يبقى جانب واحد فقط"
 
 msgid "It is on another computer. The space key shows it."
 msgstr "هذا الملف على حاسوب آخر. يعرضه مفتاح المسافة."
+
+msgid "Stop the video"
+msgstr "إيقاف الفيديو"
+
+msgid "Show something else"
+msgstr "عرض شيء آخر"
+
+msgid "End it"
+msgstr "إنهاء"
+
+msgid "{program} can use this computer"
+msgstr "يمكن لـ {program} استخدام هذا الحاسوب"
+
+msgid "{program} shows {what}"
+msgstr "يعرض {program} ‏{what}"
+
+msgid "Record a video"
+msgstr "تسجيل فيديو"
+
+msgid "Choose what is in it. A red sign on the bar ends it."
+msgstr "اختر ما سيظهر فيه. علامة حمراء على الشريط تنهيه."
+
+msgid "What {program} sees from now on"
+msgstr "ما يراه {program} من الآن"
+
+msgid "Until then it sees what it has seen so far."
+msgstr "حتى ذلك الحين يرى ما كان يراه."
+
+msgid "{program} wants to use this computer"
+msgstr "يريد {program} استخدام هذا الحاسوب"
+
+msgid "It can move the pointer and write, as somebody who sits here. A sign on the bar ends it."
+msgstr "يمكنه تحريك المؤشر والكتابة كمن يجلس هنا. علامة على الشريط تنهي ذلك."
+
+msgid "{program} wants to see and use this computer"
+msgstr "يريد {program} رؤية هذا الحاسوب واستخدامه"
+
+msgid "Somebody far away sees the whole screen, and everything that comes onto it. A sign on the bar ends it."
+msgstr "يرى شخص بعيد الشاشة كلها وكل ما يظهر عليها. علامة على الشريط تنهي ذلك."
+
+msgid "{program} wants to show your screen"
+msgstr "يريد {program} عرض شاشتك"
+
+msgid "Others see what you choose here, and everything that happens there. A sign on the bar ends it."
+msgstr "يرى الآخرون ما تختاره هنا وكل ما يحدث فيه. علامة على الشريط تنهي ذلك."
+
+msgid "Show this"
+msgstr "عرض هذا"
+
+msgid "Record"
+msgstr "تسجيل"
+
+msgid "It can use the mouse and the keyboard"
+msgstr "يمكنه استخدام الفأرة ولوحة المفاتيح"
+
+msgid "Allow it the next time without asking"
+msgstr "السماح به في المرة القادمة دون سؤال"
+
+msgid "With what the computer plays"
+msgstr "مع ما يشغّله الحاسوب"
+
+msgid "With the microphone"
+msgstr "مع الميكروفون"
+
+msgid "With the pointer"
+msgstr "مع المؤشر"
+
+msgid "Whole screens"
+msgstr "شاشات كاملة"
+
+msgid "This needs GStreamer with its good plugins. Install them, and try again."
+msgstr "يحتاج هذا إلى GStreamer مع إضافات good. ثبّتها وحاول مجددًا."
+
+msgid "Screen recordings"
+msgstr "تسجيلات الشاشة"
+
+msgid "Screen recording"
+msgstr "تسجيل الشاشة"
+
+msgid "The video is saved"
+msgstr "حُفظ الفيديو"
+
+msgid "There is no video"
+msgstr "لا يوجد فيديو"
+
+msgid "Folder for videos of the screen"
+msgstr "مجلد فيديوهات الشاشة"
+
+msgid "recording record film save"
+msgstr "تسجيل حفظ فيلم"
+
+msgid "Videos have what the computer plays in them"
+msgstr "في الفيديوهات ما يشغّله الحاسوب"
+
+msgid "recording record audio"
+msgstr "تسجيل صوت"
+
+msgid "Videos have the microphone in them"
+msgstr "في الفيديوهات صوت الميكروفون"
+
+msgid "recording record voice"
+msgstr "تسجيل كلام"
+
+msgid "The pointer is in videos of the screen"
+msgstr "المؤشر في فيديوهات الشاشة"
+
+msgid "recording record cursor"
+msgstr "تسجيل مؤشر"
+
+msgid "Video of the screen: begin and end"
+msgstr "فيديو الشاشة: البدء والإنهاء"
+
+msgid "Videos of the screen"
+msgstr "فيديوهات الشاشة"
+
+msgid "In your videos, or a whole path such as ~/Films"
+msgstr "في مجلد الفيديو، أو مسار كامل مثل ‎~/Films"
+
+msgid "You can also choose it for each of them"
+msgstr "يمكنك أيضًا اختيار ذلك لكل منها"
