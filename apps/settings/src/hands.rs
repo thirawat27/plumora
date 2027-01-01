@@ -1,11 +1,11 @@
-//! Hands that know another desktop: its keys and its bars, all at once, and the way back.
+//! Bars and keys that belong together, all at once, and the way back.
 
 use std::path::PathBuf;
 use std::{env, fs, io};
 
 use plumora_look::programs::home;
 use plumora_look::settings::{BARS, BUTTONS, Bar, Edge, End, Hides, KEYS, Kind, Named, PANEL, Part, Settings};
-use plumora_look::words::{Words, to_say};
+use plumora_look::words::to_say;
 
 use crate::keys::{Lines, PLACES, SYSTEM, Usual, WINDOWS, give, is_usual, keys_of};
 
@@ -18,25 +18,16 @@ pub struct Hand {
     end: End,
 }
 
-impl Hand {
-    /// The names of other systems are the same in every language, and "Windows" is none of a window there.
-    pub fn title(&self, words: &Words) -> String {
-        if self.name == ARRANGING { words.say(self.name).to_string() } else { self.name.to_string() }
-    }
-}
-
-const ARRANGING: &str = to_say("For arranging windows");
-
 pub const HANDS: [Hand; 5] = [
     Hand {
-        name: "Plumora",
+        name: to_say("Bar at the bottom"),
         note: to_say("One bar at the bottom, and the usual keys"),
         keys: &[],
         bars: || vec![Bar::default()],
         end: End::Usual,
     },
     Hand {
-        name: "Windows",
+        name: to_say("Programs in the middle"),
         note: to_say("One bar with the programs in its middle"),
         keys: &[("ask run", "super+r"), ("run plumora shot", "super+shift+s")],
         bars: || {
@@ -48,7 +39,7 @@ pub const HANDS: [Hand; 5] = [
     },
     Hand {
         // Ctrl with an arrow stays with the words of a text, as programs have it here.
-        name: "macOS",
+        name: to_say("Bar at the top"),
         note: to_say("A bar at the top, the programs at the bottom"),
         keys: &[
             ("launcher", "super+space"),
@@ -76,7 +67,7 @@ pub const HANDS: [Hand; 5] = [
         end: End::Left,
     },
     Hand {
-        name: "GNOME",
+        name: to_say("Thin bar at the top"),
         note: to_say("A thin bar at the top, and Super shows all windows"),
         keys: &[
             ("ask overview", "super"),
@@ -96,8 +87,8 @@ pub const HANDS: [Hand; 5] = [
         end: End::Usual,
     },
     Hand {
-        name: ARRANGING,
-        note: to_say("A thin bar with the workspaces, and keys as in i3 and Sway"),
+        name: to_say("For arranging windows"),
+        note: to_say("A thin bar with the workspaces, and keys for arranging windows"),
         keys: &[
             ("launcher", "super+d"),
             ("close", "super+shift+q"),
@@ -222,7 +213,6 @@ fn read(text: &str) -> Option<Vec<(&'static str, String)>> {
 #[cfg(test)]
 mod tests {
     use plumora_look::settings::Settings;
-    use plumora_look::words::{Language, Words};
 
     use super::{HANDS, Set, read};
     use crate::keys::{can_be, taken};
@@ -233,14 +223,6 @@ mod tests {
             all.set_typed(name, is).unwrap();
         }
         Set::now(&all)
-    }
-
-    #[test]
-    fn windows_keeps_its_name() {
-        let words = Words::of(Language::from_locale("th_TH.UTF-8"));
-        let names = HANDS.map(|hand| hand.title(&words));
-        assert_eq!(names[..4], ["Plumora", "Windows", "macOS", "GNOME"]);
-        assert_ne!(names[4], "For arranging windows");
     }
 
     #[test]
@@ -266,9 +248,9 @@ mod tests {
         let now = set(&[]);
         assert!(Set::of(&HANDS[0], &now).is_like(&now));
         assert!(!Set::of(&HANDS[2], &now).is_like(&now));
-        let mac = Set::of(&HANDS[2], &now);
-        assert!(Set::of(&HANDS[0], &mac).is_like(&now), "and it takes the others back");
-        assert!(now.differs(&mac).contains(&("Close the window", Some("alt+f4"), Some("super+w"))));
+        let top = Set::of(&HANDS[2], &now);
+        assert!(Set::of(&HANDS[0], &top).is_like(&now), "and it takes the others back");
+        assert!(now.differs(&top).contains(&("Close the window", Some("alt+f4"), Some("super+w"))));
     }
 
     #[test]

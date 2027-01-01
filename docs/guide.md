@@ -100,7 +100,7 @@ the settings. `plumora welcome` opens the window again.
 | Ctrl+Shift+Escape | The task manager |
 | Ctrl+Alt+Delete | Log out, sleep, restart or shut down |
 
-The page "Shortcuts" in the settings has all of them, and can make them like those of Windows, macOS or GNOME in one go.
+The page "Shortcuts" in the settings has all of them, and can change them together with the bars in one go.
 Files go to a phone and come from it with a code for its camera: "Send to a phone" stands in the menu of every file. What
 that means for others in the same network is told [with the command](command.md#to-and-from-a-phone).
 

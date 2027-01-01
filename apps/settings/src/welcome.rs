@@ -10,7 +10,7 @@ use plumora_look::{Desktop, Program, layout, rolls};
 
 use crate::here::{Computer, Here};
 use crate::keys::{PLACES, SYSTEM, WINDOWS, keys_of, shown};
-use crate::pages::{hands, keyboard, language, network, personalize};
+use crate::pages::{keyboard, language, network, personalize};
 use crate::rows::{BETWEEN, card, fact, press};
 
 /// The name of its .desktop file.
@@ -28,7 +28,7 @@ struct Step {
     draw: fn(&mut Ui, &mut Here),
 }
 
-const STEPS: [Step; 6] = [
+const STEPS: [Step; 5] = [
     Step {
         title: to_say("Welcome"),
         note: to_say("Choose your language. You can change everything here later in the settings."),
@@ -55,11 +55,6 @@ const STEPS: [Step; 6] = [
                 personalize::wallpaper(ui, here);
             });
         },
-    },
-    Step {
-        title: to_say("What you know already"),
-        note: to_say("The bars and the keys can be as on a computer that you know."),
-        draw: hands::choices,
     },
     Step { title: to_say("That is all"), note: to_say("A few things that are good to know."), draw: end },
 ];

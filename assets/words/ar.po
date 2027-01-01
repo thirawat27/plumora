@@ -3151,11 +3151,11 @@ msgstr "إيماءات لوحة اللمس"
 msgid "stylus drawing tablet wacom"
 msgstr "قلم لوح رسم"
 
-msgid "Hands that know another desktop"
-msgstr "يدان تعرفان سطح مكتب آخر"
+msgid "Bars and keys together"
+msgstr "الأشرطة والمفاتيح معًا"
 
-msgid "Keys and bars as in"
-msgstr "المفاتيح والأشرطة كما في"
+msgid "Arrangement"
+msgstr "الترتيب"
 
 msgid "My own"
 msgstr "خاص بي"
@@ -3175,8 +3175,8 @@ msgstr "شريط في الأعلى والبرامج في الأسفل"
 msgid "A thin bar at the top, and Super shows all windows"
 msgstr "شريط رفيع في الأعلى، وSuper يُظهر كل النوافذ"
 
-msgid "A thin bar with the workspaces, and keys as in i3 and Sway"
-msgstr "شريط رفيع لمساحات العمل، ومفاتيح كما في i3 وSway"
+msgid "A thin bar with the workspaces, and keys for arranging windows"
+msgstr "شريط رفيع لمساحات العمل، ومفاتيح لترتيب النوافذ"
 
 msgid "Not what you wanted?"
 msgstr "ليس ما أردت؟"
@@ -3196,8 +3196,8 @@ msgstr "أزرار النوافذ"
 msgid "On the other side"
 msgstr "على الجانب الآخر"
 
-msgid "windows macos gnome i3 sway layout switch from"
-msgstr "ويندوز ماك تخطيط الانتقال من"
+msgid "layout arrangement dock top bar preset"
+msgstr "تخطيط ترتيب مجموعة شريط علوي سفلي"
 
 msgid "No button"
 msgstr "دون زر"
@@ -5916,8 +5916,14 @@ msgstr "أزل من سطح المكتب"
 msgid "Write a name, or where it is"
 msgstr "اكتب اسمًا أو مكان الملف"
 
-msgid "What you know already"
-msgstr "ما تعرفه من قبل"
+msgid "Bar at the bottom"
+msgstr "شريط في الأسفل"
 
-msgid "The bars and the keys can be as on a computer that you know."
-msgstr "يمكن أن تكون الأشرطة والمفاتيح كما في حاسوب تعرفه."
+msgid "Programs in the middle"
+msgstr "البرامج في الوسط"
+
+msgid "Bar at the top"
+msgstr "شريط في الأعلى"
+
+msgid "Thin bar at the top"
+msgstr "شريط رفيع في الأعلى"

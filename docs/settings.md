@@ -233,8 +233,8 @@ Some keys ask the desktop itself for something. These are the usual ones, and `n
 | `ctrl+alt+delete` | `ask leave` | The panel for logging out and switching off |
 | `super+tab` | `ask overview` | All windows and workspaces. Pull a window to another workspace, or between two of them for one of its own |
 
-The page "Shortcuts" also changes the keys, `bar.all` and `windows.buttons` in one go for hands that know Windows, macOS, GNOME
-or a desktop that arranges windows. It shows first what changes, and goes back on demand: what was there before is in
+The page "Shortcuts" also changes the keys, `bar.all` and `windows.buttons` in one go: a bar at the bottom or at the
+top, the programs in the middle, or keys for arranging windows. It shows first what changes, and goes back on demand: what was there before is in
 `~/.local/state/plumora/hands`. The keys that you have given to programs stay, unless the others need them.
 
 ## Swipes

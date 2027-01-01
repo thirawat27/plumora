@@ -3151,11 +3151,11 @@ msgstr "ท่าทาง ทัชแพด"
 msgid "stylus drawing tablet wacom"
 msgstr "สไตลัส เมาส์ปากกา วาดรูป"
 
-msgid "Hands that know another desktop"
-msgstr "มือที่ชินกับเดสก์ท็อปอื่น"
+msgid "Bars and keys together"
+msgstr "แถบและคีย์ลัดเป็นชุด"
 
-msgid "Keys and bars as in"
-msgstr "คีย์ลัดและแถบแบบ"
+msgid "Arrangement"
+msgstr "รูปแบบ"
 
 msgid "My own"
 msgstr "แบบของฉันเอง"
@@ -3175,8 +3175,8 @@ msgstr "แถบบน โปรแกรมอยู่ล่าง"
 msgid "A thin bar at the top, and Super shows all windows"
 msgstr "แถบบางด้านบน กด Super เพื่อดูทุกหน้าต่าง"
 
-msgid "A thin bar with the workspaces, and keys as in i3 and Sway"
-msgstr "แถบบางมีพื้นที่ทำงาน คีย์ลัดแบบ i3 และ Sway"
+msgid "A thin bar with the workspaces, and keys for arranging windows"
+msgstr "แถบบางมีพื้นที่ทำงาน และคีย์ลัดสำหรับจัดหน้าต่าง"
 
 msgid "Not what you wanted?"
 msgstr "ไม่ใช่แบบที่ต้องการหรือ"
@@ -3196,8 +3196,8 @@ msgstr "ปุ่มของหน้าต่าง"
 msgid "On the other side"
 msgstr "ย้ายไปอีกด้าน"
 
-msgid "windows macos gnome i3 sway layout switch from"
-msgstr "วินโดวส์ แมค ย้ายจาก แบบเดิม"
+msgid "layout arrangement dock top bar preset"
+msgstr "รูปแบบ จัดวาง ชุด แถบบน แถบล่าง"
 
 msgid "No button"
 msgstr "ไม่ใช้ปุ่ม"
@@ -5916,8 +5916,14 @@ msgstr "เอาออกจากเดสก์ท็อป"
 msgid "Write a name, or where it is"
 msgstr "พิมพ์ชื่อไฟล์ หรือตำแหน่งที่อยู่"
 
-msgid "What you know already"
-msgstr "แบบที่คุณคุ้นมือ"
+msgid "Bar at the bottom"
+msgstr "แถบด้านล่าง"
 
-msgid "The bars and the keys can be as on a computer that you know."
-msgstr "เลือกให้แถบและคีย์ลัดเป็นเหมือนเครื่องที่เคยใช้ได้"
+msgid "Programs in the middle"
+msgstr "โปรแกรมอยู่ตรงกลาง"
+
+msgid "Bar at the top"
+msgstr "แถบด้านบน"
+
+msgid "Thin bar at the top"
+msgstr "แถบบางด้านบน"

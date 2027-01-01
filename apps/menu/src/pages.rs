@@ -281,12 +281,7 @@ pub const THINGS: [Thing; 177] = [
     thing("keyboard.repeat", "keyboard", to_say("How fast a held key repeats"), ""),
     thing("keyboard.delay", "keyboard", to_say("Wait before it repeats"), ""),
     thing("keyboard.numbers", "keyboard", to_say("Numbers at the right side are on after the login"), ""),
-    thing(
-        "",
-        "shortcuts",
-        to_say("Hands that know another desktop"),
-        to_say("windows macos gnome i3 sway layout switch from"),
-    ),
+    thing("", "shortcuts", to_say("Bars and keys together"), to_say("layout arrangement dock top bar preset")),
     thing("keyboard.keys", "shortcuts", to_say("Keys for a program"), to_say("hotkeys")),
     thing("shot.folder", "shortcuts", to_say("Folder for pictures of the screen"), to_say("screenshot save print")),
     thing("shot.pointer", "shortcuts", to_say("The pointer is in pictures of the screen"), to_say("screenshot cursor")),
