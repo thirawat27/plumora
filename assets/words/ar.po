@@ -4532,3 +4532,45 @@ msgstr "الساعة والبطارية"
 
 msgid "Is yours not here?"
 msgstr "ألا تجد شبكتك؟"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "Color profile"
+msgstr "ملف تعريف الألوان"
+
+msgid "More colors and brighter light in films and games that have it"
+msgstr "ألوان أكثر وضوء أقوى في الأفلام والألعاب التي تدعمه"
+
+msgid "For a screen that was measured. ICC files in {folder} are here"
+msgstr "للشاشات التي تمت معايرتها. ضع ملفات ICC في {folder}"
+
+msgid "high dynamic range bright colors"
+msgstr "نطاق ديناميكي عالٍ سطوع ألوان"
+
+msgid "icc calibration colors measured"
+msgstr "icc معايرة الألوان قياس"
+
+msgid "No profile"
+msgstr "بلا ملف تعريف"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Nothing here"
+msgstr "لا شيء هنا"
+
+msgid "Clear text"
+msgstr "مسح النص"
+
+msgid "Decrease"
+msgstr "إنقاص"
+
+msgid "Increase"
+msgstr "زيادة"
+
+msgid "Progress"
+msgstr "التقدم"
+
+msgid "Select all"
+msgstr "تحديد الكل"

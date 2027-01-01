@@ -38,6 +38,7 @@ mod text;
 mod theme;
 mod tips;
 mod told;
+mod widgets;
 mod window;
 
 pub use arrival::{arrives, rise, turn};

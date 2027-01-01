@@ -4532,3 +4532,45 @@ msgstr "นาฬิกาและแบตเตอรี่"
 
 msgid "Is yours not here?"
 msgstr "ไม่เจอเครือข่ายที่ต้องการ"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "Color profile"
+msgstr "โปรไฟล์สี"
+
+msgid "More colors and brighter light in films and games that have it"
+msgstr "สีมากขึ้นและสว่างขึ้น ในหนังและเกมที่รองรับ"
+
+msgid "For a screen that was measured. ICC files in {folder} are here"
+msgstr "สำหรับจอที่วัดสีแล้ว ใส่ไฟล์ ICC ไว้ใน {folder}"
+
+msgid "high dynamic range bright colors"
+msgstr "hdr สีสด สว่าง ไดนามิกเรนจ์สูง"
+
+msgid "icc calibration colors measured"
+msgstr "icc คาลิเบรต วัดสี เทียบสี"
+
+msgid "No profile"
+msgstr "ไม่ใช้โปรไฟล์"
+
+msgid "Search"
+msgstr "ค้นหา"
+
+msgid "Nothing here"
+msgstr "ไม่มีอะไรที่นี่"
+
+msgid "Clear text"
+msgstr "ล้างข้อความ"
+
+msgid "Decrease"
+msgstr "ลด"
+
+msgid "Increase"
+msgstr "เพิ่ม"
+
+msgid "Progress"
+msgstr "ความคืบหน้า"
+
+msgid "Select all"
+msgstr "เลือกทั้งหมด"

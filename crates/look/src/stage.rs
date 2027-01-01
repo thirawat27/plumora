@@ -21,6 +21,7 @@ use crate::parts::area;
 use crate::program::{Program, rests};
 use crate::shown::{Of, Shown, close, enlarged};
 use crate::theme::theme;
+use crate::widgets::said;
 use crate::window::{Title, Wanted, beside_bars, fitting, framed};
 
 /// When a layer that could not be drawn is tried again.
@@ -369,6 +370,7 @@ impl Stage {
         let blurs = blurs && self.desktop.settings.get(&SIMPLE) != Simple::On;
         let settings = &self.desktop.settings;
         let mut theme = theme(settings.get(&DARK), settings.get(&ACCENT), &settings.get(&FONT), blurs);
+        theme.words = said(&self.desktop.words);
         theme.reduce_motion = settings.get(&STILL);
         theme.increase_contrast = settings.get(&CONTRAST);
         let start = self.desktop.is_traced().then(Instant::now);
