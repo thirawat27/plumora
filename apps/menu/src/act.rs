@@ -11,6 +11,7 @@ use plumora_look::{Desktop, Item, OTHER_CARD, open_folder, open_settings, start}
 
 use crate::entries::{Entry, What};
 use crate::sets::{forget_set, open_set};
+use crate::shortcuts;
 use crate::used::Used;
 
 /// What the menu of something in the start menu does.
@@ -29,6 +30,7 @@ pub enum Does {
     /// Whether it is among the favorites, or on the bar.
     Favorite(String, bool),
     OnBar(String, bool),
+    OnDesktop(String, bool),
     /// Takes it out of the menu. The settings can bring it back.
     Hide(String),
     /// A set of programs.
@@ -166,6 +168,10 @@ fn of_program(id: &str, desktop: &Desktop) -> Vec<Item<Does>> {
     let is_on_bar = has(&BAR_PROGRAMS, id, desktop);
     let text = if is_on_bar { words.say("Remove from the bar") } else { words.say("Keep on the bar") };
     all.push(Item::choice(text, Does::OnBar(id.to_string(), !is_on_bar)));
+    if let Some(is) = shortcuts::is_there(id) {
+        let text = if is { words.say("Remove from the desktop") } else { words.say("Put on the desktop") };
+        all.push(Item::choice(text, Does::OnDesktop(id.to_string(), !is)));
+    }
     all.push(Item::choice(words.say("Hide in the start menu"), Does::Hide(id.to_string())));
     all
 }
@@ -199,6 +205,12 @@ pub fn act(does: Does, desktop: &mut Desktop, used: &mut Used) -> bool {
         }
         Does::OnBar(id, is) => {
             set(&BAR_PROGRAMS, &id, is, desktop);
+            false
+        }
+        Does::OnDesktop(id, is) => {
+            if let Some(program) = installed(&id, desktop) {
+                shortcuts::set(program, is);
+            }
             false
         }
         Does::Forget(name) => {

@@ -19,6 +19,7 @@ mod pages;
 mod pictures;
 mod quick;
 mod sets;
+mod shortcuts;
 mod shots;
 mod switches;
 mod timers;
