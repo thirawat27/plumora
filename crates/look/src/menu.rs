@@ -192,7 +192,9 @@ impl<T: Clone> Menu<T> {
         if input.pointer != self.pointer {
             (self.pointer, self.marked) = (input.pointer, None);
         }
-        let (down, up) = (input.take_key(Key::Down), input.take_key(Key::Up));
+        // A slow picture can hold several of them.
+        let mut count = |key| std::iter::from_fn(|| input.take_key(key).then_some(())).count();
+        let (down, up) = (count(Key::Down), count(Key::Up));
         let (home, end) = (input.take_key(Key::Home), input.take_key(Key::End));
         let does = [Key::Enter, Key::Space].map(|key| input.take_key(key)).contains(&true);
         let (left, right) = (input.take_key(Key::Left), input.take_key(Key::Right));
@@ -203,8 +205,13 @@ impl<T: Clone> Menu<T> {
         let choice = |item: &Item<T>| matches!(item, Item::Choice(Choice { is_off: false, .. }));
         let choices = self.items.iter().enumerate().filter(|(_, item)| choice(item));
         let choices: Vec<usize> = choices.map(|(number, _)| number).collect();
-        if down || up || home || end {
-            self.marked = go(&choices, self.marked.filter(|_| !home && !end), down || home);
+        if home || end {
+            self.marked = go(&choices, None, home);
+        }
+        for is_down in std::iter::repeat_n(true, down).chain(std::iter::repeat_n(false, up)) {
+            self.marked = go(&choices, self.marked, is_down);
+        }
+        if down + up > 0 || home || end {
             self.keep_in_sight();
         }
         let back = |item: &Item<T>| match item {
@@ -311,7 +318,52 @@ fn line(ui: &mut Ui, text: &str) -> std::sync::Arc<TextLayout> {
 
 #[cfg(test)]
 mod tests {
-    use super::go;
+    use alovira::context::Viewport;
+    use alovira::input::{Event, Key};
+    use alovira::text::TextEngine;
+    use alovira::{Context, Ui, rect, vec2};
+    use plumora_surface::Side;
+
+    use super::{Answer, Item, Menu, go};
+    use crate::surface::{Depth, Edges, Keys, Layer, ScreenId};
+
+    /// What a picture makes of these keys, after the one in which the menu opened.
+    fn pressed(keys: &[Key]) -> Answer<u32> {
+        let on = Layer {
+            name: "on",
+            screen: ScreenId::default(),
+            depth: Depth::Top,
+            edges: Edges::default(),
+            size: (0, 0),
+            keeps: 0,
+            keys: Keys::Never,
+        };
+        let mut ctx = Context::new(TextEngine::new());
+        let (mut menu, mut answer) = (None, Answer::Open);
+        for keys in [&[], keys] {
+            let events: Vec<Event> = keys.iter().map(|key| Event::Key(*key)).collect();
+            ctx.run(Viewport::new(vec2(400.0, 400.0), 1.0), 0.0, events, |ctx| {
+                Ui::root(ctx, |ui| {
+                    let items = || (0..6).map(|number| Item::choice(format!("{number}"), number)).collect();
+                    let menu = menu
+                        .get_or_insert_with(|| Menu::new(ui, (&on, Side::Above), rect(0.0, 0.0, 10.0, 10.0), items()));
+                    answer = menu.draw(ui, false).1;
+                });
+            });
+        }
+        answer
+    }
+
+    #[test]
+    fn no_key_is_lost_in_a_slow_picture() {
+        let chosen = |keys: &[Key]| match pressed(keys) {
+            Answer::Chosen(number) => Some(number),
+            _ => None,
+        };
+        assert_eq!(chosen(&[Key::Down, Key::Down, Key::Down, Key::Enter]), Some(2));
+        assert_eq!(chosen(&[Key::Up, Key::Up, Key::Enter]), Some(4));
+        assert_eq!(chosen(&[Key::Down]), None);
+    }
 
     #[test]
     fn keys_go_around_and_leave_lines_out() {

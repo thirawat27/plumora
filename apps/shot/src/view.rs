@@ -341,12 +341,13 @@ impl View {
         let Some(shot) = self.shots.get(self.used) else { return };
         let size = (shot.picture.size.0.cast_signed(), shot.picture.size.1.cast_signed());
         let step = if is_large { 10 } else { 1 };
+        let mut part = part;
         for (key, x, y) in [(Key::Left, -1, 0), (Key::Right, 1, 0), (Key::Up, 0, -1), (Key::Down, 0, 1)] {
-            if ui.ctx.input.take_key(key) {
+            while ui.ctx.input.take_key(key) {
                 let by = (x * step, y * step);
                 let edges = Grip { right: true, bottom: true, ..Grip::default() };
-                let new = if is_size { pulled(part, edges, by, size) } else { moved(part, by, size) };
-                self.part = Some(new);
+                part = if is_size { pulled(part, edges, by, size) } else { moved(part, by, size) };
+                self.part = Some(part);
             }
         }
     }

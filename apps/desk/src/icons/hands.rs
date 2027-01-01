@@ -148,10 +148,20 @@ impl Icons {
             (input.take_key(Key::Enter), input.take_key(Key::Delete), input.take_key(Key::Escape));
         let (home, end) = (input.take_key(Key::Home), input.take_key(Key::End));
         let ways = [(Key::Left, (-1, 0)), (Key::Right, (1, 0)), (Key::Up, (0, -1)), (Key::Down, (0, 1))];
-        let way = ways.into_iter().find(|(key, _)| input.take_key(*key)).map(|(_, way)| way);
+        // A slow picture can hold several of them.
+        let mut gone = Vec::new();
+        for (key, way) in ways {
+            while input.take_key(key) {
+                gone.push(way);
+            }
+        }
         let text = std::mem::take(&mut input.text);
-        if way.is_some() || home || end {
-            self.go(way.filter(|_| !home && !end), end, shift);
+        if home || end {
+            self.go(None, end, shift);
+        } else {
+            for way in gone {
+                self.go(Some(way), false, shift);
+            }
         }
         if !text.trim().is_empty() {
             let before = if time - self.typed.1 < PAUSE { std::mem::take(&mut self.typed.0) } else { String::new() };

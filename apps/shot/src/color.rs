@@ -71,7 +71,7 @@ impl Pick {
         let mut at = self.at.unwrap_or((size.0 / 2, size.1 / 2));
         let step = if ui.ctx.input.modifiers.ctrl { 10 } else { 1 };
         for (key, x, y) in [(Key::Left, -1, 0), (Key::Right, 1, 0), (Key::Up, 0, -1), (Key::Down, 0, 1)] {
-            if ui.ctx.input.take_key(key) {
+            while ui.ctx.input.take_key(key) {
                 at = ((at.0 + x * step).clamp(0, size.0 - 1), (at.1 + y * step).clamp(0, size.1 - 1));
                 self.at = Some(at);
             }

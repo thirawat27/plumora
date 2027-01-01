@@ -55,7 +55,7 @@ pub fn show(ui: &mut Ui, room: Rect, desktop: &mut Desktop) -> Option<WindowId> 
     marked = marked.filter(|marked| *marked < places.len());
     let columns = places.iter().take_while(|place| place.min.y <= places[0].min.y).count();
     for (key, x, y) in [(Key::Left, -1, 0), (Key::Right, 1, 0), (Key::Up, 0, -1), (Key::Down, 0, 1)] {
-        if ui.ctx.input.take_key(key) {
+        while ui.ctx.input.take_key(key) {
             marked = beside(marked, x + y * columns.cast_signed(), places.len());
         }
     }
