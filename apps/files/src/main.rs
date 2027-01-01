@@ -17,6 +17,7 @@ mod lay;
 mod menus;
 mod naming;
 mod notice;
+mod on_desktop;
 mod over;
 mod pane;
 mod reader;

@@ -65,6 +65,8 @@ pub enum Does {
     Terminal,
     /// What is chosen goes to a phone.
     Send,
+    /// Shortcuts to what is chosen come onto the desktop.
+    OnDesktop,
     /// Files of a phone come into the downloads.
     Receive,
     /// Another menu in the place of this one.

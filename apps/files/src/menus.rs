@@ -18,6 +18,8 @@ pub struct Facts<'a> {
     pub is_archive: bool,
     pub is_trash: bool,
     pub is_found: bool,
+    /// There is a desktop folder, and it is not this one.
+    pub has_desktop: bool,
     pub has_two_sides: bool,
     pub can_paste: bool,
     pub can_undo: bool,
@@ -125,6 +127,9 @@ impl Facts<'_> {
         }
         if !self.is_folder {
             all.push(self.one(to_say("Send to a phone"), Does::Send));
+        }
+        if self.has_desktop {
+            all.push(self.one(to_say("Put on the desktop"), Does::OnDesktop));
         }
         all.push(self.more(to_say("Own commands"), Which::Commands));
         all.extend([Item::Line, self.one(to_say("Move to the trash"), Does::Trash), Item::Line]);

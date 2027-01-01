@@ -17,8 +17,7 @@ use crate::naming::Naming;
 use crate::notice::Notice;
 use crate::over::{Dialog, kind_of_file};
 use crate::settled::set_view;
-use crate::state::Files;
-use crate::state::Typing;
+use crate::state::{Files, Typing};
 use crate::top::path_text;
 use crate::work::{Is, Task};
 
@@ -220,6 +219,7 @@ impl Files {
                 }
             }
             Does::Send => self.tell_start(crate::commands::to_phone(self.seen().paths()), desktop),
+            Does::OnDesktop => self.notice = Some(crate::on_desktop::put(&self.seen().paths(), desktop)),
             Does::Receive => self.tell_start(crate::commands::from_phone(), desktop),
             Does::OpenDrive(id) => {
                 self.busy.insert(id.clone());

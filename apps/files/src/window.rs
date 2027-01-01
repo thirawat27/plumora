@@ -76,6 +76,7 @@ impl Files {
             is_folder: taken.iter().any(|entry| entry.is_folder),
             is_archive,
             is_trash: pane.place == Place::Trash,
+            has_desktop: crate::on_desktop::can(pane.place.folder()),
             is_found: matches!(pane.place, Place::Found(..)),
             has_two_sides: self.other().is_some(),
             can_paste: true,
