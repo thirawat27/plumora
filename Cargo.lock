@@ -2678,6 +2678,7 @@ dependencies = [
  "plumora-base",
  "plumora-bus",
  "plumora-link",
+ "plumora-surface",
  "reis",
  "rustix 1.1.7",
  "serde",

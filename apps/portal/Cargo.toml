@@ -10,6 +10,7 @@ publish = false
 plumora-base.workspace = true
 plumora-bus.workspace = true
 plumora-link.workspace = true
+plumora-surface.workspace = true
 reis.workspace = true
 rustix = { workspace = true, features = ["event", "fs"] }
 serde_json.workspace = true

@@ -4,6 +4,7 @@ use std::sync::mpsc::channel;
 
 use zbus::{Message, connection};
 
+use crate::clipboard::Clipboard;
 use crate::common::{PLACE, PORTAL};
 use crate::remote::RemoteDesktop;
 use crate::request::Place;
@@ -25,6 +26,7 @@ pub fn live(address: Option<&str>, place: Place) -> zbus::Result<()> {
         .serve_at(PLACE, Screenshot(place))
         .serve_at(PLACE, ScreenCast(sessions.clone()))
         .serve_at(PLACE, RemoteDesktop(sessions.clone()))
+        .serve_at(PLACE, Clipboard(sessions.clone()))
         .name(NAME);
     let rule = format!("type='signal',sender='org.freedesktop.DBus',member='NameOwnerChanged',arg0='{PORTAL}'");
     let connection = plumora_bus::begin(builder, &[rule], &sender, |signal| signal)?;

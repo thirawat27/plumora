@@ -12,6 +12,7 @@ use plumora_link::{Began, CastAsked, CastDoes, CastTold, CastWanted, Remembered}
 use zbus::message::Header;
 use zbus::{Connection, OwnedObjectPath, Structure, Variant, fdo};
 
+use crate::clipboard::Board;
 use crate::common::{Answer, FAILED, GIVEN, LEFT, Values, option, put};
 use crate::hands::Hands;
 use crate::request::{Place, until};
@@ -39,6 +40,7 @@ struct One {
     began: Option<Began>,
     /// Goes with it.
     hands: Option<Hands>,
+    board: Option<Board>,
 }
 
 /// So that the portal can end it.
@@ -96,7 +98,8 @@ impl Sessions {
         }
         let wanted = CastWanted { who: Some(clean(program)), ..CastWanted::default() };
         let id = handle.as_str().rsplit('/').next().unwrap_or_default().to_string();
-        self.lock().insert(handle, One { portal, wanted, lasts: 0, asked: None, began: None, hands: None });
+        self.lock()
+            .insert(handle, One { portal, wanted, lasts: 0, asked: None, began: None, hands: None, board: None });
         let mut values = Values::new();
         put(&mut values, "session_id", id);
         (GIVEN, values)
@@ -165,9 +168,17 @@ impl Sessions {
             }
         });
         match until(connection, handle, &answer, move || asked.leave()).await {
-            Ok(began) => {
+            Ok(mut began) => {
+                let mut all = self.lock();
+                let mut one = all.get_mut(session);
+                if let Some(one) = one.as_mut().filter(|_| began.uses.clipboard) {
+                    let board = Board::new(connection, session, &one.portal);
+                    one.board =
+                        board.map_err(|why| complain!("plumora-portal: a program gets no clipboard: {why}")).ok();
+                }
+                began.uses.clipboard = one.as_ref().is_some_and(|one| one.board.is_some());
                 let values = given(&began, lasts, more);
-                if let Some(one) = self.lock().get_mut(session) {
+                if let Some(one) = one {
                     one.began = Some(began);
                 }
                 (GIVEN, values)
@@ -224,6 +235,19 @@ impl Sessions {
         let (hands, other) = Hands::new(asked, began).map_err(|error| failed(&error.to_string()))?;
         one.hands = Some(hands);
         Ok(other)
+    }
+
+    /// Does something with what is copied, if that was allowed.
+    pub fn board<T>(
+        &self,
+        header: &Header<'_>,
+        session: &OwnedObjectPath,
+        does: impl FnOnce(&Board) -> T,
+    ) -> fdo::Result<T> {
+        self.used(header, session)?;
+        let all = self.lock();
+        let board = all.get(session).and_then(|one| one.board.as_ref());
+        Ok(does(board.ok_or_else(|| fdo::Error::AccessDenied("it may not use the clipboard".into()))?))
     }
 
     /// The one that goes on, for the portal that has begun it.

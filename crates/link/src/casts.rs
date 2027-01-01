@@ -31,9 +31,12 @@ pub struct CastWanted {
 pub struct Uses {
     pub keys: bool,
     pub pointer: bool,
+    /// What is copied, in both ways.
+    pub clipboard: bool,
 }
 
 impl Uses {
+    /// Whether somebody could do something with it.
     pub const fn any(self) -> bool {
         self.keys || self.pointer
     }
