@@ -5915,3 +5915,9 @@ msgstr "أزل من سطح المكتب"
 
 msgid "Write a name, or where it is"
 msgstr "اكتب اسمًا أو مكان الملف"
+
+msgid "What you know already"
+msgstr "ما تعرفه من قبل"
+
+msgid "The bars and the keys can be as on a computer that you know."
+msgstr "يمكن أن تكون الأشرطة والمفاتيح كما في حاسوب تعرفه."

@@ -5915,3 +5915,9 @@ msgstr "เอาออกจากเดสก์ท็อป"
 
 msgid "Write a name, or where it is"
 msgstr "พิมพ์ชื่อไฟล์ หรือตำแหน่งที่อยู่"
+
+msgid "What you know already"
+msgstr "แบบที่คุณคุ้นมือ"
+
+msgid "The bars and the keys can be as on a computer that you know."
+msgstr "เลือกให้แถบและคีย์ลัดเป็นเหมือนเครื่องที่เคยใช้ได้"

@@ -12,7 +12,7 @@ mod display;
 mod entries;
 mod fingers;
 mod folders;
-mod hands;
+pub mod hands;
 mod hotspot;
 mod invite;
 pub mod keyboard;

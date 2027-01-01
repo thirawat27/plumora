@@ -3,14 +3,15 @@
 
 use alovira::{Button, Motion, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::link::{Act, Leave, State, Topic};
-use plumora_look::settings::LANGUAGE;
+use plumora_look::settings::{KEYS, LANGUAGE, PANEL};
 use plumora_look::surface::OwnWindow;
 use plumora_look::words::to_say;
 use plumora_look::{Desktop, Program, layout, rolls};
 
 use crate::here::{Computer, Here};
-use crate::pages::{keyboard, language, network, personalize};
-use crate::rows::{BETWEEN, card, press};
+use crate::keys::{PLACES, SYSTEM, WINDOWS, keys_of, shown};
+use crate::pages::{hands, keyboard, language, network, personalize};
+use crate::rows::{BETWEEN, card, fact, press};
 
 /// The name of its .desktop file.
 const NAME: &str = "plumora-settings";
@@ -27,7 +28,7 @@ struct Step {
     draw: fn(&mut Ui, &mut Here),
 }
 
-const STEPS: [Step; 5] = [
+const STEPS: [Step; 6] = [
     Step {
         title: to_say("Welcome"),
         note: to_say("Choose your language. You can change everything here later in the settings."),
@@ -55,23 +56,33 @@ const STEPS: [Step; 5] = [
             });
         },
     },
+    Step {
+        title: to_say("What you know already"),
+        note: to_say("The bars and the keys can be as on a computer that you know."),
+        draw: hands::choices,
+    },
     Step { title: to_say("That is all"), note: to_say("A few things that are good to know."), draw: end },
 ];
 
 /// What the keys do that somebody needs first.
-const KEYS: [(&str, &str); 5] = [
-    ("Super", to_say("Opens the start menu. Type to find anything")),
-    ("Super+Tab", to_say("Shows all windows and workspaces")),
-    ("Super+Space", to_say("Goes to the next language of the keyboard")),
-    ("Super+L", to_say("Locks the screens")),
-    ("Super+A", to_say("Opens the control panel: sound, network, light")),
+const USEFUL: [(&str, &str); 5] = [
+    ("launcher", to_say("Opens the start menu. Type to find anything")),
+    ("ask overview", to_say("Shows all windows and workspaces")),
+    ("layout next", to_say("Goes to the next language of the keyboard")),
+    ("run plumora lock", to_say("Locks the screens")),
+    (PANEL, to_say("Opens the control panel: sound, network, light")),
 ];
 
 fn end(ui: &mut Ui, here: &mut Here) {
     card(ui, here, |ui, here| {
-        for (keys, does) in KEYS {
-            let does = here.say(does);
-            crate::rows::fact(ui, here, &does, keys);
+        let lines = here.desktop.settings.get(&KEYS);
+        for (does, text) in USEFUL {
+            let Some(keys) = SYSTEM.iter().chain(WINDOWS).chain(PLACES).find(|one| one.does == does) else { continue };
+            // Somebody may have taken them away.
+            if let Some(keys) = keys_of(&lines, keys) {
+                let text = here.say(text);
+                fact(ui, here, &text, &shown(keys));
+            }
         }
     });
     if here.desktop.settings.get(&LANGUAGE) != here.computer.language_before.clone().unwrap_or_default() {
