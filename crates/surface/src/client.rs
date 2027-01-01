@@ -107,6 +107,11 @@ impl Client {
         self.state.screens.known().cloned().collect()
     }
 
+    /// Where the corner of a screen lies among the others, in points.
+    pub fn place_of(&self, screen: ScreenId) -> Option<(i32, i32)> {
+        self.state.screens.place(screen)
+    }
+
     /// From now on [`Event::Windows`] and [`Event::Spaces`] come. Only the programs of the desktop hear of windows.
     pub fn follow_windows(&mut self) {
         let handle = self.queue.handle();

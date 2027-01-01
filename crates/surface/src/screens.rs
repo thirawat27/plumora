@@ -1,5 +1,7 @@
 //! The screens that there are.
 
+use std::collections::HashMap;
+
 use wayland_client::protocol::wl_output::WlOutput;
 use wayland_client::protocol::wl_registry::WlRegistry;
 use wayland_client::{Dispatch, QueueHandle};
@@ -22,6 +24,7 @@ pub struct Screen {
 #[derive(Debug, Default)]
 pub(crate) struct Screens {
     all: Vec<(Screen, WlOutput, Option<ZxdgOutputV1>)>,
+    places: HashMap<ScreenId, (i32, i32)>,
 }
 
 impl Screens {
@@ -61,10 +64,20 @@ impl Screens {
         screen.is_some_and(|(screen, ..)| screen.size.replace(size) != Some(size))
     }
 
+    pub(crate) fn set_place(&mut self, id: ScreenId, place: (i32, i32)) {
+        self.places.insert(id, place);
+    }
+
+    /// Its corner at the left and the top among the others, in points.
+    pub(crate) fn place(&self, id: ScreenId) -> Option<(i32, i32)> {
+        self.places.get(&id).copied()
+    }
+
     /// Says whether there was one.
     pub(crate) fn remove(&mut self, global: u32) -> bool {
         let Some(place) = self.all.iter().position(|(screen, ..)| screen.id == ScreenId(global)) else { return false };
         let (_, output, size) = self.all.remove(place);
+        self.places.remove(&ScreenId(global));
         if let Some(size) = size {
             size.destroy();
         }

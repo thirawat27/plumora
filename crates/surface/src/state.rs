@@ -195,6 +195,9 @@ impl Dispatch<ZxdgOutputV1, ScreenId> for State {
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
+        if let zxdg_output_v1::Event::LogicalPosition { x, y } = event {
+            state.screens.set_place(*id, (x, y));
+        }
         if let zxdg_output_v1::Event::LogicalSize { width, height } = event
             && state.screens.set_size(*id, (width.max(0).unsigned_abs(), height.max(0).unsigned_abs()))
         {
