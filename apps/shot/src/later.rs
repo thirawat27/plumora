@@ -4,7 +4,7 @@ use std::time::{Duration, Instant};
 
 use alovira::{Icon, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId};
-use plumora_look::{Desktop, Program, button, layout, panel};
+use plumora_look::{Desktop, Program, button, layout, panel, rise};
 
 const NUMBER: TextStyle = TextStyle::new(22.0).weight(Weight::Bold).max_lines(1);
 const SIZE: (u32, u32) = (150, 76);
@@ -50,6 +50,12 @@ impl Program for Later {
     }
 
     fn draw(&mut self, _: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
+        rise(ui, |ui| self.draw_rest(ui, desktop))
+    }
+}
+
+impl Later {
+    fn draw_rest(&mut self, ui: &mut Ui, desktop: &mut Desktop) -> Look {
         let all = ui.area();
         let place = rect(all.min.x + 14.0, all.min.y + 14.0, all.width() - 28.0, 48.0);
         panel(ui, place, 24.0);

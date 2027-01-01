@@ -136,7 +136,7 @@ impl Program for Bars {
 
     fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
         if layer.name == keys::NAME {
-            return self.signs.typing.draw(ui, desktop);
+            return rise(ui, |ui| self.signs.typing.draw(ui, desktop));
         }
         if layer.name == notices::NAME {
             let on = |(screen, bar): (&Screen, Bar)| (screen.id == layer.screen).then_some(bar);
