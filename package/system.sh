@@ -24,6 +24,14 @@ for purpose; do
         [ ! -e "$list" ] || needs="$needs $(grep -v '^#' "$list")"
     done
 done
+# A server that does not answer at once is asked again.
+patient() {
+    for pause in 5 20; do
+        "$@" && return
+        sleep $pause
+    done
+    "$@"
+}
 # The names are words without spaces. Each line hangs on the one before it: `set -e` does not count in front of `||`.
 # shellcheck disable=SC2086
 case $kind in
@@ -50,6 +58,8 @@ fedora)
     dnf --quiet install --assumeyes --setopt=install_weak_deps=False $needs &&
     dnf --quiet clean all ;;
 suse)
+    # Without its lists zypper goes on, and only says of every name that it is not found.
+    patient zypper --non-interactive refresh &&
     zypper --non-interactive install --no-recommends $needs &&
     zypper clean --all ;;
 alpine) apk add --no-cache $needs ;;
