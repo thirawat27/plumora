@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 
 use plumora_base::complain;
 
+use crate::casts::Cast;
 use crate::message::{Act, Ask, State, Told, Topic, VERSION};
 use crate::wire::{Lines, line};
 
@@ -19,6 +20,8 @@ const AGAIN: Duration = Duration::from_millis(500);
 pub struct Follower {
     place: PathBuf,
     topics: Vec<Topic>,
+    /// What this program shows to others, for everybody to know.
+    cast: Option<Cast>,
     link: Option<(UnixStream, Lines)>,
     /// When to look for the daemon.
     due: Instant,
@@ -28,7 +31,7 @@ pub struct Follower {
 
 impl Follower {
     pub fn new(place: PathBuf, topics: &[Topic]) -> Self {
-        Self { place, topics: topics.to_vec(), link: None, due: Instant::now(), number: 0 }
+        Self { place, topics: topics.to_vec(), cast: None, link: None, due: Instant::now(), number: 0 }
     }
 
     /// From now on it wants to hear of these. What is new among them is told as it is now.
@@ -38,6 +41,14 @@ impl Follower {
         }
         self.topics = topics.to_vec();
         self.say(&Ask::Follow(self.topics.clone()));
+    }
+
+    /// What this program shows to others from now on, until it ends. A new daemon hears it as well.
+    pub fn show(&mut self, cast: Cast) {
+        if self.cast.as_ref() != Some(&cast) {
+            self.cast = Some(cast.clone());
+            self.say(&Ask::Cast(cast));
+        }
     }
 
     /// Has something to read when `take` has something to tell.
@@ -96,7 +107,8 @@ impl Follower {
     fn begin(&self) -> io::Result<(UnixStream, Lines)> {
         let mut socket = UnixStream::connect(&self.place)?;
         socket.set_nonblocking(true)?;
-        let text = line(&Ask::Hello(VERSION)) + &line(&Ask::Follow(self.topics.clone()));
+        let cast = self.cast.iter().map(|cast| line(&Ask::Cast(cast.clone()))).collect::<String>();
+        let text = line(&Ask::Hello(VERSION)) + &line(&Ask::Follow(self.topics.clone())) + &cast;
         socket.write_all(text.as_bytes())?;
         Ok((socket, Lines::default()))
     }

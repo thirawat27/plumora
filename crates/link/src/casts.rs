@@ -69,7 +69,7 @@ pub struct VideoWanted {
     pub microphone: Option<bool>,
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum VideoWhat {
     /// Somebody chooses it.
@@ -79,6 +79,8 @@ pub enum VideoWhat {
     Screen,
     /// The window that is used, at once.
     Window,
+    /// A part of the screen with this connector: from the left and the top, and how large, in its pixels.
+    Part(String, [u32; 4]),
 }
 
 /// To whoever asked, one after the other.
