@@ -230,6 +230,25 @@ fn a_new_folder_stands_where_somebody_clicked() {
 }
 
 #[test]
+fn a_new_shortcut_stands_where_somebody_clicked() {
+    let mut stage = Stage::new("shortcut", &["a"]);
+    let grid = stage.icons.grid.unwrap();
+    let cell = grid.at(vec2(500.0, 300.0));
+    stage.icons.expected = Some((cell, stage.icons.names()));
+    // Another file that comes first is none.
+    fs::write(stage.disk.path("b"), "").unwrap();
+    stage.icons.seen.files = read(&stage.disk.0, &[]).unwrap();
+    stage.icons.place_expected();
+    assert!(stage.icons.expected.is_some());
+    std::os::unix::fs::symlink(stage.disk.path("a"), stage.disk.path("c")).unwrap();
+    stage.icons.seen.files = read(&stage.disk.0, &[]).unwrap();
+    stage.icons.place_expected();
+    assert_eq!((stage.icons.places.of(OsStr::new("c")), stage.icons.expected.take()), (Some(cell), None));
+    let is = |name: &str| stage.icons.is_shortcut(stage.icons.seen.files.iter().find(|it| it.name == name).unwrap());
+    assert_eq!(["a", "b", "c"].map(is), [false, false, true]);
+}
+
+#[test]
 fn many_files_leave_room_for_the_folder_with_the_others() {
     let names: Vec<String> = (0..60).map(|number| format!("file {number}")).collect();
     let mut stage = Stage::new("many", &names.iter().map(String::as_str).collect::<Vec<_>>());

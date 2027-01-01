@@ -81,6 +81,8 @@ pub struct Icons {
     pub(super) notice: Option<Notice>,
     pub(super) typed: (String, f64),
     pub(super) coming: Option<Coming>,
+    /// Where the next shortcut comes, and what there was before it.
+    pub(super) expected: Option<(Cell, Vec<OsString>)>,
 }
 
 impl Default for Icons {
@@ -110,6 +112,7 @@ impl Icons {
             notice: None,
             typed: Default::default(),
             coming: None,
+            expected: None,
         }
     }
 
@@ -124,6 +127,7 @@ impl Icons {
         let Some(seen) = seen else { return has_rung };
         self.seen = seen;
         self.chosen.keep(&self.names());
+        self.place_expected();
         // The spots count the files.
         if let Some(grid) = self.grid {
             self.lay(grid);
@@ -196,6 +200,11 @@ impl Icons {
 
     pub(super) fn at(&self, point: Vec2) -> Option<&Spot> {
         self.spots.iter().find(|spot| spot.place.shrink(3.0).contains(point))
+    }
+
+    /// No other icon stands there.
+    pub(super) fn is_free(&self, cell: Cell) -> bool {
+        self.spots.iter().all(|spot| spot.cell != cell)
     }
 
     pub(super) fn file(&self, spot: &Spot) -> Option<&File> {
@@ -307,6 +316,8 @@ impl Icons {
                 }
             }
             Does::NewFolder => self.make_folder(ui.ctx.time(), desktop),
+            Does::NewShortcut => self.new_shortcut(desktop),
+            Does::Change => self.change_shortcut(desktop),
             Does::Sort(order) => self.sort(order, desktop),
             Does::Undo => {
                 let result = self.history.undo(&mut self.places);
@@ -328,9 +339,7 @@ impl Icons {
         match make_folder(&folder, name) {
             Ok(name) => {
                 self.history.add(Some(Deed::Trash(vec![folder.join(&name)])));
-                let cell = self.grid.map(|grid| grid.at(self.clicked));
-                // Not where another icon stands already.
-                let cell = cell.filter(|cell| self.spots.iter().all(|spot| spot.cell != *cell));
+                let cell = self.grid.map(|grid| grid.at(self.clicked)).filter(|cell| self.is_free(*cell));
                 if cell.is_some() {
                     self.places.set(&[(name.clone(), cell)]);
                 }

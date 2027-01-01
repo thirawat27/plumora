@@ -12,8 +12,11 @@ pub enum Does {
     OpenFolder,
     Copy,
     Rename,
+    /// Of a shortcut: its name, its icon and what it opens.
+    Change,
     Trash,
     NewFolder,
+    NewShortcut,
     /// Another menu.
     Orders,
     Ground,
@@ -23,18 +26,25 @@ pub enum Does {
     Settings,
 }
 
+/// What can be done with the one icon that is chosen, and with none of several.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Can {
+    pub rename: bool,
+    pub change: bool,
+}
+
 /// Of icons that are chosen.
-pub fn of_icons(words: &Words, can_rename: bool) -> Vec<Item<Does>> {
+pub fn of_icons(words: &Words, can: Can) -> Vec<Item<Does>> {
     let one = |text, does| Item::choice(words.say(text), does);
-    vec![
+    let change = can.change.then(|| one(to_say("Change the shortcut"), Does::Change));
+    let first = [
         one(to_say("Open"), Does::Open),
         one(to_say("Open the folder it is in"), Does::OpenFolder),
         Item::Line,
         one(to_say("Copy"), Does::Copy),
-        only_if(one(to_say("Rename"), Does::Rename), can_rename),
-        Item::Line,
-        one(to_say("Move to the trash"), Does::Trash),
-    ]
+        only_if(one(to_say("Rename"), Does::Rename), can.rename),
+    ];
+    first.into_iter().chain(change).chain([Item::Line, one(to_say("Move to the trash"), Does::Trash)]).collect()
 }
 
 /// What there is beside the icons.
@@ -50,7 +60,8 @@ pub fn of_ground(words: &Words, ground: Ground) -> Vec<Item<Does>> {
     let mut all = Vec::new();
     if ground.has_folder {
         let orders = Choice { opens: true, ..plain(words.say("Sort by"), Does::Orders) };
-        all.extend([one(to_say("New folder"), Does::NewFolder), Item::Choice(orders), Item::Line]);
+        all.extend([one(to_say("New folder"), Does::NewFolder), one(to_say("New shortcut"), Does::NewShortcut)]);
+        all.extend([Item::Choice(orders), Item::Line]);
         all.push(only_if(one(to_say("Undo"), Does::Undo), ground.can_undo));
         all.push(only_if(one(to_say("Redo"), Does::Redo), ground.can_redo));
         all.extend([Item::Line, one(to_say("Open the folder of the desktop"), Does::OpenFolder)]);

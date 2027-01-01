@@ -9,7 +9,7 @@ use plumora_look::files::FOLDER;
 use plumora_look::surface::{Layer, Look};
 use plumora_look::{Answer, Desktop, Icon, Menu, Photos, Popup, show_icon};
 
-use super::acts::{Does, Ground, of_ground, of_icons, of_orders};
+use super::acts::{Can, Does, Ground, of_ground, of_icons, of_orders};
 use super::files::{File, Kind};
 use super::grid::Grid;
 use super::hands::REACH;
@@ -152,7 +152,9 @@ impl Icons {
                 let only = self.seen.files.iter().find(|file| file.name == name);
                 // The name of a program stands in its file.
                 let has_name = only.is_some_and(|file| !matches!(file.kind, Kind::Program(_)));
-                of_icons(words, has_name && self.chosen.count() == 1)
+                let is_one = self.chosen.count() == 1;
+                let change = is_one && only.is_some_and(|file| self.is_shortcut(file));
+                of_icons(words, Can { rename: has_name && is_one, change })
             }
             None => {
                 self.chosen.clear();

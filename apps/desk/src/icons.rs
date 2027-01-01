@@ -9,6 +9,7 @@ mod grid;
 mod hands;
 mod naming;
 mod places;
+mod shortcuts;
 mod state;
 #[cfg(test)]
 mod tests;
