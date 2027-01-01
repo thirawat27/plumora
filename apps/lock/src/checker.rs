@@ -12,10 +12,33 @@ use crate::pam::{Line, Pam};
 
 /// The same program, as the one that asks PAM.
 pub const CHECK: &str = "check";
-/// And that asks for nothing but a finger.
-pub const FINGER: &str = "finger";
 /// A longer line is none of it.
 const LONGEST: u64 = 16 * 1024;
+
+/// How somebody shows who they are.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Way {
+    /// As PAM is set up on this computer.
+    Usual,
+    /// Nothing but this.
+    Finger,
+    Key,
+}
+
+impl Way {
+    /// For the process itself.
+    const fn word(self) -> Option<&'static str> {
+        match self {
+            Self::Usual => None,
+            Self::Finger => Some("finger"),
+            Self::Key => Some("key"),
+        }
+    }
+
+    pub fn of(word: Option<&str>) -> Self {
+        [Self::Finger, Self::Key].into_iter().find(|way| word.is_some() && way.word() == word).unwrap_or(Self::Usual)
+    }
+}
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Word {
@@ -34,7 +57,7 @@ pub enum Word {
 }
 
 /// For the process itself.
-pub fn serve(is_finger: bool) -> ExitCode {
+pub fn serve(way: Way) -> ExitCode {
     let mut input = BufReader::new(io::stdin().lock());
     let is = User::of(User::own_number()).ok_or("this user is not known".to_string()).and_then(|user| {
         let mut talk = |line| match line {
@@ -57,7 +80,11 @@ pub fn serve(is_finger: bool) -> ExitCode {
                 Some(answer)
             }
         };
-        let pam = if is_finger { Pam::for_finger() } else { Pam::load() };
+        let pam = match way {
+            Way::Usual => Pam::load(),
+            Way::Finger => Pam::for_finger(),
+            Way::Key => Pam::for_key(),
+        };
         pam?.check(&user.login, &mut talk)
     });
     say(&is.map_or_else(Word::Broken, Word::Is));
@@ -78,11 +105,11 @@ pub struct Checker {
 
 impl Checker {
     /// `tell` gets what it says, in another thread, and always one [`Word::Is`] or [`Word::Broken`] at last.
-    pub fn begin(is_finger: bool, tell: impl Fn(Word) + Send + 'static) -> io::Result<Self> {
+    pub fn begin(way: Way, tell: impl Fn(Word) + Send + 'static) -> io::Result<Self> {
         let mut command = Command::new(std::env::current_exe()?);
         command
             .arg(CHECK)
-            .args(is_finger.then_some(FINGER))
+            .args(way.word())
             .env_clear()
             .envs(std::env::vars_os().filter(|(name, _)| name != "WAYLAND_SOCKET"));
         Self::with(&mut command, tell)
