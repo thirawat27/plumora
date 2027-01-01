@@ -1,8 +1,8 @@
 //! Which processes come first when there is more to do than the processor can.
 
-use std::io;
+use std::{fs, io};
 
-use rustix::process::{Resource, getrlimit, getuid, setpriority_process};
+use rustix::process::{Resource, getrlimit, setpriority_process};
 
 use crate::allowed::each_thread;
 use crate::process::Process;
@@ -10,11 +10,23 @@ use crate::process::Process;
 /// The lowest number, and so the first place, that this person may give. Without a right for it that is 0 at best, and
 /// whoever has been put back stays there.
 pub fn first_allowed() -> i32 {
-    if getuid().is_root() {
+    if may_all() {
         return -20;
     }
     // The kernel counts this one from 1 to 40, and 0 is nobody.
     getrlimit(Resource::Nice).current.map_or(-20, |most| 20 - most.min(40) as i32)
+}
+
+/// Root has this right, but not everywhere, such as in a container.
+fn may_all() -> bool {
+    fs::read_to_string("/proc/self/status").is_ok_and(|text| has_right(&text))
+}
+
+fn has_right(status: &str) -> bool {
+    /// `CAP_SYS_NICE`.
+    const RIGHT: u32 = 23;
+    let rights = status.lines().find_map(|line| line.strip_prefix("CapEff:"));
+    rights.and_then(|rights| u64::from_str_radix(rights.trim(), 16).ok()).is_some_and(|rights| rights >> RIGHT & 1 == 1)
 }
 
 /// Whether it may have this place, if it has that one now.
@@ -32,13 +44,19 @@ pub fn rank(process: &Process, nice: i32) -> io::Result<()> {
 mod tests {
     use std::process::Command;
 
-    use super::{can_rank, first_allowed, rank};
+    use super::{can_rank, first_allowed, has_right, rank};
     use crate::Reader;
 
     #[test]
     fn only_some_may_come_first() {
         assert!(can_rank(0, 10, 20) && can_rank(10, 10, 20) && !can_rank(10, 0, 20));
         assert!(can_rank(10, 0, 0) && !can_rank(0, -5, 0) && can_rank(0, -5, -20));
+    }
+
+    #[test]
+    fn root_in_a_container_may_not_do_all() {
+        assert!(has_right("Name:\tx\nCapEff:\t000001ffffffffff\n"));
+        assert!(!has_right("CapEff:\t00000000a80425fb\n") && !has_right("CapEff:\t0\n") && !has_right(""));
     }
 
     #[test]
