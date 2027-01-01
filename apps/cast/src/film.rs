@@ -21,6 +21,8 @@ const FIRST: Duration = Duration::from_secs(5);
 /// Until the file is whole. A long one on a slow disk takes its time.
 const LAST: Duration = Duration::from_secs(60);
 const PIPE: usize = 1 << 20;
+/// So long it may show the same picture while it is too late.
+const LONGEST: Duration = Duration::from_millis(100);
 
 /// The last picture, in the size that the video has from its first one on.
 #[derive(Default)]
@@ -158,18 +160,25 @@ fn feed(mut input: ChildStdin, (frame, rate): (&Mutex<Frame>, u32), stops: &Atom
     // Larger than usual, or each picture would go through it in many small parts. It works with less, too.
     let _ = fcntl_setpipe_size(&input, PIPE);
     let (began, mut count, mut pixels) = (Instant::now(), 0_u32, Vec::new());
+    let mut taken = None;
     while !stops.load(Ordering::Relaxed) {
         let due = began + Duration::from_secs(1) * count / rate;
-        let wait = due.saturating_duration_since(Instant::now());
-        thread::sleep(wait);
-        // One that comes too late takes the picture before it, which costs nearly nothing.
-        if !wait.is_zero() || count == 0 {
+        let now = Instant::now();
+        thread::sleep(due.saturating_duration_since(now));
+        if takes_new(now.saturating_duration_since(due), taken.map(|taken: Instant| taken.elapsed())) {
+            taken = Some(Instant::now());
             pixels.clone_from(&frame.lock().unwrap_or_else(PoisonError::into_inner).pixels);
         }
         input.write_all(&pixels)?;
         count = count.saturating_add(1);
     }
     Ok(())
+}
+
+/// One that comes too late takes the picture before it, which costs nearly nothing. But not for long, or the video would
+/// stand still until a slow computer has caught up with everything.
+fn takes_new(late: Duration, before: Option<Duration>) -> bool {
+    late.is_zero() || before.is_none_or(|before| before >= LONGEST + late)
 }
 
 fn end(child: &mut Child) -> io::Result<bool> {
@@ -189,7 +198,28 @@ fn end(child: &mut Child) -> io::Result<bool> {
 mod tests {
     use plumora_look::surface::CastPicture;
 
-    use super::Frame;
+    use super::{Duration, Frame, LONGEST, takes_new};
+
+    #[test]
+    fn a_slow_computer_still_gets_new_pictures() {
+        // For two seconds it is so busy that even the same picture again takes longer than it is seen.
+        let (each, busy) = (Duration::from_millis(33), Duration::from_secs(2));
+        let (mut now, mut taken, mut stood) = (Duration::ZERO, Duration::ZERO, Duration::ZERO);
+        for count in 0..200 {
+            let due = each * count;
+            let late = now.saturating_sub(due);
+            now = now.max(due);
+            let is_new = takes_new(late, (count > 0).then(|| now - taken));
+            if is_new {
+                stood = stood.max(now - taken);
+                taken = now;
+            }
+            now += if now < busy { each * if is_new { 15 } else { 11 } / 10 } else { each * 3 / 10 };
+        }
+        assert!(stood < Duration::from_millis(600), "{stood:?}");
+        assert!(now < each * 201, "{now:?}");
+        assert!(takes_new(Duration::ZERO, Some(Duration::ZERO)) && !takes_new(each, Some(LONGEST)));
+    }
 
     fn take(frame: &mut Frame, size: (u32, u32), blue_first: bool, part: Option<[u32; 4]>) {
         let pixels: Vec<u8> = (0..size.0 * size.1).flat_map(|at| [at as u8, 100, 200, 255]).collect();
