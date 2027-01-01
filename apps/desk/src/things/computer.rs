@@ -1,7 +1,7 @@
 //! How busy the computer is.
 
 use alovira::access::{AccessNode, Role};
-use alovira::{Motion, TextStyle, Ui, icons};
+use alovira::{TextStyle, Ui, icons};
 use plumora_busy::Beat;
 use plumora_files::shown;
 use plumora_look::CALLS;
@@ -43,9 +43,9 @@ pub fn show(ui: &mut Ui, card: &Card, beat: Option<&Beat>) {
         let now = part.unwrap_or(0.0);
         // The processor is often busy for a moment, and nobody has to do anything then.
         let color = if number > 0 && now > FULL { CALLS } else { accent };
-        let seen = ui.ctx.animate(id, now, Motion::SMOOTH);
         let bar = card.place(line, 0.0, LINE + 4.0, line.width(), BAR);
-        card.bar(ui, bar, seen, color);
+        // They jump: gliding would draw the whole desktop again all the time.
+        card.bar(ui, bar, now, color);
         ui.describe(|| AccessNode::new(id, Role::Meter, bar, name.as_str()).value(value.clone()));
     }
 }

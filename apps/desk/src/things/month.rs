@@ -5,16 +5,22 @@ use alovira::{Color, Corners, Rect, ResponseExt, TextStyle, Ui, Weight, icons, v
 use jiff::ToSpan;
 use jiff::civil::Date;
 use plumora_look::words::{first_cell, to_say};
-use plumora_look::{button, second_calendar, told_text};
+use plumora_look::{button, layout, second_calendar, told_text};
 
 use super::card::{Card, HEAD, PAD, SMALL, TITLE};
 
 const DAYS: f32 = 22.0;
 const WEEKS: usize = 6;
-const NAME: TextStyle = TextStyle::new(11.5).weight(Weight::Medium).max_lines(1);
+/// The names of the days, and when they are long.
+const NAME: f32 = 11.5;
+const LEAST: f32 = 9.5;
 const NUMBER: TextStyle = TextStyle::new(13.5).max_lines(1);
 const TODAY: TextStyle = TextStyle::new(13.5).weight(Weight::Bold).max_lines(1);
 const BESIDE: TextStyle = TextStyle::new(9.5).weight(Weight::Medium).max_lines(1);
+
+const fn names(size: f32) -> TextStyle {
+    TextStyle::new(size).weight(Weight::Medium).max_lines(1)
+}
 
 /// Its first day. Nothing for the one that is now.
 #[derive(Default)]
@@ -32,9 +38,13 @@ impl Month {
         let high = ((area.height() - HEAD - DAYS - 0.6 * PAD) / WEEKS as f32).floor();
         let cell =
             |column: usize, top: f32, high: f32| card.place(area, 0.75 * PAD + column as f32 * wide, top, wide, high);
-        for (column, day) in first.cycle_forward().take(7).enumerate() {
-            let name = card.desktop.words.weekday(day);
-            card.text_in(ui, cell(column, HEAD, DAYS), name, &NAME, quiet);
+        let days: Vec<_> =
+            first.cycle_forward().take(7).map(|day| card.desktop.words.weekday(day).to_string()).collect();
+        let widest = days.iter().map(|day| layout(ui, day, &names(NAME), None).size.x).fold(1.0, f32::max);
+        // In some languages they are long, and all of them are as large.
+        let style = names((NAME * (wide - 6.0) / widest).clamp(LEAST, NAME));
+        for (column, day) in days.iter().enumerate() {
+            card.text_in(ui, cell(column, HEAD, DAYS), day, &style, quiet);
         }
         let second = second_calendar(&card.desktop.settings);
         let mut day = first_cell(month, first);

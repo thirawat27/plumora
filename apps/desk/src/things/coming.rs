@@ -9,10 +9,10 @@ use plumora_look::link::Happening;
 use super::card::{Card, HEAD, NAME, NOTE, PAD};
 
 const DAY: TextStyle = TextStyle::new(12.0).weight(Weight::Semibold).max_lines(1);
-const DAY_HIGH: f32 = 18.0;
-const ROW: f32 = 36.0;
-/// Between two days.
-const GAP: f32 = 3.0;
+const DAY_HIGH: f32 = 17.0;
+const ROW: f32 = 35.0;
+/// Between two days, at least.
+const GAP: f32 = 2.0;
 
 /// The days with their events, as many as there is room for. What has begun before is there today.
 fn days(coming: &[Happening], today: Date, room: f32) -> Vec<(Date, Vec<&Happening>)> {
@@ -37,16 +37,20 @@ fn days(coming: &[Happening], today: Date, room: f32) -> Vec<(Date, Vec<&Happeni
 pub fn show(ui: &mut Ui, card: &Card, coming: &[Happening], today: Date) {
     let area = card.area;
     card.head(ui, icons::CALENDAR_CLOCK, &card.say("Next events"));
-    let room = card.place(area, PAD, HEAD - 4.0, area.width() - 2.0 * PAD, area.height() - HEAD - 2.0);
+    let room = card.place(area, PAD, HEAD - 5.0, area.width() - 2.0 * PAD, area.height() - HEAD + 2.0);
     if coming.is_empty() {
         return card.nothing(ui, room, icons::CALENDAR_CHECK, &card.say("Nothing is planned"));
     }
     let words = &card.desktop.words;
     let hours = hours(&card.desktop.settings, words);
     let (ink, quiet, accent) = (ui.surface.text(), ui.surface.secondary(), ui.ctx.theme.accent);
+    let days = days(coming, today, room.height());
+    // What is left over goes between the days.
+    let used: f32 = days.iter().map(|(_, planned)| DAY_HIGH + planned.len() as f32 * ROW).sum();
+    let gap = ((room.height() - used) / days.len() as f32).clamp(GAP, 9.0);
     let mut top = 0.0;
-    for (number, (day, planned)) in days(coming, today, room.height()).into_iter().enumerate() {
-        top += if number > 0 { GAP } else { 0.0 };
+    for (number, (day, planned)) in days.into_iter().enumerate() {
+        top += if number > 0 { gap } else { 0.0 };
         card.text(ui, card.place(room, 0.0, top, room.width(), DAY_HIGH), &words.near(day, today), &DAY, quiet);
         top += DAY_HIGH;
         for (number, it) in planned.into_iter().enumerate() {
