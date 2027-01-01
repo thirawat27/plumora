@@ -11,7 +11,7 @@ use crate::clock::{Clock, read, set_from_network, set_time, set_zone};
 use crate::here::Here;
 use crate::pages::alarms;
 use crate::rows::{card, choice, fact, failed, one_of_said, row, switch, toggle};
-use crate::service::{Service, Why, change_on_bus, read_on_bus};
+use crate::service::{Service, Why};
 
 const CLOCK: &str = to_say("Hours");
 const SECONDS: &str = to_say("Seconds");
@@ -26,7 +26,7 @@ const FORM: &str = "%Y-%m-%d %H:%M";
 pub const FINDS: &[&str] = &[NETWORK, BY_HAND, ZONE, CLOCK, SECONDS, DATE, EVENT, alarms::TITLE, alarms::LATER];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
-    let told = here.computer.clock.get_or_insert_with(|| Service::new(|| read_on_bus(read))).look(ui);
+    let told = here.computer.clock.get_or_insert_with(|| Service::new(read)).look(ui);
     let mut now = words::now();
     if let Some(zone) = told.is.as_ref().and_then(|clock| TimeZone::get(&clock.zone).ok()) {
         now = now.with_time_zone(zone);
@@ -66,10 +66,6 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
             let zone = now.time_zone().iana_name().unwrap_or("UTC").replace('_', " ");
             fact(ui, here, &name, &zone);
         });
-        if told.why == Some(Why::Missing) {
-            let text = here.say("The clock cannot be set here. It needs systemd or openrc-settingsd.");
-            here.note(ui, &text);
-        }
         return;
     };
     card(ui, here, |ui, here| {
@@ -81,18 +77,18 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     });
 }
 
-fn change(here: &Here, job: impl FnOnce(&zbus::Connection) -> zbus::Result<()> + Send + 'static) {
+fn change(here: &Here, job: impl FnOnce() -> Result<(), Why> + Send + 'static) {
     if let Some(service) = &here.computer.clock {
-        service.change(|| change_on_bus(job));
+        service.change(job);
     }
 }
 
 fn network(ui: &mut Ui, here: &mut Here, clock: &Clock) {
     let name = here.say(NETWORK);
     let note = match (clock.can_be, clock.is_from_network, clock.is_right) {
-        (false, ..) => to_say("This computer has no program that asks for it"),
-        (_, true, true) => to_say("The clock is right"),
-        (_, true, false) => to_say("Nobody has answered yet"),
+        (false, false, _) => to_say("This computer has no program that asks for it"),
+        (_, true, Some(true)) => to_say("The clock is right"),
+        (_, true, Some(false)) => to_say("Nobody has answered yet"),
         _ => "",
     };
     let note = if note.is_empty() { String::new() } else { here.say(note) };
@@ -100,7 +96,7 @@ fn network(ui: &mut Ui, here: &mut Here, clock: &Clock) {
         if clock.can_be
             && let Some(is) = toggle(ui, &name, clock.is_from_network)
         {
-            change(here, move |connection| set_from_network(connection, is));
+            change(here, move || set_from_network(is));
         }
     });
 }
@@ -119,7 +115,7 @@ fn by_hand(ui: &mut Ui, here: &mut Here, now: &jiff::ZonedDateTime) {
     });
     if let Some(time) = time.filter(|_| is_set) {
         let time = time.timestamp().as_microsecond();
-        change(here, move |connection| set_time(connection, time));
+        change(here, move || set_time(time));
     } else if typed != before || typed != now.strftime(FORM).to_string() {
         // Else it goes on with the clock.
         here.computer.typed_time = Some(typed);
@@ -146,7 +142,7 @@ fn zones(ui: &mut Ui, here: &mut Here, clock: &Clock) {
     row(ui, here, &name, "", |ui, here| {
         if one_of_said(ui, &name, &mut place, &names) {
             let zone = known[place].clone();
-            change(here, move |connection| set_zone(connection, &zone));
+            change(here, move || set_zone(&zone));
         }
     });
 }

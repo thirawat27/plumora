@@ -1880,9 +1880,6 @@ msgstr "ضبط"
 msgid "Nothing was changed, as it was not allowed."
 msgstr "لم يتغير شيء لأنه لم يُسمح بذلك."
 
-msgid "The clock cannot be set here. It needs systemd or openrc-settingsd."
-msgstr "لا يمكن ضبط الساعة هنا. يلزم systemd أو openrc-settingsd."
-
 msgid "This computer has no program that asks for it"
 msgstr "لا يوجد في هذا الحاسوب برنامج يطلبه"
 

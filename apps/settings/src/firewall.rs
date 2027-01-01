@@ -1,8 +1,7 @@
 //! The firewall, by the commands of the two that distributions have.
 
-use std::path::Path;
-
 use crate::command::{is_there, run, with_rights};
+use crate::keeper::Keeper;
 use crate::service::Why;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -15,7 +14,7 @@ pub enum Kind {
 pub struct Firewall {
     pub kind: Kind,
     pub is_on: bool,
-    /// Nobody knows how to start a service without systemd.
+    /// Somebody is known who starts it.
     pub can_change: bool,
 }
 
@@ -23,7 +22,7 @@ pub fn read() -> Result<Firewall, Why> {
     if is_there("firewall-cmd") {
         // It ends with a failure while it does not run.
         let is_on = run("firewall-cmd", &["--state"]).is_ok_and(|told| told.trim() == "running");
-        let can_change = Path::new("/run/systemd/system").is_dir();
+        let can_change = Keeper::here().is_some_and(|keeper| keeper.has("firewalld"));
         // Where both are, the one that runs counts.
         if is_on || !is_there("ufw") {
             return Ok(Firewall { kind: Kind::Firewalld, is_on, can_change });
@@ -46,8 +45,7 @@ pub fn set(kind: Kind, is: bool) -> Result<(), Why> {
     match (kind, is) {
         (Kind::Ufw, true) => with_rights("ufw", &["--force", "enable"]),
         (Kind::Ufw, false) => with_rights("ufw", &["disable"]),
-        (Kind::Firewalld, true) => with_rights("systemctl", &["enable", "--now", "firewalld.service"]),
-        (Kind::Firewalld, false) => with_rights("systemctl", &["disable", "--now", "firewalld.service"]),
+        (Kind::Firewalld, _) => Keeper::here().ok_or(Why::Missing)?.switch("firewalld", is),
     }
 }
 
