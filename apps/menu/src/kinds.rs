@@ -54,6 +54,15 @@ pub fn parts(programs: &[Program]) -> Vec<Part> {
 }
 
 impl Part {
+    /// Programs that somebody uses most, those of each kind, and everything else.
+    pub fn group(self) -> usize {
+        match self {
+            Self::Favorites | Self::All => 0,
+            Self::Kind(_) => 1,
+            Self::Sets | Self::Places | Self::Recent => 2,
+        }
+    }
+
     pub fn title(self) -> &'static str {
         match self {
             Self::Favorites => to_say("Favorites"),

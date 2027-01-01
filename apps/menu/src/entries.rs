@@ -121,6 +121,14 @@ pub fn favorites(desktop: &Desktop) -> Vec<String> {
 
 /// What a part of the menu has.
 pub fn of_part(part: Part, desktop: &Desktop, used: &Used, disk: &Disk) -> Vec<Shelf> {
+    let mut all = shelves(part, desktop, used, disk);
+    if let Some(first) = all.first_mut().filter(|first| !first.entries.is_empty()) {
+        first.heading = Some(desktop.words.say(part.title()).to_string());
+    }
+    all
+}
+
+fn shelves(part: Part, desktop: &Desktop, used: &Used, disk: &Disk) -> Vec<Shelf> {
     let shown = || desktop.programs.all().iter().filter(|program| program.is_shown);
     let called = |id: &str| desktop.programs.all().iter().find(|program| program.id == id);
     let shelf = |entries| vec![Shelf { heading: None, entries }];

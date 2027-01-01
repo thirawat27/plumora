@@ -3,7 +3,7 @@
 use alovira::{Corners, Icon, Rect, TextStyle, Ui, Vec2, Weight, rect, vec2};
 use plumora_look::words::{Words, to_say};
 use plumora_look::{
-    Desktop, button, layout, show_face, show_icon, show_picture, told, told_choice, told_heading, told_text,
+    Desktop, button, ground, layout, show_face, show_icon, show_picture, told, told_choice, told_heading, told_text,
 };
 
 use crate::disk::Disk;
@@ -13,14 +13,16 @@ use crate::kinds::Part;
 
 pub const CORNERS: f32 = 16.0;
 /// Of the parts at the side.
-pub const ROW: f32 = 40.0;
+pub const ROW: f32 = 37.0;
+/// Between two groups of them, with a line in it.
+const BETWEEN: f32 = 9.0;
 /// Things beside each other have only a name, and below each other a few words more.
 pub const TILES: Form = Form { columns: 2, high: 48.0 };
 pub const ROWS: Form = Form { columns: 1, high: 48.0 };
 
 const TITLE: TextStyle = TextStyle::new(14.0).max_lines(1);
 const ABOUT: TextStyle = TextStyle::new(12.0).max_lines(1);
-const HEAD: TextStyle = TextStyle::new(12.0).weight(Weight::Semibold).max_lines(1);
+const HEAD: TextStyle = TextStyle::new(14.0).weight(Weight::Bold).max_lines(1);
 const NAME: TextStyle = TextStyle::new(14.0).weight(Weight::Bold).max_lines(1);
 const LETTER: TextStyle = TextStyle::new(14.0).weight(Weight::Semibold).max_lines(1);
 
@@ -47,7 +49,7 @@ impl Sheet {
     }
 
     fn high(&self) -> f32 {
-        (self.panel.height() - 64.0 - 74.0).max(40.0)
+        (self.panel.height() - 64.0 - 82.0).max(40.0)
     }
 
     pub fn parts(&self) -> Rect {
@@ -55,7 +57,7 @@ impl Sheet {
     }
 
     pub fn page(&self) -> Rect {
-        let left = 16.0 + self.side() + 14.0;
+        let left = 16.0 + self.side() + 18.0;
         self.at(left, 64.0, (self.panel.width() - left - 18.0).max(40.0), self.high())
     }
 
@@ -76,6 +78,12 @@ impl Sheet {
     }
 }
 
+/// How far below the first one this part begins. The one after the last is where they end.
+pub fn top_of(parts: &[Part], number: usize) -> f32 {
+    let groups = parts.windows(2).take(number).filter(|two| two[0].group() != two[1].group()).count();
+    number as f32 * ROW + groups as f32 * BETWEEN
+}
+
 /// The parts at the side. Says which one was clicked.
 pub fn show_parts(
     ui: &mut Ui,
@@ -84,15 +92,28 @@ pub fn show_parts(
     desktop: &Desktop,
 ) -> Option<Part> {
     let room = sheet.parts();
-    roll(ui, room, parts.len() as f32 * ROW, rolled);
+    ground(ui, room.expand2(vec2(6.0, 4.0)));
+    let all = top_of(parts, parts.len());
+    roll(ui, room, all, rolled);
     let mut clicked = None;
     ui.clipped(room, |ui| {
         for (number, part) in parts.iter().enumerate() {
-            let row = rect(room.min.x, room.min.y + number as f32 * ROW - *rolled, room.width(), ROW - 2.0);
+            let top = room.min.y + top_of(parts, number) - *rolled;
+            if number > 0 && parts[number - 1].group() != part.group() {
+                let color = ui.surface.separator();
+                let line = rect(room.min.x + 8.0, top - 0.5 * BETWEEN - 1.5, room.width() - 16.0, 1.0);
+                ui.painter().fill(line, 0.0, color);
+            }
+            let row = rect(room.min.x, top, room.width(), ROW - 2.0);
             if row.max.y <= room.min.y || row.min.y >= room.max.y {
                 continue;
             }
-            let response = button(ui, ("part", number), row, chosen == Some(*part));
+            let is_chosen = chosen == Some(*part);
+            let response = button(ui, ("part", number), row, false);
+            if is_chosen {
+                let accent = ui.ctx.theme.accent.fade(if ui.ctx.theme.dark { 0.55 } else { 0.16 });
+                ui.painter().fill(row, Corners::Round(12.0), accent);
+            }
             if response.clicked {
                 clicked = Some(*part);
             }
@@ -103,7 +124,7 @@ pub fn show_parts(
             sheet.write(ui, sheet.inside(row, 40.0, row.width() - 46.0), title, &TITLE, ink);
         }
     });
-    show_rolled(ui, sheet, room, parts.len() as f32 * ROW, *rolled);
+    show_rolled(ui, sheet, room, all, *rolled);
     clicked
 }
 
@@ -129,7 +150,7 @@ pub fn show_page(
     ui.clipped(room, |ui| {
         for (top, heading) in grid.headings.iter().zip(headings) {
             let row = place(rect(0.0, *top, room.width(), HEADING));
-            let ink = ui.surface.secondary();
+            let ink = ui.surface.text();
             told_heading(ui, ("heading", heading), row, heading);
             sheet.write(ui, sheet.inside(row, 10.0, row.width() - 20.0), heading, &HEAD, ink);
         }
@@ -282,4 +303,17 @@ fn show_rolled(ui: &mut Ui, sheet: &Sheet, room: Rect, high: f32, rolled: f32) {
     let bar = rect(bar.min.x, room.min.y + rolled * part, 3.0, (room.height() * part).max(20.0));
     let color = ui.surface.separator();
     ui.painter().fill(bar, Corners::Capsule, color);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{BETWEEN, Part, ROW, top_of};
+
+    #[test]
+    fn only_groups_of_parts_stand_apart() {
+        let parts = [Part::Favorites, Part::All, Part::Sets, Part::Places];
+        let tops: Vec<f32> = (0..=parts.len()).map(|number| top_of(&parts, number)).collect();
+        let all = [0.0, ROW, 2.0 * ROW + BETWEEN, 3.0 * ROW + BETWEEN, 4.0 * ROW + BETWEEN];
+        assert_eq!(tops, all);
+    }
 }

@@ -453,7 +453,7 @@ impl Open {
                 Way::Back => return,
             };
             self.turn_to(sides[next]);
-            let (top, high) = (next as f32 * ROW, sheet.parts().height());
+            let (top, high) = (view::top_of(sides, next), sheet.parts().height());
             self.parts_rolled = self.parts_rolled.min(top).max(top + ROW - high);
             return;
         }
