@@ -213,8 +213,8 @@ msgstr "{count} ชั่วโมงที่แล้ว"
 msgid "{count} d ago"
 msgstr "{count} วันที่แล้ว"
 
-msgid "Until its hour ends"
-msgstr "จนกว่าจะหมดเวลา"
+msgid "As it is set"
+msgstr "ตามที่ตั้งไว้"
 
 msgid "{count} devices"
 msgstr "{count} อุปกรณ์"
@@ -5404,7 +5404,7 @@ msgid "recording record countdown timer"
 msgstr "อัด อัดหน้าจอ นับถอยหลัง"
 
 msgid "Frames in a second"
-msgstr "เฟรมต่อวินาที"
+msgstr "เฟรมเรต"
 
 msgid "See it larger: Super and + or −"
 msgstr "ขยายภาพ: กด Super กับ + หรือ −"
@@ -5439,8 +5439,8 @@ msgstr "แสดงเครื่องมือ"
 msgid "Draw on the screen: begin and end"
 msgstr "วาดบนหน้าจอ: เริ่มและเลิก"
 
-msgid "Sharp and smooth"
-msgstr "คมชัดและลื่น"
+msgid "Very sharp"
+msgstr "คมชัดพิเศษ"
 
 msgid "{rate} fps · {quality} %"
 msgstr "{rate} fps · {quality} %"
@@ -5813,3 +5813,12 @@ msgstr "เฉพาะเมื่อกดปุ่มลัด"
 
 msgid "drag and drop tray hold temporary collect"
 msgstr "ลากวาง ถาด พัก ชั่วคราว รวบรวม"
+
+msgid "Quiet while others see the screen"
+msgstr "ห้ามรบกวนขณะคนอื่นเห็นหน้าจอ"
+
+msgid "Nothing private pops up while you share the screen or record it"
+msgstr "เรื่องส่วนตัวจะไม่เด้งขึ้นมาระหว่างแชร์หรืออัดหน้าจอ"
+
+msgid "Record this part"
+msgstr "อัดหน้าจอส่วนนี้"

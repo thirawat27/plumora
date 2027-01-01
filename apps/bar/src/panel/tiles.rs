@@ -58,16 +58,16 @@ impl Known<'_> {
         }));
         let settings = &here.desktop.settings;
         let set = |name: &str, is: bool| Some(Act::Set { name: name.into(), word: is.to_string() });
-        // It can also be quiet because of the hour, which only the settings can change.
+        // It can also be quiet because of the hour or as others see the screen, which only the settings can change.
         let (is_chosen, is_quiet) = (settings.get(&QUIET), self.stand.is_some_and(|stand| stand.is_quiet));
-        let by_hour = is_quiet && !is_chosen;
+        let by_itself = is_quiet && !is_chosen;
         all.push(Tile {
             icon: if is_chosen || is_quiet { icons::BELL_OFF } else { icons::BELL },
             name: here.say("Do not disturb"),
-            note: if by_hour { here.say("Until its hour ends") } else { String::new() },
+            note: if by_itself { here.say("As it is set") } else { String::new() },
             is_on: Some(is_chosen || is_quiet),
-            does: if by_hour { None } else { set(QUIET.name, !is_chosen) },
-            page: by_hour.then_some("notices"),
+            does: if by_itself { None } else { set(QUIET.name, !is_chosen) },
+            page: by_itself.then_some("notices"),
         });
         let is_dark = settings.get(&DARK);
         all.push(Tile {

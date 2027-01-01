@@ -50,7 +50,7 @@ fn act(Order { thing, is_on }: Order, known: &Known, settings: &Settings) -> Res
         Thing::Quiet => {
             let is_chosen = settings.get(&QUIET);
             if !is_on && !is_chosen && known.is_quiet {
-                return Err(to_say("Until its hour ends"));
+                return Err(to_say("As it is set"));
             }
             Ok((set(QUIET.name, word), is_chosen == is_on))
         }

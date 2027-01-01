@@ -15,6 +15,9 @@ pub static QUIET_FROM: Setting<Number> =
 pub static QUIET_UNTIL: Setting<Number> =
     Setting { name: "notices.quiet_until", kind: Number { usual: 7, least: 0, most: 23 } };
 
+/// What is private does not pop up while others see the screen, or in a video.
+pub static QUIET_SHOWN: Setting<Switch> = Setting { name: "notices.quiet_shown", kind: Switch(true) };
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum NoticeCorner {
     /// Below, where lines end in the language of the desktop.

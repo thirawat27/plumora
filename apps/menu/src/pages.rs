@@ -207,7 +207,7 @@ pub const THINGS: [Thing; 176] = [
         "",
     ),
     thing(
-        "notices.quiet notices.quiet_hours notices.quiet_from notices.quiet_until",
+        "notices.quiet notices.quiet_hours notices.quiet_from notices.quiet_until notices.quiet_shown",
         "notices",
         to_say("Do not disturb"),
         to_say("silent focus messages quiet hours"),

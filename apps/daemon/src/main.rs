@@ -135,6 +135,8 @@ fn run() -> Result<(), String> {
         tells(state);
     };
     let notices = Arc::new(Notices::start(None, Box::new(clock), popups));
+    let shows = Arc::clone(&notices);
+    hub.on_casts(move |is| shows.set_shown(is));
     // Beside the socket, which is in the memory of the computer too.
     let known = place.with_extension("place");
     let clips = Arc::new(Clips::start(place.with_extension("clips"), 0, tell()));

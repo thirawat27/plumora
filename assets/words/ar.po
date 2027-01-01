@@ -213,8 +213,8 @@ msgstr "قبل {count} س"
 msgid "{count} d ago"
 msgstr "قبل {count} ي"
 
-msgid "Until its hour ends"
-msgstr "حتى انتهاء وقته"
+msgid "As it is set"
+msgstr "كما هو مضبوط"
 
 msgid "{count} devices"
 msgstr "الأجهزة: {count}"
@@ -5439,8 +5439,8 @@ msgstr "إظهار الأدوات"
 msgid "Draw on the screen: begin and end"
 msgstr "الرسم على الشاشة: البدء والإنهاء"
 
-msgid "Sharp and smooth"
-msgstr "حاد وسلس"
+msgid "Very sharp"
+msgstr "حدة عالية"
 
 msgid "{rate} fps · {quality} %"
 msgstr "{rate} fps · {quality} %"
@@ -5813,3 +5813,12 @@ msgstr "بالمفتاح فقط"
 
 msgid "drag and drop tray hold temporary collect"
 msgstr "سحب وإفلات درج مؤقت جمع"
+
+msgid "Quiet while others see the screen"
+msgstr "الهدوء بينما يرى الآخرون الشاشة"
+
+msgid "Nothing private pops up while you share the screen or record it"
+msgstr "لا يظهر شيء خاص أثناء مشاركة الشاشة أو تسجيلها"
+
+msgid "Record this part"
+msgstr "تسجيل هذا الجزء"

@@ -45,8 +45,8 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `video.sound` | `true` | What the computer plays is in videos of the screen |
 | `video.microphone` | `false` | The microphone is in videos of the screen |
 | `video.pointer` | `true` | The pointer is in videos of the screen |
-| `video.rate` | `30` | How many pictures videos have in a second, from 5 to 120 |
-| `video.quality` | `60` | From 1 to 100. More makes videos sharper, and their files larger |
+| `video.rate` | `60` | How many pictures videos have in a second, from 5 to 120. 60 is as in KDE, and 30 as in GNOME is enough for a slow computer |
+| `video.quality` | `60` | From 1 to 100. More makes videos sharper, and their files larger. 60 is the usual quality of x264 |
 | `video.size` | `100` | How large videos are, from 10 to 100 percent of what is on the screen |
 | `video.files` | `"any"` | `"mp4"`, `"webm"`, or `"any"` for what this computer does best |
 | `video.after` | `0` | So many seconds are left to get ready, up to 60 |
@@ -121,6 +121,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `notices.quiet_hours` | `false` | The same every day between the two hours below |
 | `notices.quiet_from` | `22` | The hour at which that begins, from 0 to 23 |
 | `notices.quiet_until` | `7` | The hour at which it ends |
+| `notices.quiet_shown` | `true` | The same as long as the screen is shared or recorded, so that nobody else sees what is private |
 | `notices.corner` | `"usual"` | Where messages pop up: `"top-left"`, `"top-right"`, `"bottom-left"`, `"bottom-right"`, or `"usual"` for below where lines end in your language |
 | `notices.seconds` | `6` | How long they stay, from 2 to 60 seconds. Urgent ones stay until you close them |
 | `notices.fullscreen` | `false` | They show also over a window that fills the screen. Urgent ones always do |

@@ -6,7 +6,7 @@ use plumora_notices::{Way, Ways};
 use plumora_settings::{
     ACCENT, BUTTONS, CLEAN_DOWNLOADS, CLEAN_KEPT, CLEAN_TRASH, CONTRAST, DARK, End, FILL_BUTTON, FONT, GUESTS,
     HIDE_BUTTON, ICONS, NOTICE_PROGRAMS, NOTICE_SECONDS, POINTER_SIZE, POINTER_THEME, QUIET, QUIET_FROM, QUIET_HOURS,
-    QUIET_UNTIL, Rule, STILL, Settings,
+    QUIET_SHOWN, QUIET_UNTIL, Rule, STILL, Settings,
 };
 use plumora_words::Language;
 
@@ -21,6 +21,7 @@ pub fn ways(settings: &Settings) -> Ways {
     Ways {
         is_quiet: settings.get(&QUIET),
         hours: settings.get(&QUIET_HOURS).then(|| (hour(&QUIET_FROM), hour(&QUIET_UNTIL))),
+        while_shown: settings.get(&QUIET_SHOWN),
         seconds: settings.get(&NOTICE_SECONDS) as u32,
         programs: settings.get(&NOTICE_PROGRAMS).into_iter().map(|(name, rule)| (name, way(rule))).collect(),
     }
@@ -77,6 +78,7 @@ mod tests {
         let wanted = Ways {
             is_quiet: false,
             hours: Some((23, 7)),
+            while_shown: true,
             seconds: 9,
             programs: vec![("mail".to_string(), Way::Nothing)],
         };

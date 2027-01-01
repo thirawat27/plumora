@@ -6,7 +6,7 @@ use alovira::{Banner, Color, Corners, Rect, ResponseExt, Ui, Widgets, rect, vec2
 use plumora_look::link::{NoticeStand, Sender};
 use plumora_look::settings::{
     BARS, DARK, Edge, Kind, NOTICE_CORNER, NOTICE_FULLSCREEN, NOTICE_PROGRAMS, NOTICE_SECONDS, NoticeCorner, QUIET,
-    QUIET_FROM, QUIET_HOURS, QUIET_UNTIL, Rule,
+    QUIET_FROM, QUIET_HOURS, QUIET_SHOWN, QUIET_UNTIL, Rule,
 };
 use plumora_look::words::to_say;
 
@@ -15,6 +15,7 @@ use crate::rows::{BETWEEN, card, choice, ground, number, one_of_said, row, switc
 use crate::small;
 
 const QUIET_NAME: &str = to_say("Do not disturb");
+const SHOWN: &str = to_say("Quiet while others see the screen");
 const HOURS: &str = to_say("Every day between two hours");
 const CORNER: &str = to_say("Where they pop up");
 const SECONDS: &str = to_say("How long they stay");
@@ -23,7 +24,7 @@ const PROGRAMS: &str = to_say("Programs with notifications");
 const ADD: &str = to_say("Add a program");
 
 pub const FINDS: &[&str] =
-    &[QUIET_NAME, HOURS, CORNER, SECONDS, FULLSCREEN, PROGRAMS, to_say("messages popups banners")];
+    &[QUIET_NAME, SHOWN, HOURS, CORNER, SECONDS, FULLSCREEN, PROGRAMS, to_say("messages popups banners")];
 
 const CORNERS: &[&str] = &[
     to_say("Below, where lines end"),
@@ -48,6 +49,13 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     }
     card(ui, here, |ui, here| {
         switch(ui, here, QUIET_NAME, to_say("Only urgent ones pop up. The others are kept"), &QUIET);
+        switch(
+            ui,
+            here,
+            SHOWN,
+            to_say("Nothing private pops up while you share the screen or record it"),
+            &QUIET_SHOWN,
+        );
         switch(ui, here, HOURS, "", &QUIET_HOURS);
         if here.desktop.settings.get(&QUIET_HOURS) {
             number(ui, here, to_say("From"), "", &QUIET_FROM, ":00");
