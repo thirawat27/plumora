@@ -7,6 +7,7 @@ mod crashed;
 mod door;
 mod kept;
 mod locker;
+mod margins;
 mod own_place;
 mod shots;
 mod surroundings;
@@ -67,6 +68,7 @@ fn run() -> Result<(), String> {
     surroundings::tell(&surroundings);
     // This is not for the services of the person, which may outlive the session.
     surroundings.extend(own_place::data());
+    surroundings.extend(margins::config());
     let door = Arc::new(door);
     crashed::follow(&manager.places().wayland);
     let companions = companions::start(&surroundings, &door);

@@ -15,7 +15,7 @@ use plumora_base::manager::{ALL, CANNOT_DRAW, Places};
 use plumora_base::{complain, place_of};
 use plumora_settings::{Settings, spoken, tell_manager};
 
-use crate::own_place;
+use crate::{margins, own_place};
 
 pub struct WindowManager {
     child: Child,
@@ -65,6 +65,7 @@ fn begin(name: &str, door: &OwnedFd) -> Result<Child, String> {
         .args(config.iter().flat_map(|config| [OsStr::new("--config"), config.as_os_str()]))
         .envs(language)
         .envs(own_place::data())
+        .envs(margins::config())
         .envs(own_place::devices())
         .stdin(door.try_clone().map_err(said)?)
         .stdout(Stdio::piped())
