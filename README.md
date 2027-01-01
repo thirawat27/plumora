@@ -11,10 +11,10 @@
 <table>
 <tr>
 <td width="50%"><img src="docs/screenshots/menu.webp" alt="The start menu above the bar"><br>The start menu</td>
-<td width="50%"><img src="docs/screenshots/windows.webp" alt="All windows and workspaces at once, in Arabic"><br>The overview, here in Arabic</td>
+<td width="50%"><img src="docs/screenshots/windows.webp" alt="All windows and workspaces at once"><br>The overview</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/settings.webp" alt="The settings in Thai, in light mode"><br>The settings, here in Thai</td>
+<td width="50%"><img src="docs/screenshots/settings.webp" alt="The settings in light mode"><br>The settings</td>
 <td width="50%"><img src="docs/screenshots/settings-dark.webp" alt="The settings of windows in dark mode"><br>Dark mode</td>
 </tr>
 <tr>
