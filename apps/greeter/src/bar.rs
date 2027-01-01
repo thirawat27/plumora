@@ -18,6 +18,9 @@ const PAD: f32 = 4.0;
 const ROW: f32 = 48.0;
 const INNER: f32 = ROW - 2.0 * PAD;
 
+/// Of a button that is not there.
+pub const NOWHERE: Rect = Rect { min: Vec2::new(-1.0, -1.0), max: Vec2::new(-1.0, -1.0) };
+
 /// One of the row, and its picture.
 const CELL: Vec2 = Vec2::new(104.0, 82.0);
 const FACE: f32 = 44.0;
@@ -36,11 +39,21 @@ fn corner(ui: &mut Ui, wide: f32, at_end: bool, is_from_right: bool) -> Rect {
     place.shrink(PAD)
 }
 
+/// Where the button for the keyboard on the screen is: beside the way out.
+pub fn keys_place(ui: &mut Ui, desktop: &Desktop, shown: &Shown) -> Rect {
+    let is_from_right = desktop.words.is_from_right();
+    let beside = if shown.ways.is_empty() { 0.0 } else { ROW + 8.0 };
+    let all = ui.area();
+    let left = if is_from_right { all.min.x + AWAY + beside } else { all.max.x - AWAY - beside - ROW };
+    let place = rect(left.round(), all.max.y - AWAY - ROW, ROW, ROW);
+    panel(ui, place, CORNERS);
+    place.shrink(PAD)
+}
+
 /// Which desktop begins, and the way out. Also says where both buttons are.
 pub fn corners(ui: &mut Ui, desktop: &Desktop, layer: &Layer, shown: &mut Shown) -> (Option<Does>, [Rect; 2]) {
     let is_from_right = desktop.words.is_from_right();
-    let nowhere = Rect::from_min_size(vec2(-1.0, -1.0), Vec2::ZERO);
-    let mut places = [nowhere; 2];
+    let mut places = [NOWHERE; 2];
     let mut opens = None;
     let is_open = |at: Rect| {
         shown.menu.as_ref().is_some_and(|(screen, menu)| *screen == layer.screen && menu.popup().around == at)

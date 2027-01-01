@@ -5,11 +5,12 @@ use std::os::fd::BorrowedFd;
 use std::path::PathBuf;
 
 use alovira::Ui;
+use plumora_base::inputs::{INPUTS, is_tablet};
 use plumora_base::{Bell, Heard, clean, prefix};
 use plumora_look::programs::{Session, sessions};
 use plumora_look::surface::{Depth, Edges, Keys, Layer, Look, ScreenId};
 use plumora_look::words::Language;
-use plumora_look::{Backdrop, Desktop, Program};
+use plumora_look::{Backdrop, Desktop, DoorKeys, Program};
 
 use crate::asked::{Asked, Next, Stand, Why};
 use crate::kept::{self, Kept};
@@ -43,6 +44,9 @@ pub struct Greeter {
     kept: Kept,
     backdrops: HashMap<ScreenId, Backdrop>,
     has_begun: bool,
+    keys: DoorKeys,
+    /// Nobody else says so here.
+    is_tablet: bool,
 }
 
 /// Where the desktops lie: where everybody looks, where this program itself was put, and the usual places.
@@ -91,7 +95,20 @@ impl Greeter {
             turn: 0,
         };
         let backdrops = HashMap::new();
-        let mut greeter = Self { shown, talk, bell, heard, number: 0, place, kept, backdrops, has_begun: false };
+        let is_tablet = std::fs::read_to_string(INPUTS).is_ok_and(|devices| is_tablet(&devices));
+        let mut greeter = Self {
+            shown,
+            talk,
+            bell,
+            heard,
+            number: 0,
+            place,
+            kept,
+            backdrops,
+            has_begun: false,
+            keys: DoorKeys::default(),
+            is_tablet,
+        };
         greeter.look_for_ways();
         greeter.choose(who);
         greeter
@@ -302,7 +319,8 @@ impl Program for Greeter {
         self.backdrops.retain(|id, _| is_there(id));
         self.shown.menu.take_if(|(id, _)| !is_there(id));
         self.backdrops.entry(layer.screen).or_insert_with(Backdrop::soft).show(ui, &desktop.settings);
-        if let Some(does) = view::show(ui, desktop, layer, &mut self.shown) {
+        desktop.is_tablet = self.is_tablet;
+        if let Some(does) = view::show(ui, desktop, layer, &mut self.keys, &mut self.shown) {
             self.follow(does);
             ui.ctx.request_repaint();
             if desktop.screens.len() > 1 {

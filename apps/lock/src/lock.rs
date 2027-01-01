@@ -6,13 +6,14 @@ use std::io::Write;
 use std::os::fd::BorrowedFd;
 use std::time::{Duration, Instant};
 
-use alovira::Ui;
+use alovira::{Color, Ui};
 use plumora_base::{Bell, Heard, User, complain};
+use plumora_look::door::dim;
 use plumora_look::link::{Notice, State, Topic};
 use plumora_look::settings::{LOCK_GRACE, LOCK_NOTICES};
 use plumora_look::surface::{Depth, Edges, Keys, Layer, Look, ScreenId};
 use plumora_look::words::now;
-use plumora_look::{Backdrop, Desktop, Program};
+use plumora_look::{Backdrop, Desktop, DoorKeys, Program};
 
 use crate::asked::{Asked, Next, Stand};
 use crate::checker::{Checker, Word};
@@ -54,6 +55,7 @@ pub struct Lock {
     around: Around,
     notices: Vec<Notice>,
     backdrops: HashMap<ScreenId, Backdrop>,
+    keys: DoorKeys,
 }
 
 impl Lock {
@@ -73,6 +75,7 @@ impl Lock {
             around: Around::default(),
             notices: Vec::new(),
             backdrops: HashMap::new(),
+            keys: DoorKeys::default(),
         }
     }
 
@@ -258,7 +261,13 @@ impl Program for Lock {
         self.around.news = view::news(&self.notices, self.from, how, &desktop.words);
         let is_in_time = self.is_in_time(desktop);
         let before = self.asked.typed.len();
-        let does = view::show(ui, desktop, &self.user, &self.around, &mut self.asked);
+        dim(ui);
+        let room = self.keys.show(ui, layer.screen, desktop);
+        if !self.keys.is_open(layer.screen) {
+            let place = view::keys_place(ui.area(), desktop.words.is_from_right());
+            self.keys.button(ui, place, Color::WHITE, layer.screen, desktop);
+        }
+        let does = view::show(ui, desktop, room, &self.user, &self.around, &mut self.asked);
         if before != self.asked.typed.len() {
             if self.asked.stand == Stand::Wrong {
                 self.asked.stand = Stand::Asks;

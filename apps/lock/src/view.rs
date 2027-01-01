@@ -3,7 +3,7 @@
 use alovira::input::Key;
 use alovira::{Color, Rect, TextStyle, Ui, icons, rect, vec2};
 use plumora_base::User;
-use plumora_look::door::{Card, Question, clock, dim};
+use plumora_look::door::{Card, Question, clock};
 use plumora_look::link::{Battery, Flow, Notice};
 use plumora_look::settings::LockNotices;
 use plumora_look::words::Words;
@@ -28,9 +28,23 @@ pub struct Around {
     pub battery: Option<Battery>,
 }
 
-pub fn show(ui: &mut Ui, desktop: &Desktop, user: &User, around: &Around, asked: &mut Asked) -> Option<Does> {
-    let all = ui.area();
-    dim(ui);
+/// Where the button for the keyboard on the screen is: in the corner below where lines begin.
+pub fn keys_place(all: Rect, is_from_right: bool) -> Rect {
+    const SIZE: f32 = 40.0;
+    const AWAY: f32 = 12.0;
+    let left = if is_from_right { all.max.x - AWAY - SIZE } else { all.min.x + AWAY };
+    rect(left, all.max.y - AWAY - SIZE, SIZE, SIZE)
+}
+
+/// In the room that the keyboard on the screen leaves.
+pub fn show(
+    ui: &mut Ui,
+    desktop: &Desktop,
+    all: Rect,
+    user: &User,
+    around: &Around,
+    asked: &mut Asked,
+) -> Option<Does> {
     let input = &ui.ctx.input;
     let is_there = input.pressed || !input.text.is_empty() || input.key(Key::Enter) || input.key(Key::Escape);
     if ui.ctx.input.take_key(Key::Escape) {

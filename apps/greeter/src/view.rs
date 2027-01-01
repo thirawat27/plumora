@@ -5,7 +5,7 @@ use alovira::{Rect, Ui, rect};
 use plumora_look::door::{Card, Question, clock, dim};
 use plumora_look::surface::Layer;
 use plumora_look::words::Words;
-use plumora_look::{Answer, Desktop, follow_arrows};
+use plumora_look::{Answer, Desktop, DoorKeys, follow_arrows};
 
 use crate::asked::{self, Stand, Told, Why};
 use crate::bar;
@@ -14,25 +14,38 @@ use crate::shown::{Does, Shown, Who};
 /// Between the parts.
 const SPACE: f32 = 14.0;
 
-pub fn show(ui: &mut Ui, desktop: &Desktop, layer: &Layer, shown: &mut Shown) -> Option<Does> {
-    let all = ui.area();
+pub fn show(ui: &mut Ui, desktop: &mut Desktop, layer: &Layer, keys: &mut DoorKeys, shown: &mut Shown) -> Option<Does> {
     dim(ui);
-    // Nothing behind a menu hears of keys and clicks. One beside it only closes it.
     let has_menu = shown.menu.is_some();
+    let is_open = keys.is_open(layer.screen);
+    let all = ui.reachable(!has_menu, |ui| {
+        if !is_open {
+            let place = bar::keys_place(ui, desktop, shown);
+            let ink = ui.surface.text();
+            keys.button(ui, place, ink, layer.screen, desktop);
+        }
+        keys.show(ui, layer.screen, desktop)
+    });
+    let desktop = &*desktop;
+    // Nothing behind a menu hears of keys and clicks. One beside it only closes it.
     let (does, buttons) = ui.reachable(!has_menu, |ui| {
         if !has_menu {
             follow_arrows(ui);
         }
         let back = if has_menu { None } else { escape(ui, shown) };
-        let (corners, buttons) = bar::corners(ui, desktop, layer, shown);
-        let bottom = rect(all.min.x, all.min.y, all.width(), all.height() - bar::HIGH);
-        let others = bar::high_of_others(shown);
+        // What lies around the card gives way to the keyboard.
+        let is_open = keys.is_open(layer.screen);
+        let (corners, buttons) =
+            if is_open { (None, [bar::NOWHERE; 2]) } else { bar::corners(ui, desktop, layer, shown) };
+        let below = if is_open { 0.0 } else { bar::HIGH };
+        let bottom = rect(all.min.x, all.min.y, all.width(), all.height() - below);
+        let others = if is_open { 0.0 } else { bar::high_of_others(shown) };
         let room = rect(bottom.min.x, bottom.min.y, bottom.width(), bottom.height() - others);
         let (answered, card) = Card::show(ui, desktop, room, |card| fill(card, shown));
         let above = rect(all.min.x, all.min.y, all.width(), card.min.y - all.min.y);
         clock(ui, desktop, above, &[]);
         let row = rect(all.min.x, card.max.y + SPACE, all.width(), others);
-        let other = bar::others(ui, desktop, row, shown);
+        let other = if is_open { None } else { bar::others(ui, desktop, row, shown) };
         (back.or(corners).or(answered).or(other), buttons)
     });
     // The click that has just opened one does not close it.
