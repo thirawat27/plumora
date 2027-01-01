@@ -14,7 +14,7 @@ use super::acts::Does;
 use super::files::read;
 use super::places::Places;
 use super::state::{Icons, Room};
-use super::testing::Disk;
+use crate::testing::Disk;
 use plumora_look::Light;
 
 const AREA: Rect = Rect { min: Vec2 { x: 0.0, y: 0.0 }, max: Vec2 { x: 700.0, y: 500.0 } };
@@ -256,4 +256,26 @@ fn sorting_can_be_taken_back() {
     assert_eq!((stage.place("a.txt"), stage.place("b.png")), (b, a));
     stage.does(Does::Undo);
     assert_eq!((stage.place("a.txt"), stage.place("b.png")), (a, b));
+}
+
+#[test]
+fn copies_come_from_the_shelf_to_where_somebody_lets_go() {
+    let mut stage = Stage::new("bring", &["a"]);
+    let other = Disk::new("bring-from");
+    fs::write(other.path("a"), "other").unwrap();
+    let to = stage.place("a") + vec2(300.0, 0.0);
+    // What is there already is not copied.
+    stage.icons.bring(vec![stage.disk.path("a")], to);
+    assert!(stage.icons.coming.is_none());
+    stage.icons.bring(vec![other.path("a")], to);
+    while stage.icons.coming.is_some() {
+        stage.hear([]);
+    }
+    let copy = stage.disk.path("a 2");
+    assert_eq!(fs::read(&copy).unwrap(), b"other");
+    assert!(other.path("a").exists());
+    stage.icons.seen.files = read(&stage.disk.0, &[]).unwrap();
+    stage.hear([]);
+    assert!((stage.place("a 2").x - to.x).abs() < 60.0);
+    assert!(stage.icons.history.can_undo());
 }

@@ -30,6 +30,7 @@ impl Icons {
         if room.is_theirs {
             if are_wanted {
                 self.follow(desktop);
+                self.settle(desktop);
                 self.lay(Grid::new(room.free, room.clock, desktop.words.is_from_right()));
                 self.point(ui, &response, desktop);
                 if self.naming.is_none() && self.menu.is_none() && ui.ctx.input.focused {

@@ -153,7 +153,7 @@ mod tests {
 
     use super::{Deed, History, perform};
     use crate::icons::places::Places;
-    use crate::icons::testing::Disk;
+    use crate::testing::Disk;
     use plumora_files::make_folder;
 
     #[test]

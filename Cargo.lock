@@ -2477,6 +2477,7 @@ dependencies = [
  "alovira",
  "jiff",
  "plumora-base",
+ "plumora-deeds",
  "plumora-files",
  "plumora-look",
  "rustix 1.1.7",

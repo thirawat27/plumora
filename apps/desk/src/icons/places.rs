@@ -78,7 +78,7 @@ mod tests {
     use std::os::unix::ffi::OsStrExt;
 
     use super::Places;
-    use crate::icons::testing::Disk;
+    use crate::testing::Disk;
 
     #[test]
     fn places_are_there_the_next_day() {

@@ -5,6 +5,9 @@ mod desk;
 mod icons;
 mod ink;
 mod night;
+mod shelf;
+#[cfg(test)]
+mod testing;
 
 use std::process::ExitCode;
 
