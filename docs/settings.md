@@ -46,7 +46,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `video.microphone` | `false` | The microphone is in videos of the screen |
 | `video.pointer` | `true` | The pointer is in videos of the screen |
 | `video.rate` | `60` | How many pictures videos have in a second, from 5 to 120. 60 is as in KDE, and 30 as in GNOME is enough for a slow computer |
-| `video.quality` | `60` | From 1 to 100. More makes videos sharper, and their files larger. 60 is the usual quality of x264 |
+| `video.quality` | `100` | From 1 to 100. More makes videos sharper, and their files larger. At 100 hardly anybody sees a difference to the screen, and 60 is what x264 takes by itself |
 | `video.size` | `100` | How large videos are, from 10 to 100 percent of what is on the screen |
 | `video.files` | `"any"` | `"mp4"`, `"webm"`, or `"any"` for what this computer does best |
 | `video.after` | `0` | So many seconds are left to get ready, up to 60 |
