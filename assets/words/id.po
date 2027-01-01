@@ -393,10 +393,10 @@ msgid "Volume of each app"
 msgstr "Volume per aplikasi"
 
 msgid "Play on"
-msgstr "Putar di"
+msgstr "Perangkat output"
 
 msgid "Listen with"
-msgstr "Rekam dengan"
+msgstr "Perangkat input"
 
 msgid "Microphone"
 msgstr "Mikrofon"
@@ -589,7 +589,7 @@ msgid "Bar"
 msgstr "Bilah tugas"
 
 msgid "Display"
-msgstr "Tampilan"
+msgstr "Layar"
 
 msgid "Sound"
 msgstr "Suara"
@@ -817,7 +817,7 @@ msgid "Full in {time}"
 msgstr "Penuh dalam {time}"
 
 msgid "Hear with"
-msgstr "Putar di"
+msgstr "Perangkat output"
 
 msgid "Sensitivity"
 msgstr "Kepekaan"
@@ -1093,7 +1093,7 @@ msgid "Wait before it repeats"
 msgstr "Jeda sebelum mengulang"
 
 msgid "Numbers at the right side are on after the login"
-msgstr "Tombol angka di kanan aktif setelah masuk"
+msgstr "Num Lock aktif saat masuk"
 
 msgid "Try it here"
 msgstr "Coba di sini"
@@ -1144,16 +1144,16 @@ msgid "How far it scrolls"
 msgstr "Jarak gulir"
 
 msgid "Move the page and not the view"
-msgstr "Gerakkan halaman, bukan tampilan"
+msgstr "Gulir alami"
 
 msgid "For the left hand"
 msgstr "Untuk tangan kiri"
 
 msgid "Always as fast as the hand"
-msgstr "Selalu secepat gerakan tangan"
+msgstr "Matikan akselerasi penunjuk"
 
 msgid "Both buttons are the middle one"
-msgstr "Kedua tombol menjadi tombol tengah"
+msgstr "Emulasi klik tengah"
 
 msgid "Tap to click"
 msgstr "Ketuk untuk klik"
@@ -1183,7 +1183,7 @@ msgid "When they are pressed at once"
 msgstr "Saat keduanya ditekan bersamaan"
 
 msgid "Two fingers are the right button"
-msgstr "Dua jari menjadi tombol kanan"
+msgstr "Klik kanan dengan dua jari"
 
 msgid "Open programs follow after a restart"
 msgstr "Aplikasi yang terbuka akan mengikuti setelah dibuka ulang"
@@ -1234,7 +1234,7 @@ msgid "Shadows"
 msgstr "Bayangan"
 
 msgid "Use the window below the pointer"
-msgstr "Pakai jendela di bawah penunjuk"
+msgstr "Fokus jendela mengikuti penunjuk"
 
 msgid "Bring it to the front too"
 msgstr "Bawa juga ke depan"
@@ -1279,7 +1279,7 @@ msgid "Turned"
 msgstr "Rotasi"
 
 msgid "Wait for the pictures of games"
-msgstr "Tunggu gambar dari game"
+msgstr "Laju penyegaran variabel (VRR)"
 
 msgid "Smoother, if the screen can do it"
 msgstr "Lebih mulus jika didukung layar"
@@ -1315,7 +1315,7 @@ msgid "To the right"
 msgstr "Ke kanan"
 
 msgid "best"
-msgstr "terbaik"
+msgstr "disarankan"
 
 msgid "Further to the left"
 msgstr "Geser ke kiri"
@@ -1327,7 +1327,7 @@ msgid "Shortcuts"
 msgstr "Pintasan keyboard"
 
 msgid "Your own"
-msgstr "Milik Anda"
+msgstr "Khusus"
 
 msgid "Keys for a program"
 msgstr "Pintasan untuk aplikasi"
@@ -1450,7 +1450,7 @@ msgid "More contrast"
 msgstr "Kontras lebih tinggi"
 
 msgid "Nothing moves by itself"
-msgstr "Tanpa animasi"
+msgstr "Kurangi gerakan"
 
 msgid "Wait before a held key repeats"
 msgstr "Jeda sebelum tombol yang ditahan berulang"
@@ -1585,7 +1585,7 @@ msgid "Each window keeps its own language"
 msgstr "Bahasa keyboard terpisah per jendela"
 
 msgid "The middle button writes what is marked"
-msgstr "Tombol tengah menempelkan teks yang dipilih"
+msgstr "Tempel dengan klik tengah"
 
 msgid "Hide it while you type"
 msgstr "Sembunyikan saat Anda mengetik"
@@ -1594,25 +1594,25 @@ msgid "Open windows where they were the last time"
 msgstr "Buka jendela di posisi terakhirnya"
 
 msgid "Games show each picture at once"
-msgstr "Game langsung menampilkan gambar"
+msgstr "Izinkan tearing di game"
 
 msgid "Faster, but the picture can tear"
 msgstr "Lebih cepat, tetapi gambar bisa tampak robek"
 
 msgid "Press Shift, Ctrl and Alt one after the other"
-msgstr "Tekan Shift, Ctrl, dan Alt bergantian"
+msgstr "Tombol lekat"
 
 msgid "Keys count only when they are held"
-msgstr "Tombol hanya dihitung jika ditahan"
+msgstr "Tombol lambat"
 
 msgid "Do not count a key twice"
 msgstr "Abaikan tombol yang tertekan dua kali"
 
 msgid "Move the pointer with the numbers"
-msgstr "Gerakkan penunjuk dengan tombol angka"
+msgstr "Tombol mouse"
 
 msgid "Read the screen aloud"
-msgstr "Bacakan isi layar"
+msgstr "Pembaca layar"
 
 msgid "Super + Ctrl + Enter does it anywhere. It needs the program Orca"
 msgstr "Super + Ctrl + Enter bisa dipakai di mana saja. Program Orca diperlukan"
@@ -1681,7 +1681,7 @@ msgid "Warmer light for the night"
 msgstr "Cahaya lebih hangat untuk malam hari"
 
 msgid "How warm"
-msgstr "Tingkat kehangatan"
+msgstr "Suhu warna"
 
 msgid "At night"
 msgstr "Di malam hari"
@@ -2269,7 +2269,7 @@ msgid "There is no such command"
 msgstr "Perintah itu tidak ada"
 
 msgid "{} letters"
-msgstr "{} huruf"
+msgstr "{} karakter"
 
 msgid "A password"
 msgstr "Kata sandi"
@@ -2350,7 +2350,7 @@ msgid "Alt+Tab shows"
 msgstr "Alt+Tab menampilkan"
 
 msgid "Pictures of the windows"
-msgstr "Gambar jendela"
+msgstr "Pratinjau jendela"
 
 msgid "Names"
 msgstr "Nama"
@@ -2913,13 +2913,13 @@ msgid "A button to maximize"
 msgstr "Tombol maksimalkan"
 
 msgid "As high as the screen"
-msgstr "Setinggi layar"
+msgstr "Maksimalkan vertikal"
 
 msgid "Show only the title"
-msgstr "Tampilkan judulnya saja"
+msgstr "Lipat jendela"
 
 msgid "Behind the others"
-msgstr "Ke belakang jendela lain"
+msgstr "Kirim ke belakang"
 
 msgid "Where lines end"
 msgstr "Di kanan"
@@ -2946,7 +2946,7 @@ msgid "title bar buttons minimize maximize"
 msgstr "tombol bilah judul perkecil maksimalkan"
 
 msgid "New windows open"
-msgstr "Jendela baru terbuka"
+msgstr "Posisi jendela baru"
 
 msgid "In the middle"
 msgstr "Di tengah"
@@ -2997,16 +2997,16 @@ msgid "Scroll with"
 msgstr "Gulir dengan"
 
 msgid "The right button when you press it down"
-msgstr "Klik kanan saat menekan touchpad"
+msgstr "Cara klik kanan saat ditekan"
 
 msgid "Two fingers are"
-msgstr "Dua jari menjadi"
+msgstr "Ketuk dua jari"
 
 msgid "Lift the finger while you drag"
-msgstr "Jari boleh diangkat saat menyeret"
+msgstr "Kunci seret"
 
 msgid "Drag without a tap"
-msgstr "Seret tanpa mengetuk"
+msgstr "Seret dengan beberapa jari"
 
 msgid "Switch the touchpad off"
 msgstr "Matikan touchpad"
@@ -3030,13 +3030,13 @@ msgid "The forward button"
 msgstr "Tombol maju"
 
 msgid "Two fingers are the middle button"
-msgstr "Dua jari menjadi tombol tengah"
+msgstr "Klik tengah dengan dua jari"
 
 msgid "While there is a mouse"
 msgstr "Selama ada mouse"
 
 msgid "As usual"
-msgstr "Seperti biasa"
+msgstr "Bawaan"
 
 msgid "Two fingers"
 msgstr "Dua jari"
@@ -3090,7 +3090,7 @@ msgid "Used part of the tablet"
 msgstr "Area tablet yang dipakai"
 
 msgid "Usual"
-msgstr "Biasa"
+msgstr "Normal"
 
 msgid "A light hand"
 msgstr "Tekanan ringan"
@@ -3165,7 +3165,7 @@ msgid "Arrangement"
 msgstr "Susunan"
 
 msgid "My own"
-msgstr "Milik saya"
+msgstr "Khusus"
 
 msgid "For arranging windows"
 msgstr "Untuk menata jendela"
@@ -3518,7 +3518,7 @@ msgid "Alarms"
 msgstr "Alarm"
 
 msgid "Alarms ring again after"
-msgstr "Alarm berbunyi lagi setelah"
+msgstr "Tunda alarm selama"
 
 msgid "All day"
 msgstr "Sepanjang hari"
@@ -3668,7 +3668,7 @@ msgid "Tomorrow"
 msgstr "Besok"
 
 msgid "What for"
-msgstr "Untuk apa"
+msgstr "Nama alarm"
 
 msgid "What is planned?"
 msgstr "Apa rencananya?"
@@ -3845,13 +3845,13 @@ msgid "Program file"
 msgstr "File program"
 
 msgid "Ended with"
-msgstr "Berakhir dengan"
+msgstr "Penyebab berhenti"
 
 msgid "It ran for"
 msgstr "Berjalan selama"
 
 msgid "Its memory is kept in"
-msgstr "Isi memorinya disimpan di"
+msgstr "Dump memori disimpan di"
 
 msgid "For a report to those who make it"
 msgstr "Untuk laporan kepada pembuatnya"
@@ -4034,7 +4034,7 @@ msgid "As a list"
 msgstr "Sebagai daftar"
 
 msgid "As pictures"
-msgstr "Sebagai gambar"
+msgstr "Sebagai ikon"
 
 msgid "Begins …"
 msgstr "Memulai…"
@@ -4322,7 +4322,7 @@ msgid "Try it all the same"
 msgstr "Tetap coba"
 
 msgid "Two sides"
-msgstr "Dua sisi"
+msgstr "Tampilan terbagi"
 
 msgid "Two would have the same name"
 msgstr "Akan ada dua dengan nama yang sama"
@@ -4463,7 +4463,7 @@ msgid "Where you are"
 msgstr "Lokasi Anda"
 
 msgid "Go on without a window"
-msgstr "Tetap berjalan tanpa jendela"
+msgstr "Berjalan di latar belakang"
 
 msgid "Let it ask again"
 msgstr "Tanyakan lagi nanti"
@@ -4538,7 +4538,7 @@ msgid "Clock and battery"
 msgstr "Jam dan baterai"
 
 msgid "Is yours not here?"
-msgstr "Tidak menemukan milik Anda?"
+msgstr "Jaringan Anda tidak ada?"
 
 msgid "HDR"
 msgstr "HDR"
@@ -4850,7 +4850,7 @@ msgid "All processors"
 msgstr "Semua prosesor"
 
 msgid "In a window that is wide enough and has only one side."
-msgstr "Di jendela yang cukup lebar dan hanya punya satu sisi."
+msgstr "Di jendela yang cukup lebar dan tidak terbagi."
 
 msgid "Preview beside the files"
 msgstr "Pratinjau di samping file"
@@ -4862,13 +4862,13 @@ msgid "The window has no room for the preview now"
 msgstr "Jendela sedang tidak punya ruang untuk pratinjau"
 
 msgid "The preview comes back when there is only one side"
-msgstr "Pratinjau muncul lagi saat hanya ada satu sisi"
+msgstr "Pratinjau muncul lagi saat tampilan tidak terbagi"
 
 msgid "It is on another computer. The space key shows it."
 msgstr "File ini ada di komputer lain. Tekan spasi untuk menampilkannya."
 
 msgid "Stop the video"
-msgstr "Hentikan video"
+msgstr "Hentikan rekaman"
 
 msgid "Show something else"
 msgstr "Bagikan yang lain"
@@ -4877,10 +4877,10 @@ msgid "End it"
 msgstr "Akhiri"
 
 msgid "{program} can use this computer"
-msgstr "{program} bisa memakai komputer ini"
+msgstr "{program} bisa mengendalikan komputer ini"
 
 msgid "{program} shows {what}"
-msgstr "{program} menampilkan {what}"
+msgstr "{program} membagikan {what}"
 
 msgid "Record a video"
 msgstr "Rekam video"
@@ -4895,25 +4895,25 @@ msgid "Until then it sees what it has seen so far."
 msgstr "Sampai saat itu, aplikasi melihat yang sudah ditampilkan selama ini."
 
 msgid "{program} wants to use this computer"
-msgstr "{program} ingin memakai komputer ini"
+msgstr "{program} ingin mengendalikan komputer ini"
 
 msgid "It can move the pointer and write, as somebody who sits here. A sign on the bar ends it."
 msgstr "Aplikasi bisa menggerakkan penunjuk dan mengetik, seperti orang yang duduk di sini. Ikon di bilah tugas mengakhirinya."
 
 msgid "{program} wants to see and use this computer"
-msgstr "{program} ingin melihat dan memakai komputer ini"
+msgstr "{program} ingin melihat dan mengendalikan komputer ini"
 
 msgid "Somebody far away sees the whole screen, and everything that comes onto it. A sign on the bar ends it."
 msgstr "Orang di tempat jauh akan melihat seluruh layar dan semua yang muncul di sana. Ikon di bilah tugas mengakhirinya."
 
 msgid "{program} wants to show your screen"
-msgstr "{program} ingin menampilkan layar Anda"
+msgstr "{program} ingin membagikan layar Anda"
 
 msgid "Others see what you choose here, and everything that happens there. A sign on the bar ends it."
 msgstr "Orang lain akan melihat yang Anda pilih di sini dan semua yang terjadi di sana. Ikon di bilah tugas mengakhirinya."
 
 msgid "Show this"
-msgstr "Tampilkan ini"
+msgstr "Bagikan"
 
 msgid "Record"
 msgstr "Rekam"
@@ -5030,10 +5030,10 @@ msgid "Open files"
 msgstr "File terbuka"
 
 msgid "Memory of its own"
-msgstr "Memori sendiri"
+msgstr "Memori privat"
 
 msgid "Shared with others"
-msgstr "Dibagi dengan yang lain"
+msgstr "Memori bersama"
 
 msgid "Moved out of the memory"
 msgstr "Memori ter-swap"
@@ -5093,7 +5093,7 @@ msgid "Disk {name}"
 msgstr "Disk {name}"
 
 msgid "How full the disks are"
-msgstr "Seberapa penuh disk"
+msgstr "Pemakaian disk"
 
 msgid "Receives"
 msgstr "Menerima"
@@ -5111,7 +5111,7 @@ msgid "Can carry"
 msgstr "Kecepatan maksimum"
 
 msgid "Own memory"
-msgstr "Memori sendiri"
+msgstr "Memori khusus"
 
 msgid "sleeps"
 msgstr "tidur"
@@ -5120,7 +5120,7 @@ msgid "{name} stays as it is: {why}"
 msgstr "{name} tetap seperti semula: {why}"
 
 msgid "Works"
-msgstr "Bekerja"
+msgstr "Berjalan"
 
 msgid "Waits"
 msgstr "Menunggu"
@@ -5426,7 +5426,7 @@ msgid "Circle"
 msgstr "Lingkaran"
 
 msgid "Light around the pointer"
-msgstr "Cahaya di sekitar penunjuk"
+msgstr "Sorot penunjuk"
 
 msgid "Take all marks away"
 msgstr "Hapus semua coretan"

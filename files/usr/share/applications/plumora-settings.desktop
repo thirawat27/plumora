@@ -48,7 +48,7 @@ Name[zh_TW]=顯示器
 Name[ja]=ディスプレイ
 Name[ko]=디스플레이
 Name[vi]=Màn hình
-Name[id]=Tampilan
+Name[id]=Layar
 Name[hi]=डिस्प्ले
 Exec=plumora settings display
 

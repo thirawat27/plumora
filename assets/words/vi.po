@@ -262,7 +262,7 @@ msgid "Bluetooth"
 msgstr "Bluetooth"
 
 msgid "Airplane mode"
-msgstr "Chế độ máy bay"
+msgstr "Chế độ bay"
 
 msgid "Connected"
 msgstr "Đã kết nối"
@@ -393,10 +393,10 @@ msgid "Volume of each app"
 msgstr "Âm lượng từng ứng dụng"
 
 msgid "Play on"
-msgstr "Phát qua"
+msgstr "Thiết bị đầu ra"
 
 msgid "Listen with"
-msgstr "Thu âm bằng"
+msgstr "Thiết bị đầu vào"
 
 msgid "Microphone"
 msgstr "Micrô"
@@ -440,7 +440,7 @@ msgid "Fast"
 msgstr "Nhanh"
 
 msgid "Stay awake"
-msgstr "Giữ máy luôn thức"
+msgstr "Luôn thức"
 
 #. How long the computer stays awake
 
@@ -745,7 +745,7 @@ msgid "You are not allowed to change the network."
 msgstr "Bạn không có quyền thay đổi mạng."
 
 msgid "This network needs more than a password."
-msgstr "Mạng này cần nhiều thông tin hơn là mật khẩu."
+msgstr "Mạng này cần thêm thông tin ngoài mật khẩu."
 
 msgid "The network did not connect."
 msgstr "Không kết nối được với mạng."
@@ -757,7 +757,7 @@ msgid "Wallpaper"
 msgstr "Hình nền"
 
 msgid "Color of the wallpaper"
-msgstr "Màu nền"
+msgstr "Màu hình nền"
 
 msgid "Picture"
 msgstr "Ảnh"
@@ -817,7 +817,7 @@ msgid "Full in {time}"
 msgstr "Đầy sau {time}"
 
 msgid "Hear with"
-msgstr "Phát qua"
+msgstr "Thiết bị đầu ra"
 
 msgid "Sensitivity"
 msgstr "Độ nhạy"
@@ -847,7 +847,7 @@ msgid "Turn the sound off"
 msgstr "Tắt âm thanh"
 
 msgid "Hours"
-msgstr "Kiểu giờ"
+msgstr "Định dạng giờ"
 
 msgid "Time zone"
 msgstr "Múi giờ"
@@ -1093,7 +1093,7 @@ msgid "Wait before it repeats"
 msgstr "Thời gian chờ trước khi lặp"
 
 msgid "Numbers at the right side are on after the login"
-msgstr "Bật phím số bên phải sau khi đăng nhập"
+msgstr "Bật Num Lock khi đăng nhập"
 
 msgid "Try it here"
 msgstr "Thử ở đây"
@@ -1150,10 +1150,10 @@ msgid "For the left hand"
 msgstr "Dành cho tay trái"
 
 msgid "Always as fast as the hand"
-msgstr "Luôn nhanh theo tay"
+msgstr "Tắt gia tốc con trỏ"
 
 msgid "Both buttons are the middle one"
-msgstr "Nhấn cả hai nút thành nút giữa"
+msgstr "Giả lập nút giữa"
 
 msgid "Tap to click"
 msgstr "Chạm để nhấp"
@@ -1183,10 +1183,10 @@ msgid "When they are pressed at once"
 msgstr "Khi nhấn cùng lúc"
 
 msgid "Two fingers are the right button"
-msgstr "Hai ngón tay là nút phải"
+msgstr "Nhấp phải bằng hai ngón tay"
 
 msgid "Open programs follow after a restart"
-msgstr "Ứng dụng đang mở sẽ thay đổi sau khi khởi động lại"
+msgstr "Ứng dụng đang mở sẽ thay đổi sau khi mở lại"
 
 msgid "Icons"
 msgstr "Biểu tượng"
@@ -1219,7 +1219,7 @@ msgid "Terminal"
 msgstr "Terminal"
 
 msgid "Store"
-msgstr "Cửa hàng"
+msgstr "Cửa hàng ứng dụng"
 
 msgid "No programs are installed that could be chosen."
 msgstr "Chưa cài ứng dụng nào có thể chọn."
@@ -1234,7 +1234,7 @@ msgid "Shadows"
 msgstr "Bóng đổ"
 
 msgid "Use the window below the pointer"
-msgstr "Dùng cửa sổ dưới con trỏ"
+msgstr "Kích hoạt cửa sổ dưới con trỏ"
 
 msgid "Bring it to the front too"
 msgstr "Đưa cả cửa sổ lên trước"
@@ -1279,7 +1279,7 @@ msgid "Turned"
 msgstr "Xoay"
 
 msgid "Wait for the pictures of games"
-msgstr "Chờ hình ảnh của game"
+msgstr "Tần số quét thay đổi (VRR)"
 
 msgid "Smoother, if the screen can do it"
 msgstr "Mượt hơn nếu màn hình hỗ trợ"
@@ -1315,7 +1315,7 @@ msgid "To the right"
 msgstr "Sang phải"
 
 msgid "best"
-msgstr "tốt nhất"
+msgstr "đề xuất"
 
 msgid "Further to the left"
 msgstr "Dời sang trái"
@@ -1327,7 +1327,7 @@ msgid "Shortcuts"
 msgstr "Phím tắt"
 
 msgid "Your own"
-msgstr "Của bạn"
+msgstr "Tùy chỉnh"
 
 msgid "Keys for a program"
 msgstr "Phím tắt cho ứng dụng"
@@ -1450,7 +1450,7 @@ msgid "More contrast"
 msgstr "Tăng độ tương phản"
 
 msgid "Nothing moves by itself"
-msgstr "Tắt hiệu ứng chuyển động"
+msgstr "Giảm chuyển động"
 
 msgid "Wait before a held key repeats"
 msgstr "Thời gian chờ trước khi phím giữ lặp lại"
@@ -1474,7 +1474,7 @@ msgid "Region"
 msgstr "Khu vực"
 
 msgid "Dates, numbers and money as in"
-msgstr "Ngày, số và tiền tệ theo"
+msgstr "Định dạng ngày, số và tiền tệ"
 
 msgid "As the language"
 msgstr "Theo ngôn ngữ"
@@ -1573,7 +1573,7 @@ msgid "The device does not answer. It may be off or too far away."
 msgstr "Thiết bị không phản hồi. Có thể thiết bị đã tắt hoặc ở quá xa."
 
 msgid "A switch or the airplane mode keeps Bluetooth off."
-msgstr "Bluetooth đang bị tắt bởi công tắc hoặc chế độ máy bay."
+msgstr "Bluetooth đang bị tắt bởi công tắc hoặc chế độ bay."
 
 msgid "Bluetooth did not do it."
 msgstr "Bluetooth không thực hiện được."
@@ -1585,7 +1585,7 @@ msgid "Each window keeps its own language"
 msgstr "Mỗi cửa sổ giữ ngôn ngữ riêng"
 
 msgid "The middle button writes what is marked"
-msgstr "Nút giữa dán văn bản đã chọn"
+msgstr "Dán bằng nút giữa"
 
 msgid "Hide it while you type"
 msgstr "Ẩn khi bạn gõ"
@@ -1594,25 +1594,25 @@ msgid "Open windows where they were the last time"
 msgstr "Mở cửa sổ ở vị trí lần trước"
 
 msgid "Games show each picture at once"
-msgstr "Game hiện hình ảnh ngay lập tức"
+msgstr "Cho phép xé hình trong game"
 
 msgid "Faster, but the picture can tear"
 msgstr "Nhanh hơn, nhưng hình có thể bị xé"
 
 msgid "Press Shift, Ctrl and Alt one after the other"
-msgstr "Nhấn lần lượt Shift, Ctrl và Alt"
+msgstr "Phím dính"
 
 msgid "Keys count only when they are held"
-msgstr "Chỉ nhận phím khi được giữ"
+msgstr "Phím chậm"
 
 msgid "Do not count a key twice"
 msgstr "Bỏ qua phím nhấn lặp"
 
 msgid "Move the pointer with the numbers"
-msgstr "Di chuyển con trỏ bằng phím số"
+msgstr "Phím chuột"
 
 msgid "Read the screen aloud"
-msgstr "Đọc to nội dung màn hình"
+msgstr "Trình đọc màn hình"
 
 msgid "Super + Ctrl + Enter does it anywhere. It needs the program Orca"
 msgstr "Nhấn Super + Ctrl + Enter để bật tắt ở bất cứ đâu. Cần có chương trình Orca"
@@ -1681,7 +1681,7 @@ msgid "Warmer light for the night"
 msgstr "Ánh sáng ấm hơn vào ban đêm"
 
 msgid "How warm"
-msgstr "Độ ấm"
+msgstr "Nhiệt độ màu"
 
 msgid "At night"
 msgstr "Vào ban đêm"
@@ -2191,7 +2191,7 @@ msgid "Write an answer"
 msgstr "Viết câu trả lời"
 
 msgid "silent focus messages quiet hours"
-msgstr "im lặng tập trung tin nhắn giờ yên tĩnh"
+msgstr "im lặng không làm phiền tập trung tin nhắn giờ yên tĩnh"
 
 msgid "Where they pop up"
 msgstr "Nơi hiện thông báo"
@@ -2913,13 +2913,13 @@ msgid "A button to maximize"
 msgstr "Nút phóng to"
 
 msgid "As high as the screen"
-msgstr "Cao bằng màn hình"
+msgstr "Phóng to theo chiều dọc"
 
 msgid "Show only the title"
-msgstr "Chỉ hiện tiêu đề"
+msgstr "Cuộn gọn cửa sổ"
 
 msgid "Behind the others"
-msgstr "Đưa ra sau các cửa sổ khác"
+msgstr "Đưa xuống dưới cùng"
 
 msgid "Where lines end"
 msgstr "Bên phải"
@@ -2946,7 +2946,7 @@ msgid "title bar buttons minimize maximize"
 msgstr "nút thanh tiêu đề thu nhỏ phóng to"
 
 msgid "New windows open"
-msgstr "Cửa sổ mới mở ở"
+msgstr "Vị trí cửa sổ mới"
 
 msgid "In the middle"
 msgstr "Ở giữa"
@@ -2991,22 +2991,22 @@ msgid "Hide it when nobody moves it"
 msgstr "Ẩn khi không di chuyển"
 
 msgid "More for the touchpad"
-msgstr "Thêm cài đặt bàn di chuột"
+msgstr "Cài đặt bàn di chuột khác"
 
 msgid "Scroll with"
 msgstr "Cuộn bằng"
 
 msgid "The right button when you press it down"
-msgstr "Nút phải khi nhấn bàn di chuột"
+msgstr "Cách nhấp phải khi nhấn"
 
 msgid "Two fingers are"
-msgstr "Hai ngón tay là"
+msgstr "Chạm hai ngón tay"
 
 msgid "Lift the finger while you drag"
-msgstr "Cho phép nhấc ngón tay khi đang kéo"
+msgstr "Khóa kéo"
 
 msgid "Drag without a tap"
-msgstr "Kéo không cần chạm trước"
+msgstr "Kéo bằng nhiều ngón tay"
 
 msgid "Switch the touchpad off"
 msgstr "Tắt bàn di chuột"
@@ -3030,7 +3030,7 @@ msgid "The forward button"
 msgstr "Nút tiến"
 
 msgid "Two fingers are the middle button"
-msgstr "Hai ngón tay là nút giữa"
+msgstr "Nhấp giữa bằng hai ngón tay"
 
 msgid "While there is a mouse"
 msgstr "Khi có chuột"
@@ -3165,7 +3165,7 @@ msgid "Arrangement"
 msgstr "Cách bố trí"
 
 msgid "My own"
-msgstr "Của tôi"
+msgstr "Tùy chỉnh"
 
 msgid "For arranging windows"
 msgstr "Để sắp xếp cửa sổ"
@@ -3308,7 +3308,7 @@ msgid "Keyboard on the screen"
 msgstr "Bàn phím trên màn hình"
 
 msgid "Tablet mode"
-msgstr "Chế độ máy tính bảng"
+msgstr "Máy tính bảng"
 
 msgid "Fingers"
 msgstr "Cảm ứng"
@@ -3392,13 +3392,13 @@ msgid "Box"
 msgstr "Khung"
 
 msgid "Marker"
-msgstr "Bút đánh dấu"
+msgstr "Bút dạ quang"
 
 msgid "Text"
 msgstr "Văn bản"
 
 msgid "Make illegible"
-msgstr "Che nội dung"
+msgstr "Che mờ"
 
 msgid "Color of the desktop"
 msgstr "Màu của giao diện"
@@ -3518,7 +3518,7 @@ msgid "Alarms"
 msgstr "Báo thức"
 
 msgid "Alarms ring again after"
-msgstr "Báo thức reo lại sau"
+msgstr "Báo lại sau"
 
 msgid "All day"
 msgstr "Cả ngày"
@@ -3668,7 +3668,7 @@ msgid "Tomorrow"
 msgstr "Ngày mai"
 
 msgid "What for"
-msgstr "Để làm gì"
+msgstr "Tên báo thức"
 
 msgid "What is planned?"
 msgstr "Bạn có kế hoạch gì?"
@@ -3821,7 +3821,7 @@ msgid "Programs that have ended by themselves"
 msgstr "Ứng dụng đã đột ngột dừng"
 
 msgid "Crashes"
-msgstr "Lần dừng đột ngột"
+msgstr "Ứng dụng bị dừng"
 
 msgid "What is known of it stays on this computer, and is never sent"
 msgstr "Thông tin về sự cố chỉ nằm trên máy tính này và không bao giờ được gửi đi"
@@ -3845,7 +3845,7 @@ msgid "Program file"
 msgstr "Tệp chương trình"
 
 msgid "Ended with"
-msgstr "Kết thúc với"
+msgstr "Nguyên nhân dừng"
 
 msgid "It ran for"
 msgstr "Đã chạy trong"
@@ -3995,10 +3995,10 @@ msgid "Keep what is open now"
 msgstr "Lưu những gì đang mở"
 
 msgid "Programs, workspaces, wallpaper and do not disturb"
-msgstr "Ứng dụng, vùng làm việc, hình nền và không làm phiền"
+msgstr "Ứng dụng, vùng làm việc, hình nền và chế độ không làm phiền"
 
 msgid "The programs are kept with their workspaces, the wallpaper, and whether nothing pops up. It takes the place of a set with the same name."
-msgstr "Lưu các ứng dụng cùng vùng làm việc của chúng, hình nền và trạng thái không làm phiền. Bộ trùng tên sẽ bị thay thế."
+msgstr "Lưu các ứng dụng cùng vùng làm việc của chúng, hình nền và chế độ không làm phiền. Bộ trùng tên sẽ bị thay thế."
 
 msgid "Name, such as Work or Photos"
 msgstr "Tên, ví dụ Công việc hoặc Ảnh"
@@ -4010,7 +4010,7 @@ msgid "Leave them open"
 msgstr "Để chúng mở"
 
 msgid "Programs with their workspaces, the wallpaper and do not disturb, in one step."
-msgstr "Mở ứng dụng trong vùng làm việc của chúng, hình nền và không làm phiền chỉ trong một bước."
+msgstr "Mở ứng dụng trong vùng làm việc của chúng, hình nền và chế độ không làm phiền chỉ trong một bước."
 
 msgid "Choose or keep…"
 msgstr "Chọn hoặc lưu…"
@@ -4034,7 +4034,7 @@ msgid "As a list"
 msgstr "Dạng danh sách"
 
 msgid "As pictures"
-msgstr "Dạng hình ảnh"
+msgstr "Dạng biểu tượng"
 
 msgid "Begins …"
 msgstr "Đang bắt đầu…"
@@ -4322,7 +4322,7 @@ msgid "Try it all the same"
 msgstr "Vẫn thử"
 
 msgid "Two sides"
-msgstr "Hai bên"
+msgstr "Chia đôi"
 
 msgid "Two would have the same name"
 msgstr "Sẽ có hai mục trùng tên"
@@ -4463,7 +4463,7 @@ msgid "Where you are"
 msgstr "Vị trí của bạn"
 
 msgid "Go on without a window"
-msgstr "Tiếp tục chạy khi không có cửa sổ"
+msgstr "Chạy nền"
 
 msgid "Let it ask again"
 msgstr "Hỏi lại lần sau"
@@ -4538,7 +4538,7 @@ msgid "Clock and battery"
 msgstr "Đồng hồ và pin"
 
 msgid "Is yours not here?"
-msgstr "Không thấy mục bạn cần?"
+msgstr "Không thấy mạng của bạn?"
 
 msgid "HDR"
 msgstr "HDR"
@@ -4850,7 +4850,7 @@ msgid "All processors"
 msgstr "Tất cả CPU"
 
 msgid "In a window that is wide enough and has only one side."
-msgstr "Khi cửa sổ đủ rộng và chỉ có một bên."
+msgstr "Khi cửa sổ đủ rộng và không chia đôi."
 
 msgid "Preview beside the files"
 msgstr "Xem trước bên cạnh tệp"
@@ -4862,7 +4862,7 @@ msgid "The window has no room for the preview now"
 msgstr "Hiện cửa sổ không đủ chỗ cho phần xem trước"
 
 msgid "The preview comes back when there is only one side"
-msgstr "Phần xem trước sẽ trở lại khi chỉ còn một bên"
+msgstr "Phần xem trước sẽ trở lại khi bạn tắt chia đôi"
 
 msgid "It is on another computer. The space key shows it."
 msgstr "Tệp nằm trên máy tính khác. Nhấn phím cách để xem."
@@ -5093,7 +5093,7 @@ msgid "Disk {name}"
 msgstr "Ổ đĩa {name}"
 
 msgid "How full the disks are"
-msgstr "Mức đầy của ổ đĩa"
+msgstr "Dung lượng đĩa đã dùng"
 
 msgid "Receives"
 msgstr "Nhận"
@@ -5660,7 +5660,7 @@ msgid "It keeps Wi-Fi, mobile networks and Bluetooth off"
 msgstr "Chế độ này tắt Wi-Fi, mạng di động và Bluetooth"
 
 msgid "Airplane mode is on"
-msgstr "Chế độ máy bay đang bật"
+msgstr "Chế độ bay đang bật"
 
 msgid "No cable is plugged in, and the computer has no Wi-Fi"
 msgstr "Chưa cắm cáp và máy tính không có Wi-Fi"
@@ -5744,7 +5744,7 @@ msgid "The programs of “{name}” open"
 msgstr "Đang mở các ứng dụng của “{name}”"
 
 msgid "Nothing disturbs you"
-msgstr "Đã bật không làm phiền"
+msgstr "Đã bật chế độ không làm phiền"
 
 msgid "Notifications pop up again"
 msgstr "Thông báo sẽ lại bật lên"
@@ -5975,10 +5975,10 @@ msgid "What is playing, with its buttons"
 msgstr "Nội dung đang phát, kèm nút điều khiển"
 
 msgid "How busy the processor, the memory and the disk are"
-msgstr "Mức sử dụng bộ xử lý, bộ nhớ và ổ đĩa"
+msgstr "Mức sử dụng CPU, bộ nhớ và ổ đĩa"
 
 msgid "You write on it right there, and its text is kept when it goes"
 msgstr "Viết trực tiếp lên đó, nội dung vẫn được giữ khi gỡ bỏ"
 
 msgid "widgets calendar notes music processor memory events"
-msgstr "tiện ích widget lịch ghi chú nhạc bộ xử lý bộ nhớ sự kiện"
+msgstr "tiện ích widget lịch ghi chú nhạc CPU bộ nhớ sự kiện"

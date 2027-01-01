@@ -440,7 +440,7 @@ msgid "Fast"
 msgstr "고성능"
 
 msgid "Stay awake"
-msgstr "켜진 상태 유지"
+msgstr "절전 방지"
 
 #. How long the computer stays awake
 
@@ -1093,7 +1093,7 @@ msgid "Wait before it repeats"
 msgstr "반복 전 대기 시간"
 
 msgid "Numbers at the right side are on after the login"
-msgstr "로그인 후 오른쪽 숫자 키패드 켜기"
+msgstr "로그인 시 Num Lock 켜기"
 
 msgid "Try it here"
 msgstr "여기서 테스트"
@@ -1144,16 +1144,16 @@ msgid "How far it scrolls"
 msgstr "스크롤 양"
 
 msgid "Move the page and not the view"
-msgstr "화면 대신 내용 이동"
+msgstr "자연스러운 스크롤"
 
 msgid "For the left hand"
 msgstr "왼손잡이용"
 
 msgid "Always as fast as the hand"
-msgstr "항상 손의 속도에 맞춤"
+msgstr "포인터 가속 끄기"
 
 msgid "Both buttons are the middle one"
-msgstr "두 버튼을 함께 눌러 가운데 클릭"
+msgstr "두 버튼으로 가운데 클릭"
 
 msgid "Tap to click"
 msgstr "탭하여 클릭"
@@ -1186,7 +1186,7 @@ msgid "Two fingers are the right button"
 msgstr "두 손가락으로 오른쪽 클릭"
 
 msgid "Open programs follow after a restart"
-msgstr "열려 있는 앱에는 다시 시작한 후 적용됩니다"
+msgstr "열려 있는 앱은 다시 열면 적용됩니다"
 
 msgid "Icons"
 msgstr "아이콘"
@@ -1234,7 +1234,7 @@ msgid "Shadows"
 msgstr "그림자"
 
 msgid "Use the window below the pointer"
-msgstr "포인터 아래의 창 활성화"
+msgstr "포인터를 따라 창 활성화"
 
 msgid "Bring it to the front too"
 msgstr "맨 앞으로 가져오기"
@@ -1279,7 +1279,7 @@ msgid "Turned"
 msgstr "화면 방향"
 
 msgid "Wait for the pictures of games"
-msgstr "게임 프레임에 맞추기"
+msgstr "가변 주사율(VRR)"
 
 msgid "Smoother, if the screen can do it"
 msgstr "화면이 지원하면 더 부드럽게 표시됩니다"
@@ -1450,7 +1450,7 @@ msgid "More contrast"
 msgstr "고대비"
 
 msgid "Nothing moves by itself"
-msgstr "움직임 없애기"
+msgstr "동작 줄이기"
 
 msgid "Wait before a held key repeats"
 msgstr "누른 키가 반복되기 전 대기 시간"
@@ -1543,7 +1543,7 @@ msgid "Headphones"
 msgstr "헤드폰"
 
 msgid "Put the device into the mode in which it can be found."
-msgstr "기기를 검색 가능 모드로 전환하세요."
+msgstr "기기를 페어링 모드로 전환하세요."
 
 msgid "Forget this device"
 msgstr "이 기기 등록 해제"
@@ -1585,7 +1585,7 @@ msgid "Each window keeps its own language"
 msgstr "창마다 언어를 따로 유지"
 
 msgid "The middle button writes what is marked"
-msgstr "가운데 버튼으로 선택한 텍스트 붙여넣기"
+msgstr "가운데 버튼으로 붙여넣기"
 
 msgid "Hide it while you type"
 msgstr "입력 중 숨기기"
@@ -1594,25 +1594,25 @@ msgid "Open windows where they were the last time"
 msgstr "창을 마지막 위치에서 열기"
 
 msgid "Games show each picture at once"
-msgstr "게임 화면 즉시 표시"
+msgstr "게임에서 화면 찢어짐 허용"
 
 msgid "Faster, but the picture can tear"
 msgstr "더 빠르지만 화면이 찢어져 보일 수 있습니다"
 
 msgid "Press Shift, Ctrl and Alt one after the other"
-msgstr "Shift, Ctrl, Alt를 차례로 누르기"
+msgstr "고정 키"
 
 msgid "Keys count only when they are held"
-msgstr "길게 누른 키만 인식"
+msgstr "느린 키"
 
 msgid "Do not count a key twice"
 msgstr "중복 키 입력 무시"
 
 msgid "Move the pointer with the numbers"
-msgstr "숫자 키로 포인터 이동"
+msgstr "마우스 키"
 
 msgid "Read the screen aloud"
-msgstr "화면 내용 읽어 주기"
+msgstr "스크린 리더"
 
 msgid "Super + Ctrl + Enter does it anywhere. It needs the program Orca"
 msgstr "Super + Ctrl + Enter로 언제든지 켜고 끕니다. Orca 프로그램이 필요합니다"
@@ -2913,13 +2913,13 @@ msgid "A button to maximize"
 msgstr "최대화 버튼"
 
 msgid "As high as the screen"
-msgstr "화면 높이에 맞추기"
+msgstr "세로로 최대화"
 
 msgid "Show only the title"
-msgstr "제목만 표시"
+msgstr "창 접기"
 
 msgid "Behind the others"
-msgstr "다른 창 뒤로 보내기"
+msgstr "맨 뒤로 보내기"
 
 msgid "Where lines end"
 msgstr "오른쪽"
@@ -3000,13 +3000,13 @@ msgid "The right button when you press it down"
 msgstr "눌러서 오른쪽 클릭하는 방식"
 
 msgid "Two fingers are"
-msgstr "두 손가락 동작"
+msgstr "두 손가락 탭"
 
 msgid "Lift the finger while you drag"
-msgstr "드래그 중 손가락 떼기 허용"
+msgstr "드래그 잠금"
 
 msgid "Drag without a tap"
-msgstr "탭 없이 드래그"
+msgstr "여러 손가락으로 드래그"
 
 msgid "Switch the touchpad off"
 msgstr "터치패드 끄기"
@@ -3099,7 +3099,7 @@ msgid "A heavy hand"
 msgstr "강한 필압"
 
 msgid "How hard you press"
-msgstr "펜을 누르는 힘"
+msgstr "필압"
 
 msgid "The tablet lies the other way around"
 msgstr "태블릿을 반대로 놓고 사용"
@@ -3845,7 +3845,7 @@ msgid "Program file"
 msgstr "프로그램 파일"
 
 msgid "Ended with"
-msgstr "종료 코드"
+msgstr "종료 원인"
 
 msgid "It ran for"
 msgstr "실행된 시간"
@@ -4322,7 +4322,7 @@ msgid "Try it all the same"
 msgstr "그래도 시도"
 
 msgid "Two sides"
-msgstr "양쪽 보기"
+msgstr "분할 보기"
 
 msgid "Two would have the same name"
 msgstr "같은 이름이 두 개 생깁니다"
@@ -4463,7 +4463,7 @@ msgid "Where you are"
 msgstr "현재 위치"
 
 msgid "Go on without a window"
-msgstr "창 없이 계속 실행"
+msgstr "백그라운드에서 실행"
 
 msgid "Let it ask again"
 msgstr "다음에 다시 묻기"
@@ -4538,7 +4538,7 @@ msgid "Clock and battery"
 msgstr "시계 및 배터리"
 
 msgid "Is yours not here?"
-msgstr "찾는 항목이 없나요?"
+msgstr "찾는 네트워크가 없나요?"
 
 msgid "HDR"
 msgstr "HDR"
@@ -4850,7 +4850,7 @@ msgid "All processors"
 msgstr "모든 프로세서"
 
 msgid "In a window that is wide enough and has only one side."
-msgstr "창이 충분히 넓고 한쪽만 표시할 때 나타납니다."
+msgstr "창이 충분히 넓고 분할 보기가 아닐 때 나타납니다."
 
 msgid "Preview beside the files"
 msgstr "파일 옆에 미리 보기"
@@ -4862,7 +4862,7 @@ msgid "The window has no room for the preview now"
 msgstr "지금은 창에 미리 보기를 표시할 공간이 없습니다"
 
 msgid "The preview comes back when there is only one side"
-msgstr "한쪽만 표시하면 미리 보기가 다시 나타납니다"
+msgstr "분할 보기를 끄면 미리 보기가 다시 나타납니다"
 
 msgid "It is on another computer. The space key shows it."
 msgstr "다른 컴퓨터에 있는 파일입니다. 스페이스 키를 누르면 표시됩니다."
@@ -5426,7 +5426,7 @@ msgid "Circle"
 msgstr "원"
 
 msgid "Light around the pointer"
-msgstr "포인터 주변 강조"
+msgstr "포인터 강조"
 
 msgid "Take all marks away"
 msgstr "그린 내용 모두 지우기"

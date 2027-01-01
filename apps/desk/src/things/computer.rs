@@ -20,7 +20,7 @@ pub fn show(ui: &mut Ui, card: &Card, beat: Option<&Beat>) {
     card.head(ui, icons::DISPLAY, &card.say("This computer"));
     let room = card.place(area, PAD, HEAD, area.width() - 2.0 * PAD, area.height() - HEAD - 0.75 * PAD);
     let beat = beat.copied().unwrap_or_default();
-    let part = |(used, all): (u64, u64)| (all > 0).then(|| used as f32 / all as f32);
+    let part = |(used, all): (u64, u64)| (all > 0).then_some(used as f32 / all as f32);
     let sizes = |(used, all): (u64, u64)| {
         let (used, all) = (shown(used), shown(all));
         card.desktop.words.fill("{used} of {all}", &[("used", &used), ("all", &all)])

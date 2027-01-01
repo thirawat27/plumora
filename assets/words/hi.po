@@ -76,7 +76,7 @@ msgid "Close the window"
 msgstr "विंडो बंद करें"
 
 msgid "Copy where it is"
-msgstr "जगह का पता कॉपी करें"
+msgstr "पाथ कॉपी करें"
 
 msgid "Open the folder it is in"
 msgstr "इसका फ़ोल्डर खोलें"
@@ -233,7 +233,7 @@ msgid "Play the next one"
 msgstr "अगला चलाएँ"
 
 msgid "Place in what is played"
-msgstr "चलने की जगह"
+msgstr "प्लेबैक की जगह"
 
 # Networks
 
@@ -286,7 +286,7 @@ msgid "Forget"
 msgstr "भूल जाएँ"
 
 msgid "Saved"
-msgstr "सेव है"
+msgstr "सेव किया गया"
 
 msgid "Hidden network"
 msgstr "छिपा हुआ नेटवर्क"
@@ -393,10 +393,10 @@ msgid "Volume of each app"
 msgstr "हर ऐप का वॉल्यूम"
 
 msgid "Play on"
-msgstr "आवाज़ यहाँ चलाएँ"
+msgstr "आउटपुट डिवाइस"
 
 msgid "Listen with"
-msgstr "आवाज़ यहाँ से लें"
+msgstr "इनपुट डिवाइस"
 
 msgid "Microphone"
 msgstr "माइक्रोफ़ोन"
@@ -598,7 +598,7 @@ msgid "Date and time"
 msgstr "तारीख और समय"
 
 msgid "About"
-msgstr "परिचय"
+msgstr "इसके बारे में"
 
 msgid "Desktop"
 msgstr "डेस्कटॉप"
@@ -817,7 +817,7 @@ msgid "Full in {time}"
 msgstr "{time} में फ़ुल"
 
 msgid "Hear with"
-msgstr "आवाज़ यहाँ चलाएँ"
+msgstr "आउटपुट डिवाइस"
 
 msgid "Sensitivity"
 msgstr "संवेदनशीलता"
@@ -847,7 +847,7 @@ msgid "Turn the sound off"
 msgstr "आवाज़ बंद करें"
 
 msgid "Hours"
-msgstr "घंटे"
+msgstr "समय का फ़ॉर्मैट"
 
 msgid "Time zone"
 msgstr "टाइम ज़ोन"
@@ -1093,7 +1093,7 @@ msgid "Wait before it repeats"
 msgstr "दोहराने से पहले इंतज़ार"
 
 msgid "Numbers at the right side are on after the login"
-msgstr "लॉगिन के बाद दाईं ओर की नंबर कुंजियाँ चालू रहें"
+msgstr "लॉगिन पर Num Lock चालू"
 
 msgid "Try it here"
 msgstr "यहाँ आज़माएँ"
@@ -1144,16 +1144,16 @@ msgid "How far it scrolls"
 msgstr "कितना स्क्रॉल हो"
 
 msgid "Move the page and not the view"
-msgstr "व्यू की जगह पेज खिसकाएँ"
+msgstr "नैचुरल स्क्रॉल"
 
 msgid "For the left hand"
 msgstr "बाएँ हाथ के लिए"
 
 msgid "Always as fast as the hand"
-msgstr "हमेशा हाथ जितना तेज़"
+msgstr "पॉइंटर एक्सेलरेशन बंद करें"
 
 msgid "Both buttons are the middle one"
-msgstr "दोनों बटन मिलकर बीच का बटन"
+msgstr "दोनों बटन से बीच का क्लिक"
 
 msgid "Tap to click"
 msgstr "क्लिक के लिए टैप करें"
@@ -1183,10 +1183,10 @@ msgid "When they are pressed at once"
 msgstr "जब दोनों साथ दबाए जाएँ"
 
 msgid "Two fingers are the right button"
-msgstr "दो उँगलियाँ दाएँ बटन का काम करें"
+msgstr "दो उँगलियों से दायाँ क्लिक"
 
 msgid "Open programs follow after a restart"
-msgstr "खुले ऐप में बदलाव रीस्टार्ट के बाद दिखेगा"
+msgstr "खुले ऐप में बदलाव उन्हें दोबारा खोलने पर दिखेगा"
 
 msgid "Icons"
 msgstr "आइकॉन"
@@ -1231,10 +1231,10 @@ msgid "Round corners"
 msgstr "गोल कोने"
 
 msgid "Shadows"
-msgstr "परछाइयाँ"
+msgstr "शैडो"
 
 msgid "Use the window below the pointer"
-msgstr "पॉइंटर के नीचे की विंडो इस्तेमाल करें"
+msgstr "पॉइंटर के नीचे की विंडो सक्रिय करें"
 
 msgid "Bring it to the front too"
 msgstr "उसे सामने भी लाएँ"
@@ -1273,13 +1273,13 @@ msgid "Pictures in a second"
 msgstr "रिफ़्रेश रेट"
 
 msgid "How large everything is"
-msgstr "स्केल"
+msgstr "डिस्प्ले स्केल"
 
 msgid "Turned"
 msgstr "रोटेशन"
 
 msgid "Wait for the pictures of games"
-msgstr "गेम की तस्वीरों का इंतज़ार करें"
+msgstr "वेरिएबल रिफ़्रेश रेट (VRR)"
 
 msgid "Smoother, if the screen can do it"
 msgstr "ज़्यादा स्मूद, अगर स्क्रीन में यह सुविधा हो"
@@ -1315,7 +1315,7 @@ msgid "To the right"
 msgstr "दाईं ओर"
 
 msgid "best"
-msgstr "सबसे अच्छा"
+msgstr "सुझाया गया"
 
 msgid "Further to the left"
 msgstr "और बाईं ओर ले जाएँ"
@@ -1327,7 +1327,7 @@ msgid "Shortcuts"
 msgstr "कीबोर्ड शॉर्टकट"
 
 msgid "Your own"
-msgstr "आपके अपने"
+msgstr "कस्टम"
 
 msgid "Keys for a program"
 msgstr "ऐप के लिए शॉर्टकट"
@@ -1450,7 +1450,7 @@ msgid "More contrast"
 msgstr "ज़्यादा कंट्रास्ट"
 
 msgid "Nothing moves by itself"
-msgstr "कोई ऐनिमेशन नहीं"
+msgstr "मोशन कम करें"
 
 msgid "Wait before a held key repeats"
 msgstr "दबाई हुई कुंजी के दोहराने से पहले इंतज़ार"
@@ -1585,7 +1585,7 @@ msgid "Each window keeps its own language"
 msgstr "हर विंडो की अपनी भाषा रहे"
 
 msgid "The middle button writes what is marked"
-msgstr "बीच के बटन से चुना हुआ टेक्स्ट पेस्ट करें"
+msgstr "बीच के बटन से पेस्ट करें"
 
 msgid "Hide it while you type"
 msgstr "टाइप करते समय छिपाएँ"
@@ -1594,25 +1594,25 @@ msgid "Open windows where they were the last time"
 msgstr "विंडो वहीं खोलें जहाँ पिछली बार थीं"
 
 msgid "Games show each picture at once"
-msgstr "गेम हर तस्वीर तुरंत दिखाएँ"
+msgstr "गेम में टियरिंग की अनुमति दें"
 
 msgid "Faster, but the picture can tear"
 msgstr "ज़्यादा तेज़, लेकिन तस्वीर कटी हुई दिख सकती है"
 
 msgid "Press Shift, Ctrl and Alt one after the other"
-msgstr "Shift, Ctrl और Alt एक के बाद एक दबाएँ"
+msgstr "स्टिकी कुंजियाँ"
 
 msgid "Keys count only when they are held"
-msgstr "कुंजी तभी गिनें जब उसे दबाकर रखा जाए"
+msgstr "स्लो कुंजियाँ"
 
 msgid "Do not count a key twice"
-msgstr "एक कुंजी को दो बार न गिनें"
+msgstr "दोहराई गई कुंजियाँ अनदेखी करें"
 
 msgid "Move the pointer with the numbers"
-msgstr "नंबर कुंजियों से पॉइंटर चलाएँ"
+msgstr "माउस कुंजियाँ"
 
 msgid "Read the screen aloud"
-msgstr "स्क्रीन को बोलकर सुनाएँ"
+msgstr "स्क्रीन रीडर"
 
 msgid "Super + Ctrl + Enter does it anywhere. It needs the program Orca"
 msgstr "Super + Ctrl + Enter से कहीं भी चालू या बंद करें। इसके लिए Orca प्रोग्राम चाहिए"
@@ -1657,7 +1657,7 @@ msgid "Click when the pointer rests"
 msgstr "पॉइंटर रुकने पर क्लिक करें"
 
 msgid "Seeing"
-msgstr "देखने में मदद"
+msgstr "दृष्टि"
 
 msgid "Keyboard and mouse"
 msgstr "कीबोर्ड और माउस"
@@ -1681,7 +1681,7 @@ msgid "Warmer light for the night"
 msgstr "रात के लिए गर्म रोशनी"
 
 msgid "How warm"
-msgstr "कितनी गर्म"
+msgstr "कलर टेम्परेचर"
 
 msgid "At night"
 msgstr "रात में"
@@ -2350,7 +2350,7 @@ msgid "Alt+Tab shows"
 msgstr "Alt+Tab में दिखे"
 
 msgid "Pictures of the windows"
-msgstr "विंडो की तस्वीरें"
+msgstr "विंडो के प्रीव्यू"
 
 msgid "Names"
 msgstr "नाम"
@@ -2913,13 +2913,13 @@ msgid "A button to maximize"
 msgstr "मैक्सिमाइज़ बटन"
 
 msgid "As high as the screen"
-msgstr "स्क्रीन जितनी ऊँची"
+msgstr "ऊँचाई में मैक्सिमाइज़ करें"
 
 msgid "Show only the title"
-msgstr "सिर्फ़ टाइटल दिखाएँ"
+msgstr "विंडो समेटें"
 
 msgid "Behind the others"
-msgstr "बाकी विंडो के पीछे"
+msgstr "सबसे पीछे भेजें"
 
 msgid "Where lines end"
 msgstr "दाईं ओर"
@@ -2997,16 +2997,16 @@ msgid "Scroll with"
 msgstr "स्क्रॉल का तरीका"
 
 msgid "The right button when you press it down"
-msgstr "दबाने पर दायाँ बटन"
+msgstr "दबाकर दायाँ क्लिक"
 
 msgid "Two fingers are"
-msgstr "दो उँगलियों का काम"
+msgstr "दो उँगलियों का टैप"
 
 msgid "Lift the finger while you drag"
-msgstr "खींचते समय उँगली उठाने दें"
+msgstr "ड्रैग लॉक"
 
 msgid "Drag without a tap"
-msgstr "बिना टैप किए खींचें"
+msgstr "कई उँगलियों से ड्रैग"
 
 msgid "Switch the touchpad off"
 msgstr "टचपैड बंद करें"
@@ -3030,13 +3030,13 @@ msgid "The forward button"
 msgstr "फ़ॉरवर्ड बटन"
 
 msgid "Two fingers are the middle button"
-msgstr "दो उँगलियाँ बीच के बटन का काम करें"
+msgstr "दो उँगलियों से बीच का क्लिक"
 
 msgid "While there is a mouse"
 msgstr "जब माउस लगा हो"
 
 msgid "As usual"
-msgstr "सामान्य"
+msgstr "डिफ़ॉल्ट"
 
 msgid "Two fingers"
 msgstr "दो उँगलियाँ"
@@ -3054,7 +3054,7 @@ msgid "One finger at the edge"
 msgstr "किनारे पर एक उँगली"
 
 msgid "For a moment"
-msgstr "थोड़ी देर"
+msgstr "थोड़ी देर के लिए"
 
 msgid "Until the next tap"
 msgstr "अगले टैप तक"
@@ -3135,7 +3135,7 @@ msgid "trackball trackpoint wheel"
 msgstr "ट्रैकबॉल ट्रैकपॉइंट व्हील"
 
 msgid "acceleration touchpad"
-msgstr "ऐक्सेलरेशन टचपैड"
+msgstr "एक्सेलरेशन टचपैड"
 
 msgid "edge scrolling touchpad"
 msgstr "किनारे से स्क्रॉल टचपैड"
@@ -3165,7 +3165,7 @@ msgid "Arrangement"
 msgstr "लेआउट"
 
 msgid "My own"
-msgstr "मेरा अपना"
+msgstr "कस्टम"
 
 msgid "For arranging windows"
 msgstr "विंडो व्यवस्थित करने के लिए"
@@ -3518,7 +3518,7 @@ msgid "Alarms"
 msgstr "अलार्म"
 
 msgid "Alarms ring again after"
-msgstr "अलार्म इतनी देर बाद फिर बजे"
+msgstr "स्नूज़ का समय"
 
 msgid "All day"
 msgstr "पूरे दिन"
@@ -3668,7 +3668,7 @@ msgid "Tomorrow"
 msgstr "कल"
 
 msgid "What for"
-msgstr "किसलिए"
+msgstr "अलार्म का नाम"
 
 msgid "What is planned?"
 msgstr "क्या प्लान है?"
@@ -3845,13 +3845,13 @@ msgid "Program file"
 msgstr "प्रोग्राम फ़ाइल"
 
 msgid "Ended with"
-msgstr "ऐसे बंद हुआ"
+msgstr "बंद होने का कारण"
 
 msgid "It ran for"
 msgstr "इतनी देर चला"
 
 msgid "Its memory is kept in"
-msgstr "इसकी मेमोरी यहाँ रखी है"
+msgstr "मेमोरी डंप यहाँ है"
 
 msgid "For a report to those who make it"
 msgstr "इसे बनाने वालों को रिपोर्ट भेजने के लिए"
@@ -4034,7 +4034,7 @@ msgid "As a list"
 msgstr "लिस्ट के रूप में"
 
 msgid "As pictures"
-msgstr "तस्वीरों के रूप में"
+msgstr "आइकॉन के रूप में"
 
 msgid "Begins …"
 msgstr "शुरू हो रहा है…"
@@ -4322,7 +4322,7 @@ msgid "Try it all the same"
 msgstr "फिर भी कोशिश करें"
 
 msgid "Two sides"
-msgstr "दो तरफ़"
+msgstr "स्प्लिट व्यू"
 
 msgid "Two would have the same name"
 msgstr "दो चीज़ों का नाम एक जैसा हो जाएगा"
@@ -4334,7 +4334,7 @@ msgid "Type an address such as smb://computer/folder, sftp://computer or davs://
 msgstr "कोई पता टाइप करें, जैसे smb://computer/folder, sftp://computer या davs://computer/folder."
 
 msgid "Unpack here"
-msgstr "यहाँ अनपैक करें"
+msgstr "यहाँ एक्सट्रैक्ट करें"
 
 msgid "What is replaced goes into the trash."
 msgstr "जो बदला जाएगा, वह ट्रैश में चला जाएगा।"
@@ -4451,7 +4451,7 @@ msgid "In use now"
 msgstr "अभी इस्तेमाल में"
 
 msgid "What programs may do"
-msgstr "ऐप क्या कर सकते हैं"
+msgstr "ऐप की अनुमतियाँ"
 
 msgid "Nobody uses it"
 msgstr "कोई इस्तेमाल नहीं कर रहा"
@@ -4463,7 +4463,7 @@ msgid "Where you are"
 msgstr "आपकी लोकेशन"
 
 msgid "Go on without a window"
-msgstr "बिना विंडो के चलते रहना"
+msgstr "बैकग्राउंड में चलना"
 
 msgid "Let it ask again"
 msgstr "फिर से पूछने दें"
@@ -4538,7 +4538,7 @@ msgid "Clock and battery"
 msgstr "घड़ी और बैटरी"
 
 msgid "Is yours not here?"
-msgstr "आपका यहाँ नहीं है?"
+msgstr "आपका नेटवर्क नहीं दिख रहा?"
 
 msgid "HDR"
 msgstr "HDR"
@@ -4850,7 +4850,7 @@ msgid "All processors"
 msgstr "सभी प्रोसेसर"
 
 msgid "In a window that is wide enough and has only one side."
-msgstr "जब विंडो काफ़ी चौड़ी हो और एक ही तरफ़ दिख रही हो।"
+msgstr "जब विंडो काफ़ी चौड़ी हो और स्प्लिट व्यू बंद हो।"
 
 msgid "Preview beside the files"
 msgstr "फ़ाइलों के बगल में प्रीव्यू"
@@ -4862,13 +4862,13 @@ msgid "The window has no room for the preview now"
 msgstr "विंडो में अभी प्रीव्यू के लिए जगह नहीं है"
 
 msgid "The preview comes back when there is only one side"
-msgstr "एक ही तरफ़ होने पर प्रीव्यू वापस आ जाएगा"
+msgstr "स्प्लिट व्यू बंद होने पर प्रीव्यू वापस आ जाएगा"
 
 msgid "It is on another computer. The space key shows it."
 msgstr "यह दूसरे कंप्यूटर पर है। देखने के लिए स्पेस कुंजी दबाएँ।"
 
 msgid "Stop the video"
-msgstr "वीडियो रोकें"
+msgstr "रिकॉर्डिंग रोकें"
 
 msgid "Show something else"
 msgstr "कुछ और दिखाएँ"
@@ -4877,10 +4877,10 @@ msgid "End it"
 msgstr "खत्म करें"
 
 msgid "{program} can use this computer"
-msgstr "{program} इस कंप्यूटर को इस्तेमाल कर सकता है"
+msgstr "{program} इस कंप्यूटर को कंट्रोल कर सकता है"
 
 msgid "{program} shows {what}"
-msgstr "{program} दिखा रहा है: {what}"
+msgstr "{program} शेयर कर रहा है: {what}"
 
 msgid "Record a video"
 msgstr "वीडियो रिकॉर्ड करें"
@@ -4895,25 +4895,25 @@ msgid "Until then it sees what it has seen so far."
 msgstr "तब तक उसे वही दिखेगा जो अब तक दिख रहा था।"
 
 msgid "{program} wants to use this computer"
-msgstr "{program} इस कंप्यूटर को इस्तेमाल करना चाहता है"
+msgstr "{program} इस कंप्यूटर को कंट्रोल करना चाहता है"
 
 msgid "It can move the pointer and write, as somebody who sits here. A sign on the bar ends it."
 msgstr "यह पॉइंटर चला सकता है और टाइप कर सकता है, जैसे यहाँ बैठा कोई व्यक्ति। टास्कबार पर बने निशान से इसे खत्म करें।"
 
 msgid "{program} wants to see and use this computer"
-msgstr "{program} इस कंप्यूटर को देखना और इस्तेमाल करना चाहता है"
+msgstr "{program} इस कंप्यूटर को देखना और कंट्रोल करना चाहता है"
 
 msgid "Somebody far away sees the whole screen, and everything that comes onto it. A sign on the bar ends it."
 msgstr "दूर बैठा कोई व्यक्ति पूरी स्क्रीन और उस पर आने वाली हर चीज़ देखेगा। टास्कबार पर बने निशान से इसे खत्म करें।"
 
 msgid "{program} wants to show your screen"
-msgstr "{program} आपकी स्क्रीन दिखाना चाहता है"
+msgstr "{program} आपकी स्क्रीन शेयर करना चाहता है"
 
 msgid "Others see what you choose here, and everything that happens there. A sign on the bar ends it."
 msgstr "आप यहाँ जो चुनेंगे और वहाँ जो कुछ होगा, वह दूसरों को दिखेगा। टास्कबार पर बने निशान से इसे खत्म करें।"
 
 msgid "Show this"
-msgstr "यह दिखाएँ"
+msgstr "शेयर करें"
 
 msgid "Record"
 msgstr "रिकॉर्ड करें"
@@ -5006,7 +5006,7 @@ msgid "File"
 msgstr "फ़ाइल"
 
 msgid "Started by"
-msgstr "इसने शुरू किया"
+msgstr "किसने शुरू किया"
 
 msgid "User"
 msgstr "यूज़र"
@@ -5030,10 +5030,10 @@ msgid "Open files"
 msgstr "खुली फ़ाइलें"
 
 msgid "Memory of its own"
-msgstr "अपनी मेमोरी"
+msgstr "निजी मेमोरी"
 
 msgid "Shared with others"
-msgstr "दूसरों के साथ साझा"
+msgstr "साझा मेमोरी"
 
 msgid "Moved out of the memory"
 msgstr "स्वैप की गई मेमोरी"
@@ -5093,7 +5093,7 @@ msgid "Disk {name}"
 msgstr "डिस्क {name}"
 
 msgid "How full the disks are"
-msgstr "डिस्क कितनी भरी हैं"
+msgstr "डिस्क का इस्तेमाल"
 
 msgid "Receives"
 msgstr "पाना"
@@ -5111,7 +5111,7 @@ msgid "Can carry"
 msgstr "सबसे ज़्यादा स्पीड"
 
 msgid "Own memory"
-msgstr "अपनी मेमोरी"
+msgstr "डेडिकेटेड मेमोरी"
 
 msgid "sleeps"
 msgstr "स्लीप में"
@@ -5426,7 +5426,7 @@ msgid "Circle"
 msgstr "गोला"
 
 msgid "Light around the pointer"
-msgstr "पॉइंटर के आस-पास रोशनी"
+msgstr "पॉइंटर को हाइलाइट करें"
 
 msgid "Take all marks away"
 msgstr "सारी ड्रॉइंग मिटाएँ"
@@ -5642,13 +5642,13 @@ msgid "Without one no page is found by its name"
 msgstr "इसके बिना कोई पेज अपने नाम से नहीं मिलता"
 
 msgid "No server for names (DNS) is set"
-msgstr "नामों का सर्वर (DNS) सेट नहीं है"
+msgstr "DNS सर्वर सेट नहीं है"
 
 msgid "No page is found by its name. Another server may help, such as that of the router"
 msgstr "कोई पेज अपने नाम से नहीं मिल रहा है। दूसरे सर्वर से मदद मिल सकती है, जैसे राउटर वाले से"
 
 msgid "The server for names (DNS) does not answer: {address}"
-msgstr "नामों का सर्वर (DNS) जवाब नहीं दे रहा है: {address}"
+msgstr "DNS सर्वर जवाब नहीं दे रहा है: {address}"
 
 msgid "Start the router anew, or ask the company that brings the internet to you"
 msgstr "राउटर रीस्टार्ट करें, या अपनी इंटरनेट कंपनी से पूछें"
@@ -5963,7 +5963,7 @@ msgid "This note cannot be read"
 msgstr "यह नोट पढ़ा नहीं जा सका"
 
 msgid "Right-click the desktop to put them where you want them"
-msgstr "डेस्कटॉप पर राइट-क्लिक करके इन्हें मनचाही जगह रखें"
+msgstr "डेस्कटॉप पर दायाँ क्लिक करके इन्हें मनचाही जगह रखें"
 
 msgid "The month, with today in it"
 msgstr "पूरा महीना, आज की तारीख के साथ"
