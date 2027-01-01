@@ -11,7 +11,7 @@ use plumora_look::programs::open;
 use plumora_look::words::to_say;
 
 use crate::here::Here;
-use crate::pages::{hotspot, invite, veiled};
+use crate::pages::{hotspot, invite, places, veiled};
 use crate::rows::{card, missing, row, toggle};
 
 const RADIO: &str = to_say("Wi-Fi");
@@ -19,8 +19,17 @@ const AIRPLANE: &str = to_say("Airplane mode");
 const NETS: &str = to_say("Networks nearby");
 const VPN: &str = to_say("VPN");
 
-pub const FINDS: &[&str] =
-    &[RADIO, AIRPLANE, NETS, VPN, hotspot::HOTSPOT, veiled::HIDDEN, to_say("Cable"), to_say("Password")];
+pub const FINDS: &[&str] = &[
+    RADIO,
+    AIRPLANE,
+    NETS,
+    VPN,
+    hotspot::HOTSPOT,
+    veiled::HIDDEN,
+    places::PLACES,
+    to_say("Cable"),
+    to_say("Password"),
+];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let Some(network) = here.computer.network.clone().filter(|network| network.is_there) else {
@@ -54,6 +63,9 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
             });
         });
         veiled::draw(ui, here);
+    }
+    if network.radio.is_some() {
+        places::all(ui, here, &network);
     }
     hotspot::draw(ui, here, &network);
     if !network.tunnels.is_empty() {
@@ -119,6 +131,7 @@ fn one(ui: &mut Ui, here: &mut Here, net: &Net) {
     let note = here.say(note);
     let is_asked = here.computer.asked.as_ref().is_some_and(|(id, _)| *id == net.id);
     row(ui, here, &net.name, &note, |ui, here| {
+        places::button(ui, here, net);
         if net.is_known {
             if matches!(net.id.guard, Guard::Open | Guard::Password) {
                 invite::button(ui, here, &net.id.name, false);
@@ -150,6 +163,7 @@ fn one(ui: &mut Ui, here: &mut Here, net: &Net) {
     if is_asked {
         password(ui, here, net);
     }
+    places::draw(ui, here, &net.name);
     invite::draw(ui, here, &net.id.name, false);
 }
 

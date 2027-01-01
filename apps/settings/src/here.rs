@@ -69,6 +69,8 @@ pub struct Computer {
     pub asked: Option<(plumora_look::link::NetId, String)>,
     /// The network whose code is shown.
     pub invite: Option<Invite>,
+    /// The network for which somebody chooses what changes there.
+    pub place: Option<String>,
     /// The name and the password of a new hotspot.
     pub hotspot: Option<[String; 2]>,
     /// The same of a network that hides.
