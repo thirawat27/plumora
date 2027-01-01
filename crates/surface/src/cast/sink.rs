@@ -10,11 +10,10 @@ use wayland_client::protocol::wl_shm::{Format, WlShm};
 use wayland_client::protocol::wl_shm_pool::WlShmPool;
 use wayland_client::{Dispatch, QueueHandle};
 
-use super::feed::upright;
 use super::stream::{Said, Stream};
 use crate::captures::Memory;
 use crate::error::Error;
-use crate::shots::from;
+use crate::shots::{from, seen};
 
 /// A picture as the window manager gives it, for whoever keeps it.
 #[derive(Debug)]
@@ -178,7 +177,7 @@ impl Sink {
             }
             return;
         };
-        let seen = upright(size, turn);
+        let seen = seen(size, turn);
         let Some(pixels) = self.own.as_ref().and_then(|own| own.bytes().ok()) else { return };
         let pixels = if turn == Transform::Normal { pixels } else { turned(&pixels, size, turn) };
         match &mut self.to {
@@ -201,7 +200,7 @@ impl Sink {
 /// As people see them, from how the rows of a screen lie that somebody has turned.
 fn turned(pixels: &[u8], size: (u32, u32), turn: Transform) -> Vec<u8> {
     let old = pixels.as_chunks::<4>().0;
-    let seen = upright(size, turn);
+    let seen = seen(size, turn);
     let (wide, high) = (size.0 as usize, size.1 as usize);
     let mut all = Vec::with_capacity(pixels.len());
     for y in 0..seen.1 as usize {

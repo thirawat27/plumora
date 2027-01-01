@@ -24,6 +24,7 @@ use wayland_protocols::ext::image_copy_capture::v1::client::ext_image_copy_captu
 use super::sink::{Given, Sink};
 use crate::captures::Order;
 use crate::error::Error;
+use crate::shots::seen;
 use crate::waiting::wait;
 
 pub(super) struct Feed {
@@ -160,14 +161,6 @@ impl Inside {
     }
 }
 
-/// As people see it.
-pub(super) fn upright(size: (u32, u32), turn: Transform) -> (u32, u32) {
-    match turn {
-        Transform::_90 | Transform::_270 | Transform::Flipped90 | Transform::Flipped270 => (size.1, size.0),
-        _ => size,
-    }
-}
-
 impl Dispatch<Session, ()> for Inside {
     fn event(
         inside: &mut Self,
@@ -196,7 +189,7 @@ impl Dispatch<Session, ()> for Inside {
                     frame.destroy();
                     inside.sink.leave(given);
                 }
-                let (size, seen) = (inside.size, upright(inside.size, inside.turn));
+                let (size, seen) = (inside.size, seen(inside.size, inside.turn));
                 let happened = match inside.sink.fit((size, seen), format, &inside.shm, handle) {
                     Ok(true) => Happened::Size(seen),
                     Ok(false) => Happened::Moved,

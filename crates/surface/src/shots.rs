@@ -110,6 +110,14 @@ pub(crate) fn shoot(
     Ok(pictures)
 }
 
+/// The size as people see it.
+pub(crate) fn seen(size: (u32, u32), turn: Transform) -> (u32, u32) {
+    match turn {
+        Transform::_90 | Transform::_270 | Transform::Flipped90 | Transform::Flipped270 => (size.1, size.0),
+        _ => size,
+    }
+}
+
 /// Where the pixel is that is to be seen here, in a picture of this size.
 pub(crate) fn from((wide, high): (usize, usize), turn: Transform, (x, y): (usize, usize)) -> (usize, usize) {
     match turn {

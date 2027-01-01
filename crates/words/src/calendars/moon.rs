@@ -9,5 +9,5 @@ pub const fn long(is_long: bool) -> i32 {
 
 /// How many days a date comes after another one.
 pub fn days_since(first: Date, date: Date) -> Option<i32> {
-    (date >= first).then(|| date.duration_since(first).as_hours() / 24).and_then(|days| i32::try_from(days).ok())
+    (date >= first).then_some(date.duration_since(first).as_hours() / 24).and_then(|days| i32::try_from(days).ok())
 }
