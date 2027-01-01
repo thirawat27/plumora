@@ -7,7 +7,7 @@ use alovira::{Color, Corners, Rect, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::link::{Block, Leave, Ways, WhyNot};
 use plumora_look::surface::Window;
 use plumora_look::words::to_say;
-use plumora_look::{Desktop, Picture, button, layout, picture, show_icon, show_picture, told_choice, told_text};
+use plumora_look::{Desktop, Picture, button, layout, mark, picture, show_icon, show_picture, told_choice, told_text};
 
 use crate::leave::{Does, Leaves, Stage, choices};
 
@@ -257,7 +257,10 @@ impl<'a, 'b> Sheet<'a, 'b> {
                 let Does::Leave(leave) = one else { continue };
                 let beside = if is_mirrored { row.len() - 1 - number } else { number };
                 let tile = rect((left + beside as f32 * (wide + SPACE)).round(), line.min.y, wide, TILE.1);
-                let response = button(self.ui, ("leave", *leave), tile, marked == Some(*one));
+                let response = button(self.ui, ("leave", *leave), tile, false);
+                if marked == Some(*one) {
+                    mark(self.ui, tile);
+                }
                 told_choice(self.ui, &response, tile, self.desktop.words.say(kind(*leave).name), marked == Some(*one));
                 if response.clicked {
                     does = Some(*one);
@@ -330,7 +333,10 @@ impl<'a, 'b> Sheet<'a, 'b> {
     ) -> bool {
         const PICTURE: f32 = 32.0;
         let row = self.line(ROW - 2.0, 2.0);
-        let response = button(self.ui, id, row, is_marked);
+        let response = button(self.ui, id, row, false);
+        if is_marked {
+            mark(self.ui, row);
+        }
         let is_mirrored = self.desktop.words.is_from_right();
         let at = |x: f32, wide: f32| if is_mirrored { row.max.x - x - wide } else { row.min.x + x };
         show(self.ui, rect(at(8.0, PICTURE), row.center().y - 0.5 * PICTURE, PICTURE, PICTURE));
