@@ -9,14 +9,26 @@ luminus=/usr/src/luminus
 export PKG_CONFIG_PATH=$place/lib/pkgconfig:$place/share/pkgconfig PATH="$place/bin:$PATH"
 work=$(mktemp -d)
 
+# Gentoo keeps the files of most libraries too, under the first two signs of the BLAKE2 sum of their names.
+second() {
+    name=${1##*/}
+    echo "https://distfiles.gentoo.org/distfiles/$(printf %s "$name" | b2sum | cut -c 1-2)/$name"
+}
+
 # get <address> <SHA-256> <new folder>
+# When a server does not answer, the other one is asked. Only the file with the right sum is taken, wherever it is from.
 get() {
-    for pause in 5 20 0; do
-        curl --fail --silent --show-error --location --max-time 120 --output "$work/file" "$1" && break
-        [ $pause != 0 ] || exit 1
+    found=
+    for pause in 0 5 20; do
         sleep $pause
+        for address in "$1" "$(second "$1")"; do
+            curl --fail --silent --show-error --location --connect-timeout 15 --max-time 120 \
+                --output "$work/file" "$address" || { echo "no answer: $address" >&2; continue; }
+            echo "$2  $work/file" | sha256sum -c > /dev/null 2>&1 && { found=yes; break 2; }
+            echo "not the right file: $address" >&2
+        done
     done
-    echo "$2  $work/file" | sha256sum --check --quiet
+    [ -n "$found" ] || exit 1
     mkdir -p "$3"
     tar -xf "$work/file" -C "$3" --strip-components=1
 }
