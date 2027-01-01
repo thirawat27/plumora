@@ -9,6 +9,11 @@ Name[hi]=सेटिंग
 Name[zh_CN]=设置
 Name[zh_TW]=設定
 Name[ja]=設定
+Name[es]=Ajustes
+Name[pt_BR]=Configurações
+Name[fr]=Paramètres
+Name[de]=Einstellungen
+Name[ru]=Настройки
 Comment=Change how the desktop and the computer work
 Comment[th]=เปลี่ยนการทำงานของเดสก์ท็อปและคอมพิวเตอร์
 Comment[ar]=تغيير طريقة عمل سطح المكتب والحاسوب
@@ -19,6 +24,11 @@ Comment[hi]=डेस्कटॉप और कंप्यूटर के क�
 Comment[zh_CN]=更改桌面和电脑的工作方式
 Comment[zh_TW]=變更桌面和電腦的運作方式
 Comment[ja]=デスクトップとコンピューターの動作を変更します
+Comment[es]=Cambia cómo funcionan el escritorio y el equipo
+Comment[pt_BR]=Altere como a área de trabalho e o computador funcionam
+Comment[fr]=Modifier le fonctionnement du bureau et de l’ordinateur
+Comment[de]=Ändern, wie der Desktop und der Computer arbeiten
+Comment[ru]=Изменить работу рабочего стола и компьютера
 Exec=plumora settings
 Icon=preferences-system
 Type=Application
@@ -37,6 +47,11 @@ Name[hi]=मनमुताबिक बनाएँ
 Name[zh_CN]=个性化
 Name[zh_TW]=個人化
 Name[ja]=個人用設定
+Name[es]=Personalizar
+Name[pt_BR]=Personalizar
+Name[fr]=Personnaliser
+Name[de]=Anpassen
+Name[ru]=Оформление
 Exec=plumora settings personalize
 
 [Desktop Action display]
@@ -50,6 +65,11 @@ Name[hi]=डिस्प्ले
 Name[zh_CN]=显示
 Name[zh_TW]=顯示器
 Name[ja]=ディスプレイ
+Name[es]=Pantalla
+Name[pt_BR]=Tela
+Name[fr]=Écran
+Name[de]=Bildschirm
+Name[ru]=Экран
 Exec=plumora settings display
 
 [Desktop Action sound]
@@ -63,6 +83,11 @@ Name[hi]=साउंड
 Name[zh_CN]=声音
 Name[zh_TW]=音效
 Name[ja]=サウンド
+Name[es]=Sonido
+Name[pt_BR]=Som
+Name[fr]=Son
+Name[de]=Ton
+Name[ru]=Звук
 Exec=plumora settings sound
 
 [Desktop Action network]
@@ -76,6 +101,11 @@ Name[hi]=नेटवर्क
 Name[zh_CN]=网络
 Name[zh_TW]=網路
 Name[ja]=ネットワーク
+Name[es]=Red
+Name[pt_BR]=Rede
+Name[fr]=Réseau
+Name[de]=Netzwerk
+Name[ru]=Сеть
 Exec=plumora settings network
 
 [Desktop Action power]
@@ -89,4 +119,9 @@ Name[hi]=पावर
 Name[zh_CN]=电源
 Name[zh_TW]=電源
 Name[ja]=電源
+Name[es]=Energía
+Name[pt_BR]=Energia
+Name[fr]=Énergie
+Name[de]=Energie
+Name[ru]=Питание
 Exec=plumora settings power
