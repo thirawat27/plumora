@@ -5,6 +5,8 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
+use crate::casts::VideoWhat;
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case", default)]
 pub struct ShotWanted {
@@ -72,6 +74,8 @@ pub enum ShotDone {
     Copied,
     /// Red, green and blue.
     Color([u8; 3]),
+    /// Somebody would rather have a video of this, and the session makes it.
+    Film(VideoWhat),
     /// Nobody wanted it any more, or somebody did not allow it.
     Left,
 }

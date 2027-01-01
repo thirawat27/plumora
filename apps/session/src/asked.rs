@@ -22,7 +22,7 @@ pub struct Asked(PathBuf);
 pub fn listen(
     display: &str,
     companions: Companions,
-    (locker, shots, casts): (Arc<Locker>, Arc<Shots>, Casts),
+    (locker, shots, casts): (Arc<Locker>, Arc<Shots>, Arc<Casts>),
     end: impl Fn() + Send + 'static,
 ) -> Option<Asked> {
     let opened = session_socket(display.as_ref())

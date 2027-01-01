@@ -12,6 +12,7 @@ use plumora_base::{complain, place_of};
 use plumora_link::{Asker, Lines, ShotDone, ShotWanted, ShotWhat, line};
 use rustix::process::{Pid, PidfdFlags, Signal, pidfd_open, pidfd_send_signal};
 
+use crate::casts::Casts;
 use crate::door::Door;
 use crate::locker::Locker;
 
@@ -24,6 +25,7 @@ pub struct Shots {
     surroundings: Vec<(&'static str, String)>,
     door: Arc<Door>,
     locker: Arc<Locker>,
+    casts: Arc<Casts>,
     /// The one that is at work, with its number. When it is done it may still hold what was copied, and does not count.
     /// Beside it is the one with which somebody draws on the screen.
     working: Mutex<[Working; 2]>,
@@ -35,8 +37,11 @@ fn place(wanted: &ShotWanted) -> usize {
 }
 
 impl Shots {
-    pub fn new(surroundings: &[(&'static str, String)], door: Arc<Door>, locker: Arc<Locker>) -> Arc<Self> {
-        Arc::new(Self { surroundings: surroundings.to_vec(), door, locker, working: Mutex::default() })
+    pub fn new(
+        surroundings: &[(&'static str, String)],
+        (door, locker, casts): (Arc<Door>, Arc<Locker>, Arc<Casts>),
+    ) -> Arc<Self> {
+        Arc::new(Self { surroundings: surroundings.to_vec(), door, locker, casts, working: Mutex::default() })
     }
 
     /// Answers when somebody is done with it.
@@ -116,7 +121,10 @@ impl Shots {
         let done = done.ok().and_then(|mut all| all.pop());
         // Whoever draws is done when it ends, however that comes.
         let ended = || if place == 1 { Ok(ShotDone::Left) } else { Err(format!("{NAME} has ended")) };
-        let done = done.unwrap_or_else(ended);
+        let done = done.unwrap_or_else(ended).and_then(|done| match done {
+            ShotDone::Film(what) => self.casts.film(what.clone()).map(|()| ShotDone::Film(what)),
+            done => Ok(done),
+        });
         // Whoever does not wait any more needs no answer.
         let _ = asker.answer(done);
         let _ = child.wait();

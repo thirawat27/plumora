@@ -75,8 +75,8 @@ fn run() -> Result<(), String> {
     crashed::follow(&manager.places().wayland);
     let companions = companions::start(&surroundings, &door);
     let locker = Locker::new(&surroundings, Arc::clone(&door));
-    let casts = Casts::new(&surroundings, Arc::clone(&door), Arc::clone(&locker));
-    let shots = Shots::new(&surroundings, door, Arc::clone(&locker));
+    let casts = Arc::new(Casts::new(&surroundings, Arc::clone(&door), Arc::clone(&locker)));
+    let shots = Shots::new(&surroundings, (door, Arc::clone(&locker), Arc::clone(&casts)));
     let asked = asked::listen(&manager.places().wayland, companions, (locker, shots, casts), manager.end());
     let ended = manager.wait();
     drop(asked);

@@ -9,7 +9,7 @@ use std::sync::Arc;
 use std::thread;
 
 use plumora_base::place_of;
-use plumora_link::{Asker, CastTold, CastWanted, line};
+use plumora_link::{Asker, CastTold, CastWanted, VideoWanted, VideoWhat, line};
 
 use crate::door::Door;
 use crate::locker::Locker;
@@ -34,6 +34,19 @@ impl Casts {
             Ok(mut child) => drop(thread::spawn(move || child.wait())),
             Err(why) => (&output).write_all(line(&CastTold::Failed(why)).as_bytes())?,
         }
+        Ok(())
+    }
+
+    /// Nobody waits for this video: whoever wanted it was only taking a picture before.
+    pub fn film(&self, what: VideoWhat) -> Result<(), String> {
+        let (output, mut held) = UnixStream::pair().map_err(|error| error.to_string())?;
+        let video = Some(VideoWanted { what, ..VideoWanted::default() });
+        let mut child = self.start(&CastWanted { video, ..CastWanted::default() }, &output)?;
+        thread::spawn(move || {
+            // It would end if the other side were closed.
+            let _ = io::copy(&mut held, &mut io::sink());
+            child.wait()
+        });
         Ok(())
     }
 

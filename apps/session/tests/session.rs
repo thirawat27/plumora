@@ -8,8 +8,8 @@ use std::process::{Command, Stdio};
 use std::time::Duration;
 
 use plumora_link::{
-    Began, CastAsked, CastDoes, CastTold, CastWanted, SessionAct, ShotDone, ShotWanted, ShotWhat, ask_session,
-    ask_shot, line,
+    Began, CastAsked, CastDoes, CastTold, CastWanted, SessionAct, ShotDone, ShotWanted, ShotWhat, VideoWanted,
+    VideoWhat, ask_session, ask_shot, line,
 };
 
 struct Folder(PathBuf);
@@ -333,6 +333,33 @@ fn what_is_shown_to_somebody_talks_with_whoever_asked() {
     ask(&folder, SessionAct::Lock { away: false });
     let locked = CastAsked::new(&socket, CastWanted::default()).unwrap().hears().unwrap().hear().unwrap();
     assert!(matches!(&locked, CastTold::Failed(why) if why.contains("locked")), "{locked:?}");
+    ask(&folder, SessionAct::End);
+    assert!(child.wait().unwrap().success());
+}
+
+#[test]
+fn a_video_comes_instead_of_a_picture_when_somebody_wants_that() {
+    let manager = "trap 'exit 0' TERM; printf 'wayland-7\\n\\n'; exec >&-; while :; do sleep 0.05; done";
+    let folder = Folder::new("films", manager);
+    write_program(&folder.0.join("plumora-shot"), "echo '{\"Ok\":{\"film\":{\"part\":[\"HDMI-A-1\",[1,2,30,40]]}}}'");
+    // It ends by itself if nobody is at the other side any more.
+    let cast = "echo \"$1\" > \"$0.part\"; mv \"$0.part\" \"$0.wanted\"; read -r _ <&1; echo > \"$0.ended\"";
+    write_program(&folder.0.join("plumora-cast"), cast);
+    let mut child = folder.session().spawn().unwrap();
+    ask(&folder, SessionAct::Restart);
+    let socket = folder.0.join("run/plumora/wayland-7.session");
+    let what = VideoWhat::Part("HDMI-A-1".into(), [1, 2, 30, 40]);
+    assert_eq!(ask_shot(&socket, ShotWanted::default()).unwrap(), ShotDone::Film(what.clone()));
+    let wanted = folder.0.join("plumora-cast.wanted");
+    assert!((0..500).any(|_| wanted.exists() || {
+        std::thread::sleep(Duration::from_millis(10));
+        false
+    }));
+    let video = Some(VideoWanted { what, ..VideoWanted::default() });
+    let wanted = fs::read_to_string(wanted).unwrap();
+    assert_eq!(wanted.trim(), line(&CastWanted { video, ..CastWanted::default() }).trim(), "it needs no other yes");
+    std::thread::sleep(Duration::from_millis(200));
+    assert!(!folder.0.join("plumora-cast.ended").exists(), "somebody has to hold the other side");
     ask(&folder, SessionAct::End);
     assert!(child.wait().unwrap().success());
 }
