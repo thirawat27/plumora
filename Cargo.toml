@@ -19,6 +19,7 @@ plumora-base = { path = "crates/base" }
 plumora-bluetooth = { path = "services/bluetooth" }
 plumora-busy = { path = "crates/busy" }
 plumora-bus = { path = "crates/bus" }
+plumora-calendar = { path = "services/calendar" }
 plumora-files = { path = "crates/files" }
 plumora-guests = { path = "services/guests" }
 plumora-leave = { path = "services/leave" }

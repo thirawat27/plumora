@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use jiff::civil::{Date, Weekday, date, time};
 
 use crate::dates::{DAYS, MONTHS, SHORT};
-use crate::{Hours, Language, Words, po, to_say};
+use crate::{Hours, Language, Words, po, read_time, to_say};
 
 /// As if no files were installed.
 fn words(locale: &str) -> Words {
@@ -227,6 +227,25 @@ fn times_have_12_or_24_hours() {
 }
 
 #[test]
+fn a_time_is_read_as_it_is_said() {
+    for locale in ["en_US", "en_GB", "th_TH", "ar_EG"] {
+        for hours in [Hours::Twelve, Hours::TwentyFour] {
+            for hour in 0..24 {
+                let (said, is) = (words(locale).time(time(hour, 5, 0, 0), hours, false), time(hour, 5, 0, 0));
+                assert_eq!(read_time(&said), Some(is), "{said}");
+            }
+        }
+    }
+    let others = [("9", 9, 0), ("7.30", 7, 30), (" 12:15am", 0, 15), ("๑๙:๓๐ น.", 19, 30), ("٧:٣٠ م", 19, 30)];
+    for (text, hour, minute) in others {
+        assert_eq!(read_time(text), Some(time(hour, minute, 0, 0)), "{text}");
+    }
+    for wrong in ["", "x", "24:00", "9:60", "13 pm", "9:30 tea", ":", "9:-3"] {
+        assert_eq!(read_time(wrong), None, "{wrong}");
+    }
+}
+
+#[test]
 fn a_language_knows_what_is_usual() {
     use Hours::{Twelve, TwentyFour};
     use Weekday::{Friday, Monday, Saturday, Sunday};
@@ -252,4 +271,19 @@ fn a_language_knows_what_is_usual() {
         let language = Language::from_locale(locale);
         assert_eq!((language.hours(), language.first_day()), (hours, first_day), "{locale}");
     }
+}
+
+#[test]
+fn a_span_says_only_what_is_needed() {
+    let words = words("en");
+    let day = date(2026, 12, 28);
+    let span = |from, until, is_whole| words.span(from, until, is_whole, Hours::TwentyFour);
+    assert_eq!(span(day.at(9, 0, 0, 0), day.at(10, 30, 0, 0), false), "09:00 – 10:30");
+    assert_eq!(span(day.at(9, 0, 0, 0), day.at(9, 0, 0, 0), false), "09:00");
+    assert_eq!(span(day.at(23, 0, 0, 0), date(2026, 12, 29).at(4, 0, 0, 0), false), "Mon 28, 23:00 – Tue 29, 04:00");
+    assert_eq!(span(day.into(), date(2026, 12, 29).into(), true), "All day");
+    assert_eq!(span(day.into(), date(2026, 12, 31).into(), true), "Mon 28 – Wed 30");
+    assert_eq!(words.near(day, day), "Today");
+    assert_eq!(words.near(date(2026, 12, 29), day), "Tomorrow");
+    assert_eq!(words.near(date(2026, 12, 30), day), "Wed 30 Dec 2026");
 }

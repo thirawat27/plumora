@@ -1,0 +1,16 @@
+[package]
+name = "plumora-calendar"
+description = "The calendar of Plumora: events in files, and when somebody has to be told of them"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+jiff.workspace = true
+plumora-base.workspace = true
+plumora-link.workspace = true
+rustix = { workspace = true, features = ["fs"] }
+
+[lints]
+workspace = true

@@ -4,6 +4,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::bluetooth::{Bluetooth, BluetoothAct};
+use crate::calendar::{AlarmAct, CalendarAct, Days, Happening, Ringing, Usage};
 use crate::clips::{Clip, ClipAct};
 use crate::leave::{Leave, LeaveAct, Ways};
 use crate::music::{Music, MusicAct};
@@ -64,6 +65,10 @@ pub enum Act {
     Notice(NoticeAct),
     Clip(ClipAct),
     Timer(TimerAct),
+    Calendar(CalendarAct),
+    Alarm(AlarmAct),
+    /// The window of this program is used now. Without a name it is none.
+    Using(String),
     Music(MusicAct),
     /// The screen of the computer itself, so bright.
     Screen(u32),
@@ -112,6 +117,10 @@ pub enum Topic {
     NoticeStand,
     Clips,
     Timers,
+    Days,
+    Coming,
+    Ringing,
+    Usage,
     Screen,
     /// Whether anybody follows the frames.
     Traced,
@@ -151,6 +160,14 @@ pub enum State {
     Clips(Vec<Clip>),
     /// Those that run, the next one to be over first.
     Timers(Vec<Timer>),
+    /// Those that somebody looks at.
+    Days(Days),
+    /// The next events, and those that take place now.
+    Coming(Vec<Happening>),
+    /// The alarms that ring now, the last one first.
+    Ringing(Vec<Ringing>),
+    /// Nothing as long as nobody wants to know it.
+    Usage(Option<Usage>),
     /// Nothing for a computer without a screen of its own.
     Screen(Option<Light>),
     Traced(bool),
@@ -189,6 +206,10 @@ impl State {
             Self::NoticeStand(_) => Topic::NoticeStand,
             Self::Clips(_) => Topic::Clips,
             Self::Timers(_) => Topic::Timers,
+            Self::Days(_) => Topic::Days,
+            Self::Coming(_) => Topic::Coming,
+            Self::Ringing(_) => Topic::Ringing,
+            Self::Usage(_) => Topic::Usage,
             Self::Screen(_) => Topic::Screen,
             Self::Traced(_) => Topic::Traced,
             Self::Frame(_) => Topic::Frames,

@@ -1,6 +1,7 @@
 //! Dates and times as the language writes them.
 
-use jiff::civil::{Date, Time, Weekday};
+use jiff::ToSpan;
+use jiff::civil::{Date, DateTime, Time, Weekday};
 
 use crate::usual::Hours;
 use crate::words::{Words, to_say};
@@ -58,6 +59,36 @@ impl Words {
         self.say_as(SHORT, &DAYS[usize::from(weekday.to_monday_zero_offset().unsigned_abs())][..3])
     }
 
+    /// `Today`, `Tomorrow`, or the short date.
+    pub fn near(&self, date: Date, today: Date) -> String {
+        if date == today {
+            self.say("Today").into()
+        } else if today.tomorrow().is_ok_and(|tomorrow| tomorrow == date) {
+            self.say("Tomorrow").into()
+        } else {
+            self.short_date(date)
+        }
+    }
+
+    /// `09:00 – 10:30`, or `All day`. Something that ends on another day says that too. Whole days end when the next one
+    /// begins.
+    pub fn span(&self, from: DateTime, until: DateTime, is_whole: bool, hours: Hours) -> String {
+        let last = if is_whole { until.checked_sub(1.second()).unwrap_or(until).max(from) } else { until };
+        let is_one_day = from.date() == last.date();
+        let time = |time: DateTime| self.time(time.time(), hours, false);
+        let both = |time: DateTime, told: String| {
+            self.fill("{day}, {time}", &[("day", &self.day(time.date())), ("time", &told)])
+        };
+        let (from, until) = match (is_whole, is_one_day) {
+            (true, true) => return self.say("All day").into(),
+            (true, false) => (self.day(from.date()), self.day(last.date())),
+            (false, true) if from == until => return time(from),
+            (false, true) => (time(from), time(until)),
+            (false, false) => (both(from, time(from)), both(until, time(until))),
+        };
+        self.fill("{from} – {until}", &[("from", &from), ("until", &until)])
+    }
+
     fn date(&self, form: &str, date: Date, weekday: &str, month: &str) -> String {
         let since = if self.language().code() == "th" { SINCE_BUDDHA } else { 0 };
         let (day, year) = (date.day().to_string(), (i32::from(date.year()) + since).to_string());
@@ -76,6 +107,33 @@ impl Words {
         let values = [("time", time.as_str())];
         if hour < 12 { self.fill("{time} AM", &values) } else { self.fill("{time} PM", &values) }
     }
+}
+
+/// The time that somebody has typed: `9:30`, `9.30`, `9`, `9:30 pm`, `๙:๓๐`, or as [`Words::time`] says it in one of our
+/// languages.
+pub fn read_time(text: &str) -> Option<Time> {
+    // Beside numbers that are read from the right there can be signs that nobody sees.
+    let is_seen = |sign: &char| !matches!(sign, '\u{200e}' | '\u{200f}' | '\u{2066}'..='\u{2069}');
+    let text: String = text.chars().filter(is_seen).map(plain_digit).collect::<String>().trim().to_lowercase();
+    let end = text.find(|sign: char| !sign.is_ascii_digit() && !matches!(sign, ':' | '.')).unwrap_or(text.len());
+    let (time, half) = (text[..end].trim_end_matches('.'), text[end..].trim());
+    let (hour, minute) = time.split_once([':', '.']).unwrap_or((time, "0"));
+    let (hour, minute): (i8, i8) = (hour.parse().ok()?, minute.parse().ok()?);
+    let is_twelve = (1..=12).contains(&hour);
+    let hour = match half {
+        "" | "น." | "น" => hour,
+        "am" | "a.m." | "ص" if is_twelve => hour % 12,
+        "pm" | "p.m." | "م" if is_twelve => hour % 12 + 12,
+        _ => return None,
+    };
+    Time::new(hour, minute, 0, 0).ok()
+}
+
+fn plain_digit(sign: char) -> char {
+    let zero = ['๐', '٠', '۰']
+        .into_iter()
+        .find(|zero| (*zero..=char::from_u32(*zero as u32 + 9).unwrap_or(*zero)).contains(&sign));
+    zero.and_then(|zero| char::from_digit(sign as u32 - zero as u32, 10)).unwrap_or(sign)
 }
 
 /// Of the day of the week and the month, in English.

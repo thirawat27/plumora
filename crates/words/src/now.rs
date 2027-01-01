@@ -14,6 +14,11 @@ pub fn now() -> ZonedDateTime {
     here(Timestamp::now())
 }
 
+/// The zone that the system has now.
+pub fn zone() -> TimeZone {
+    now().time_zone().clone()
+}
+
 /// What time that is here, in seconds since 1970. Nothing if no calendar has it.
 pub fn at(seconds: i64) -> Option<ZonedDateTime> {
     Timestamp::from_second(seconds).ok().map(here)

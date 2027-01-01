@@ -11,8 +11,9 @@ mod po;
 mod usual;
 mod words;
 
+pub use dates::read_time;
 pub use language::Language;
-pub use now::{at, now};
+pub use now::{at, now, zone};
 pub use usual::Hours;
 pub use words::{Words, to_say};
 
