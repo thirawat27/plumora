@@ -124,9 +124,10 @@ impl Overview {
         let again = again.map(|program| program.name.clone());
         let has_shelf = again.is_some() || !sets.is_empty() || !programs.is_empty();
         let sheet = Sheet::new(all, &seen, has_shelf, desktop.words.is_from_right());
+        let number = if has_keys { desktop.number.take() } else { None };
         // Whoever writes a name has all keys.
         let is_free = has_keys && open.naming.is_none();
-        let mut does = if is_free { open.keys(ui, (&seen, sheet.columns()), desktop) } else { None };
+        let mut does = if is_free { open.keys(ui, (&seen, sheet.columns()), (desktop, number)) } else { None };
         if let Some(pull) = open.pull.as_mut().filter(|pull| pull.screen == layer.screen) {
             pull.at = ui.ctx.input.pointer.unwrap_or(pull.at);
             pull.is_far |= (pull.at - pull.from).length() > FAR;
@@ -242,10 +243,13 @@ impl Open {
         }
     }
 
-    fn keys(&mut self, ui: &mut Ui, (seen, columns): (&Seen, usize), desktop: &Desktop) -> Option<Does> {
+    fn keys(&mut self, ui: &mut Ui, (seen, columns): (&Seen, usize), on: (&Desktop, Option<u8>)) -> Option<Does> {
+        let (desktop, number) = on;
         let is_mirrored = desktop.words.is_from_right();
         let mut does = None;
-        for key in ui.ctx.input.take_keys() {
+        // The workspaces have their keys in every layout.
+        let number = number.map(|number| Key::Char(char::from(b'0' + number)));
+        for key in ui.ctx.input.take_keys().into_iter().chain(number) {
             let place = seen.windows.iter().position(|window| Some(window.id) == self.marked);
             let way = match key {
                 Key::Left | Key::Right if (key == Key::Left) == is_mirrored => Way::On,
