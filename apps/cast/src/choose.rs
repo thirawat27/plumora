@@ -3,8 +3,8 @@
 use std::time::{Duration, Instant};
 
 use alovira::input::Key;
-use alovira::{Button, Color, Icon, ImageId, Rect, TextStyle, Toggle, Ui, Weight, icons, rect, vec2};
-use plumora_look::link::{CastWanted, Uses};
+use alovira::{Button, Color, Icon, ImageId, Rect, TextStyle, Ui, Weight, icons, rect, vec2};
+use plumora_look::link::CastWanted;
 use plumora_look::settings::{VIDEO_MICROPHONE, VIDEO_POINTER, VIDEO_SOUND};
 use plumora_look::surface::{CastOf, Depth, Edges, Keys, Layer, Look, ScreenId, WindowPicture};
 use plumora_look::words::to_say;
@@ -15,6 +15,9 @@ use plumora_look::{
 
 use crate::asker::Asker;
 use crate::cards::{Cards, HEADING, NAME};
+use crate::chosen::Chosen;
+use crate::details::Details;
+use crate::lines::{LINE, Line, show};
 use crate::sources::called;
 
 const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.45);
@@ -24,25 +27,12 @@ const WIDE: f32 = 720.0;
 const PAD: f32 = 24.0;
 const SIGN: f32 = 44.0;
 const HIGH: f32 = 36.0;
-const LINE: f32 = 46.0;
 const TITLE: TextStyle = TextStyle::new(18.0).weight(Weight::Semibold).max_lines(2);
 const TEXT: TextStyle = TextStyle::new(14.0).max_lines(4);
 const PART: TextStyle = TextStyle::new(13.0).weight(Weight::Semibold).max_lines(1);
 /// The sign beside a name.
 const SMALL: f32 = 18.0;
 const CARD: TextStyle = TextStyle::new(13.0).max_lines(1);
-
-/// What somebody has allowed.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct Chosen {
-    pub all: Vec<CastOf>,
-    pub uses: Uses,
-    /// Also for the next time.
-    pub remembers: bool,
-    pub sound: bool,
-    pub microphone: bool,
-    pub pointer: bool,
-}
 
 /// What somebody is asked.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -68,16 +58,8 @@ pub struct Choose<'a> {
     is_done: Option<bool>,
     /// When it was first seen.
     since: Option<Instant>,
-}
-
-/// One that can be turned on and off below the pictures.
-#[derive(Clone, Copy)]
-enum Line {
-    Uses,
-    Remembers,
-    Sound,
-    Microphone,
-    Pointer,
+    /// The details of a video are in the place of the pictures.
+    has_more: bool,
 }
 
 impl<'a> Choose<'a> {
@@ -99,9 +81,22 @@ impl<'a> Choose<'a> {
             sound: video.sound.unwrap_or_else(|| get.get(&VIDEO_SOUND)),
             microphone: video.microphone.unwrap_or_else(|| get.get(&VIDEO_MICROPHONE)),
             pointer: if asks == Asks::Video { get.get(&VIDEO_POINTER) } else { wanted.pointer },
+            details: Details::of(get),
         };
         let who = wanted.who.clone().unwrap_or_default();
-        Self { asker, asks, who, wanted, screen, glances, images: Vec::new(), chosen, is_done: None, since: None }
+        Self {
+            asker,
+            asks,
+            who,
+            wanted,
+            screen,
+            glances,
+            images: Vec::new(),
+            chosen,
+            is_done: None,
+            since: None,
+            has_more: false,
+        }
     }
 
     /// Nothing if somebody does not want it.
@@ -119,7 +114,10 @@ impl<'a> Choose<'a> {
 
     fn lines(&self) -> Vec<Line> {
         match self.asks {
-            Asks::Video => vec![Line::Sound, Line::Microphone, Line::Pointer],
+            Asks::Video if self.has_more => {
+                vec![Line::Rate, Line::Quality, Line::Size, Line::Files, Line::After, Line::More]
+            }
+            Asks::Video => vec![Line::Sound, Line::Microphone, Line::Pointer, Line::More],
             Asks::Change => Vec::new(),
             Asks::Show => {
                 // Without pictures it is all that it wants.
@@ -252,7 +250,11 @@ impl Choose<'_> {
         let head = (title.size.y + 4.0 + text.size.y).max(SIGN);
         let lines = self.lines();
         let low = lines.len() as f32 * LINE + if lines.is_empty() { 0.0 } else { 18.0 };
-        let cards = Cards::of((self.wanted.screens, self.wanted.windows), desktop, inner);
+        let cards = if self.has_more {
+            Cards::of((false, false), desktop, inner)
+        } else {
+            Cards::of((self.wanted.screens, self.wanted.windows), desktop, inner)
+        };
         let most = (all.height() - 48.0 - head - low - HIGH - 2.0 * PAD - 36.0).max(120.0);
         let list = cards.high.min(most);
         let between = if cards.high > 0.0 { 18.0 } else { 0.0 };
@@ -287,7 +289,11 @@ impl Choose<'_> {
                 let between = ui.surface.text().fade(0.08);
                 ui.painter().fill(rect(place.min.x + PAD + 14.0, y, inner - 28.0, 1.0), 0.0, between);
             }
-            self.line(ui, rect(place.min.x + PAD + 14.0, y, inner - 28.0, LINE), line, desktop);
+            let at = rect(place.min.x + PAD + 14.0, y, inner - 28.0, LINE);
+            if show(ui, at, line, (&mut self.chosen, self.wanted.uses), (&desktop.words, self.has_more)) {
+                self.has_more = !self.has_more;
+                ui.ctx.request_repaint();
+            }
             y += LINE;
         }
 
@@ -311,45 +317,6 @@ impl Choose<'_> {
             if clicked && (!is_yes || (is_read && self.can_go_on())) {
                 self.is_done = Some(is_yes);
             }
-        }
-    }
-
-    fn line(&mut self, ui: &mut Ui, place: Rect, line: Line, desktop: &Desktop) {
-        let (icon, is, name) = match line {
-            Line::Uses => (icons::MOUSE, self.chosen.uses.any(), to_say("It can use the mouse and the keyboard")),
-            Line::Remembers => (icons::CHECK, self.chosen.remembers, to_say("Allow it the next time without asking")),
-            Line::Sound => (icons::SPEAKER, self.chosen.sound, to_say("With what the computer plays")),
-            Line::Microphone => (icons::MICROPHONE, self.chosen.microphone, to_say("With the microphone")),
-            Line::Pointer => (icons::MOUSE, self.chosen.pointer, to_say("With the pointer")),
-        };
-        let name = desktop.words.say(name);
-        let is_mirrored = desktop.words.is_from_right();
-        let wide = 48.0;
-        let text = layout_line(ui, name, &TEXT, place.width() - wide - 44.0);
-        let (sign, left) = if is_mirrored {
-            (place.max.x - 10.0, place.max.x - 32.0 - text.size.x)
-        } else {
-            (place.min.x + 10.0, place.min.x + 32.0)
-        };
-        let quiet = ui.surface.secondary();
-        ui.painter().icon(vec2(sign, place.center().y), 18.0, icon, quiet);
-        let ink = ui.surface.text();
-        ui.painter().text(vec2(left.round(), (place.center().y - 0.5 * text.size.y).round()), &text, ink);
-        let left = if is_mirrored { place.min.x } else { place.max.x - wide };
-        let accent = ui.ctx.theme.accent;
-        let (id, mut now) = (ui.name(("line", name)), is);
-        ui.at(id, rect(left, place.min.y + 9.0, wide, LINE - 18.0), |ui| {
-            ui.add(Toggle::new(name, &mut now).hide_label().tint(accent).scale(0.86));
-        });
-        if now == is {
-            return;
-        }
-        match line {
-            Line::Uses => self.chosen.uses = if now { self.wanted.uses } else { Uses::default() },
-            Line::Remembers => self.chosen.remembers = now,
-            Line::Sound => self.chosen.sound = now,
-            Line::Microphone => self.chosen.microphone = now,
-            Line::Pointer => self.chosen.pointer = now,
         }
     }
 

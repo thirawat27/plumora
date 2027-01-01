@@ -12,10 +12,11 @@ use plumora_look::{Desktop, run_on};
 use rustix::fs::{FlockOperation, flock};
 
 use crate::asker::Asker;
-use crate::choose::{Asks, Choose, Chosen};
+use crate::choose::{Asks, Choose};
+use crate::chosen::Chosen;
 
 /// So long what was closed last is still seen fading away.
-const FADES: Duration = Duration::from_millis(250);
+pub const FADES: Duration = Duration::from_millis(250);
 /// Nobody needs more of a screen that is shown small.
 const SMALLER: u32 = 3;
 

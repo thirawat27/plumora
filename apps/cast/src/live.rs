@@ -10,7 +10,8 @@ use plumora_look::settings::layouts;
 use plumora_look::surface::{Cast, CastOf, CastSaid, CastTo, Distant, ScreenId};
 use plumora_look::words;
 
-use crate::choose::{Asks, Chosen};
+use crate::choose::Asks;
+use crate::chosen::Chosen;
 use crate::ring::Ring;
 use crate::sources::{called, name_of, source_of};
 use crate::work::Work;

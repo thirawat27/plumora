@@ -7,17 +7,19 @@ use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
 use plumora_look::link::{Act, Cast as Told, CastKind, CastTold, CastWish, Follower, NoticeAct};
+use plumora_look::run_on;
 use plumora_look::surface::{CastOf, CastPicture, CastSaid, CastTo};
 use plumora_look::words::{self, to_say};
 
-use crate::choose::Chosen;
-use crate::film::{Film, Frame, RATE};
+use crate::chosen::Chosen;
+use crate::count::Count;
+use crate::film::{Film, Frame};
 use crate::gear::{self, Sounds};
 use crate::live::{follower, wishes};
 use crate::place;
 use crate::ring::Ring;
 use crate::sources::name_of;
-use crate::work::Work;
+use crate::work::{FADES, Work};
 
 enum News {
     Cast(CastSaid),
@@ -32,7 +34,11 @@ pub fn record(
     part: Option<[u32; 4]>,
     file: Option<&Path>,
 ) -> Result<CastTold, String> {
-    let ended = go_on(&mut work, chosen, part, file);
+    let ended = match go_on(&mut work, chosen, part, file) {
+        Ok(Some(ended)) => Ok(ended),
+        Ok(None) => return Ok(CastTold::Left),
+        Err(why) => Err(why),
+    };
     let words = &work.desktop.words;
     let (title, text, file) = match &ended {
         Ok((file, has_all)) => {
@@ -70,9 +76,9 @@ fn go_on(
     chosen: &Chosen,
     part: Option<[u32; 4]>,
     file: Option<&Path>,
-) -> Result<(PathBuf, bool), String> {
+) -> Result<Option<(PathBuf, bool)>, String> {
     let of = *chosen.all.first().ok_or("nothing is chosen")?;
-    let gear = gear::find()?;
+    let gear = gear::find(chosen.details.files)?;
     let wanted = Sounds { computer: chosen.sound, microphone: chosen.microphone };
     let sounds = wanted.that_are_there();
     let place = place::new(&work.desktop, file, gear.ending).map_err(|error| error.to_string())?;
@@ -82,14 +88,27 @@ fn go_on(
         let frame = Arc::clone(&frame);
         move |picture: CastPicture<'_>| frame.lock().unwrap_or_else(PoisonError::into_inner).take(&picture, part)
     };
-    let to = CastTo::Keeper { rate: RATE, keeps: Box::new(keeps) };
-    let cast = work.client.cast(of, chosen.pointer, to, move |said| tells(News::Cast(said)));
-    let _cast = cast.map_err(|error| error.to_string())?;
-    let mut film = Some(Film::begin(frame, gear, sounds, place.hidden.clone(), move |ended| done(News::Done(ended))));
     let mut follower = follower();
     if let Some(follower) = &mut follower {
-        follower.show(told(work, of));
+        follower.show(told(work, of, chosen.details.after));
     }
+    if chosen.details.after > 0 {
+        let screen = if let CastOf::Screen(screen) = of { screen } else { work.screen()? };
+        let mut count = Count::new(screen, chosen.details.after, follower.as_mut());
+        run_on(&mut work.client, &mut count)?;
+        if count.is_left() {
+            return Ok(None);
+        }
+        // Its last number is not in the video.
+        std::thread::sleep(FADES);
+        work.client.settle().map_err(|error| error.to_string())?;
+    }
+    let to = CastTo::Keeper { rate: chosen.details.rate, keeps: Box::new(keeps) };
+    let cast = work.client.cast(of, chosen.pointer, to, move |said| tells(News::Cast(said)));
+    let _cast = cast.map_err(|error| error.to_string())?;
+    let mut film = Some(Film::begin(frame, (gear, chosen.details), sounds, place.hidden.clone(), move |ended| {
+        done(News::Done(ended))
+    }));
     loop {
         let files = [Some(ring.bell()), follower.as_ref().and_then(Follower::file)];
         let files: Vec<_> = files.into_iter().flatten().collect();
@@ -102,7 +121,7 @@ fn go_on(
             match news {
                 News::Done(Ok(())) => {
                     let file = place.keep().map_err(|error| error.to_string())?;
-                    return Ok((file, sounds == wanted));
+                    return Ok(Some((file, sounds == wanted)));
                 }
                 News::Done(Err(why)) => return Err(why),
                 News::Cast(CastSaid::Gone) => stops = true,
@@ -121,12 +140,13 @@ fn go_on(
     }
 }
 
-fn told(work: &Work, of: CastOf) -> Told {
+/// It begins so many seconds after now.
+fn told(work: &Work, of: CastOf, after: u32) -> Told {
     Told {
         number: process::id(),
         kind: CastKind::Video,
         who: String::new(),
         what: vec![name_of(&work.desktop, of)],
-        since: words::now().timestamp().as_second(),
+        since: words::now().timestamp().as_second() + i64::from(after),
     }
 }

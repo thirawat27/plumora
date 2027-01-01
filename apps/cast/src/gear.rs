@@ -6,7 +6,10 @@ use std::process::{Child, Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use plumora_look::settings::{Files, Quality};
 use plumora_look::words::to_say;
+
+use crate::details::Details;
 
 /// What makes the pictures small, and what makes the sound small, and the file for both.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -77,42 +80,60 @@ pub struct Shape {
 
 const MISSING: &str = to_say("This needs GStreamer with its good plugins. Install them, and try again.");
 
+const OTHER: &str = to_say("This computer cannot make files of this kind. Choose another one.");
+
 /// The best of what is there. H.264 plays nearly everywhere, and VP8 is there nearly everywhere.
-pub fn find() -> Result<Gear, String> {
+pub fn find(files: Files) -> Result<Gear, String> {
     let has = |name: &str| {
         let mut asked = Command::new("gst-inspect-1.0");
         asked.args(["--exists", name]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
         asked.status().is_ok_and(|done| done.success())
     };
-    of(&has).ok_or_else(|| MISSING.to_string())
+    match of(&has, files) {
+        Some(gear) => Ok(gear),
+        None if files != Files::Any && of(&has, Files::Any).is_some() => Err(OTHER.to_string()),
+        None => Err(MISSING.to_string()),
+    }
 }
 
-fn of(has: &dyn Fn(&str) -> bool) -> Option<Gear> {
+fn of(has: &dyn Fn(&str) -> bool, files: Files) -> Option<Gear> {
     let first = |all: &[&'static str]| all.iter().copied().find(|name| has(name));
-    if !["fdsrc", "rawvideoparse", "videoconvert"].into_iter().all(has) {
+    if !["fdsrc", "rawvideoparse", "videoconvert", "videoscale"].into_iter().all(has) {
         return None;
     }
-    if has("mp4mux")
+    if files != Files::Webm
+        && has("mp4mux")
         && has("h264parse")
         && let Some(image) = first(&["x264enc", "openh264enc"])
     {
         let sound = first(&["fdkaacenc", "avenc_aac", "voaacenc", "opusenc"]);
         return Some(Gear { ending: "mp4", image, sound, file: "mp4mux" });
     }
-    let image = first(&["vp8enc"]).filter(|_| has("webmmux"))?;
+    let image = first(&["vp8enc"]).filter(|_| has("webmmux") && files != Files::Mp4)?;
     Some(Gear { ending: "webm", image, sound: first(&["opusenc", "vorbisenc"]), file: "webmmux" })
 }
 
 impl Gear {
     /// For `gst-launch-1.0`.
-    pub fn words(self, shape: Shape, rate: u32, sounds: Sounds, file: &Path) -> Vec<OsString> {
+    pub fn words(self, shape: Shape, details: Details, sounds: Sounds, file: &Path) -> Vec<OsString> {
         let (wide, high) = shape.size;
+        let (seen_wide, seen_high) = details.fitting(shape.size);
+        let rate = details.rate;
         let format = if shape.blue_first { "bgrx" } else { "rgbx" };
+        // The smaller the first one, the better the pictures.
+        let (step, part) = match details.quality {
+            Quality::Best => (16, 4),
+            Quality::Usual => (21, 8),
+            Quality::Small => (28, 24),
+        };
         // So many bits for each pixel let letters stay sharp.
-        let bits = (u64::from(wide) * u64::from(high) * u64::from(rate) / 8).clamp(1_000_000, 60_000_000);
+        let bits = (u64::from(seen_wide) * u64::from(seen_high) * u64::from(rate) / part).clamp(1_000_000, 60_000_000);
         let image = match self.image {
-            "x264enc" => "x264enc speed-preset=superfast pass=qual quantizer=21 key-int-max=150 bframes=0 ! h264parse"
-                .to_string(),
+            "x264enc" => {
+                format!(
+                    "x264enc speed-preset=superfast pass=qual quantizer={step} key-int-max=150 bframes=0 ! h264parse"
+                )
+            }
             "openh264enc" => format!("openh264enc complexity=low gop-size=150 bitrate={bits} ! h264parse"),
             _ => format!(
                 "vp8enc deadline=1 cpu-used=8 threads=4 keyframe-max-dist=150 end-usage=vbr target-bitrate={bits}"
@@ -121,7 +142,8 @@ impl Gear {
         let mut text = format!(
             "-e -q {} name=file ! filesink name=place fdsrc fd=0 blocksize={} ! rawvideoparse width={wide} \
              height={high} format={format} framerate={rate}/1 ! queue max-size-buffers=4 max-size-bytes=0 \
-             max-size-time=0 ! videoconvert n-threads=2 ! video/x-raw,format=I420 ! {image} ! queue ! file.",
+             max-size-time=0 ! videoscale n-threads=2 ! videoconvert n-threads=2 ! \
+             video/x-raw,format=I420,width={seen_wide},height={seen_high} ! {image} ! queue ! file.",
             self.file,
             wide * high * 4
         );
@@ -149,13 +171,16 @@ impl Gear {
 mod tests {
     use std::path::Path;
 
-    use super::{Shape, Sounds, of};
+    use plumora_look::settings::{Files, Quality};
 
-    const BASE: [&str; 3] = ["fdsrc", "rawvideoparse", "videoconvert"];
+    use super::{Shape, Sounds, of};
+    use crate::details::Details;
+
+    const BASE: [&str; 4] = ["fdsrc", "rawvideoparse", "videoconvert", "videoscale"];
 
     fn with(more: &[&'static str]) -> Option<(&'static str, &'static str, Option<&'static str>)> {
         let has = |name: &str| BASE.contains(&name) || more.contains(&name);
-        of(&has).map(|gear| (gear.ending, gear.image, gear.sound))
+        of(&has, Files::Any).map(|gear| (gear.ending, gear.image, gear.sound))
     }
 
     #[test]
@@ -164,19 +189,25 @@ mod tests {
         assert_eq!(with(&all), Some(("mp4", "x264enc", Some("voaacenc"))));
         assert_eq!(with(&["webmmux", "vp8enc", "mp4mux", "x264enc"]), Some(("webm", "vp8enc", None)));
         assert_eq!(with(&["webmmux"]), None);
-        assert_eq!(of(&|name| name == "vp8enc"), None);
+        assert_eq!(of(&|name| name == "vp8enc", Files::Any), None);
+        let ending = |files| of(&|_| true, files).map(|gear| gear.ending);
+        assert_eq!([Files::Any, Files::Mp4, Files::Webm].map(ending), [Some("mp4"), Some("mp4"), Some("webm")]);
+        assert_eq!(of(&|name| name != "mp4mux", Files::Mp4), None);
     }
 
     #[test]
     fn each_sound_can_be_in_it_or_not() {
-        let gear = of(&|_| true).unwrap();
+        let gear = of(&|_| true, Files::Any).unwrap();
+        let details = Details { size: Some(16), quality: Quality::Best, ..Details::default() };
         let shape = Shape { size: (64, 32), blue_first: true };
         let words = |computer, microphone| {
-            let words = gear.words(shape, 30, Sounds { computer, microphone }, Path::new("/a b/c.mp4"));
+            let words = gear.words(shape, details, Sounds { computer, microphone }, Path::new("/a b/c.mp4"));
             words.into_iter().map(|word| word.into_string().unwrap()).collect::<Vec<_>>()
         };
         let count = |words: &[String], what: &str| words.iter().filter(|word| word.contains(what)).count();
         let (none, both, one) = (words(false, false), words(true, true), words(false, true));
+        assert!(none.contains(&"video/x-raw,format=I420,width=32,height=16".to_string()));
+        assert!(none.contains(&"quantizer=16".to_string()));
         assert!(none.contains(&"location=/a b/c.mp4".to_string()));
         assert_eq!((count(&none, "pulsesrc"), count(&none, "audiomixer")), (0, 0));
         assert_eq!((count(&both, "MONITOR"), count(&both, "DEFAULT_SOURCE")), (1, 1));

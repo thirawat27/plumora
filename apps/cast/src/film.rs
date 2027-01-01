@@ -13,10 +13,9 @@ use plumora_look::surface::CastPicture;
 use rustix::pipe::fcntl_setpipe_size;
 use rustix::process::{Pid, Signal, kill_process};
 
+use crate::details::Details;
 use crate::gear::{Gear, Shape, Sounds};
 
-/// Pictures in a second.
-pub const RATE: u32 = 30;
 /// Until there is a picture. A window that is hidden gives none.
 const FIRST: Duration = Duration::from_secs(5);
 /// Until the file is whole. A long one on a slow disk takes its time.
@@ -93,14 +92,14 @@ impl Film {
     /// `done` hears from another thread when the file is whole, or why there is none.
     pub fn begin(
         frame: Arc<Mutex<Frame>>,
-        gear: Gear,
+        (gear, details): (Gear, Details),
         sounds: Sounds,
         file: PathBuf,
         done: impl Fn(Result<(), String>) + Send + 'static,
     ) -> Self {
         let stops = Arc::new(AtomicBool::new(false));
         let own = Arc::clone(&stops);
-        thread::spawn(move || done(make(&frame, (gear, sounds), &file, &own)));
+        thread::spawn(move || done(make(&frame, (gear, details, sounds), &file, &own)));
         Self(stops)
     }
 
@@ -111,13 +110,13 @@ impl Film {
 
 fn make(
     frame: &Mutex<Frame>,
-    (gear, sounds): (Gear, Sounds),
+    (gear, details, sounds): (Gear, Details, Sounds),
     file: &std::path::Path,
     stops: &AtomicBool,
 ) -> Result<(), String> {
     let shape = first(frame, stops)?;
     let mut command = Command::new("gst-launch-1.0");
-    command.args(gear.words(shape, RATE, sounds, file));
+    command.args(gear.words(shape, details, sounds, file));
     command.stdin(Stdio::piped()).stdout(Stdio::null()).stderr(Stdio::piped());
     let mut child = command.spawn().map_err(|error| format!("gst-launch-1.0: {error}"))?;
     let (input, errors) = (child.stdin.take(), child.stderr.take());
@@ -129,7 +128,7 @@ fn make(
             text
         })
     });
-    let fed = input.map_or(Ok(()), |input| feed(input, frame, stops));
+    let fed = input.map_or(Ok(()), |input| feed(input, (frame, details.rate), stops));
     // Then it writes the end of the file. Without this it would wait for more sound.
     let _ = kill_process(Pid::from_child(&child), Signal::INT);
     let ended = end(&mut child);
@@ -155,12 +154,12 @@ fn first(frame: &Mutex<Frame>, stops: &AtomicBool) -> Result<Shape, String> {
     Err("it gives no pictures".into())
 }
 
-fn feed(mut input: ChildStdin, frame: &Mutex<Frame>, stops: &AtomicBool) -> io::Result<()> {
+fn feed(mut input: ChildStdin, (frame, rate): (&Mutex<Frame>, u32), stops: &AtomicBool) -> io::Result<()> {
     // Larger than usual, or each picture would go through it in many small parts. It works with less, too.
     let _ = fcntl_setpipe_size(&input, PIPE);
     let (began, mut count, mut pixels) = (Instant::now(), 0_u32, Vec::new());
     while !stops.load(Ordering::Relaxed) {
-        let due = began + Duration::from_secs(1) * count / RATE;
+        let due = began + Duration::from_secs(1) * count / rate;
         let wait = due.saturating_duration_since(Instant::now());
         thread::sleep(wait);
         // One that comes too late takes the picture before it, which costs nearly nothing.

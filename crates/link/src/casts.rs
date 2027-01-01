@@ -67,6 +67,8 @@ pub struct VideoWanted {
     /// What the computer plays, and what its microphone hears, or as the settings say it.
     pub sound: Option<bool>,
     pub microphone: Option<bool>,
+    /// Settings that are others for this one, by their names and as somebody types them.
+    pub more: Vec<(String, String)>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

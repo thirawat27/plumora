@@ -4,7 +4,9 @@ use plumora_look::link::{CastSays, CastTold, CastWanted, VideoWanted, VideoWhat}
 use plumora_look::settings::{VIDEO_MICROPHONE, VIDEO_POINTER, VIDEO_SOUND};
 use plumora_look::surface::CastOf;
 
-use crate::choose::{Asks, Chosen};
+use crate::choose::Asks;
+use crate::chosen::Chosen;
+use crate::details::Details;
 use crate::sources::again;
 use crate::work::Work;
 use crate::{live, video};
@@ -34,11 +36,15 @@ fn show(mut work: Work) -> Result<CastTold, String> {
 
 fn record(mut work: Work, wanted: &VideoWanted) -> Result<CastTold, String> {
     (work.wanted.screens, work.wanted.windows, work.wanted.many) = (true, true, false);
+    for (name, value) in &wanted.more {
+        work.desktop.settings.set_typed(name, value)?;
+    }
     let get = &work.desktop.settings;
     let mut chosen = Chosen {
         sound: wanted.sound.unwrap_or_else(|| get.get(&VIDEO_SOUND)),
         microphone: wanted.microphone.unwrap_or_else(|| get.get(&VIDEO_MICROPHONE)),
         pointer: get.get(&VIDEO_POINTER),
+        details: Details::of(get),
         ..Chosen::default()
     };
     let mut part = None;
