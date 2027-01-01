@@ -61,6 +61,8 @@ pub enum Shape {
     /// The corner at the top left and that at the bottom right.
     Falling,
     Rising,
+    /// A place can be chosen to the point.
+    Cross,
 }
 
 #[derive(Debug, Default)]
@@ -95,6 +97,7 @@ impl Pointer {
                 Shape::Higher => wp_cursor_shape_device_v1::Shape::NsResize,
                 Shape::Falling => wp_cursor_shape_device_v1::Shape::NwseResize,
                 Shape::Rising => wp_cursor_shape_device_v1::Shape::NeswResize,
+                Shape::Cross => wp_cursor_shape_device_v1::Shape::Crosshair,
             },
         );
     }

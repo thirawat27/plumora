@@ -30,6 +30,7 @@ use crate::passes;
 use crate::pointer::{Pointer, Shape};
 use crate::popup::{self, Popup};
 use crate::screens::{Screen, ScreenId, Screens};
+use crate::shots::{self, ScreenPicture};
 use crate::spaces::{Space, SpaceId, Spaces};
 use crate::state::{Event, Stand, State};
 use crate::target::Target;
@@ -146,6 +147,26 @@ impl Client {
     /// The next picture comes as soon as the window looks different.
     pub fn go_on(&mut self, window: WindowId) {
         self.state.captures.go_on(window, &self.queue.handle());
+    }
+
+    /// Waits until everything has come that the window manager knows now, such as the windows after
+    /// [`follow_windows`](Self::follow_windows).
+    pub fn settle(&mut self) -> Result<(), Error> {
+        // The first answers bring things that tell the rest.
+        for _ in 0..2 {
+            self.queue.roundtrip(&mut self.state)?;
+        }
+        Ok(())
+    }
+
+    /// How all screens look now, with every pixel, and with the pointer if somebody wants that. It waits for them. Before
+    /// it, everything is known that the window manager has told.
+    pub fn shoot(&mut self, with_pointer: bool) -> Result<Vec<ScreenPicture>, Error> {
+        // What this program has just closed must not be in it.
+        self.queue.roundtrip(&mut self.state)?;
+        let screens = &self.state.screens;
+        let outputs: Vec<_> = screens.known().filter_map(|it| Some((it.id, screens.output(it.id)?))).collect();
+        shots::shoot(&self.connection, &self.offered, &outputs, with_pointer)
     }
 
     /// One screen after the other, and there from the first to the last.

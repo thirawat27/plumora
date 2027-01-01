@@ -4,8 +4,9 @@ use std::fs::File;
 use std::io::Write;
 use std::os::fd::{AsFd, BorrowedFd};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::thread;
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use wayland_client::globals::{GlobalListContents, registry_queue_init};
 use wayland_client::protocol::wl_registry::{self, WlRegistry};
@@ -29,6 +30,8 @@ const OURS: &str = "application/x-plumora-kept";
 /// More is not kept: a text of so many bytes, and a picture.
 const LONGEST: u64 = 1 << 20;
 const LARGEST: u64 = 16 << 20;
+/// How long nobody reads any more before somebody else has it all.
+const QUIET: Duration = Duration::from_millis(400);
 
 /// What somebody has copied.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -66,6 +69,11 @@ struct Heard {
     /// Nothing for something that comes from now on: then there is one more pipe to wait for.
     events: Vec<Option<Happened>>,
     has_ended: bool,
+    /// Only gives something away, and does not look at what others copy.
+    is_giver: bool,
+    /// How many read what is from here now, and how many ever did.
+    reading: Arc<AtomicU32>,
+    read: u32,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -137,11 +145,39 @@ impl Copies {
         Ok(events.into_iter().flatten().chain(self.heard.read()).collect())
     }
 
+    /// The same as if somebody had copied this in a window, for a program that has none any more. [`hold`](Self::hold) has
+    /// to follow.
+    pub fn give(copied: Copied) -> Result<Self, Error> {
+        let mut copies = Self::new()?;
+        copies.heard.is_giver = true;
+        copies.set(copied, &[])?;
+        copies.queue.roundtrip(&mut copies.heard)?;
+        Ok(copies)
+    }
+
+    /// Stays until something else is copied. If somebody `keeps` what is copied, it is enough that it has been read.
+    pub fn hold(mut self, keeps: bool) -> Result<(), Error> {
+        while self.heard.own.is_some() && !self.heard.has_ended {
+            let is_read = self.heard.read > 0 && self.heard.reading.load(Ordering::Acquire) == 0;
+            let before = self.heard.read;
+            let until = keeps.then(|| Instant::now() + QUIET);
+            wait(&self.connection, &mut self.queue, &mut self.heard, |heard| &mut heard.events, until, &[])?;
+            if keeps && is_read && before == self.heard.read {
+                break;
+            }
+        }
+        Ok(())
+    }
+
     /// From now on this is what gets pasted.
     pub fn put(&mut self, copied: Copied) -> Result<(), Error> {
+        self.set(copied, &[OURS])
+    }
+
+    fn set(&mut self, copied: Copied, marks: &[&str]) -> Result<(), Error> {
         let source = self.manager.create_data_source(&self.queue.handle(), ());
         let ways: &[&str] = if matches!(copied, Copied::Text(_)) { &TEXTS } else { &[PICTURE] };
-        ways.iter().chain([&OURS]).for_each(|way| source.offer((*way).into()));
+        ways.iter().chain(marks).for_each(|way| source.offer((*way).into()));
         self.device.set_selection(Some(&source));
         if let Some((old, _)) = self.heard.own.replace((source, copied)) {
             old.destroy();
@@ -177,6 +213,9 @@ impl Heard {
 
     fn chosen(&mut self, offer: Option<ExtDataControlOfferV1>) {
         self.coming = None;
+        if self.is_giver {
+            return self.offers.drain(..).for_each(|(offer, _)| offer.destroy());
+        }
         let Some(offer) = offer else {
             // It is also empty for a moment while what is ours takes its place.
             if self.own.is_none() {
@@ -271,17 +310,24 @@ impl Dispatch<ExtDataControlSourceV1, ()> for Heard {
         let Some((_, copied)) = heard.own.as_ref().filter(|(own, _)| own == source) else { return };
         match event {
             ext_data_control_source_v1::Event::Send { fd, mime_type } => {
-                let copied = copied.clone();
+                let (copied, reading) = (copied.clone(), Arc::clone(&heard.reading));
+                reading.fetch_add(1, Ordering::AcqRel);
+                heard.read += 1;
                 // Whoever reads it may take its time.
-                thread::spawn(move || match copied {
-                    _ if mime_type == OURS => Ok(()),
-                    Copied::Text(text) => File::from(fd).write_all(text.as_bytes()),
-                    Copied::Picture(bytes) => File::from(fd).write_all(&bytes),
+                thread::spawn(move || {
+                    // One that stops before the end has what it wants.
+                    let _ = match copied {
+                        _ if mime_type == OURS => Ok(()),
+                        Copied::Text(text) => File::from(fd).write_all(text.as_bytes()),
+                        Copied::Picture(bytes) => File::from(fd).write_all(&bytes),
+                    };
+                    reading.fetch_sub(1, Ordering::AcqRel);
                 });
             }
             ext_data_control_source_v1::Event::Cancelled => {
                 source.destroy();
                 heard.own = None;
+                heard.events.push(None);
             }
             _ => {}
         }

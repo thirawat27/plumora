@@ -64,8 +64,9 @@ struct Watched {
     picture: Option<WindowPicture>,
 }
 
+/// Where the window manager puts the pixels.
 #[derive(Debug)]
-struct Memory {
+pub(crate) struct Memory {
     file: File,
     buffer: WlBuffer,
     size: (u32, u32),
@@ -184,11 +185,7 @@ impl Captures {
 impl Watched {
     fn take<S: Hears>(&mut self, handle: &QueueHandle<S>) {
         let Some(memory) = self.memory.as_ref().filter(|_| self.wanted && self.frame.is_none()) else { return };
-        let frame = self.session.create_frame(handle, self.window);
-        frame.attach_buffer(&memory.buffer);
-        frame.damage_buffer(0, 0, memory.size.0.cast_signed(), memory.size.1.cast_signed());
-        frame.capture();
-        (self.frame, self.wanted) = (Some(frame), false);
+        (self.frame, self.wanted) = (Some(memory.take(&self.session, self.window, handle)), false);
     }
 }
 
@@ -200,7 +197,10 @@ impl Drop for Watched {
 }
 
 impl Memory {
-    fn new<S: Hears>(shm: &WlShm, size: (u32, u32), format: Format, handle: &QueueHandle<S>) -> Option<Self> {
+    pub(crate) fn new<S>(shm: &WlShm, size: (u32, u32), format: Format, handle: &QueueHandle<S>) -> Option<Self>
+    where
+        S: Dispatch<WlShmPool, ()> + Dispatch<WlBuffer, ()> + 'static,
+    {
         let (width, height) = size;
         if width.min(height) == 0 || width.max(height) > LONGEST {
             return None;
@@ -215,7 +215,20 @@ impl Memory {
         Some(Self { file: file.into(), buffer, size, format })
     }
 
-    fn read(&self, shown: (u32, u32)) -> std::io::Result<WindowPicture> {
+    /// Asks for a picture in it.
+    pub(crate) fn take<S, U>(&self, session: &Session, name: U, handle: &QueueHandle<S>) -> Frame
+    where
+        S: Dispatch<Frame, U> + 'static,
+        U: Send + Sync + 'static,
+    {
+        let frame = session.create_frame(handle, name);
+        frame.attach_buffer(&self.buffer);
+        frame.damage_buffer(0, 0, self.size.0.cast_signed(), self.size.1.cast_signed());
+        frame.capture();
+        frame
+    }
+
+    pub(crate) fn read(&self, shown: (u32, u32)) -> std::io::Result<WindowPicture> {
         let part = parts(self.size, shown);
         let row = self.size.0 as usize * 4;
         let mut rows = vec![0; row * part];
@@ -243,13 +256,13 @@ fn parts(size: (u32, u32), shown: (u32, u32)) -> usize {
 
 /// How the colors of a pixel follow each other.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-struct Order {
+pub(crate) struct Order {
     blue_first: bool,
     has_opacity: bool,
 }
 
 impl Order {
-    fn of(format: Format) -> Option<Self> {
+    pub(crate) fn of(format: Format) -> Option<Self> {
         let (blue_first, has_opacity) = match format {
             Format::Argb8888 => (true, true),
             Format::Xrgb8888 => (true, false),
