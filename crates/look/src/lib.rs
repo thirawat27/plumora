@@ -40,6 +40,7 @@ mod text;
 mod theme;
 mod tips;
 mod told;
+mod video_styles;
 mod widgets;
 mod window;
 mod xpm;
@@ -61,7 +62,7 @@ pub use mend::Mender;
 pub use menu::{Answer, Before, Choice, Item, Menu, arrow};
 pub use name::shortened;
 pub use one_of::{one_of, one_of_said};
-pub use opens::{open_folder, open_settings, open_tasks};
+pub use opens::{open_drawing, open_folder, open_settings, open_tasks};
 pub use parts::{around, button, edge, edged, ground, mark, panel};
 pub use photos::{Photos, Seen};
 pub use pictures::{
@@ -80,6 +81,7 @@ pub use text::{layout, layout_line};
 pub use theme::{CALLS, GROUND, TitleColors, accent_colors, theme, title_colors};
 pub use tips::Tips;
 pub use told::{told, told_choice, told_heading, told_text};
+pub use video_styles::{VIDEO_STYLES_HIGH, video_styles};
 pub use window::Popup;
 
 /// A drawing of the folder `assets`, by its folder in there and its name. Only for crates in `apps`.

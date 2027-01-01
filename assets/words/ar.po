@@ -5364,17 +5364,8 @@ msgstr "نوع ملفات الفيديو"
 msgid "Time to get ready for a video"
 msgstr "وقت الاستعداد قبل الفيديو"
 
-msgid "60 is smoother, and needs a faster computer"
-msgstr "60 أكثر سلاسة، وتحتاج حاسوبًا أسرع"
-
-msgid "Best"
-msgstr "الأفضل"
-
 msgid "Small files"
 msgstr "ملفات صغيرة"
-
-msgid "As on the screen"
-msgstr "كما على الشاشة"
 
 msgid "MP4 plays nearly everywhere, and WebM is free of patents"
 msgstr "يعمل MP4 في كل مكان تقريبًا، وWebM خالٍ من براءات الاختراع"
@@ -5385,29 +5376,14 @@ msgstr "الأنسب"
 msgid "At once"
 msgstr "فورًا"
 
-msgid "3 seconds"
-msgstr "3 ثوانٍ"
-
-msgid "5 seconds"
-msgstr "5 ثوانٍ"
-
-msgid "10 seconds"
-msgstr "10 ثوانٍ"
-
 msgid "Quality"
 msgstr "الجودة"
 
 msgid "Kind of the file"
 msgstr "نوع الملف"
 
-msgid "Begins"
-msgstr "يبدأ"
-
 msgid "Back to the pictures"
 msgstr "العودة إلى الصور"
-
-msgid "More choices"
-msgstr "خيارات أكثر"
 
 msgid "This computer cannot make files of this kind. Choose another one."
 msgstr "لا يستطيع هذا الحاسوب إنشاء ملفات من هذا النوع. اختر نوعًا آخر."
@@ -5432,6 +5408,7 @@ msgstr "إطارات في الثانية"
 
 msgid "See it larger: Super and + or −"
 msgstr "للتكبير: Super مع + أو −"
+
 msgid "Circle"
 msgstr "دائرة"
 
@@ -5461,3 +5438,42 @@ msgstr "إظهار الأدوات"
 
 msgid "Draw on the screen: begin and end"
 msgstr "الرسم على الشاشة: البدء والإنهاء"
+
+msgid "Sharp and smooth"
+msgstr "حاد وسلس"
+
+msgid "{rate} fps · {quality} %"
+msgstr "{rate} fps · {quality} %"
+
+msgid "How videos look"
+msgstr "شكل الفيديوهات"
+
+msgid "More are smoother, and need a faster computer"
+msgstr "كلما زادت كان أسلس، واحتاج حاسوبًا أسرع"
+
+msgid "More is sharper, and makes larger files"
+msgstr "كلما زادت كان أوضح، والملفات أكبر"
+
+msgid "Of what is on the screen"
+msgstr "من حجم ما على الشاشة"
+
+msgid "Counts down before it begins"
+msgstr "عد تنازلي قبل البدء"
+
+msgid "Countdown"
+msgstr "العد التنازلي"
+
+msgid "Use these the next time, too"
+msgstr "استخدمها في المرة القادمة أيضًا"
+
+msgid "Adjust it yourself"
+msgstr "اضبطه بنفسك"
+
+msgid "{number} s"
+msgstr "{number} ث"
+
+msgid "Draw on the screen"
+msgstr "الرسم على الشاشة"
+
+msgid "Move the sliders"
+msgstr "حرّك المنزلقات"

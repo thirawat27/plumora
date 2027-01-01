@@ -148,7 +148,7 @@ const PLACES: [(&str, &str); 15] = [
     ("sound", to_say("Sound")),
     ("mouse touchpad pointer", to_say("Mouse and touchpad")),
     ("keyboard", to_say("Keyboard")),
-    ("keyboard.keys shot", to_say("Shortcuts")),
+    ("keyboard.keys shot video", to_say("Shortcuts")),
     ("power", to_say("Power")),
     ("programs files", to_say("Usual programs")),
     ("notices", to_say("Notifications")),
@@ -181,7 +181,7 @@ mod tests {
         for setting in ALL.iter().filter(|setting| !of_the_computer.contains(&setting.name())) {
             assert!(!page_of(setting.name()).is_empty(), "{}", setting.name());
         }
-        assert_eq!((page_of("keyboard.keys"), page_of("keyboard.caps")), ("keyboard.keys shot", "keyboard"));
+        assert_eq!((page_of("keyboard.keys"), page_of("keyboard.caps")), ("keyboard.keys shot video", "keyboard"));
     }
 
     #[test]

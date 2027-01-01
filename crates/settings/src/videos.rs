@@ -1,6 +1,6 @@
 //! Videos of the screen.
 
-use crate::kinds::{Choice, Switch, Text};
+use crate::kinds::{Choice, Number, Switch, Text};
 use crate::setting::Setting;
 
 /// Where they are kept: a folder in the one for videos, or a whole path.
@@ -16,28 +16,19 @@ pub static VIDEO_MICROPHONE: Setting<Switch> = Setting { name: "video.microphone
 pub static VIDEO_POINTER: Setting<Switch> = Setting { name: "video.pointer", kind: Switch(true) };
 
 /// How many pictures they have in a second.
-pub static VIDEO_RATE: Setting<Choice<u32>> =
-    Setting { name: "video.rate", kind: Choice(&[("30", 30), ("60", 60), ("24", 24), ("15", 15)]) };
+pub static VIDEO_RATE: Setting<Number> =
+    Setting { name: "video.rate", kind: Number { usual: 30, least: 5, most: 120 } };
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum Quality {
-    #[default]
-    Usual,
-    Best,
-    Small,
-}
+/// The more, the sharper the pictures, and the larger the files.
+pub static VIDEO_QUALITY: Setting<Number> =
+    Setting { name: "video.quality", kind: Number { usual: 60, least: 1, most: 100 } };
 
-/// Whether the pictures are as good as they can be, or the files small.
-pub static VIDEO_QUALITY: Setting<Choice<Quality>> = Setting {
-    name: "video.quality",
-    kind: Choice(&[("usual", Quality::Usual), ("best", Quality::Best), ("small", Quality::Small)]),
-};
+/// How large the pictures are, in percent of what is on the screen.
+pub static VIDEO_SIZE: Setting<Number> =
+    Setting { name: "video.size", kind: Number { usual: 100, least: 10, most: 100 } };
 
-/// How high the pictures are at most, in pixels. Nothing is as large as it is on the screen.
-pub static VIDEO_SIZE: Setting<Choice<Option<u32>>> = Setting {
-    name: "video.size",
-    kind: Choice(&[("whole", None), ("1440", Some(1440)), ("1080", Some(1080)), ("720", Some(720))]),
-};
+/// Settings that go well together: the rate, the quality and the size.
+pub const VIDEO_STYLES: [[i64; 3]; 3] = [[30, 60, 100], [60, 90, 100], [20, 35, 70]];
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Files {
@@ -53,5 +44,5 @@ pub static VIDEO_FILES: Setting<Choice<Files>> =
     Setting { name: "video.files", kind: Choice(&[("any", Files::Any), ("mp4", Files::Mp4), ("webm", Files::Webm)]) };
 
 /// So many seconds are left to get ready.
-pub static VIDEO_AFTER: Setting<Choice<u32>> =
-    Setting { name: "video.after", kind: Choice(&[("0", 0), ("3", 3), ("5", 5), ("10", 10)]) };
+pub static VIDEO_AFTER: Setting<Number> =
+    Setting { name: "video.after", kind: Number { usual: 0, least: 0, most: 60 } };

@@ -44,11 +44,11 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `video.sound` | `true` | What the computer plays is in videos of the screen |
 | `video.microphone` | `false` | The microphone is in videos of the screen |
 | `video.pointer` | `true` | The pointer is in videos of the screen |
-| `video.rate` | `"30"` | How many pictures videos have in a second: `"30"`, `"60"`, `"24"` or `"15"` |
-| `video.quality` | `"usual"` | `"best"` for sharper videos, `"small"` for smaller files |
-| `video.size` | `"whole"` | How high videos are at most, in pixels: `"1440"`, `"1080"`, `"720"`, or `"whole"` as on the screen |
+| `video.rate` | `30` | How many pictures videos have in a second, from 5 to 120 |
+| `video.quality` | `60` | From 1 to 100. More makes videos sharper, and their files larger |
+| `video.size` | `100` | How large videos are, from 10 to 100 percent of what is on the screen |
 | `video.files` | `"any"` | `"mp4"`, `"webm"`, or `"any"` for what this computer does best |
-| `video.after` | `"0"` | So many seconds are left to get ready: `"0"`, `"3"`, `"5"` or `"10"` |
+| `video.after` | `0` | So many seconds are left to get ready, up to 60 |
 | `bar.all` | one bar below | Which bars there are, see [below](#bars) |
 | `bar.programs` | `["files", "browser", "terminal", "editor", "store"]` | The programs that are always on the bar, see [below](#programs-on-the-bar) |
 | `bar.titles` | `false` | Shows the titles of the windows beside their icons, as long as there is room |

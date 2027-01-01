@@ -16,6 +16,11 @@ pub fn open_tasks() -> Result<(), StartError> {
     ask("tasks", None)
 }
 
+/// Lets somebody draw on the screen, or ends it.
+pub fn open_drawing() -> Result<(), StartError> {
+    ask("draw", None)
+}
+
 /// With the command of the desktop.
 fn ask(what: &str, more: Option<&str>) -> Result<(), StartError> {
     // It can be installed in a folder that no shell looks into: then it is beside this program.
