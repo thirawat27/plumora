@@ -70,7 +70,8 @@ impl Keeper {
         })
     }
 
-    fn change(&self, change: impl FnOnce(&mut Settings) -> Result<(), String>) -> Result<(), String> {
+    /// Writes what is changed there, and tells everybody.
+    pub fn change(&self, change: impl FnOnce(&mut Settings) -> Result<(), String>) -> Result<(), String> {
         let _turn = self.turn.lock().unwrap_or_else(PoisonError::into_inner);
         // Somebody may have written into it a moment ago.
         let said = |error: io::Error| format!("{}: {error}", self.path.display());

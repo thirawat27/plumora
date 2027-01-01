@@ -7,8 +7,10 @@ license.workspace = true
 publish = false
 
 [dependencies]
+jiff.workspace = true
 plumora-base.workspace = true
 plumora-bluetooth.workspace = true
+plumora-calendar.workspace = true
 plumora-files.workspace = true
 plumora-guests.workspace = true
 plumora-leave.workspace = true

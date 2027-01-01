@@ -8,7 +8,8 @@ use std::process::{Child, Command, Stdio};
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
-use plumora_link::{Act, Ask, Follower, Frame, State, Talk, Topic, VERSION, line};
+use jiff::civil::date;
+use plumora_link::{Act, Ask, CalendarAct, Draft, Follower, Frame, Repeat, State, Talk, Topic, VERSION, line};
 
 struct Daemon {
     folder: PathBuf,
@@ -28,6 +29,7 @@ impl Daemon {
     fn run(folder: &PathBuf) -> Child {
         let mut command = Command::new(env!("CARGO_BIN_EXE_plumora-daemon"));
         command.env("XDG_RUNTIME_DIR", folder).env("XDG_CONFIG_HOME", folder.join("config"));
+        command.env("XDG_DATA_HOME", folder.join("data")).env("XDG_STATE_HOME", folder.join("state"));
         command.env("WAYLAND_DISPLAY", "wayland-5").stderr(Stdio::null()).spawn().unwrap()
     }
 
@@ -241,4 +243,39 @@ fn it_ends_with_the_session() {
     assert!(child.try_wait().unwrap().is_none());
     drop(input);
     until(|| child.try_wait().unwrap().is_some_and(|ended| ended.success()));
+}
+
+#[test]
+fn an_event_is_kept_as_a_file_and_told_to_everybody() {
+    let daemon = Daemon::start("calendar");
+    let (mut asks, mut hears) = (Talk::begin(&daemon.socket()).unwrap(), Talk::begin(&daemon.socket()).unwrap());
+    hears.follow(&[Topic::Coming, Topic::Days]).unwrap();
+    let from = date(2090, 1, 2).at(9, 0, 0, 0);
+    let is = Draft {
+        title: "งาน".into(),
+        from,
+        until: date(2090, 1, 2).at(10, 0, 0, 0),
+        is_whole: false,
+        repeats: Repeat::Weekly,
+        reminder: None,
+    };
+    let look = CalendarAct::Look { from: date(2090, 1, 1), until: date(2090, 2, 1) };
+    asks.act(Act::Calendar(look)).unwrap();
+    asks.act(Act::Calendar(CalendarAct::Add(is.clone()))).unwrap();
+    let days = loop {
+        match hears.state_until(Instant::now() + Duration::from_secs(10)).unwrap() {
+            Some(State::Days(days)) if !days.all.is_empty() => break days,
+            Some(_) => {}
+            None => panic!("nobody hears of the event"),
+        }
+    };
+    assert_eq!((days.all.len(), &days.all[0].is, days.trouble.as_str()), (5, &is, ""));
+    let folder = daemon.folder.join("data/plumora/calendars/personal");
+    assert_eq!(fs::read_dir(&folder).unwrap().count(), 1);
+    let event = days.all[0].event.clone();
+    asks.act(Act::Calendar(CalendarAct::Delete { event: event.clone(), only: None })).unwrap();
+    assert_eq!(fs::read_dir(&folder).unwrap().count(), 0);
+    assert!(asks.act(Act::Calendar(CalendarAct::Delete { event, only: None })).is_err());
+    asks.act(Act::Calendar(CalendarAct::Back)).unwrap();
+    assert_eq!(fs::read_dir(&folder).unwrap().count(), 1);
 }

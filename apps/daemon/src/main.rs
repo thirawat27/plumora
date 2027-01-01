@@ -1,13 +1,16 @@
 //! `plumora-daemon`: keeps the settings, and tells the parts of the desktop how everything is. It shows nothing itself.
 
+mod alarms;
 mod cleaner;
 mod clips;
 mod door;
 mod hub;
 mod keeper;
 mod reader;
+mod reminders;
 mod tablet;
 mod timers;
+mod usage;
 mod ways;
 
 use std::path::PathBuf;
@@ -16,12 +19,14 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::{env, io, thread};
 
+use alarms::Alarms;
 use cleaner::Cleaner;
 use clips::Clips;
 use hub::Hub;
 use keeper::Keeper;
 use plumora_base::complain;
 use plumora_bluetooth::Bluetooth;
+use plumora_calendar::Calendar;
 use plumora_guests::Guests;
 use plumora_leave::{Buttons, Leaving, Own, Reason};
 use plumora_link::{Act, NoticeAct, SessionAct, State, ask_session};
@@ -36,8 +41,10 @@ use plumora_signs::Signs;
 use plumora_sound::Sound;
 use plumora_words::{Language, Words, to_say};
 use reader::Reader;
+use reminders::Says;
 use tablet::Tablets;
 use timers::Timers;
+use usage::Usage;
 
 /// Then it ends when nobody holds the other side of its input any more, which is how the session takes it along.
 const WITH_INPUT: &str = "--with-input";
@@ -56,6 +63,29 @@ fn main() -> ExitCode {
 fn state_folder() -> PathBuf {
     let folder = own_folder(&|name| env::var_os(name), "XDG_STATE_HOME", ".local/state");
     folder.unwrap_or_else(env::temp_dir).join("plumora")
+}
+
+/// Where other programs can find the calendars, and share them.
+fn calendars() -> Option<PathBuf> {
+    Some(own_folder(&|name| env::var_os(name), "XDG_DATA_HOME", ".local/share")?.join("plumora/calendars"))
+}
+
+/// Without a folder there is no calendar, and everything else goes on.
+fn start_calendar(
+    notices: &Arc<Notices>,
+    says: &Arc<Says>,
+    tell: impl Fn(State) + Send + Sync + 'static,
+) -> Option<Calendar> {
+    let (notices, says) = (Arc::clone(notices), Arc::clone(says));
+    let remind = move |fresh: Vec<_>, missed: Vec<_>| reminders::remind(&notices, &says, &fresh, &missed);
+    let Some(folder) = calendars() else {
+        complain!("plumora-daemon: there is no calendar, because there is no home folder");
+        return None;
+    };
+    let seen = state_folder().join("reminded");
+    Calendar::start(plumora_calendar::Ways { folder, seen, zone: plumora_words::zone, tell, remind })
+        .inspect_err(|error| complain!("plumora-daemon: there is no calendar: {error}"))
+        .ok()
 }
 
 fn run() -> Result<(), String> {
@@ -96,13 +126,25 @@ fn run() -> Result<(), String> {
             process::exit(0);
         });
     }
-    let own = (Arc::clone(&notices), Arc::clone(&clips), Arc::clone(&sleep_locks));
+    let says = Arc::new(Says::new());
+    let alarms = Alarms::start(state_folder().join("alarms"), Arc::clone(&notices), Arc::clone(&says), tell());
+    let alarms = alarms.map_err(|error| error.to_string())?;
+    let rings = Arc::clone(&alarms);
+    notices.on_answer(move |tag, button| rings.answer(&tag, button.as_deref()));
+    let usage = Usage::start(state_folder().join("usage"), Arc::clone(&notices), Arc::clone(&says), tell());
+    let usage = Arc::new(usage.map_err(|error| error.to_string())?);
+    let counts = Arc::clone(&usage);
+    let own = (Arc::clone(&notices), Arc::clone(&clips), Arc::clone(&sleep_locks), Arc::clone(&says));
+    let rings = Arc::clone(&alarms);
     let (leaves, buttons, cleaner) = (Arc::clone(&leaving), Buttons::start(None), Cleaner::start());
     let tells = tell();
     let tablets = Tablets::start(move |is| tells(State::Tablet(is)));
     let follow = move |settings: &Settings| {
         own.2.store(settings.get(&LOCK_SLEEP), Ordering::Relaxed);
         own.0.set_ways(ways::ways(settings));
+        own.3.follow(settings);
+        rings.follow(settings);
+        counts.follow(settings);
         own.1.set_most(settings.get(&CLIPS) as usize);
         leaves.sleep_deep(settings.get(&SLEEP_DEEP));
         cleaner.set(ways::old(settings));
@@ -113,6 +155,8 @@ fn run() -> Result<(), String> {
         buttons.set(Own { power: true, lid: !settings.get(&LID) });
     };
     let keeper = Keeper::start(Settings::place()?, Arc::clone(&hub), Box::new(follow));
+    alarms.begin(Arc::clone(&keeper));
+    let calendar = start_calendar(&notices, &says, tell());
     let signs = Signs::start(None, tell());
     let power = Power::start(None, tell());
     let sound = Sound::start(None, tell());
@@ -155,6 +199,12 @@ fn run() -> Result<(), String> {
         Act::Notice(does) => notices.act(does),
         Act::Clip(does) => clips.act(does),
         Act::Timer(does) => timers.act(does),
+        Act::Calendar(does) => calendar.as_ref().ok_or("there is no calendar")?.act(does),
+        Act::Alarm(does) => alarms.act(does),
+        Act::Using(program) => {
+            usage.using(program);
+            Ok(())
+        }
         Act::Music(does) => player.act(does),
         Act::Screen(light) => screen.act(light),
         Act::Frame(frame) => {
