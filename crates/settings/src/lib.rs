@@ -30,7 +30,9 @@ pub use file::{Settings, Wrong};
 pub use fingers::*;
 pub use folders::*;
 pub use kinds::{Choice, Kind, Names, Number, Switch, Text};
-pub use lines::{KEYPAD, OVERVIEW, PANEL, READ_ALOUD, RECORD, TALK, chosen_lines, layouts, own_lines, tell_manager};
+pub use lines::{
+    DRAW, KEYPAD, OVERVIEW, PANEL, READ_ALOUD, RECORD, TALK, chosen_lines, layouts, own_lines, tell_manager,
+};
 pub use lock::*;
 pub use looks::{pack, unpack};
 pub use manager::*;

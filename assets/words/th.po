@@ -5378,3 +5378,6 @@ msgstr "ใช้คอมพิวเตอร์ต่อ โดยเก็�
 
 msgid "Show the tools"
 msgstr "แสดงเครื่องมือ"
+
+msgid "Draw on the screen: begin and end"
+msgstr "วาดบนหน้าจอ: เริ่มและเลิก"

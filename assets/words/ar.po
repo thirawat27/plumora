@@ -5378,3 +5378,6 @@ msgstr "استخدام الحاسوب مع إبقاء العلامات"
 
 msgid "Show the tools"
 msgstr "إظهار الأدوات"
+
+msgid "Draw on the screen: begin and end"
+msgstr "الرسم على الشاشة: البدء والإنهاء"
