@@ -6,10 +6,11 @@ use alovira::access::{AccessNode, Role};
 use alovira::input::Key;
 use alovira::{Color, Corners, Rect, Sense, Ui, Vec2};
 use plumora_look::files::FOLDER;
+use plumora_look::settings::Thing;
 use plumora_look::surface::{Layer, Look};
 use plumora_look::{Answer, Desktop, Icon, Menu, Photos, Popup, show_icon};
 
-use super::acts::{Can, Does, Ground, of_ground, of_icons, of_orders};
+use super::acts::{Can, Does, Ground, Offer, of_ground, of_icons, of_orders, of_thing, of_things};
 use super::files::{File, Kind};
 use super::grid::Grid;
 use super::hands::REACH;
@@ -31,9 +32,9 @@ impl Icons {
             if are_wanted {
                 self.follow(desktop);
                 self.settle(desktop);
-                self.lay(Grid::new(room.free, room.clock, desktop.words.is_from_right()));
+                self.lay(Grid::new(room.free, room.taken.to_vec(), desktop.words.is_from_right()));
                 self.point(ui, &response, desktop);
-                if self.naming.is_none() && self.menu.is_none() && ui.ctx.input.focused {
+                if self.naming.is_none() && self.menu.is_none() && !room.is_written && ui.ctx.input.focused {
                     self.press(ui, desktop);
                 }
                 self.show(ui, room.light, desktop);
@@ -61,7 +62,7 @@ impl Icons {
         let hovered = pointer.and_then(|at| self.at(at)).map(|spot| spot.cell);
         let names = self.carry.as_ref().map(|carry| carry.names.as_slice()).unwrap_or_default();
         let over = self.carry.as_ref().and_then(|carry| carry.over).or(self.above);
-        if let Some((over, grid)) = over.zip(self.grid) {
+        if let Some((over, grid)) = over.zip(self.grid.as_ref()) {
             let goal = self.goal(over).unwrap_or_default();
             if self.folder_at(over, names).is_some() || self.above.is_some() && self.is_free(grid.at(over)) {
                 show_goal(ui, grid.place(grid.at(over)));
@@ -172,7 +173,17 @@ impl Icons {
 
     fn ground(&self, is_theirs: bool) -> Ground {
         let has_folder = is_theirs && self.seen.folder.is_some();
-        Ground { has_folder, can_undo: self.history.can_undo(), can_redo: self.history.can_redo() }
+        let (can_undo, can_redo) = (self.history.can_undo(), self.history.can_redo());
+        Ground { has_folder, can_undo, can_redo, has_things: is_theirs }
+    }
+
+    /// The menu of a thing that was clicked.
+    pub fn open_thing(&mut self, ui: &mut Ui, layer: &Layer, free: Rect, thing: Thing, desktop: &Desktop) {
+        let Some(at) = ui.ctx.input.pointer else { return };
+        self.leave(desktop);
+        self.clicked = at;
+        let words = &desktop.words;
+        self.menu = Some(Menu::at(ui, layer, at, (free, words.is_from_right()), of_thing(words, thing)));
     }
 
     pub fn popup(&self) -> Option<Popup> {
@@ -183,23 +194,37 @@ impl Icons {
         self.menu = None;
     }
 
-    pub fn draw_menu(&mut self, ui: &mut Ui, desktop: &mut Desktop) -> Look {
-        let Some(menu) = &mut self.menu else { return Look::default() };
+    /// Also says what is to be done with the things. `offers` are those that can be there, and whether there can be one
+    /// more note.
+    pub fn draw_menu(
+        &mut self,
+        ui: &mut Ui,
+        desktop: &mut Desktop,
+        offers: impl FnOnce(&Desktop, &[Thing]) -> (Vec<Offer>, bool),
+    ) -> (Look, Option<Does>) {
+        let ground = self.ground(true);
+        let Some(menu) = &mut self.menu else { return <(Look, _)>::default() };
         let (look, answer) = menu.draw(ui, desktop.words.is_from_right());
         match answer {
             Answer::Open => {}
             Answer::Closed => self.menu = None,
             Answer::Chosen(Does::Orders) => menu.fill(ui, of_orders(&desktop.words)),
             Answer::Chosen(Does::Ground) => {
-                let ground =
-                    Ground { has_folder: true, can_undo: self.history.can_undo(), can_redo: self.history.can_redo() };
                 menu.fill(ui, of_ground(&desktop.words, ground));
+            }
+            Answer::Chosen(Does::Things) => {
+                let offers = offers(desktop, self.places.things.there());
+                menu.fill(ui, of_things(&desktop.words, offers));
+            }
+            Answer::Chosen(does @ (Does::Turn(_) | Does::NewNote)) => {
+                self.menu = None;
+                return (look, Some(does));
             }
             Answer::Chosen(does) => {
                 self.menu = None;
                 self.does(ui, does, desktop);
             }
         }
-        look
+        (look, None)
     }
 }

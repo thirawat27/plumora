@@ -96,7 +96,7 @@ impl Icons {
             }
         };
         let at = goal.at.filter(|_| goal.folder.is_none());
-        let cell = self.grid.zip(at).map(|(grid, at)| grid.at(at));
+        let cell = self.grid.as_ref().zip(at).map(|(grid, at)| grid.at(at));
         match thread::Builder::new().name("copies".into()).spawn(copy) {
             Ok(_) => self.coming = Some(Coming { comes, cell, is_cut: goal.is_pasted && goal.kind == Kind::Move }),
             Err(error) => complain!("plumora-desk: nothing can be copied: {error}"),

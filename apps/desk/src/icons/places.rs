@@ -9,6 +9,7 @@ use plumora_base::{complain, escaped, unescaped, write_whole};
 use plumora_look::programs::{own_folder, text_of};
 
 use super::grid::Cell;
+use crate::things::ledger::Ledger;
 
 const LARGEST: u64 = 4 << 20;
 
@@ -17,12 +18,15 @@ pub struct Places {
     all: HashMap<OsString, Cell>,
     /// Nothing for somebody without a home folder.
     file: Option<PathBuf>,
+    /// The places of the things are kept in a file of their own.
+    pub things: Ledger,
 }
 
 impl Places {
     pub fn of_session() -> Self {
         let folder = own_folder(&|name| var_os(name), "XDG_STATE_HOME", ".local/state");
-        Self::from(folder.map(|folder| folder.join("plumora/desktop-icons")))
+        let icons = Self::from(folder.map(|folder| folder.join("plumora/desktop-icons")));
+        Self { things: Ledger::of_session(), ..icons }
     }
 
     pub fn from(file: Option<PathBuf>) -> Self {
@@ -32,7 +36,7 @@ impl Places {
             let cell = (words.next()?.parse().ok()?, words.next()?.parse().ok()?);
             Some((unescaped(words.next().filter(|name| !name.is_empty())?), cell))
         };
-        Self { all: text.lines().filter_map(read).collect(), file }
+        Self { all: text.lines().filter_map(read).collect(), file, things: Ledger::default() }
     }
 
     pub fn of(&self, name: &OsStr) -> Option<Cell> {

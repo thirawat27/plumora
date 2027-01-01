@@ -1,11 +1,11 @@
 //! The files of the desktop folder on the wallpaper.
 
-mod acts;
+pub mod acts;
 mod bring;
 mod carry;
-mod deeds;
+pub mod deeds;
 mod files;
-mod grid;
+pub mod grid;
 mod hands;
 mod naming;
 mod places;

@@ -11,6 +11,7 @@ use plumora_look::programs::{Start, StartError, open};
 use plumora_look::{Ask, Desktop, Menu, Photos, open_folder, open_settings};
 
 use super::acts::Does;
+use crate::things::ledger::Ledger;
 use plumora_look::Chosen;
 
 use super::carry::{Carry, Coming};
@@ -30,12 +31,14 @@ const MOST_OPENED: usize = 20;
 #[derive(Clone, Copy, Debug)]
 pub struct Room<'a> {
     pub free: Rect,
-    /// Where the clock is.
-    pub clock: Option<Rect>,
+    /// Where the clock and the things are. No icon stands there.
+    pub taken: &'a [Rect],
     /// How light the wallpaper is.
     pub light: &'a Light,
     /// They are only on one screen.
     pub is_theirs: bool,
+    /// The keys belong to one of the things.
+    pub is_written: bool,
 }
 
 /// An icon, or in the last cell the folder with those for which there is no room.
@@ -135,7 +138,7 @@ impl Icons {
         self.chosen.keep(&self.names());
         self.place_expected();
         // The spots count the files.
-        if let Some(grid) = self.grid {
+        if let Some(grid) = self.grid.clone() {
             self.lay(grid);
         }
         true
@@ -143,6 +146,23 @@ impl Icons {
 
     pub fn asks(&mut self) -> Option<Ask> {
         self.ask.take()
+    }
+
+    /// Which things there are. What is done with them can be taken back like everything else here.
+    pub fn things(&mut self) -> &mut Ledger {
+        &mut self.places.things
+    }
+
+    /// Where the menu was opened.
+    pub fn clicked(&self) -> Vec2 {
+        self.clicked
+    }
+
+    /// Somebody does something beside the icons.
+    pub fn leave(&mut self, desktop: &Desktop) {
+        self.menu = None;
+        self.finish_naming(false, desktop);
+        self.chosen.clear();
     }
 
     pub(super) fn names(&self) -> Vec<OsString> {
@@ -208,9 +228,9 @@ impl Icons {
         self.spots.iter().find(|spot| spot.place.shrink(3.0).contains(point))
     }
 
-    /// No other icon stands there.
+    /// No other icon stands there, and nothing else.
     pub(super) fn is_free(&self, cell: Cell) -> bool {
-        self.spots.iter().all(|spot| spot.cell != cell)
+        self.grid.as_ref().is_none_or(|grid| grid.has(cell)) && self.spots.iter().all(|spot| spot.cell != cell)
     }
 
     pub(super) fn file(&self, spot: &Spot) -> Option<&File> {
@@ -245,7 +265,7 @@ impl Icons {
         }
     }
 
-    pub(super) fn act(&mut self, deed: Deed, desktop: &Desktop) {
+    pub fn act(&mut self, deed: Deed, desktop: &Desktop) {
         let result = self.history.act(deed, &mut self.places);
         self.after(result, desktop);
     }
@@ -257,7 +277,7 @@ impl Icons {
             self.chosen.keep(&self.names());
         }
         // The spots count the files.
-        if let Some(grid) = self.grid {
+        if let Some(grid) = self.grid.clone() {
             self.lay(grid);
         }
         if let Err(failure) = result {
@@ -335,8 +355,8 @@ impl Icons {
                 self.after(result, desktop);
             }
             Does::Settings => self.say(open_settings("personalize"), OsStr::new("plumora"), desktop),
-            // Other pages of the menu.
-            Does::Orders | Does::Ground => {}
+            // Other pages of the menu, and what the things do.
+            Does::Orders | Does::Ground | Does::Things | Does::Turn(_) | Does::NewNote => {}
         }
     }
 
@@ -346,7 +366,7 @@ impl Icons {
         match make_folder(&folder, name) {
             Ok(name) => {
                 self.history.add(Some(Deed::Trash(vec![folder.join(&name)])));
-                let cell = self.grid.map(|grid| grid.at(self.clicked)).filter(|cell| self.is_free(*cell));
+                let cell = self.grid.as_ref().map(|grid| grid.at(self.clicked)).filter(|cell| self.is_free(*cell));
                 if cell.is_some() {
                     self.places.set(&[(name.clone(), cell)]);
                 }
@@ -362,7 +382,7 @@ impl Icons {
     }
 
     pub(super) fn sort(&mut self, order: Order, desktop: &Desktop) {
-        let Some(grid) = self.grid else { return };
+        let Some(grid) = &self.grid else { return };
         let mut files = self.seen.files.clone();
         sort(&mut files, order);
         let cells = grid.lay(&vec![None; files.len()]);

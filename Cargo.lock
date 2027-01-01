@@ -2488,6 +2488,7 @@ dependencies = [
  "alovira",
  "jiff",
  "plumora-base",
+ "plumora-busy",
  "plumora-deeds",
  "plumora-files",
  "plumora-look",
