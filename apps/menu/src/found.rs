@@ -249,6 +249,16 @@ mod tests {
             assert_eq!(first(text).as_deref(), Some(thai.say("Dark mode")), "{text}");
         }
         assert_eq!(first("wallpapr").as_deref(), Some(thai.say("Wallpaper")));
+        for (texts, title) in [
+            (["slow", "เครื่องช้า", "ช้า"], "The computer is slow"),
+            (["no internet", "เน็ตไม่ได้", "ไม่มีเน็ต"], "There is no internet"),
+            (["no sound", "ไม่มีเสียง", "ไม่ได้ยิน"], "There is no sound"),
+            (["battery drains", "แบตหมดเร็ว", "แบตเตอรี่หมดเร็ว"], "The battery empties fast"),
+        ] {
+            for text in texts {
+                assert_eq!(first(text).as_deref(), Some(thai.say(title)), "{text}");
+            }
+        }
         assert_eq!(first("เครือข่าย").as_deref(), Some(thai.say("Network")));
         assert_eq!(first("เมาส์").as_deref(), Some(thai.say("Mouse and touchpad")));
         assert_eq!(titles(pages(&Query::new("autostart"), &thai)), [thai.say("Programs at the login")]);

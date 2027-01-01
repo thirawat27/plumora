@@ -19,6 +19,7 @@ plumora-bus.workspace = true
 plumora-busy.workspace = true
 plumora-files.workspace = true
 plumora-look.workspace = true
+plumora-why.workspace = true
 rustix = { workspace = true, features = ["fs", "process", "system"] }
 serde.workspace = true
 sha-crypt.workspace = true

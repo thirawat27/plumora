@@ -111,6 +111,8 @@ impl Program for Control {
         if let Some((page, mark)) = chosen {
             (self.page, self.mark) = (page, mark);
             self.computer.keys = None;
+            // It looks at every process, and is for pages that are open.
+            (self.computer.busy, self.computer.ending) = (None, None);
         }
         let Self { page: open, computer, mark, .. } = self;
         let page_of = &PAGES[*open];

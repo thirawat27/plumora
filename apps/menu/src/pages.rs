@@ -51,7 +51,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 159] = [
+pub const THINGS: [Thing; 163] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -353,6 +353,10 @@ pub const THINGS: [Thing; 159] = [
         to_say("Forget what programs keep to be faster after"),
         to_say("clean up cache temporary days"),
     ),
+    thing("", "problems", to_say("The computer is slow"), to_say("slow lag hangs hot fan disk full help wrong")),
+    thing("", "problems", to_say("There is no internet"), to_say("no internet offline wi-fi network help wrong")),
+    thing("", "problems", to_say("There is no sound"), to_say("no sound silent mute speakers headphones help wrong")),
+    thing("", "problems", to_say("The battery empties fast"), to_say("battery drains charge short help wrong")),
     thing("", "storage", to_say("What needs the most now"), to_say("slow busy memory processor programs")),
     thing("", "storage", to_say("Disks"), to_say("free space full")),
     thing(

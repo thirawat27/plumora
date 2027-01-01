@@ -1,6 +1,8 @@
 //! What every page needs: the words, the settings, and how the computer is.
 
 use alovira::{Rect, TextStyle, Ui, Weight, vec2};
+use plumora_busy::Of;
+use plumora_files::Disk;
 use plumora_look::link::{
     Accounts, Act, Bluetooth, Crash, Light, Network, NoticeStand, Power, Sound, Spent, State, Usage,
 };
@@ -8,12 +10,13 @@ use plumora_look::programs::{Kind, Startup};
 use plumora_look::settings::{Choice, Setting, Switch, Text};
 use plumora_look::surface::Monitor;
 use plumora_look::{Desktop, layout, told_heading, told_text};
+use plumora_why::About;
 
 use crate::account::New;
 use crate::alarm::Edited;
 use crate::cleaning::Cleaning;
 use crate::clock::Clock;
-use crate::disks::{Disk, Folders};
+use crate::disks::Folders;
 use crate::edited::Entries;
 use crate::fingers::{Fingers, Learning};
 use crate::firewall::Firewall;
@@ -26,6 +29,7 @@ use crate::service::Service;
 use crate::shares::Share;
 use crate::thunder::Thing;
 use crate::tint;
+use crate::under::Under;
 
 /// Layouts of keyboards: their names for the system, such as `us(dvorak)`, and for people.
 pub type Layouts = Vec<(String, String)>;
@@ -94,6 +98,9 @@ pub struct Computer {
     pub cleaning: Option<Cleaning>,
     /// What runs.
     pub busy: Option<plumora_busy::Watch>,
+    /// What the system says of the network and the sound, and a program that somebody is asked to end.
+    pub under: Option<Service<Under>>,
+    pub ending: Option<(About, Of)>,
     pub clock: Option<Service<Clock>>,
     /// What somebody types for the time.
     pub typed_time: Option<String>,

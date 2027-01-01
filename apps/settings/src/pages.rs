@@ -43,6 +43,7 @@ pub mod thunder;
 mod time;
 mod usage;
 mod veiled;
+pub mod why;
 mod windows;
 
 use alovira::Ui;
