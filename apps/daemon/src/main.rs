@@ -79,8 +79,13 @@ fn run() -> Result<(), String> {
         let words = Words::of(Language::of_session());
         let title = words.say(to_say("The screen is not read aloud")).to_string();
         let text = words.say(to_say("The program Orca is missing, or it does not start.")).to_string();
-        let _ =
-            by.act(NoticeAct::Show { title, text, is_urgent: false, icon: "preferences-desktop-accessibility".into() });
+        let _ = by.act(NoticeAct::Show {
+            title,
+            text,
+            is_urgent: false,
+            icon: "preferences-desktop-accessibility".into(),
+            file: None,
+        });
     }));
     if env::args().any(|word| word == WITH_INPUT) {
         let (guests, reader) = (Arc::clone(&guests), Arc::clone(&reader));
@@ -128,7 +133,8 @@ fn run() -> Result<(), String> {
     });
     let by = Arc::clone(&notices);
     let ring = move |title, text| {
-        if let Err(why) = by.act(NoticeAct::Show { title, text, is_urgent: true, icon: "timer".into() }) {
+        let icon = "timer".into();
+        if let Err(why) = by.act(NoticeAct::Show { title, text, is_urgent: true, icon, file: None }) {
             complain!("plumora-daemon: a timer is over, and nobody hears it: {why}");
         }
     };

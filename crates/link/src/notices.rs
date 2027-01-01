@@ -1,5 +1,7 @@
 //! The messages that programs send, such as that somebody has written.
 
+use std::path::PathBuf;
+
 use serde::{Deserialize, Serialize};
 
 use crate::signs::Drawn;
@@ -27,6 +29,9 @@ pub struct Notice {
     /// Its program wants to hear of a click on the notice itself.
     pub opens: bool,
     pub reply: Option<Reply>,
+    /// Of one of the desktop itself: a file that a click opens, or its folder.
+    #[serde(default)]
+    pub file: Option<PathBuf>,
 }
 
 /// Who has sent it.
@@ -95,6 +100,9 @@ pub enum NoticeAct {
         /// A picture of the desktop itself, such as `timer`, or nothing.
         #[serde(default)]
         icon: String,
+        /// A picture on the disk that it is about, which a click opens.
+        #[serde(default)]
+        file: Option<PathBuf>,
     },
     /// Its program hears that somebody has seen it.
     Close(u32),

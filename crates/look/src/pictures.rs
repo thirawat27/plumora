@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 use alovira::{Color, Id, ImageId, Rect, Ui, vec2};
 use plumora_link::Pixels;
-use resvg::tiny_skia::{ColorU8, FilterQuality, Pixmap, PixmapPaint, Transform};
+use resvg::tiny_skia::{ColorU8, FilterQuality, IntSize, Pixmap, PixmapPaint, Transform};
 use resvg::usvg::{ImageHrefResolver, Options, Resolvers, Tree};
 
 /// A drawing of ours in SVG, and its name, which no other one has.
@@ -228,6 +228,15 @@ pub(crate) fn photo(path: &Path, size: (u32, u32)) -> Option<Vec<u8>> {
     fill(&tree, size).filter(is_seen)
 }
 
+/// Pixels as a file, each with its red, green, blue and opacity. Nothing if there are too few of them.
+pub fn png((width, height): (u32, u32), mut pixels: Vec<u8>) -> Option<Vec<u8>> {
+    for pixel in pixels.as_chunks_mut::<4>().0.iter_mut().filter(|pixel| pixel[3] < u8::MAX) {
+        let color = ColorU8::from_rgba(pixel[0], pixel[1], pixel[2], pixel[3]).premultiply();
+        *pixel = [color.red(), color.green(), color.blue(), color.alpha()];
+    }
+    Pixmap::from_vec(pixels, IntSize::from_wh(width, height)?)?.encode_png().ok()
+}
+
 /// A picture as a small square in PNG, for a person.
 pub fn portrait(path: &Path, side: u32) -> Option<Vec<u8>> {
     let mut pixels = Pixmap::new(side, side)?;
@@ -304,7 +313,7 @@ mod tests {
 
     use plumora_link::Pixels;
 
-    use super::{Icon, draw, paint, pixels_of, shrink};
+    use super::{Icon, draw, paint, pixels_of, png, shrink};
 
     #[test]
     fn a_drawing_lies_in_the_middle() {
@@ -348,6 +357,14 @@ mod tests {
             "{shown:?}"
         );
         assert!(pixels_of(&pixels(vec![1; 5]), 2).is_none());
+    }
+
+    #[test]
+    fn pixels_become_a_file() {
+        let pixels = [[255, 0, 0, 255], [0, 200, 0, 128]].concat();
+        let read = Pixmap::decode_png(&png((2, 1), pixels.clone()).unwrap()).unwrap();
+        assert_eq!((read.width(), read.data()), (2, &[255, 0, 0, 255, 0, 100, 0, 128][..]));
+        assert!(png((3, 1), pixels).is_none());
     }
 
     #[test]

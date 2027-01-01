@@ -186,7 +186,13 @@ fn another_program_can_have_them_until_it_ends() {
     let (notices, told) = start(&bus);
     assert!(!wait(&told, stand).is_ours);
     // Those of the desktop itself are shown all the same.
-    let own = NoticeAct::Show { title: "Hello".into(), text: String::new(), is_urgent: false, icon: String::new() };
+    let own = NoticeAct::Show {
+        title: "Hello".into(),
+        text: String::new(),
+        is_urgent: false,
+        icon: String::new(),
+        file: Some("/a/picture.png".into()),
+    };
     let until = Instant::now() + Duration::from_secs(10);
     while notices.act(own.clone()).is_err() {
         assert!(Instant::now() < until);

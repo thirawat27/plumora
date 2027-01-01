@@ -1,5 +1,6 @@
 //! One message of a program, as it pops up.
 
+use std::path::PathBuf;
 use std::sync::Arc;
 
 use alovira::access::{AccessNode, Role};
@@ -46,6 +47,9 @@ pub enum Does {
     Close,
     /// Its program hears it.
     Choose(String),
+    /// Opens the file that it is about, or the folder in which that lies.
+    Open(PathBuf),
+    Folder(PathBuf),
     /// Its program wants to hear nothing, so its window comes to the front.
     Raise,
     /// Opens the field for an answer, sends it, or leaves it.
@@ -100,6 +104,10 @@ impl<'a> Card<'a> {
             }
         } else {
             buttons.extend(notice.buttons.iter().map(choice));
+        }
+        if let Some(file) = &notice.file {
+            buttons.push((Does::Open(file.clone()), words.say("Open")));
+            buttons.push((Does::Folder(file.clone()), words.say("Open the folder")));
         }
         let count = buttons.len();
         let word = |(number, (does, text)): (usize, (Does, &str))| {
@@ -160,7 +168,11 @@ impl<'a> Card<'a> {
             is_chosen |= whole.focused && (ui.ctx.input.take_key(Key::Enter) || ui.ctx.input.take_key(Key::Space));
         }
         if is_chosen && !self.replies {
-            does = Some(if notice.opens { Does::Choose(Button::WHOLE.into()) } else { Does::Raise });
+            does = Some(match &notice.file {
+                Some(file) => Does::Open(file.clone()),
+                None if notice.opens => Does::Choose(Button::WHOLE.into()),
+                None => Does::Raise,
+            });
         }
         if whole.hovered && !self.replies {
             let light = ui.surface.fill().fade(0.35);

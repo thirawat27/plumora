@@ -1,5 +1,6 @@
 //! Hears what programs send and what somebody does with it, and tells how it is.
 
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::sync::{Arc, Mutex, PoisonError};
@@ -167,8 +168,8 @@ impl Keeper<'_> {
 
     fn act(&mut self, does: NoticeAct) {
         let done = match does {
-            NoticeAct::Show { title, text, is_urgent, icon } => {
-                self.come(own(&title, &text, is_urgent, icon), 0);
+            NoticeAct::Show { title, text, is_urgent, icon, file } => {
+                self.come(own((&title, &text), is_urgent, icon, file), 0);
                 Ok(())
             }
             NoticeAct::Close(number) => {
@@ -197,11 +198,13 @@ impl Keeper<'_> {
 }
 
 /// One of the desktop itself. No program waits for what becomes of it.
-fn own(title: &str, text: &str, is_urgent: bool, icon: String) -> Came {
+fn own((title, text): (&str, &str), is_urgent: bool, icon: String, file: Option<PathBuf>) -> Came {
     let from = plumora_link::Sender { program: OWN.into(), name: "Plumora".into() };
     let weight = if is_urgent { Weight::Urgent } else { Weight::default() };
     let (title, text) = (plain(title, 1, 200), plain(text, 12, 600));
-    let notice =
-        Notice { from, title, text, weight, icon: Drawn { name: icon, ..Drawn::default() }, ..Notice::default() };
+    let file = file.filter(|file| file.is_absolute());
+    let drawn = |name: String| Drawn { name, ..Drawn::default() };
+    let picture = file.as_ref().and_then(|file| file.to_str()).map(|file| drawn(file.into()));
+    let notice = Notice { from, title, text, weight, icon: drawn(icon), picture, file, ..Notice::default() };
     Came { notice, owner: None, stays: Stays::Usual, is_transient: false, is_resident: false }
 }
