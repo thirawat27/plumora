@@ -87,7 +87,20 @@ impl Program for Menus {
     }
 
     fn topics(&self) -> &[Topic] {
-        &[Topic::Menu, Topic::Leave, Topic::Ways, Topic::Work, Topic::Timers, Topic::Clips]
+        &[
+            Topic::Menu,
+            Topic::Leave,
+            Topic::Ways,
+            Topic::Work,
+            Topic::Timers,
+            Topic::Clips,
+            // For what somebody can turn on and off with a sentence.
+            Topic::Network,
+            Topic::Bluetooth,
+            Topic::Airplane,
+            Topic::Sound,
+            Topic::NoticeStand,
+        ]
     }
 
     fn hear(&mut self, state: State, desktop: &mut Desktop) {

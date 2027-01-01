@@ -1,5 +1,6 @@
-//! What runs on the computer, how much each program needs of it, and how warm it gets.
+//! What runs on the computer, how much each program needs of it, where it may run, and how warm it gets.
 
+mod allowed;
 mod end;
 mod ledger;
 mod part;
@@ -10,6 +11,7 @@ mod watch;
 mod whole;
 mod work;
 
+pub use allowed::{allow, allowed, every_processor, is_ours, processors};
 pub use end::{How, end};
 pub use ledger::{Ledger, Spent};
 pub use part::{percent, tenths};

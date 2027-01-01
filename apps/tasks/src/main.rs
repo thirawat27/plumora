@@ -1,9 +1,10 @@
-//! `plumora-tasks`, the task manager: what runs, how much it needs, and a way to end it.
+//! `plumora-tasks`, the task manager: what runs, how much it needs, where it may run, and a way to end it.
 
 mod ending;
 mod gauges;
 mod list;
 mod only;
+mod places;
 mod rows;
 mod sensors;
 mod window;

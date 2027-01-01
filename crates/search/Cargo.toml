@@ -1,10 +1,13 @@
 [package]
 name = "plumora-search"
-description = "Finds what somebody means: words in any order, with a mistake, sums and units"
+description = "Finds what somebody means: words in any order, with a mistake, sums, units, and plans with a time"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
+
+[dependencies]
+jiff.workspace = true
 
 [lints]
 workspace = true

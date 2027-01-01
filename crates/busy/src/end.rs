@@ -4,7 +4,7 @@ use std::io;
 
 use rustix::process::{Pid, PidfdFlags, Signal, pidfd_open, pidfd_send_signal};
 
-use crate::process::{self, Process};
+use crate::process::Process;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum How {
@@ -23,8 +23,7 @@ pub fn end(process: &Process, how: How) -> io::Result<()> {
         Ok(held) => held,
         Err(error) => return gone(error),
     };
-    let place = std::path::Path::new("/proc").join(process.id.to_string());
-    if process::read(&place, process.id, 1).is_none_or(|now| now.began != process.began) {
+    if !process.is_there() {
         return Ok(());
     }
     let signal = if how == How::Asks { Signal::TERM } else { Signal::KILL };

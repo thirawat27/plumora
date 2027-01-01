@@ -178,6 +178,10 @@ All processes of a program count together, and so do those of the desktop and th
 an object in each line, with `name`, `id`, `processor` in percent of the whole computer, `memory`, `read` and `written` in
 bytes, and `processes`.
 
+"Processors…" in the task manager says on which processors the chosen program may run, for instance to keep some of them free.
+That holds for all of its processes and for those that it starts later, until the program ends, and no file keeps it. Nobody can
+choose that for the processes of somebody else.
+
 `busy all` shows how long each program has worked, the most memory that it had at once, and how much it has read from the
 disks and written to them. Programs that have ended count as well. The daemon looks once a minute, so that the last minute of a
 program that has ended can be missing. It keeps this only in the memory of the computer, and begins anew with each login.
@@ -229,6 +233,12 @@ Nothing is ever old until you choose it. Then it goes by itself, an hour after t
 earliest. Downloads always go into the trash first, and stay there for as long as everything else. `plumora --json clean` has
 an object in each line, with `kind`, `path` and `size` in bytes.
 
+## Switches in the start menu
+
+What can be on or off can be said in the start menu, in English or Thai: `dark mode on`, `turn off wifi`, `do not disturb`,
+`mute`, `เปิดโหมดมืด` or `ปิดบลูทูธ`. This works for dark mode, do not disturb, Wi-Fi, Bluetooth, airplane mode, night light, stay
+awake and the sound. Night light is then on at any hour. If something is not there, the line says why and leads to the settings.
+
 ## Timers
 
 ```sh
@@ -254,10 +264,10 @@ plumora alarm stop                        # ends it
 plumora alarm forget 2                    # takes this one out of the list
 ```
 
-In the start menu `alarm 7:30`, `alarm 7:30 pm Tea` and `wake me at 6` make one that rings once. All of them stand on the page
-"Date and time" of the settings, with their days and sounds. An alarm rings for five minutes, and its notification stays until
-somebody stops it, also on the locked screen. It does not wake up a computer that sleeps or is off: then Plumora says once that
-you have missed it. It is as loud as the computer is.
+In the start menu `alarm 7:30`, `alarm 7:30 pm Tea`, `wake me tomorrow at 6` and `ปลุก 7 โมงครึ่ง` make one that rings once. All
+of them stand on the page "Date and time" of the settings, with their days and sounds. An alarm rings for five minutes, and its
+notification stays until somebody stops it, also on the locked screen. It does not wake up a computer that sleeps or is off: then
+Plumora says once that you have missed it. It is as loud as the computer is.
 
 `plumora --json alarms` has an object in each line, with `number`, `time`, `days`, `date` for one that rings once, `sound`,
 `name` and `on`.
@@ -279,6 +289,10 @@ The calendar of the control panel shows them, and there you can add, change and 
 `~/.local/share/plumora/calendars`, in a folder for its calendar: iCalendar, as other programs read and write it. What Plumora
 does not know in such a file stays as it is, and only you can open the folder. `plumora --json calendar` has an object in
 each line, with `title`, `place`, `from`, `until`, `whole`, `repeats`, `reminder` in minutes, `calendar` and `file`.
+
+In the start menu a sentence with a time makes an event of an hour, with a reminder ten minutes before it: `meeting tomorrow at
+10`, `lunch friday 12:30`, or `ประชุมกับทีมวันศุกร์บ่าย 2`. Above everything else stands what it will be, with its day and time, and
+Enter makes it. Without a day it is today, or tomorrow if that time has passed. All of it is understood on this computer.
 
 Calendars on a server with CalDAV, such as Nextcloud, iCloud and Fastmail, have a folder each in the same place, so you can read
 and change them without the internet. Every 15 minutes, after each change and when the network is back, Plumora makes both sides

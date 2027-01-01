@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 use alovira::{Ui, rect};
 use plumora_base::complain;
 use plumora_look::corner::{bars, free, place};
-use plumora_look::link::{Act, State, Timer, Ways};
+use plumora_look::link::{Act, State};
 use plumora_look::settings::{self, SIMPLE, Simple};
 use plumora_look::surface::{Depth, Edges, Keys, Layer, Look, ScreenId, Side, Window};
 use plumora_look::{Answer, Desktop, Field, Menu, Popup, Program, open_settings, panel, turn};
@@ -20,8 +20,10 @@ use crate::found::{find, ways_out};
 use crate::grid::{Grid, Way};
 use crate::keys::{Wanted, take_keys};
 use crate::kinds::{Part, parts};
+use crate::known::Known;
 use crate::leaving::area;
 use crate::timers;
+use crate::typed;
 use crate::used::Used;
 use crate::view::{self, Foot, Pressed, ROW, ROWS, Sheet, TILES};
 
@@ -50,13 +52,6 @@ pub struct Launcher {
     known: Known,
     /// Somebody has chosen something that has a panel of its own.
     goes: Option<Goes>,
-}
-
-/// What else can be found: how somebody can leave now, and the timers that run.
-#[derive(Default)]
-struct Known {
-    ways: Ways,
-    timers: Vec<Timer>,
 }
 
 /// The menu as long as it is on the screen.
@@ -88,7 +83,7 @@ struct Found {
     files: Vec<File>,
     windows: Vec<Window>,
     programs: usize,
-    timers: Vec<Timer>,
+    known: Known,
     entries: Vec<Entry>,
 }
 
@@ -119,11 +114,7 @@ impl Launcher {
 
     /// What the daemon has told, for what is found.
     pub fn know(&mut self, state: &State) {
-        match state {
-            State::Ways(ways) => self.known.ways = ways.clone(),
-            State::Timers(timers) => self.known.timers.clone_from(timers),
-            _ => {}
-        }
+        self.known.hear(state);
     }
 
     /// What somebody has just chosen here, once.
@@ -408,11 +399,14 @@ impl Open {
             && known.files == files
             && known.windows == *windows
             && known.programs == programs
-            && known.timers == others.timers
+            && known.known == *others
         {
             return;
         }
         let mut entries = timers::of(&text, &others.timers, desktop);
+        if entries.is_empty() {
+            entries = typed::of(&text, others, desktop);
+        }
         entries.extend(find(&text, desktop, used, &files, disk.places.first().map(|place| &place.path)));
         entries.extend(ways_out(&text, &desktop.words, &others.ways));
         if known.text == text {
@@ -423,7 +417,7 @@ impl Open {
         } else {
             (self.marked, self.rolled, self.is_beside, self.foot) = (Some(0), 0.0, false, None);
         }
-        self.found = Found { text, files, windows: windows.clone(), programs, timers: others.timers.clone(), entries };
+        self.found = Found { text, files, windows: windows.clone(), programs, known: others.clone(), entries };
         ui.ctx.request_repaint();
     }
 

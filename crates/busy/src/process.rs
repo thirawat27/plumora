@@ -30,6 +30,13 @@ pub struct Process {
     pub boxed: Option<String>,
 }
 
+impl Process {
+    /// Whether it still runs, and is no other one with its number.
+    pub fn is_there(&self) -> bool {
+        read(&Path::new("/proc").join(self.id.to_string()), self.id, 1).is_some_and(|now| now.began == self.began)
+    }
+}
+
 /// Nothing if it has ended by now, also if nobody has heard of its end yet.
 pub fn read(folder: &Path, id: u32, page: u64) -> Option<Process> {
     let text = |name: &str| fs::read(folder.join(name)).map(|text| String::from_utf8_lossy(&text).into_owned());

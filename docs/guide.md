@@ -62,7 +62,7 @@ the settings. `plumora welcome` opens the window again.
 
 | Keys | What they do |
 | --- | --- |
-| Super | The start menu. Type at once to find a program, a file or a setting, or to do a sum |
+| Super | The start menu. Type at once to find a program, a file or a setting, or to do a sum. Or say what you want: `meeting tomorrow at 10`, `wake me at 7`, `dark mode on` |
 | Super+A | The control panel: network, sound, light, notifications and the calendar |
 | Super+Tab | All windows and workspaces |
 | Alt+Tab | The next window |
