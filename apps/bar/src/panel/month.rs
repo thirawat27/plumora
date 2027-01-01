@@ -1,10 +1,10 @@
-//! The calendar of a month.
+//! The calendar of a month, with a sign on the days on which something is planned.
 
 use alovira::access::{AccessNode, Role};
 use alovira::{Color, Corners, Rect, ResponseExt, TextStyle, Ui, Weight, icons, vec2};
 use jiff::civil::{Date, Weekday};
 use jiff::{ToSpan, ZonedDateTime};
-use plumora_look::words::{self, to_say};
+use plumora_look::words::to_say;
 use plumora_look::{button, ground};
 
 use super::here::{Here, PAD, SMALL};
@@ -13,6 +13,7 @@ const HEAD: f32 = 44.0;
 const DAYS: f32 = 22.0;
 const DAY: f32 = 29.0;
 const WEEKS: usize = 6;
+pub const CELLS: usize = 7 * WEEKS;
 /// A month never has more weeks, so nothing moves when another one is shown.
 pub const HIGH: f32 = HEAD + DAYS + WEEKS as f32 * DAY + PAD;
 
@@ -28,11 +29,25 @@ pub struct Month {
 }
 
 impl Month {
-    pub fn show(&mut self, ui: &mut Ui, here: &mut Here, area: Rect) {
-        self.show_at(ui, here, area, &words::now());
+    /// The day at the beginning of the first week that is shown.
+    pub fn from(&self, here: &Here, today: Date) -> Date {
+        let month = self.shown.unwrap_or_else(|| today.first_of_month());
+        first_cell(month, here.desktop.words.language().first_day())
     }
 
-    fn show_at(&mut self, ui: &mut Ui, here: &mut Here, area: Rect, now: &ZonedDateTime) {
+    /// Shows the month of this day.
+    pub fn go(&mut self, day: Date, today: Date) {
+        self.shown = Some(day.first_of_month()).filter(|month| *month != today.first_of_month());
+    }
+
+    /// `marks` says how much is planned on each day. Says which day was clicked.
+    pub fn show(
+        &mut self,
+        ui: &mut Ui,
+        here: &mut Here,
+        area: Rect,
+        (now, marks): (&ZonedDateTime, &[usize; CELLS]),
+    ) -> Option<Date> {
         ground(ui, area);
         let today = now.date();
         let month = self.shown.unwrap_or_else(|| today.first_of_month());
@@ -74,25 +89,44 @@ impl Month {
             here.text_in(ui, cell(column, HEAD, DAYS), &name, &NAME, quiet);
         }
         let mut day = first_cell(month, first);
-        for at in 0..7 * WEEKS {
+        let mut chosen = None;
+        for (at, planned) in marks.iter().copied().enumerate() {
             let place = cell(at % 7, HEAD + DAYS + (at / 7) as f32 * DAY, DAY);
             let number = day.day().to_string();
+            let around = Rect::from_center_size(place.center(), vec2(34.0, DAY - 3.0));
+            let response = button(ui, ("day", at), around, false);
+            if response.clicked {
+                chosen = Some(day);
+            }
+            ui.describe(|| {
+                let count = here.desktop.words.fill("{number} planned", &[("number", &planned.to_string())]);
+                let count = if planned > 0 { count } else { String::new() };
+                AccessNode::new(response.id, Role::Button, around, here.desktop.words.long_date(day)).value(count)
+            });
             if day == today {
                 let accent = ui.ctx.theme.accent;
-                let around = Rect::from_center_size(place.center(), vec2(34.0, DAY - 3.0));
                 ui.painter().fill(around, Corners::Round(10.0), accent);
                 here.text_in(ui, place, &number, &TODAY, Color::WHITE);
             } else {
                 let ink = if day.month() == month.month() { ink } else { quiet.fade(0.55) };
                 here.text_in(ui, place, &number, &NUMBER, ink);
             }
+            // One, or some of them.
+            let count = planned.min(3);
+            for dot in 0..count {
+                let x = place.center().x + 5.0 * (dot as f32 - 0.5 * (count as f32 - 1.0));
+                let ink = if day == today { Color::WHITE } else { ui.ctx.theme.accent };
+                let spot = Rect::from_center_size(vec2(x, place.max.y - 5.0), vec2(3.0, 3.0));
+                ui.painter().fill(spot, Corners::Capsule, ink);
+            }
             day = day.tomorrow().unwrap_or(day);
         }
+        chosen
     }
 }
 
 /// The day at the beginning of the first week.
-fn first_cell(month: Date, first: Weekday) -> Date {
+pub fn first_cell(month: Date, first: Weekday) -> Date {
     let before = (month.weekday().to_monday_zero_offset() - first.to_monday_zero_offset()).rem_euclid(7);
     month.checked_sub(before.days()).unwrap_or(month)
 }

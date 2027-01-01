@@ -210,3 +210,34 @@ fn the_arrows_go_all_the_way_down_where_it_scrolls() {
     all.dedup();
     assert!(all.len() >= 12, "{}", all.len());
 }
+
+#[test]
+fn a_day_shows_what_is_planned_and_escape_goes_back_one_by_one() {
+    let mut seen = Seen::new("en", (1366.0, 768.0)).full().known(0);
+    let today = plumora_look::words::now().date();
+    let from = today.to_datetime(jiff::civil::time(0, 0, 0, 0));
+    let is = Draft { title: "Tea".into(), from, until: from, is_whole: false, repeats: Repeat::Daily, reminder: None };
+    let it = Happening { event: EventId::default(), place: String::new(), is };
+    let first = today.first_of_month().checked_sub(jiff::ToSpan::days(7)).unwrap();
+    let until = today.last_of_month().checked_add(jiff::ToSpan::days(14)).unwrap();
+    seen.hear(State::Days(Days { from: first, until, all: vec![it], trouble: String::new() }));
+    let place = seen.place();
+    let mut click = |x: f32, y: f32| {
+        // Measured from the lower right corner, where the month is.
+        let at = vec2((place.x + place.width) as f32 - 14.0 - x, (place.y + place.height) as f32 - 14.0 - y);
+        seen.draw(vec![Event::PointerMoved(at)]);
+        seen.draw(vec![Event::PointerDown]);
+        seen.draw(vec![Event::PointerUp]);
+        seen.draw(Vec::new());
+    };
+    // Some day in the third week, the button for a new event, and the day in its form.
+    click(180.0, 110.0);
+    click(26.0, 228.0);
+    click(260.0, 150.0);
+    assert_eq!(seen.panel.plans.is_open(), (true, true, true));
+    for is in [(true, true, false), (true, false, false), (false, false, false)] {
+        assert!(!seen.key(Key::Escape));
+        assert_eq!(seen.panel.plans.is_open(), is);
+    }
+    assert!(seen.key(Key::Escape));
+}

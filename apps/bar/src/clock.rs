@@ -5,8 +5,10 @@ use std::time::Duration;
 
 use alovira::text::TextLayout;
 use alovira::{Rect, TextStyle, Ui, Weight, vec2};
-use jiff::ZonedDateTime;
-use plumora_look::settings::{BAR_DATE, BAR_SECONDS, Settings};
+use jiff::civil::DateTime;
+use jiff::{ToSpan, ZonedDateTime};
+use plumora_look::link::Happening;
+use plumora_look::settings::{BAR_DATE, BAR_EVENT, BAR_SECONDS, Settings};
 use plumora_look::words::{self, Hours, Words};
 use plumora_look::{Desktop, hours, layout};
 
@@ -18,12 +20,16 @@ const DATE: TextStyle = TextStyle::new(12.0).max_lines(1);
 const BOLD_IN_LINE: TextStyle = TextStyle::new(17.0).weight(Weight::Bold).max_lines(1);
 const DATE_IN_LINE: TextStyle = TextStyle::new(16.0).max_lines(1);
 const BESIDE: f32 = 12.0;
+/// A title can be long.
+const EVENT: f32 = 190.0;
+/// So many minutes after it has begun, it is still the next one for whoever is late.
+const LATE: i64 = 10;
 
 /// What a bar shows of the time.
 pub struct Shown {
     time: Arc<TextLayout>,
     date: Option<Arc<TextLayout>>,
-    /// The whole date, for its tip.
+    /// The whole date and the next event, for its tip.
     pub whole: String,
     /// All of it, for those who hear it.
     pub said: String,
@@ -33,7 +39,7 @@ pub struct Shown {
 }
 
 impl Shown {
-    pub fn new(ui: &mut Ui, desktop: &Desktop, rail: &Rail, lines: usize) -> Self {
+    pub fn new(ui: &mut Ui, desktop: &Desktop, rail: &Rail, lines: usize, coming: &[Happening]) -> Self {
         let Desktop { settings, words, .. } = desktop;
         let mut now = Now::at(words::now(), settings, words);
         now.seconds &= !rail.is_upright;
@@ -45,12 +51,19 @@ impl Shown {
             (_, true) => (now.time(words), words.short_date(now.time.date())),
             _ => (now.time(words), words.long_date(now.time.date())),
         };
-        let date = settings.get(&BAR_DATE).then(|| layout(ui, &date, &plain, None));
+        let (date, whole) = (settings.get(&BAR_DATE).then_some(date), words.long_date(now.time.date()));
+        let event = next(coming, now.time.datetime()).filter(|_| settings.get(&BAR_EVENT));
+        let event = event.map(|it| format!("{} {}", words.time(it.is.from.time(), now.hours, false), it.is.title));
+        let whole = event.iter().fold(whole, |whole, event| format!("{whole} · {event}"));
+        let date = event.filter(|_| !rail.is_upright).or(date).map(|date| {
+            let laid = layout(ui, &date, &plain, None);
+            if laid.size.x > EVENT { layout(ui, &date, &plain, Some(EVENT)) } else { laid }
+        });
         Self {
             time: layout(ui, &time, &bold, None),
             date,
-            said: format!("{}, {}", now.time(words), words.long_date(now.time.date())),
-            whole: words.long_date(now.time.date()),
+            said: format!("{}, {whole}", now.time(words)),
+            whole,
             is_upright: rail.is_upright,
             is_mirrored: rail.is_mirrored,
             in_line,
@@ -91,6 +104,12 @@ impl Shown {
     }
 }
 
+/// The next one of today that has a time.
+fn next(coming: &[Happening], now: DateTime) -> Option<&Happening> {
+    let begins = now.checked_sub(LATE.minutes()).unwrap_or(now);
+    coming.iter().find(|it| !it.is.is_whole && it.is.from.date() == now.date() && it.is.from > begins)
+}
+
 struct Now {
     time: ZonedDateTime,
     seconds: bool,
@@ -123,6 +142,7 @@ impl Now {
 mod tests {
     use std::time::Duration;
 
+    use plumora_look::link::{Draft, EventId, Happening, Repeat};
     use plumora_look::settings::Settings;
     use plumora_look::words::{Language, Words};
 
@@ -142,6 +162,23 @@ mod tests {
         assert_eq!((now.time(&words("th")), now.short_time()), ("09:05".to_string(), "09:05".to_string()));
         assert_eq!(now.rest(), Duration::from_millis(250));
         assert_eq!(at("2026-01-01T00:00:00+07:00[Asia/Bangkok]", "").rest(), Duration::from_secs(60));
+    }
+
+    #[test]
+    fn the_next_event_is_one_of_today() {
+        let it = |hour, day, is_whole| {
+            let from = jiff::civil::datetime(2026, 12, day, hour, 0, 0, 0);
+            let (title, repeats) = (format!("{day} {hour}"), Repeat::Never);
+            let is = Draft { title, from, until: from, is_whole, repeats, reminder: None };
+            Happening { event: EventId::default(), place: String::new(), is }
+        };
+        let coming = [it(0, 28, true), it(9, 28, false), it(12, 28, false), it(8, 29, false)];
+        let at = |hour, minute| {
+            let now = jiff::civil::datetime(2026, 12, 28, hour, minute, 0, 0);
+            super::next(&coming, now).map(|it| it.is.title.clone())
+        };
+        assert_eq!([at(7, 0), at(9, 9)], [Some("28 9".to_string()), Some("28 9".to_string())]);
+        assert_eq!([at(9, 10), at(12, 30)], [Some("28 12".to_string()), None]);
     }
 
     #[test]

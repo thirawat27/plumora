@@ -6,8 +6,8 @@ use std::time::Instant;
 use alovira::{Motion, Rect, Response, Ui, vec2};
 use plumora_base::complain;
 use plumora_look::corner;
-use plumora_look::link::{Act, Badge, State, Topic};
-use plumora_look::settings::{Bar, Edge, Hides, Part};
+use plumora_look::link::{Act, Badge, Happening, State, Topic};
+use plumora_look::settings::{Bar, Edge, Hides, Part, USAGE_COUNT};
 use plumora_look::surface::{Depth, Keys, Layer, Look, Screen, WindowId, Wish};
 use plumora_look::{
     Answer, Desktop, Item, Menu, Picture, Popup, Program, Tips, button, panel as ground, show_picture, told,
@@ -56,6 +56,8 @@ pub struct Bars {
     raised: Option<String>,
     /// The screen on which the start menu is open. Without a name it can be any.
     start_on: Option<String>,
+    /// The program that is used now, if somebody counts how long.
+    used: Option<String>,
     /// The control panel, as long as it is open.
     panel: Option<Panel>,
 }
@@ -68,6 +70,8 @@ type Opened = (Spot, Vec<Item<Does>>);
 struct Signs {
     tray: Tray,
     badges: Vec<Badge>,
+    /// The next events, for the clock.
+    coming: Vec<Happening>,
     status: Status,
     typing: Typing,
 }
@@ -140,7 +144,8 @@ impl Program for Bars {
             let bars = corner::bars(desktop.bars(), &panel.screen);
             let (look, is_done) = panel.draw(ui, desktop, &bars, &mut self.signs.status);
             if is_done {
-                self.close_panel(ui);
+                self.close_panel(desktop);
+                ui.ctx.request_repaint();
             }
             return look;
         }
@@ -153,6 +158,7 @@ impl Program for Bars {
         }
         self.spare.follow(desktop);
         self.signs.typing.follow(ui, desktop);
+        self.tell_program(desktop);
         let whole = ui.area();
         let away = self.away.entry((screen.name.clone(), bar.edge)).or_default();
         // It stays as long as its menu is open, or its windows are looked at.
@@ -187,9 +193,15 @@ impl Program for Bars {
             desktop.act(Act::Menu(None));
         }
         if opens.is_clicked {
-            if self.panel.is_some() { self.close_panel(ui) } else { self.open_panel(screen.name, desktop) }
+            if self.panel.is_some() {
+                self.close_panel(desktop)
+            } else {
+                self.open_panel(screen.name, desktop)
+            }
+            ui.ctx.request_repaint();
         } else if self.panel.is_some() && !opens.is_hovered && is_pressed(ui) {
-            self.close_panel(ui);
+            self.close_panel(desktop);
+            ui.ctx.request_repaint();
         }
         if self.menu.is_none() && opened.is_none() {
             // The program has only now told what is in it.
@@ -259,16 +271,17 @@ impl Program for Bars {
                     self.menu = None;
                 }
             }
+            State::Coming(coming) => self.signs.coming = coming,
             State::Badges(badges) => self.signs.badges = badges,
             State::Raise(program) => self.raised = Some(program),
             State::Menu(screen) => {
                 if screen.is_some() {
-                    self.panel = None;
+                    self.close_panel(desktop);
                 }
                 self.start_on = screen;
             }
             State::Keypad(is) => self.signs.typing.turn(is, desktop),
-            State::Panel if self.panel.is_some() => self.panel = None,
+            State::Panel if self.panel.is_some() => self.close_panel(desktop),
             State::Panel => {
                 let screen = desktop.used_screen().map(|screen| screen.name.clone());
                 self.open_panel(screen.unwrap_or_default(), desktop);
@@ -284,7 +297,7 @@ impl Program for Bars {
     }
 }
 
-const USUAL: [Topic; 11] = [
+const USUAL: [Topic; 12] = [
     Topic::Signs,
     Topic::SignMenu,
     Topic::Badges,
@@ -296,6 +309,7 @@ const USUAL: [Topic; 11] = [
     Topic::Popups,
     Topic::Panel,
     Topic::Keypad,
+    Topic::Coming,
 ];
 
 const WITH_PANEL: [Topic; USUAL.len() + panel::TOPICS.len()] = {
@@ -309,6 +323,16 @@ const WITH_PANEL: [Topic; USUAL.len() + panel::TOPICS.len()] = {
 };
 
 impl Bars {
+    fn tell_program(&mut self, desktop: &mut Desktop) {
+        let id = |window: &str| desktop.programs.of_window(window).map_or(window, |program| &program.id).to_string();
+        let used = desktop.windows.iter().find(|window| window.active).map(|window| id(&window.program));
+        let used = desktop.settings.get(&USAGE_COUNT).then(|| used.unwrap_or_default());
+        if let Some(program) = used.clone().filter(|_| used != self.used) {
+            desktop.act(Act::Using(program));
+        }
+        self.used = used;
+    }
+
     fn open_panel(&mut self, screen: String, desktop: &mut Desktop) {
         self.popup_closed();
         self.notices.leave(desktop);
@@ -318,10 +342,11 @@ impl Bars {
         self.panel = Some(Panel::new(screen));
     }
 
-    fn close_panel(&mut self, ui: &mut Ui) {
-        self.panel = None;
-        // Its layer goes, and the bar no longer lights the way to it.
-        ui.ctx.request_repaint();
+    /// Its layer goes, and the bar no longer lights the way to it.
+    fn close_panel(&mut self, desktop: &mut Desktop) {
+        if let Some(panel) = self.panel.take() {
+            panel.close(desktop);
+        }
     }
 }
 
@@ -342,7 +367,7 @@ fn show_parts(
     let rail = &teller.rail.clone();
     // A small bar has no room for a second line.
     let lines = if rail.is_upright || bar.zoom() >= 0.9 { 2 } else { 1 };
-    let clock = clock::Shown::new(ui, desktop, rail, lines);
+    let clock = clock::Shown::new(ui, desktop, rail, lines, &signs.coming);
     let status = signs.status.measure(ui, rail, lines, desktop);
     let typing = if signs.typing.has_button(desktop) { BUTTON } else { 0.0 };
     let mut row: Option<Row> = None;

@@ -39,6 +39,9 @@ const WORD: TextStyle = TextStyle::new(13.0).weight(Weight::Medium).max_lines(1)
 
 const WARNING: Picture = picture!("notices", "warning");
 const TIMER: Picture = picture!("notices", "timer");
+const ALARM: Picture = picture!("notices", "alarm");
+const EVENT: Picture = picture!("notices", "calendar");
+const REST: Picture = picture!("notices", "health");
 const OWN: Picture = picture!("notices", "info");
 
 /// What somebody does with it.
@@ -234,6 +237,9 @@ impl<'a> Card<'a> {
         match program(large).filter(|_| !is_own) {
             Some(icon) => show_icon(ui, place, &icon),
             None if is_own && notice.icon.name == "timer" => show_picture(ui, place, TIMER),
+            None if is_own && notice.icon.name == "alarm" => show_picture(ui, place, ALARM),
+            None if is_own && notice.icon.name == "calendar" => show_picture(ui, place, EVENT),
+            None if is_own && notice.icon.name == "health" => show_picture(ui, place, REST),
             None if notice.weight == Urgency::Urgent => show_picture(ui, place, WARNING),
             None => show_picture(ui, place, OWN),
         }

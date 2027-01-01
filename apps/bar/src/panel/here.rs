@@ -31,6 +31,10 @@ impl Here<'_> {
         self.desktop.words.say(english).to_string()
     }
 
+    pub fn fill(&self, english: &str, values: &[(&str, &str)]) -> String {
+        self.desktop.words.fill(english, values)
+    }
+
     pub fn act(&mut self, act: Act) {
         self.desktop.act(act);
     }

@@ -1,12 +1,15 @@
 //! The control panel: what somebody wants to change quickly, the calendar, and the notices that are kept. It knows more
 //! than the bars only as long as it is open.
 
+mod day;
 mod energy;
+mod form;
 mod here;
 mod kept;
 mod levels;
 mod month;
 mod music;
+mod plans;
 mod tiles;
 
 use std::time::{Duration, Instant};
@@ -26,13 +29,14 @@ use crate::status::Status;
 use here::{BAR, Here};
 use kept::Kept;
 use levels::Levels;
-use month::Month;
 use music::Seeks;
+use plans::Plans;
 use tiles::Known;
 
 pub const NAME: &str = "plumora-panel";
 /// What has to be known only for the panel.
-pub const TOPICS: [Topic; 5] = [Topic::Bluetooth, Topic::Screen, Topic::Notices, Topic::NoticeStand, Topic::Music];
+pub const TOPICS: [Topic; 6] =
+    [Topic::Bluetooth, Topic::Screen, Topic::Notices, Topic::NoticeStand, Topic::Music, Topic::Days];
 /// The daemon tells all of it at once. It is not waited for longer than this.
 const WAIT: Duration = Duration::from_millis(150);
 /// It says how old the notices are.
@@ -60,7 +64,7 @@ pub struct Panel {
     stand: Option<NoticeStand>,
     music: Option<Option<Music>>,
     levels: Levels,
-    month: Month,
+    plans: Plans,
     seeks: Seeks,
     reply: Option<Reply>,
 }
@@ -76,7 +80,7 @@ impl Panel {
             stand: None,
             music: None,
             levels: Levels::default(),
-            month: Month::default(),
+            plans: Plans::default(),
             seeks: Seeks::default(),
             reply: None,
         }
@@ -100,6 +104,7 @@ impl Panel {
             State::Bluetooth(bluetooth) => self.bluetooth = Some(bluetooth.clone()),
             State::Screen(light) => self.light = Some(*light),
             State::NoticeStand(stand) => self.stand = Some(stand.clone()),
+            State::Days(days) => self.plans.hear(days),
             State::Music(music) => self.music = Some(music.clone()),
             State::Notices(notices) => {
                 let has_reply = |number| notices.iter().any(|it: &Notice| it.number == number && it.reply.is_some());
@@ -108,6 +113,11 @@ impl Panel {
             }
             _ => {}
         }
+    }
+
+    /// What the daemon does for it alone ends.
+    pub fn close(self, desktop: &mut Desktop) {
+        desktop.act(plans::end());
     }
 
     /// How long until it can be drawn without something that jumps in a moment later.
@@ -127,7 +137,7 @@ impl Panel {
             return (Look { input, blurred: Vec::new() }, false);
         }
         ui.ctx.request_repaint_after(AGAIN);
-        if self.reply.is_none() {
+        if self.reply.is_none() && !self.plans.is_written() {
             follow_arrows(ui);
         }
         let notices = self.notices.take().unwrap_or_default();
@@ -139,6 +149,7 @@ impl Panel {
         let whole = self.show(ui, &mut here, (free, bars), status, kept);
         let is_done = here.is_done;
         self.notices = Some(notices);
+        self.plans.follow_keys(ui);
         let input_now = &mut ui.ctx.input;
         let is_outside = (input_now.pressed || input_now.secondary_clicked)
             && input_now.pointer.is_some_and(|pointer| !whole.contains(pointer));
@@ -199,7 +210,7 @@ impl Panel {
                 let list = here.place(column, 0.0, PAD + kept::HEAD, WIDTH, beside);
                 kept.show_scrolled(ui, here, list, &mut self.reply);
                 let month = here.place(column, 0.0, whole.height() - PAD - month::HIGH, WIDTH, month::HIGH);
-                self.month.show(ui, here, month);
+                self.plans.show(ui, here, month);
             }
             kept => scrolled(ui, "rest", column, |ui| self.show_rest(ui, here, kept)),
         }
@@ -246,7 +257,7 @@ impl Panel {
     /// The calendar, and below it the notices.
     fn show_rest(&mut self, ui: &mut Ui, here: &mut Here, kept: Option<Kept<'_>>) {
         let area = ui.allocate(vec2(ui.available_width(), month::HIGH));
-        self.month.show(ui, here, area);
+        self.plans.show(ui, here, area);
         ui.space(GAP);
         if let Some(kept) = kept {
             let head = ui.allocate(vec2(ui.available_width(), kept::HEAD));
