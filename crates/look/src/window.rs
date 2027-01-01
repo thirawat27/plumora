@@ -22,7 +22,7 @@ pub struct Popup {
     pub takes_clicks: bool,
 }
 
-const CORNERS: f32 = 16.0;
+pub(crate) const CORNERS: f32 = 16.0;
 /// So high is the part at the top by which it can be moved.
 const TITLE: f32 = 62.0;
 /// How far beside an edge it can be taken, and how long a corner is.

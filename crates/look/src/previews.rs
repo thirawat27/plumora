@@ -9,6 +9,7 @@ use crate::desktop::Desktop;
 use crate::parts::button;
 use crate::pictures::show_icon;
 use crate::text::layout;
+use crate::window::CORNERS;
 
 const TITLE: TextStyle = TextStyle::new(13.0).max_lines(1);
 /// The room for the picture of a window.
@@ -103,7 +104,11 @@ fn show_one(ui: &mut Ui, place: Rect, small: &Small, desktop: &Desktop, is_from_
 /// Shows how a window looks now, or the icon of its program in this size until that is known.
 pub fn show_window(ui: &mut Ui, room: Rect, (window, program): (WindowId, &str), icon: f32, desktop: &Desktop) {
     match image(ui, window, desktop) {
-        Some((image, size)) => ui.painter().image(within(room, size), 6.0, image),
+        Some((image, size, whole)) => {
+            let place = within(room, size);
+            let corners = corners_of(place.width() * ui.ctx.pixels_per_point() / whole);
+            ui.painter().image(place, corners, image);
+        }
         None => {
             let size = icon.min(room.width()).min(room.height());
             let icon = desktop.programs.icon_of_window(program, (size * ui.ctx.pixels_per_point()).round() as u32);
@@ -112,8 +117,14 @@ pub fn show_window(ui: &mut Ui, room: Rect, (window, program): (WindowId, &str),
     }
 }
 
-/// The last picture of a window, and its size in pixels.
-fn image(ui: &mut Ui, window: WindowId, desktop: &Desktop) -> Option<(ImageId, Vec2)> {
+/// The corners of a window that is so many times as large as it is. They are as round as on the window itself, where its
+/// picture has nothing but black, and never sharp.
+fn corners_of(scale: f32) -> f32 {
+    ((CORNERS + 2.0) * scale).max(6.0)
+}
+
+/// The last picture of a window, its size in pixels, and how wide the window itself is.
+fn image(ui: &mut Ui, window: WindowId, desktop: &Desktop) -> Option<(ImageId, Vec2, f32)> {
     let taken = desktop.picture(window)?;
     let (width, height) = taken.picture.size;
     let id = Id::new(("picture of a window", window.0));
@@ -124,7 +135,7 @@ fn image(ui: &mut Ui, window: WindowId, desktop: &Desktop) -> Option<(ImageId, V
         _ => ui.ctx.add_image(width, height, taken.picture.pixels.clone())?,
     };
     ui.ctx.set(id, (image, taken.number));
-    Some((image, vec2(width as f32, height as f32)))
+    Some((image, vec2(width as f32, height as f32), taken.picture.whole.0.max(1) as f32))
 }
 
 /// In the middle of the room, and as large as fits, but never larger than its own pixels are.
@@ -141,7 +152,7 @@ fn line(ui: &mut Ui, text: &str, long: f32) -> std::sync::Arc<TextLayout> {
 mod tests {
     use alovira::{rect, vec2};
 
-    use super::{BETWEEN, ITEM, PADDING, size, within};
+    use super::{BETWEEN, ITEM, PADDING, corners_of, size, within};
 
     #[test]
     fn a_picture_keeps_its_shape() {
@@ -149,6 +160,13 @@ mod tests {
         assert_eq!(within(room, vec2(400.0, 100.0)), rect(0.0, 25.0, 200.0, 50.0));
         assert_eq!(within(room, vec2(300.0, 300.0)), rect(50.0, 0.0, 100.0, 100.0));
         assert_eq!(within(room, vec2(20.0, 10.0)), rect(90.0, 45.0, 20.0, 10.0));
+    }
+
+    #[test]
+    fn corners_are_as_round_as_on_the_window() {
+        assert_eq!(corners_of(1.0), 18.0);
+        assert_eq!(corners_of(0.5), 9.0);
+        assert_eq!(corners_of(0.1), 6.0);
     }
 
     #[test]

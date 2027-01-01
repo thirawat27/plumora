@@ -136,7 +136,8 @@ fn upright(picture: WindowPicture, turn: Transform) -> WindowPicture {
             pixels.extend(old[y * wide + x]);
         }
     }
-    WindowPicture { size: (size.0 as u32, size.1 as u32), pixels }
+    let size = (size.0 as u32, size.1 as u32);
+    WindowPicture { size, whole: size, pixels }
 }
 
 impl Dispatch<Session, usize> for Shots {
@@ -210,7 +211,7 @@ mod tests {
         let lines: Vec<&str> = rows.split(' ').collect();
         let pixels = lines.concat().bytes().flat_map(|letter| [letter, 0, 0, 255]).collect();
         let size = (lines[0].len() as u32, lines.len() as u32);
-        let WindowPicture { size, pixels } = upright(WindowPicture { size, pixels }, turn);
+        let WindowPicture { size, pixels, .. } = upright(WindowPicture { size, whole: size, pixels }, turn);
         let letters: Vec<u8> = pixels.chunks(4).map(|pixel| pixel[0]).collect();
         let rows = letters.chunks(size.0 as usize).map(|row| String::from_utf8(row.to_vec()).unwrap());
         rows.collect::<Vec<_>>().join(" ")

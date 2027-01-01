@@ -29,6 +29,8 @@ use crate::windows::WindowId;
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct WindowPicture {
     pub size: (u32, u32),
+    /// How many pixels it has on the screen, before it was made smaller.
+    pub whole: (u32, u32),
     /// Row by row: red, green, blue and opacity.
     pub pixels: Vec<u8>,
 }
@@ -239,7 +241,7 @@ impl Memory {
             self.file.read_exact_at(&mut rows, at * step)?;
             pixels.extend((0..size.0 as usize).flat_map(|across| order.middle(&rows, row, across, part)));
         }
-        Ok(WindowPicture { size, pixels })
+        Ok(WindowPicture { size, whole: self.size, pixels })
     }
 }
 
