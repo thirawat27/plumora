@@ -7,6 +7,7 @@ use std::os::unix::net::UnixStream;
 use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::mpsc::{Receiver, Sender, channel};
 use std::time::{Duration, Instant};
 use std::{fs, thread};
 
@@ -14,11 +15,14 @@ use plumora_surface::Client;
 use wayland_client::globals::{GlobalListContents, registry_queue_init};
 use wayland_client::protocol::wl_buffer::WlBuffer;
 use wayland_client::protocol::wl_compositor::WlCompositor;
+use wayland_client::protocol::wl_keyboard::{self, WlKeyboard};
+use wayland_client::protocol::wl_pointer::{self, WlPointer};
 use wayland_client::protocol::wl_registry::{self, WlRegistry};
+use wayland_client::protocol::wl_seat::{self, WlSeat};
 use wayland_client::protocol::wl_shm::{Format, WlShm};
 use wayland_client::protocol::wl_shm_pool::WlShmPool;
 use wayland_client::protocol::wl_surface::WlSurface;
-use wayland_client::{Connection, Dispatch, QueueHandle, delegate_noop};
+use wayland_client::{Connection, Dispatch, QueueHandle, WEnum, delegate_noop};
 use wayland_protocols::xdg::shell::client::xdg_surface::{self, XdgSurface};
 use wayland_protocols::xdg::shell::client::xdg_toplevel::{self, XdgToplevel};
 use wayland_protocols::xdg::shell::client::xdg_wm_base::{self, XdgWmBase};
@@ -85,6 +89,21 @@ pub fn until(client: &mut Client, mut is: impl FnMut(&Client) -> bool) {
 pub struct Program {
     connection: Connection,
     window: XdgToplevel,
+    pub heard: Receiver<Heard>,
+}
+
+/// What somebody does with the window.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Heard {
+    /// It has the keyboard.
+    Uses,
+    /// The number of the key, and whether it is down.
+    Key(u32, bool),
+    /// What is held.
+    Holds(u32),
+    At(f64, f64),
+    Button(u32, bool),
+    Scrolls(f64),
 }
 
 impl Program {
@@ -95,6 +114,7 @@ impl Program {
         let compositor: WlCompositor = list.bind(&handle, 4..=6, ()).unwrap();
         let shm: WlShm = list.bind(&handle, 1..=1, ()).unwrap();
         let shell: XdgWmBase = list.bind(&handle, 1..=5, ()).unwrap();
+        let _seat: WlSeat = list.bind(&handle, 5..=5, ()).unwrap();
         let memory = rustix::fs::memfd_create("window", rustix::fs::MemfdFlags::CLOEXEC).unwrap();
         let mut file = fs::File::from(memory);
         file.write_all(&[255; 200 * 100 * 4]).unwrap();
@@ -106,10 +126,11 @@ impl Program {
         window.set_title(title.into());
         window.set_app_id(program.into());
         surface.commit();
-        let mut inside = Inside { surface, role, buffer };
+        let (says, heard) = channel();
+        let mut inside = Inside { surface, role, buffer, says, hands: (false, false) };
         connection.flush().unwrap();
         thread::spawn(move || while queue.blocking_dispatch(&mut inside).is_ok() {});
-        Self { connection, window }
+        Self { connection, window, heard }
     }
 
     /// Its window goes as if the program had ended.
@@ -128,6 +149,76 @@ struct Inside {
     surface: WlSurface,
     role: XdgSurface,
     buffer: WlBuffer,
+    says: Sender<Heard>,
+    /// Whether it hears a pointer and a keyboard.
+    hands: (bool, bool),
+}
+
+impl Inside {
+    fn say(&self, heard: Heard) {
+        // A test may not want to hear it.
+        let _ = self.says.send(heard);
+    }
+}
+
+impl Dispatch<WlSeat, ()> for Inside {
+    fn event(
+        state: &mut Self,
+        seat: &WlSeat,
+        event: wl_seat::Event,
+        (): &(),
+        _: &Connection,
+        handle: &QueueHandle<Self>,
+    ) {
+        let wl_seat::Event::Capabilities { capabilities: WEnum::Value(has) } = event else { return };
+        if has.contains(wl_seat::Capability::Pointer) && !std::mem::replace(&mut state.hands.0, true) {
+            seat.get_pointer(handle, ());
+        }
+        if has.contains(wl_seat::Capability::Keyboard) && !std::mem::replace(&mut state.hands.1, true) {
+            seat.get_keyboard(handle, ());
+        }
+    }
+}
+
+impl Dispatch<WlKeyboard, ()> for Inside {
+    fn event(
+        state: &mut Self,
+        _: &WlKeyboard,
+        event: wl_keyboard::Event,
+        (): &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        match event {
+            wl_keyboard::Event::Enter { .. } => state.say(Heard::Uses),
+            wl_keyboard::Event::Key { key, state: WEnum::Value(is), .. } => {
+                state.say(Heard::Key(key, is == wl_keyboard::KeyState::Pressed));
+            }
+            wl_keyboard::Event::Modifiers { mods_depressed, .. } => state.say(Heard::Holds(mods_depressed)),
+            _ => {}
+        }
+    }
+}
+
+impl Dispatch<WlPointer, ()> for Inside {
+    fn event(
+        state: &mut Self,
+        _: &WlPointer,
+        event: wl_pointer::Event,
+        (): &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        match event {
+            wl_pointer::Event::Enter { surface_x: x, surface_y: y, .. }
+            | wl_pointer::Event::Motion { surface_x: x, surface_y: y, .. } => state.say(Heard::At(x, y)),
+            wl_pointer::Event::Button { button, state: WEnum::Value(is), .. } => {
+                state.say(Heard::Button(button, is == wl_pointer::ButtonState::Pressed));
+            }
+            wl_pointer::Event::Axis { value, .. } => state.say(Heard::Scrolls(value)),
+            _ => {}
+        }
+    }
 }
 
 impl Dispatch<XdgSurface, ()> for Inside {

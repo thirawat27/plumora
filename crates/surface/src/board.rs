@@ -200,7 +200,7 @@ fn sign_of(symbol: Keysym) -> Option<char> {
 }
 
 /// How each sign is written in each layout. The easiest way counts.
-fn signs(keys: &Keymap) -> HashMap<(u32, char), Stroke> {
+pub(crate) fn signs(keys: &Keymap) -> HashMap<(u32, char), Stroke> {
     let mut all: HashMap<(u32, char), Stroke> = HashMap::new();
     for layout in 0..keys.num_layouts() {
         let (first, last) = (keys.min_keycode().raw().max(8) - 8, keys.max_keycode().raw() - 8);
@@ -215,7 +215,7 @@ fn signs(keys: &Keymap) -> HashMap<(u32, char), Stroke> {
 }
 
 /// Puts signs on keys that no keyboard has. Four of them share one.
-fn with_more(mut text: String, keys: &Keymap, more: &BTreeSet<char>) -> Option<String> {
+pub(crate) fn with_more(mut text: String, keys: &Keymap, more: &BTreeSet<char>) -> Option<String> {
     let mut spare = SPARE.into_iter().flatten().filter_map(|key| keys.key_get_name(code(key)));
     let more: Vec<char> = more.iter().copied().collect();
     let mut lines = String::new();

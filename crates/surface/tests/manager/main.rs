@@ -4,6 +4,7 @@
 #![allow(clippy::print_stderr)]
 
 mod casts;
+mod distant;
 mod popups;
 mod support;
 mod windows;

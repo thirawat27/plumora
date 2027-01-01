@@ -31,6 +31,9 @@ use wayland_protocols::ext::image_copy_capture::v1::client::ext_image_copy_captu
     self as session, ExtImageCopyCaptureSessionV1 as Session,
 };
 
+use wayland_protocols_wlr::virtual_pointer::v1::client::zwlr_virtual_pointer_manager_v1::ZwlrVirtualPointerManagerV1;
+use wayland_protocols_wlr::virtual_pointer::v1::client::zwlr_virtual_pointer_v1::ZwlrVirtualPointerV1;
+
 use crate::captures::Hears;
 use crate::protocol::luminus_desktop_v1::{self as desktop, LuminusDesktopV1 as Desktop};
 use crate::protocol::luminus_window_v1::{self as window, LuminusWindowV1 as Window};
@@ -156,6 +159,8 @@ impl Dispatch<Frame, WindowId> for State {
     }
 }
 
+delegate_noop!(State: ZwlrVirtualPointerManagerV1);
+delegate_noop!(State: ZwlrVirtualPointerV1);
 delegate_noop!(State: Sources);
 delegate_noop!(State: Screens);
 delegate_noop!(State: Source);

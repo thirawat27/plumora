@@ -10,6 +10,7 @@ use wayland_protocols::ext::image_capture_source::v1::client::ext_output_image_c
 use super::Client;
 use crate::captures::WindowPicture;
 use crate::cast::{Cast, CastOf, CastSaid, CastTo};
+use crate::distant::Distant;
 use crate::error::Error;
 use crate::screens::ScreenId;
 use crate::shots::{self, ScreenPicture};
@@ -55,6 +56,15 @@ impl Client {
     pub fn recast(&self, cast: &Cast, of: CastOf) -> Result<(), Error> {
         cast.show(self.cast_source(of)?);
         Ok(())
+    }
+
+    /// Somebody far away uses the pointer and the keyboard from now on, until this is dropped. The places that they point at
+    /// are on one of these screens. `layouts` and `variants` are as in [`Board::new`](crate::Board::new).
+    pub fn lend(&self, screens: &[ScreenId], layouts: &str, variants: &str) -> Result<Distant, Error> {
+        let seat = self.seat.as_ref().ok_or_else(|| Error::Unable("wl_seat".into()))?;
+        let outputs = screens.iter().filter_map(|id| Some((*id, self.state.screens.output(*id)?))).collect::<Vec<_>>();
+        let handle = self.queue.handle();
+        Distant::new(&self.connection, (&self.offered, seat), &outputs, (layouts, variants), &handle)
     }
 
     fn cast_source(&self, of: CastOf) -> Result<ExtImageCaptureSourceV1, Error> {
