@@ -21,6 +21,10 @@
 <td width="50%"><img src="docs/screenshots/files.webp" alt="Pictures in the file manager, and icons on the desktop"><br>The files</td>
 <td width="50%"><img src="docs/screenshots/panel.webp" alt="The control panel with notifications and the calendar"><br>The control panel</td>
 </tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/desktop.webp" alt="Cards on the wallpaper: a month, events, music, how busy the computer is, and a note"><br>Things on the desktop</td>
+<td width="50%"><img src="docs/screenshots/tasks.webp" alt="The task manager with the programs that run"><br>The task manager</td>
+</tr>
 </table>
 
 All pictures are of the running desktop.
