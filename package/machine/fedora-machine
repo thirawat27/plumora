@@ -4,6 +4,7 @@ dracut
 e2fsprogs
 firefox
 foot
+greetd
 kbd
 procps-ng
 systemd-pam

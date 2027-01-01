@@ -6,6 +6,7 @@ e2fsprogs
 findutils
 foot
 gawk
+greetd
 kbd
 kernel-default
 procps

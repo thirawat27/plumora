@@ -56,15 +56,27 @@ package=$(ls $given/plumora*.deb $given/plumora*.rpm $given/plumora*.pkg.tar.zst
 # What is there. systemd itself writes beside its keys, under another name first, whenever it likes.
 files() { find /usr /etc -xdev ! -path '/etc/systemd/.import-pubring.*' | sort; }
 before=$(files)
-case $package in
-*.deb) dpkg --install "$package" ;;
-# rpm 6 takes no package without a signature. Only a release has one.
-*.rpm) rpm --install --nosignature "$package" ;;
-*) pacman --upgrade --noconfirm "$package" ;;
-esac > /tmp/install.log 2>&1 || { cat /tmp/install.log; fail "the package does not install"; }
+# put <package>, take <name>: install and remove it.
+put() {
+    case $1 in
+    *.deb) dpkg --install "$1" ;;
+    # rpm 6 takes no package without a signature. Only a release has one.
+    *.rpm) rpm --install --nosignature "$1" ;;
+    *) pacman --upgrade --noconfirm "$1" ;;
+    esac > /tmp/install.log 2>&1 || { cat /tmp/install.log; fail "$1 does not install"; }
+}
+take() {
+    case $package in
+    *.deb) dpkg --purge "$1" ;;
+    *.rpm) rpm --erase "$1" ;;
+    *) pacman --remove --noconfirm "$1" ;;
+    esac > /tmp/remove.log 2>&1 || { cat /tmp/remove.log; fail "$1 does not go"; }
+}
+put "$package"
 [ "$(plumora-session --version)" = "plumora $(cat $given/version)" ] || fail "it has another version"
 lacks=$(while read -r file; do [ -x "/usr/$file" ] || echo "$file"; done < $given/programs)
 [ -z "$lacks" ] || fail "the package lacks $lacks"
+[ -e /usr/share/plumora/words/de.po ] || fail "the package lacks the languages"
 
 # A page that tells what happens to it. No other server is on every distribution.
 cat > /tmp/page.sh <<'END'
@@ -295,12 +307,39 @@ step "use programs again"
 use_programs effects
 log_out
 
+step "log in on the login screen"
+put "$(find $given/greeter -type f)"
+settings=/etc/greetd/config.toml
+# The user that the distribution has made for it. Everything else is as docs/greeter.md says.
+guard=$(sed -n 's/^user *= *"\(.*\)".*/\1/p' $settings | tail -n 1)
+id "$guard" > /dev/null || fail "the distribution has no user for the login screen: $(cat $settings)"
+cp $settings /tmp/greetd.before
+printf '[terminal]\nvt = 1\n[default_session]\ncommand = "plumora-greeter"\nuser = "%s"\n' "$guard" > $settings
+install -d -o "$guard" -m 700 /var/lib/plumora-greeter
+is_asked() { pgrep -u "$guard" -x plumora-greeter; }
+greeter_fails() { ask shot greeter-failed; systemctl status --no-pager --lines 40 greetd; fail "$*"; }
+systemctl start greetd || greeter_fails "greetd does not start"
+until_so 20 is_asked || greeter_fails "there is no login screen"
+sleep 5
+ask shot greeter
+for key in w r o n g ret; do ask key $key; sleep 0.05; done
+sleep 6
+ask shot greeter-wrong
+! pgrep -u plum -x plumora-session || greeter_fails "a wrong password is good enough"
+for key in p l u m o r a minus t e s t ret; do ask key $key; sleep 0.05; done
+until_so 30 pgrep -u plum -x plumora-bar || greeter_fails "the password is not good enough"
+until_so 10 sh -c "! pgrep -x plumora-greeter" || greeter_fails "the login screen stays"
+sleep 3
+ask shot greeter-in
+pkill -TERM -u plum -x plumora-session
+until_so 20 is_asked || greeter_fails "the login screen does not come back"
+systemctl stop greetd
+until_so 10 gone || greeter_fails "the login screen does not end"
+cp /tmp/greetd.before $settings
+take plumora-greeter
+
 step "remove"
-case $package in
-*.deb) dpkg --purge plumora ;;
-*.rpm) rpm --erase plumora ;;
-*) pacman --remove --noconfirm plumora ;;
-esac > /tmp/remove.log 2>&1 || { cat /tmp/remove.log; fail "the package does not go"; }
+take plumora
 after=$(files)
 [ "$before" = "$after" ] || {
     # Not every distribution has diff. What is gone stands at the left, what is new further right.

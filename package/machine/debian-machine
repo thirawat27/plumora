@@ -2,6 +2,7 @@ dbus
 dbus-user-session
 e2fsprogs
 foot
+greetd
 initramfs-tools
 kbd
 libpam-systemd

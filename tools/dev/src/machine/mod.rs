@@ -36,10 +36,18 @@ pub fn tries(root: &Path, distribution: Distribution, package: &Package) -> Resu
     fs::copy(&package.file, folder.join(name)).map_err(said)?;
     fs::copy(package.folder.join(PROGRAMS), folder.join(PROGRAMS)).map_err(said)?;
     fs::copy(root.join("tools/machine/inside.sh"), folder.join("inside.sh")).map_err(said)?;
+    // The login screen has a package of its own.
+    let greeter = folder.join("greeter");
+    let _ = fs::remove_dir_all(&greeter);
+    fs::create_dir(&greeter).map_err(said)?;
+    for file in fs::read_dir(package.folder.join("greeter")).map_err(said)? {
+        let file = file.map_err(said)?;
+        fs::copy(file.path(), greeter.join(file.file_name())).map_err(said)?;
+    }
     fs::write(folder.join("version"), format!("{}\n", version())).map_err(said)?;
     run(Command::new("tar")
         .current_dir(&folder)
-        .args(["-cf", "given.tar", "inside.sh", "version", PROGRAMS])
+        .args(["-cf", "given.tar", "inside.sh", "version", "greeter", PROGRAMS])
         .arg(name))?;
     println!("{}: starting the machine", distribution.name);
     start_on_linux(root, &folder)
