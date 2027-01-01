@@ -93,7 +93,7 @@ impl Files {
         let mut rest = whole.below(top::HIGH);
         if self.shows_side && whole.wide() >= NARROW {
             self.places(ui, rest.with(rest.part(0.0, side::WIDE)), desktop);
-            rest = rest.with(rest.part(side::WIDE, rest.wide()));
+            rest = rest.with(rest.part(side::WIDE + 6.0, rest.wide()));
         } else {
             rest = rest.with(rest.part(8.0, rest.wide()));
         }

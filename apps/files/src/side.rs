@@ -3,7 +3,7 @@
 use std::path::Path;
 
 use alovira::{Icon as Sign, Rect, Scroll, TextStyle, Ui, Weight, vec2};
-use plumora_look::{Desktop, Icon, Picture, button, layout, picture, show_icon, told, told_heading, told_text};
+use plumora_look::{Desktop, Icon, Picture, button, ground, layout, picture, show_icon, told, told_heading, told_text};
 
 use crate::does::Does;
 use crate::drives::{Distant, Drive};
@@ -12,7 +12,9 @@ use crate::lay::Lay;
 use crate::small::{sign, size_text, write};
 use crate::state::{Files, Goal};
 
-pub const WIDE: f32 = 196.0;
+pub const WIDE: f32 = 204.0;
+/// Around the ground on which they lie.
+const INSET: f32 = 8.0;
 const ROW: f32 = 34.0;
 const HEAD: f32 = 30.0;
 const PAD: f32 = 12.0;
@@ -43,7 +45,10 @@ fn plain(name: &str, picture: Picture, is_on: bool) -> Line<'_> {
 impl Files {
     pub fn places(&mut self, ui: &mut Ui, lay: Lay, desktop: &mut Desktop) {
         let name = ui.name("places");
-        let inner = lay.with(lay.part(6.0, lay.wide() - 6.0));
+        let all = lay.part(INSET, lay.wide());
+        let all = Rect::from_min_max(all.min, vec2(all.max.x, all.max.y - INSET));
+        ground(ui, all);
+        let inner = lay.with(all.shrink(4.0));
         ui.at(name, inner.area, |ui| {
             ui.spacing = 0.0;
             Scroll::vertical().id("places").show(ui, |ui| self.all_places(ui, lay.is_mirrored, desktop));
