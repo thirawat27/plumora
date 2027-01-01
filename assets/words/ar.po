@@ -5855,3 +5855,60 @@ msgstr "من يلمس أحدها وهو موصول يفتح الشاشات ال�
 
 msgid "Or touch your security key."
 msgstr "أو المس مفتاح الأمان."
+
+msgid "Choose an icon"
+msgstr "اختر أيقونة"
+
+msgid "Change the shortcut"
+msgstr "تعديل الاختصار"
+
+msgid "New shortcut"
+msgstr "اختصار جديد"
+
+msgid "There is one like that already."
+msgstr "يوجد واحد مثله بالفعل."
+
+msgid "Nothing can be written into this folder."
+msgstr "لا يمكن الكتابة في هذا المجلد."
+
+msgid "It could not be saved."
+msgstr "تعذر الحفظ."
+
+msgid "Program"
+msgstr "برنامج"
+
+msgid "File or folder"
+msgstr "ملف أو مجلد"
+
+msgid "Web page"
+msgstr "صفحة ويب"
+
+msgid "Look for an icon, or write where a picture is"
+msgstr "ابحث عن أيقونة أو اكتب مكان صورة"
+
+msgid "Choose a program from the list."
+msgstr "اختر برنامجًا من القائمة."
+
+msgid "Choose a file or a folder from the list."
+msgstr "اختر ملفًا أو مجلدًا من القائمة."
+
+msgid "Write the address of the page, such as example.com."
+msgstr "اكتب عنوان الصفحة، مثل example.com."
+
+msgid "It needs a name."
+msgstr "يحتاج إلى اسم."
+
+msgid "There is no folder for the desktop."
+msgstr "لا يوجد مجلد لسطح المكتب."
+
+msgid "It is on the desktop now."
+msgstr "أصبح على سطح المكتب الآن."
+
+msgid "Not everything came onto the desktop."
+msgstr "لم يصل كل شيء إلى سطح المكتب."
+
+msgid "Put on the desktop"
+msgstr "ضع على سطح المكتب"
+
+msgid "Remove from the desktop"
+msgstr "أزل من سطح المكتب"

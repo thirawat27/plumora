@@ -5855,3 +5855,60 @@ msgstr "ใครที่แตะกุญแจขณะเสียบอย
 
 msgid "Or touch your security key."
 msgstr "หรือแตะกุญแจความปลอดภัย"
+
+msgid "Choose an icon"
+msgstr "เลือกไอคอน"
+
+msgid "Change the shortcut"
+msgstr "แก้ไขทางลัด"
+
+msgid "New shortcut"
+msgstr "ทางลัดใหม่"
+
+msgid "There is one like that already."
+msgstr "มีทางลัดนี้อยู่แล้ว"
+
+msgid "Nothing can be written into this folder."
+msgstr "เขียนลงโฟลเดอร์นี้ไม่ได้"
+
+msgid "It could not be saved."
+msgstr "บันทึกไม่สำเร็จ"
+
+msgid "Program"
+msgstr "โปรแกรม"
+
+msgid "File or folder"
+msgstr "ไฟล์หรือโฟลเดอร์"
+
+msgid "Web page"
+msgstr "หน้าเว็บ"
+
+msgid "Look for an icon, or write where a picture is"
+msgstr "ค้นหาไอคอน หรือพิมพ์ตำแหน่งของรูป"
+
+msgid "Choose a program from the list."
+msgstr "เลือกโปรแกรมจากรายการ"
+
+msgid "Choose a file or a folder from the list."
+msgstr "เลือกไฟล์หรือโฟลเดอร์จากรายการ"
+
+msgid "Write the address of the page, such as example.com."
+msgstr "พิมพ์ที่อยู่ของหน้าเว็บ เช่น example.com"
+
+msgid "It needs a name."
+msgstr "ต้องมีชื่อ"
+
+msgid "There is no folder for the desktop."
+msgstr "ไม่มีโฟลเดอร์สำหรับเดสก์ท็อป"
+
+msgid "It is on the desktop now."
+msgstr "วางบนเดสก์ท็อปแล้ว"
+
+msgid "Not everything came onto the desktop."
+msgstr "วางบนเดสก์ท็อปได้ไม่ครบ"
+
+msgid "Put on the desktop"
+msgstr "วางบนเดสก์ท็อป"
+
+msgid "Remove from the desktop"
+msgstr "เอาออกจากเดสก์ท็อป"
