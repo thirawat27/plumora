@@ -23,6 +23,7 @@ impl Files {
             Some(3) => Some(Does::TwoSides),
             Some(4 | 6) => Some(Does::Path),
             Some(5) => Some(Does::Again),
+            Some(7) => Some(Does::Aside),
             Some(9) => Some(Does::Side),
             Some(10) => Some(Does::Menu(Which::Main)),
             _ => None,

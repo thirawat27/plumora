@@ -282,10 +282,10 @@ pub const THINGS: [Thing; 159] = [
     thing("", "programs", to_say("Sets of work"), to_say("switch activity save session workspace")),
     thing("", "programs", to_say("Kinds of files"), to_say("open with file types")),
     thing(
-        "files.list files.order files.turned files.hidden",
+        "files.list files.order files.turned files.hidden files.preview",
         "programs",
         to_say("How folders look"),
-        to_say("files folders hidden list sort order"),
+        to_say("files folders hidden list sort order preview"),
     ),
     thing("", "programs", to_say("Programs in the start menu"), to_say("hide rename edit command launcher")),
     thing("", "network", to_say("Hidden network"), to_say("wifi wireless ssid name join")),

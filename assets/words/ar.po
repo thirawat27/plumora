@@ -4428,8 +4428,8 @@ msgstr "التنزيلات"
 msgid "How folders look"
 msgstr "مظهر المجلدات"
 
-msgid "files folders hidden list sort order"
-msgstr "ملفات مجلدات مخفية قائمة ترتيب فرز"
+msgid "files folders hidden list sort order preview"
+msgstr "ملفات مجلدات مخفية قائمة ترتيب فرز معاينة"
 
 msgid "Folder"
 msgstr "مجلد"
@@ -4837,3 +4837,21 @@ msgstr "حتى ينتهي البرنامج"
 
 msgid "All processors"
 msgstr "كل المعالجات"
+
+msgid "In a window that is wide enough and has only one side."
+msgstr "في نافذة واسعة بما يكفي وبجانب واحد فقط."
+
+msgid "Preview beside the files"
+msgstr "معاينة بجانب الملفات"
+
+msgid "Choose a file to see here what is in it"
+msgstr "اختر ملفًا لترى محتواه هنا"
+
+msgid "The window has no room for the preview now"
+msgstr "لا مكان للمعاينة في النافذة الآن"
+
+msgid "The preview comes back when there is only one side"
+msgstr "تعود المعاينة عندما يبقى جانب واحد فقط"
+
+msgid "It is on another computer. The space key shows it."
+msgstr "هذا الملف على حاسوب آخر. يعرضه مفتاح المسافة."

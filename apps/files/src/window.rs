@@ -86,17 +86,24 @@ impl Files {
         })
     }
 
+    fn has_places(&self) -> bool {
+        self.shows_side && self.room.width() >= NARROW
+    }
+
+    /// So far from the start of the window the files begin.
+    pub fn begin(&self) -> f32 {
+        if self.has_places() { side::WIDE + 6.0 } else { 8.0 }
+    }
+
     fn draw_all(&mut self, ui: &mut Ui, whole: Lay, desktop: &mut Desktop) {
         let (left, right) = Buttons::of(&desktop.settings, &desktop.words).room();
         let taken = if whole.is_mirrored { (right, left) } else { (left, right) };
         self.bar(ui, whole.top(top::HIGH), taken, desktop);
         let mut rest = whole.below(top::HIGH);
-        if self.shows_side && whole.wide() >= NARROW {
+        if self.has_places() {
             self.places(ui, rest.with(rest.part(0.0, side::WIDE)), desktop);
-            rest = rest.with(rest.part(side::WIDE + 6.0, rest.wide()));
-        } else {
-            rest = rest.with(rest.part(8.0, rest.wide()));
         }
+        rest = rest.with(rest.part(self.begin(), rest.wide()));
         if self.tabs.len() > 1 {
             self.tab_row(ui, rest.top(top::TABS), desktop);
             rest = rest.below(top::TABS);
@@ -110,8 +117,15 @@ impl Files {
     fn sides(&mut self, ui: &mut Ui, lay: Lay, desktop: &mut Desktop) {
         let count = self.tabs[self.at].sides.len();
         if count == 1 {
-            return self.content(ui, lay, 0, desktop);
+            let wide = self.wide_of_aside().filter(|_| self.view.has_preview);
+            let files = lay.with(lay.part(0.0, lay.wide() - wide.unwrap_or(0.0)));
+            self.content(ui, files, 0, desktop);
+            return match wide {
+                Some(wide) => self.beside_files(ui, lay.with(lay.at_end(4.0, wide - 4.0)), desktop),
+                None => self.aside = None,
+            };
         }
+        self.aside = None;
         let half = 0.5 * lay.wide();
         for at in 0..count {
             let from = at as f32 * half;
