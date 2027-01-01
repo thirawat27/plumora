@@ -1,0 +1,5936 @@
+# The texts of Plumora. A file with this name in /usr/local/share/plumora/words adds to these or replaces them.
+# What stands in braces, such as {time}, is filled in by the program and keeps its English name.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# The bar, its menus and its tips
+
+msgid "Start menu"
+msgstr "スタートメニュー"
+
+msgid "Panel with switches and calendar"
+msgstr "スイッチとカレンダーのパネル"
+
+msgid "All windows"
+msgstr "すべてのウィンドウ"
+
+msgid "More icons"
+msgstr "その他のアイコン"
+
+msgid "Cable"
+msgstr "有線"
+
+msgid "Mobile network"
+msgstr "モバイルネットワーク"
+
+msgid "No network"
+msgstr "ネットワークなし"
+
+msgid "A web page wants something first"
+msgstr "先にWebページでの操作が必要です"
+
+msgid "VPN is on"
+msgstr "VPN接続中"
+
+msgid "Silent"
+msgstr "ミュート中"
+
+msgid "UPS"
+msgstr "UPS"
+
+msgid "Charging"
+msgstr "充電中"
+
+msgid "Full in {hours}:{minutes} h"
+msgstr "満充電まで{hours}:{minutes}"
+
+msgid "{hours}:{minutes} h left"
+msgstr "残り{hours}:{minutes}"
+
+msgid "Show the desktop"
+msgstr "デスクトップを表示"
+
+msgid "Minimized"
+msgstr "最小化中"
+
+msgid "New window"
+msgstr "新しいウィンドウ"
+
+msgid "Open with the other graphics card"
+msgstr "別のグラフィックカードで開く"
+
+msgid "Keep on the bar"
+msgstr "タスクバーにピン留め"
+
+msgid "Remove from the bar"
+msgstr "タスクバーから外す"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Close the window"
+msgstr "ウィンドウを閉じる"
+
+msgid "Copy where it is"
+msgstr "場所をコピー"
+
+msgid "Open the folder it is in"
+msgstr "保存先のフォルダーを開く"
+
+msgid "Close all windows"
+msgstr "すべてのウィンドウを閉じる"
+
+msgid "No open windows"
+msgstr "開いているウィンドウはありません"
+
+msgid "Arrange the bar"
+msgstr "タスクバーを編集"
+
+msgid "Settings of the bar"
+msgstr "タスクバーの設定"
+
+msgid "Programs in the background"
+msgstr "バックグラウンドのアプリ"
+
+msgid "This program does not answer"
+msgstr "このアプリは応答していません"
+
+msgid "There is nothing in this menu"
+msgstr "このメニューには何もありません"
+
+msgid "{program} uses the microphone"
+msgstr "{program}がマイクを使用中"
+
+msgid "{program} uses the camera"
+msgstr "{program}がカメラを使用中"
+
+msgid "The camera is in use"
+msgstr "カメラを使用中"
+
+msgid "The microphone is in use"
+msgstr "マイクを使用中"
+
+# Workspaces
+
+msgid "Workspace {number}"
+msgstr "ワークスペース{number}"
+
+msgid "Workspaces"
+msgstr "ワークスペース"
+
+msgid "Next workspace"
+msgstr "次のワークスペース"
+
+msgid "Previous workspace"
+msgstr "前のワークスペース"
+
+msgid "Add a workspace"
+msgstr "ワークスペースを追加"
+
+msgid "Remove this workspace"
+msgstr "このワークスペースを削除"
+
+msgid "Rename"
+msgstr "名前を変更"
+
+msgid "Save"
+msgstr "保存"
+
+# The panel
+#. Of a switch
+
+msgid "On"
+msgstr "オン"
+
+#. Of a switch
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "Not available"
+msgstr "利用不可"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Dark mode"
+msgstr "ダークモード"
+
+msgid "Night light"
+msgstr "夜間モード"
+
+msgid "Do not disturb"
+msgstr "おやすみモード"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "No notifications"
+msgstr "通知はありません"
+
+msgid "Next month"
+msgstr "次の月"
+
+msgid "Previous month"
+msgstr "前の月"
+
+msgid "Control panel"
+msgstr "コントロールセンター"
+
+msgid "{month} {year}"
+msgstr "{year}年{month}"
+
+msgid "Back to today"
+msgstr "今日に戻る"
+
+msgid "Open in the settings"
+msgstr "設定で開く"
+
+msgid "Settings of the notifications"
+msgstr "通知の設定"
+
+msgid "Close all"
+msgstr "すべて閉じる"
+
+msgid "just now"
+msgstr "たった今"
+
+msgid "{count} min ago"
+msgstr "{count}分前"
+
+msgid "{count} h ago"
+msgstr "{count}時間前"
+
+msgid "{count} d ago"
+msgstr "{count}日前"
+
+msgid "As it is set"
+msgstr "設定に従う"
+
+msgid "{count} devices"
+msgstr "{count}台のデバイス"
+
+msgid "Play"
+msgstr "再生"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Play the one before"
+msgstr "前の曲"
+
+msgid "Play the next one"
+msgstr "次の曲"
+
+msgid "Place in what is played"
+msgstr "再生位置"
+
+# Networks
+
+msgid "Network"
+msgstr "ネットワーク"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "有線ネットワーク"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "モバイルデータ通信"
+
+msgid "Hotspot"
+msgstr "ホットスポット"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "ほかのデバイスがこのコンピューターを通じてインターネットに接続します。その間、このコンピューターのWi-Fi接続は切断されます。"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Airplane mode"
+msgstr "機内モード"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Not connected"
+msgstr "未接続"
+
+msgid "Connecting…"
+msgstr "接続中…"
+
+msgid "Almost there…"
+msgstr "まもなく完了します…"
+
+msgid "Connect"
+msgstr "接続"
+
+msgid "Disconnect"
+msgstr "切断"
+
+msgid "Forget"
+msgstr "削除"
+
+msgid "Saved"
+msgstr "保存済み"
+
+msgid "Hidden network"
+msgstr "非公開のネットワーク"
+
+msgid "Name of the network"
+msgstr "ネットワーク名"
+
+msgid "Network details"
+msgstr "ネットワークの詳細"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Show the password"
+msgstr "パスワードを表示"
+
+msgid "Private key"
+msgstr "秘密鍵"
+
+msgid "Password of the certificate"
+msgstr "証明書のパスワード"
+
+msgid "All networks"
+msgstr "すべてのネットワーク"
+
+msgid "Search again"
+msgstr "再検索"
+
+msgid "Searching…"
+msgstr "検索中…"
+
+msgid "No networks nearby"
+msgstr "近くにネットワークがありません"
+
+msgid "No internet"
+msgstr "インターネット接続なし"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "コンピューターは接続されていますが、このネットワークからインターネットに接続できません。"
+
+msgid "No cable"
+msgstr "ケーブル未接続"
+
+msgid "This computer has no Wi-Fi."
+msgstr "このコンピューターにはWi-Fiがありません。"
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "コンピューターのキーまたはスイッチでWi-Fiがオフになっています。"
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "このコンピューターではNetworkManagerが動作していないため、ここでネットワークを選択できません。"
+
+msgid "Open the login page"
+msgstr "ログインページを開く"
+
+msgid "This network wants you to log in on a web page first."
+msgstr "このネットワークを使うには、先にWebページでログインする必要があります。"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "このネットワークにはパスワードがありません。送信内容を近くの人に読み取られる可能性があります。"
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "このネットワークの保護方式は古く、簡単に破られます。設定はネットワークの詳細でのみ行えます。"
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "このネットワークには会社または学校のアカウントが必要です。ネットワークの詳細で入力してください。"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "このVPNのパスワード入力画面は、ここには表示できません。ネットワークの詳細でパスワードを保存してから、もう一度VPNをオンにしてください。"
+
+msgid "The connection did not work. Try again."
+msgstr "接続できませんでした。もう一度お試しください。"
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "ネットワークサービスが応答しません。しばらくしてからもう一度お試しください。"
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "ネットワークが応答しません。ルーターを再起動すると改善する場合があります。"
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "これを変更する権限がありません。このコンピューターの管理者に問い合わせてください。"
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "ネットワークに接続を拒否されました。パスワードが間違っているか、距離が遠すぎる可能性があります。"
+
+msgid "The password has at least 8 characters."
+msgstr "パスワードは8文字以上です。"
+
+msgid "This network is not nearby any more."
+msgstr "このネットワークは近くに見つからなくなりました。"
+
+msgid "The password is wrong. Try again."
+msgstr "パスワードが違います。もう一度お試しください。"
+
+# Sound and brightness
+
+msgid "Volume"
+msgstr "音量"
+
+msgid "Mute"
+msgstr "ミュート"
+
+msgid "Volume of each app"
+msgstr "アプリごとの音量"
+
+msgid "Play on"
+msgstr "出力先"
+
+msgid "Listen with"
+msgstr "入力元"
+
+msgid "Microphone"
+msgstr "マイク"
+
+msgid "The sound system does not answer"
+msgstr "サウンドシステムが応答しません"
+
+msgid "Brightness"
+msgstr "明るさ"
+
+msgid "Keyboard light"
+msgstr "キーボードのライト"
+
+# The battery and power
+
+msgid "Battery"
+msgstr "バッテリー"
+
+msgid "Plugged in"
+msgstr "電源に接続中"
+
+msgid "On battery"
+msgstr "バッテリー使用中"
+
+msgid "The battery is almost empty"
+msgstr "バッテリー残量がわずかです"
+
+msgid "Plug the computer in soon."
+msgstr "早めに電源に接続してください。"
+
+msgid "Power"
+msgstr "電源"
+
+msgid "Saving"
+msgstr "省電力"
+
+msgid "Balanced"
+msgstr "バランス"
+
+msgid "Fast"
+msgstr "高速"
+
+msgid "Stay awake"
+msgstr "スリープしない"
+
+#. How long the computer stays awake
+
+msgid "Until {time}."
+msgstr "{time}まで。"
+
+msgid "{minutes} min"
+msgstr "{minutes}分"
+
+# Leaving
+
+msgid "Lock"
+msgstr "ロック"
+
+msgid "Switch person"
+msgstr "ユーザーの切り替え"
+
+msgid "Log out"
+msgstr "ログアウト"
+
+msgid "Sleep"
+msgstr "スリープ"
+
+msgid "Hibernate"
+msgstr "休止状態"
+
+msgid "Restart"
+msgstr "再起動"
+
+msgid "Shut down"
+msgstr "シャットダウン"
+
+msgid "Log out?"
+msgstr "ログアウトしますか？"
+
+msgid "Restart the computer?"
+msgstr "コンピューターを再起動しますか？"
+
+msgid "Shut the computer down?"
+msgstr "コンピューターをシャットダウンしますか？"
+
+#. What was asked is done when these seconds are over
+
+msgid "By itself in {seconds} s"
+msgstr "{seconds}秒後に自動で実行します"
+
+msgid "Stay"
+msgstr "とどまる"
+
+msgid "Do it anyway"
+msgstr "強制的に続行"
+
+msgid "The programs are closing…"
+msgstr "アプリを終了しています…"
+
+msgid "Something is still working and asks you to wait."
+msgstr "まだ処理中のアプリがあります。しばらくお待ちください。"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "これらのアプリがまだ開いています。保存していない内容があるかもしれません。"
+
+msgid "Restart into the settings of the firmware"
+msgstr "再起動してファームウェア設定を開く"
+
+msgid "Restart into {system}"
+msgstr "再起動して{system}を起動"
+
+msgid "How do you want to leave?"
+msgstr "操作を選択してください"
+
+msgid "Everything stays open, and hardly any energy is used."
+msgstr "すべて開いたままで、電力をほとんど使いません。"
+
+msgid "Everything stays open, and no energy is used. It takes longer to come back."
+msgstr "すべて開いたままで、電力をまったく使いません。復帰には時間がかかります。"
+
+msgid "Your programs are closed, and somebody else can log in."
+msgstr "アプリを終了し、ほかの人がログインできるようにします。"
+
+msgid "Your programs are closed, and the computer starts anew."
+msgstr "アプリを終了し、コンピューターを起動し直します。"
+
+msgid "Your programs are closed, and the computer goes off."
+msgstr "アプリを終了し、コンピューターの電源を切ります。"
+
+msgid "suspend standby"
+msgstr "スリープ サスペンド スタンバイ"
+
+msgid "suspend to disk"
+msgstr "休止状態 ハイバネート ディスク"
+
+msgid "sign out quit leave"
+msgstr "サインアウト ログアウト 終了"
+
+msgid "reboot"
+msgstr "再起動 リブート"
+
+msgid "power off switch off"
+msgstr "電源オフ 電源を切る シャットダウン"
+
+msgid "One moment…"
+msgstr "お待ちください…"
+
+msgid "Not saved?"
+msgstr "保存していませんか？"
+
+msgid "and {count} more"
+msgstr "ほか{count}件"
+
+msgid "The computer does not go to sleep"
+msgstr "コンピューターをスリープにできませんでした"
+
+msgid "You are still logged in"
+msgstr "まだログインしています"
+
+msgid "The computer stays on"
+msgstr "コンピューターはオンのままです"
+
+msgid "It was not allowed."
+msgstr "許可されませんでした。"
+
+msgid "This computer cannot do that."
+msgstr "このコンピューターではこの操作を実行できません。"
+
+msgid "The part of the system that does it has not answered as it should."
+msgstr "この操作を担当するシステムの機能が正しく応答しませんでした。"
+
+msgid "Log out or shut down"
+msgstr "ログアウトまたはシャットダウン"
+
+# The settings
+
+msgid "Personal"
+msgstr "個人"
+
+msgid "Devices"
+msgstr "デバイス"
+
+msgid "System"
+msgstr "システム"
+
+msgid "Personalize"
+msgstr "個人用設定"
+
+msgid "Bar"
+msgstr "タスクバー"
+
+msgid "Display"
+msgstr "ディスプレイ"
+
+msgid "Sound"
+msgstr "サウンド"
+
+msgid "Date and time"
+msgstr "日付と時刻"
+
+msgid "About"
+msgstr "このシステムについて"
+
+msgid "Desktop"
+msgstr "デスクトップ"
+
+msgid "Operating system"
+msgstr "オペレーティングシステム"
+
+msgid "Kernel"
+msgstr "カーネル"
+
+msgid "Processor"
+msgstr "プロセッサ"
+
+msgid "Memory"
+msgstr "メモリ"
+
+msgid "Graphics"
+msgstr "グラフィックス"
+
+msgid "Version"
+msgstr "バージョン"
+
+msgid "Edge of the screen"
+msgstr "画面の端"
+
+msgid "Hide the bar"
+msgstr "タスクバーを隠す"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Titles beside the windows"
+msgstr "ウィンドウのタイトルを表示"
+
+msgid "Windows of all workspaces"
+msgstr "全ワークスペースのウィンドウ"
+
+msgid "Join the windows of a program"
+msgstr "同じアプリのウィンドウをまとめる"
+
+msgid "Battery in percent"
+msgstr "バッテリー残量（%）"
+
+msgid "Seconds"
+msgstr "秒"
+
+msgid "Date below the time"
+msgstr "時刻の下に日付を表示"
+
+msgid "Add a bar"
+msgstr "タスクバーを追加"
+
+msgid "At the bottom"
+msgstr "下"
+
+msgid "At the top"
+msgstr "上"
+
+msgid "At the left"
+msgstr "左"
+
+msgid "At the right"
+msgstr "右"
+
+msgid "Never"
+msgstr "しない"
+
+msgid "While it is not used"
+msgstr "使っていないとき"
+
+msgid "While a window fills the screen"
+msgstr "ウィンドウが画面全体のとき"
+
+msgid "Bar {number}"
+msgstr "タスクバー{number}"
+
+msgid "As long as there is room"
+msgstr "空きがあるとき"
+
+msgid "Always"
+msgstr "常に"
+
+msgid "When there is no room"
+msgstr "空きがないとき"
+
+msgid "Remove this bar"
+msgstr "このタスクバーを削除"
+
+msgid "Screens"
+msgstr "画面"
+
+msgid "The brightness of this screen cannot be changed from here."
+msgstr "この画面の明るさはここでは変更できません。"
+
+msgid "Screen {number}"
+msgstr "画面{number}"
+
+msgid "Networks nearby"
+msgstr "近くのネットワーク"
+
+msgid "Nobody looks after the networks. It needs NetworkManager."
+msgstr "ネットワークを管理するサービスがありません。NetworkManagerが必要です。"
+
+msgid "No network can be heard."
+msgstr "ネットワークが見つかりません。"
+
+msgid "Connecting"
+msgstr "接続中"
+
+msgid "A switch at the computer keeps it off"
+msgstr "コンピューターのスイッチでオフになっています"
+
+msgid "Forget this network"
+msgstr "このネットワークを削除"
+
+msgid "Used before"
+msgstr "以前に使用"
+
+msgid "Open: everybody can read along"
+msgstr "オープン：通信を誰でも読み取れます"
+
+msgid "Protected by WEP, which is broken"
+msgstr "WEPで保護（安全ではありません）"
+
+msgid "Needs an account"
+msgstr "アカウントが必要"
+
+msgid "Needs a password"
+msgstr "パスワードが必要"
+
+msgid "The password is wrong."
+msgstr "パスワードが違います。"
+
+msgid "The network did not let the computer in. The password may be wrong."
+msgstr "接続を拒否されました。パスワードが間違っている可能性があります。"
+
+msgid "The network gave the computer no address."
+msgstr "ネットワークからアドレスが割り当てられませんでした。"
+
+msgid "The network is too far away."
+msgstr "ネットワークが遠すぎます。"
+
+msgid "You are not allowed to change the network."
+msgstr "ネットワークを変更する権限がありません。"
+
+msgid "This network needs more than a password."
+msgstr "このネットワークにはパスワード以外の情報も必要です。"
+
+msgid "The network did not connect."
+msgstr "ネットワークに接続できませんでした。"
+
+msgid "See-through panels"
+msgstr "半透明のパネル"
+
+msgid "Wallpaper"
+msgstr "壁紙"
+
+msgid "Color of the wallpaper"
+msgstr "壁紙の色"
+
+msgid "Picture"
+msgstr "画像"
+
+msgid "What is behind shines through, blurred"
+msgstr "背後がぼけて透けて見えます"
+
+msgid "One color"
+msgstr "単色"
+
+msgid "Own picture"
+msgstr "自分の画像"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Sky by the time of day"
+msgstr "時刻で変わる空"
+
+msgid "There is no such file"
+msgstr "ファイルが見つかりません"
+
+msgid "Where the picture is, such as /home/me/sea.jpg"
+msgstr "画像の場所（例：/home/me/sea.jpg）"
+
+msgid "Use"
+msgstr "使用する"
+
+msgid "Energy mode"
+msgstr "電源モード"
+
+msgid "Light of the keyboard"
+msgstr "キーボードのライト"
+
+msgid "Batteries of other devices"
+msgstr "ほかのデバイスのバッテリー"
+
+msgid "Beside its sign on the bar"
+msgstr "タスクバーのアイコンの横に表示"
+
+msgid "The energy mode cannot be chosen on this computer. It needs power-profiles-daemon."
+msgstr "このコンピューターでは電源モードを選択できません。power-profiles-daemonが必要です。"
+
+msgid "Device without a name"
+msgstr "名前のないデバイス"
+
+msgid "Save energy"
+msgstr "省電力"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours}時間{minutes}分"
+
+msgid "{time} left"
+msgstr "残り{time}"
+
+msgid "Full in {time}"
+msgstr "満充電まで{time}"
+
+msgid "Hear with"
+msgstr "入力デバイス"
+
+msgid "Sensitivity"
+msgstr "感度"
+
+msgid "Programs"
+msgstr "アプリ"
+
+msgid "Speaker"
+msgstr "スピーカー"
+
+msgid "The sound does not answer. It needs PipeWire or PulseAudio."
+msgstr "サウンドシステムが応答しません。PipeWireまたはPulseAudioが必要です。"
+
+msgid "There is nothing to play on."
+msgstr "再生できるデバイスがありません。"
+
+msgid "There is no microphone."
+msgstr "マイクがありません。"
+
+msgid "Listens now: {programs}"
+msgstr "マイクを使用中：{programs}"
+
+msgid "Turn the sound on"
+msgstr "音をオンにする"
+
+msgid "Turn the sound off"
+msgstr "音をオフにする"
+
+msgid "Hours"
+msgstr "時刻の表示"
+
+msgid "Time zone"
+msgstr "タイムゾーン"
+
+msgid "12 hours"
+msgstr "12時間制"
+
+msgid "24 hours"
+msgstr "24時間制"
+
+msgid "As in the language"
+msgstr "言語に合わせる"
+
+msgid "Back to the usual"
+msgstr "既定に戻す"
+
+msgid "Find a setting"
+msgstr "設定を検索"
+
+msgid "Nothing found"
+msgstr "見つかりませんでした"
+
+# Dates and times
+#. The long date: Monday, 28 December 2026
+
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{year}年{month}{day}日 {weekday}"
+
+#. A day where there is little room: Mon 28
+
+msgid "{weekday} {day}"
+msgstr "{day}日({weekday})"
+
+#. The short date: Mon 28 Dec 2026
+
+msgid "{weekday} {day} {month} {year}"
+msgstr "{year}年{month}{day}日({weekday})"
+
+#. Before noon
+
+msgid "{time} AM"
+msgstr "午前{time}"
+
+#. After noon
+
+msgid "{time} PM"
+msgstr "午後{time}"
+
+msgid "Monday"
+msgstr "月曜日"
+
+msgid "Tuesday"
+msgstr "火曜日"
+
+msgid "Wednesday"
+msgstr "水曜日"
+
+msgid "Thursday"
+msgstr "木曜日"
+
+msgid "Friday"
+msgstr "金曜日"
+
+msgid "Saturday"
+msgstr "土曜日"
+
+msgid "Sunday"
+msgstr "日曜日"
+
+msgid "January"
+msgstr "1月"
+
+msgid "February"
+msgstr "2月"
+
+msgid "March"
+msgstr "3月"
+
+msgid "April"
+msgstr "4月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "June"
+msgstr "6月"
+
+msgid "July"
+msgstr "7月"
+
+msgid "August"
+msgstr "8月"
+
+msgid "September"
+msgstr "9月"
+
+msgid "October"
+msgstr "10月"
+
+msgid "November"
+msgstr "11月"
+
+msgid "December"
+msgstr "12月"
+
+msgctxt "short"
+msgid "Mon"
+msgstr "月"
+
+msgctxt "short"
+msgid "Tue"
+msgstr "火"
+
+msgctxt "short"
+msgid "Wed"
+msgstr "水"
+
+msgctxt "short"
+msgid "Thu"
+msgstr "木"
+
+msgctxt "short"
+msgid "Fri"
+msgstr "金"
+
+msgctxt "short"
+msgid "Sat"
+msgstr "土"
+
+msgctxt "short"
+msgid "Sun"
+msgstr "日"
+
+msgctxt "short"
+msgid "Jan"
+msgstr "1月"
+
+msgctxt "short"
+msgid "Feb"
+msgstr "2月"
+
+msgctxt "short"
+msgid "Mar"
+msgstr "3月"
+
+msgctxt "short"
+msgid "Apr"
+msgstr "4月"
+
+msgctxt "short"
+msgid "May"
+msgstr "5月"
+
+msgctxt "short"
+msgid "Jun"
+msgstr "6月"
+
+msgctxt "short"
+msgid "Jul"
+msgstr "7月"
+
+msgctxt "short"
+msgid "Aug"
+msgstr "8月"
+
+msgctxt "short"
+msgid "Sep"
+msgstr "9月"
+
+msgctxt "short"
+msgid "Oct"
+msgstr "10月"
+
+msgctxt "short"
+msgid "Nov"
+msgstr "11月"
+
+msgctxt "short"
+msgid "Dec"
+msgstr "12月"
+
+msgid "As before"
+msgstr "以前のまま"
+
+msgid "Maximize"
+msgstr "最大化"
+
+msgid "Minimize"
+msgstr "最小化"
+
+msgid "Accent color"
+msgstr "アクセントカラー"
+
+msgid "Light mode"
+msgstr "ライトモード"
+
+msgid "Purple"
+msgstr "紫"
+
+msgid "Blue"
+msgstr "青"
+
+msgid "Teal"
+msgstr "青緑"
+
+msgid "Green"
+msgstr "緑"
+
+msgid "Orange"
+msgstr "オレンジ"
+
+msgid "Pink"
+msgstr "ピンク"
+
+msgid "Gray"
+msgstr "グレー"
+
+msgid "Windows"
+msgstr "ウィンドウ"
+
+msgid "Mouse and touchpad"
+msgstr "マウスとタッチパッド"
+
+msgid "Keyboard"
+msgstr "キーボード"
+
+msgid "Usual programs"
+msgstr "既定のアプリ"
+
+msgid "Languages of the keyboard"
+msgstr "キーボードの言語"
+
+msgid "Add a language"
+msgstr "言語を追加"
+
+msgid "Caps Lock is"
+msgstr "Caps Lockキーの役割"
+
+msgid "How fast a held key repeats"
+msgstr "キーの繰り返し速度"
+
+msgid "Wait before it repeats"
+msgstr "繰り返し開始までの時間"
+
+msgid "Numbers at the right side are on after the login"
+msgstr "ログイン後にテンキーをオンにする"
+
+msgid "Try it here"
+msgstr "ここで試せます"
+
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Nothing"
+msgstr "なし"
+
+msgid "Times in a second"
+msgstr "1秒あたりの回数"
+
+msgid "Add one to choose for yourself"
+msgstr "言語を追加すると選択できます"
+
+msgid "That of the system"
+msgstr "システムに合わせる"
+
+msgid "Super+Space goes to the next one"
+msgstr "Super+スペースで次の言語に切り替え"
+
+msgid "Further up"
+msgstr "上へ移動"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Mouse"
+msgstr "マウス"
+
+msgid "Touchpad"
+msgstr "タッチパッド"
+
+msgid "Pointer"
+msgstr "ポインター"
+
+msgid "Speed of the pointer"
+msgstr "ポインターの速度"
+
+msgid "How far it scrolls"
+msgstr "スクロール量"
+
+msgid "Move the page and not the view"
+msgstr "ナチュラルスクロール"
+
+msgid "For the left hand"
+msgstr "左利き用"
+
+msgid "Always as fast as the hand"
+msgstr "ポインターの加速をオフ"
+
+msgid "Both buttons are the middle one"
+msgstr "左右ボタン同時押しで中ボタン"
+
+msgid "Tap to click"
+msgstr "タップでクリック"
+
+msgid "Tap and drag"
+msgstr "タップしてドラッグ"
+
+msgid "Rest while you type"
+msgstr "入力中は無効にする"
+
+msgid "Size of the pointer"
+msgstr "ポインターのサイズ"
+
+msgid "Look of the pointer"
+msgstr "ポインターのデザイン"
+
+msgid "Good for games"
+msgstr "ゲームに適しています"
+
+msgid "As on a phone"
+msgstr "スマートフォンと同じ動き"
+
+msgid "Changes the buttons with each other"
+msgstr "左右のボタンを入れ替えます"
+
+msgid "When they are pressed at once"
+msgstr "2つのボタンを同時に押したとき"
+
+msgid "Two fingers are the right button"
+msgstr "2本指で右クリック"
+
+msgid "Open programs follow after a restart"
+msgstr "開いているアプリには再起動後に反映されます"
+
+msgid "Icons"
+msgstr "アイコン"
+
+msgid "Web"
+msgstr "Web"
+
+msgid "Mail"
+msgstr "メール"
+
+msgid "Files and folders"
+msgstr "ファイルとフォルダー"
+
+msgid "Texts"
+msgstr "テキスト"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Pictures"
+msgstr "画像"
+
+msgid "Music"
+msgstr "音楽"
+
+msgid "Videos"
+msgstr "ビデオ"
+
+msgid "Terminal"
+msgstr "ターミナル"
+
+msgid "Store"
+msgstr "ストア"
+
+msgid "No programs are installed that could be chosen."
+msgstr "選択できるアプリがインストールされていません。"
+
+msgid "Room around windows"
+msgstr "ウィンドウの間隔"
+
+msgid "Round corners"
+msgstr "角を丸くする"
+
+msgid "Shadows"
+msgstr "影"
+
+msgid "Use the window below the pointer"
+msgstr "ポインターの下のウィンドウを使う"
+
+msgid "Bring it to the front too"
+msgstr "最前面にも表示する"
+
+msgid "Corners of the screen"
+msgstr "画面の四隅"
+
+msgid "Where they share the screen"
+msgstr "ウィンドウを並べて表示しているとき"
+
+msgid "Without a click"
+msgstr "クリックは不要です"
+
+msgid "As many as there are after the login"
+msgstr "ログイン後のワークスペース数"
+
+msgid "Workspace before"
+msgstr "前のワークスペース"
+
+msgid "At the top left"
+msgstr "左上"
+
+msgid "At the top right"
+msgstr "右上"
+
+msgid "At the bottom left"
+msgstr "左下"
+
+msgid "At the bottom right"
+msgstr "右下"
+
+msgid "Size of the picture"
+msgstr "解像度"
+
+msgid "Pictures in a second"
+msgstr "リフレッシュレート"
+
+msgid "How large everything is"
+msgstr "拡大縮小"
+
+msgid "Turned"
+msgstr "画面の向き"
+
+msgid "Wait for the pictures of games"
+msgstr "可変リフレッシュレート"
+
+msgid "Smoother, if the screen can do it"
+msgstr "画面が対応していれば、ゲームが滑らかになります"
+
+msgid "Use this screen"
+msgstr "この画面を使う"
+
+msgid "Its place among the others"
+msgstr "ほかの画面との位置関係"
+
+msgid "Can you see everything?"
+msgstr "正しく表示されていますか？"
+
+msgid "Otherwise it goes back in {seconds} seconds"
+msgstr "操作しない場合、{seconds}秒後に元に戻ります"
+
+msgid "Keep it"
+msgstr "このまま使う"
+
+msgid "Go back"
+msgstr "元に戻す"
+
+msgid "Not at all"
+msgstr "回転しない"
+
+msgid "To the left"
+msgstr "左へ"
+
+msgid "Upside down"
+msgstr "上下逆"
+
+msgid "To the right"
+msgstr "右へ"
+
+msgid "best"
+msgstr "最適"
+
+msgid "Further to the left"
+msgstr "左へ移動"
+
+msgid "Further to the right"
+msgstr "右へ移動"
+
+msgid "Shortcuts"
+msgstr "ショートカットキー"
+
+msgid "Your own"
+msgstr "カスタム"
+
+msgid "Keys for a program"
+msgstr "アプリを開くキー"
+
+msgid "Keys for a command"
+msgstr "コマンドを実行するキー"
+
+msgid "Workspaces and screens"
+msgstr "ワークスペースと画面"
+
+msgid "Next window"
+msgstr "次のウィンドウ"
+
+msgid "Window before"
+msgstr "前のウィンドウ"
+
+msgid "Next window of the same program"
+msgstr "同じアプリの次のウィンドウ"
+
+msgid "Menu of the window"
+msgstr "ウィンドウのメニュー"
+
+msgid "Move with the arrows"
+msgstr "矢印キーで移動"
+
+msgid "Change the size with the arrows"
+msgstr "矢印キーでサイズ変更"
+
+msgid "Left half"
+msgstr "左半分"
+
+msgid "Right half"
+msgstr "右半分"
+
+msgid "Upper half or whole screen"
+msgstr "上半分または全画面"
+
+msgid "Lower half or smaller"
+msgstr "下半分または縮小"
+
+msgid "Keep on top"
+msgstr "常に手前に表示"
+
+msgid "Show on all workspaces"
+msgstr "全ワークスペースに表示"
+
+msgid "Arrange the windows by themselves"
+msgstr "ウィンドウを自動で整列"
+
+msgid "Put windows into tabs"
+msgstr "ウィンドウをタブにまとめる"
+
+msgid "Put the window aside"
+msgstr "ウィンドウを一時的にしまう"
+
+msgid "Show what was put aside"
+msgstr "しまったウィンドウを表示"
+
+msgid "Workspace to the left"
+msgstr "左のワークスペース"
+
+msgid "Workspace to the right"
+msgstr "右のワークスペース"
+
+msgid "Take the window to the left workspace"
+msgstr "ウィンドウを左のワークスペースへ移動"
+
+msgid "Take the window to the right workspace"
+msgstr "ウィンドウを右のワークスペースへ移動"
+
+msgid "New workspace"
+msgstr "新しいワークスペース"
+
+msgid "Remove the workspace"
+msgstr "ワークスペースを削除"
+
+msgid "Next screen"
+msgstr "次の画面"
+
+msgid "Take the window to the next screen"
+msgstr "ウィンドウを次の画面へ移動"
+
+msgid "Next language of the keyboard"
+msgstr "キーボードの次の言語"
+
+msgid "Picture of the screen"
+msgstr "スクリーンショット"
+
+msgid "{keys} did something else before: {name}"
+msgstr "{keys}は「{name}」に使われていました"
+
+msgid "Take the keys away"
+msgstr "キーの割り当てを解除"
+
+msgid "Press the keys"
+msgstr "キーを押してください"
+
+msgid "Choose other keys"
+msgstr "別のキーを選択"
+
+msgid "Choose keys"
+msgstr "キーを選択"
+
+msgid "Programs at the login"
+msgstr "ログイン時に起動するアプリ"
+
+msgid "Add a program"
+msgstr "アプリを追加"
+
+msgid "Comes with the system"
+msgstr "システムに付属"
+
+msgid "Autostart"
+msgstr "自動起動"
+
+msgid "Easier to use"
+msgstr "アクセシビリティ"
+
+msgid "More contrast"
+msgstr "コントラストを上げる"
+
+msgid "Nothing moves by itself"
+msgstr "アニメーションを減らす"
+
+msgid "Wait before a held key repeats"
+msgstr "キーの繰り返しが始まるまでの時間"
+
+msgid "Lines and letters are easier to see"
+msgstr "線や文字が見やすくなります"
+
+msgid "Menus and windows open at once"
+msgstr "メニューやウィンドウがすぐに開きます"
+
+msgid "Longer if your hands need more time"
+msgstr "手の動きに時間がかかる場合は長くします"
+
+msgid "Language and region"
+msgstr "言語と地域"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Region"
+msgstr "地域"
+
+msgid "Dates, numbers and money as in"
+msgstr "日付、数字、通貨の形式"
+
+msgid "As the language"
+msgstr "言語に合わせる"
+
+msgid "This counts from the next login on. Languages that are missing here have to be installed first."
+msgstr "次回のログインから有効になります。ここにない言語は、先にインストールする必要があります。"
+
+msgid "Storage"
+msgstr "ストレージ"
+
+msgid "Disks"
+msgstr "ディスク"
+
+msgid "Free space"
+msgstr "空き容量"
+
+msgid "The largest folders of yours"
+msgstr "サイズの大きいフォルダー"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Still counting …"
+msgstr "計算中…"
+
+msgid "Home folder"
+msgstr "ホームフォルダー"
+
+msgid "{free} of {size} free"
+msgstr "空き{free}/{size}"
+
+msgid "Fill the screen or not"
+msgstr "最大化または元に戻す"
+
+msgid "Whole screen without bars"
+msgstr "全画面（タスクバーなし）"
+
+msgid "Put the window away"
+msgstr "ウィンドウを最小化"
+
+msgid "Show a part of the screen larger"
+msgstr "画面の一部を拡大"
+
+msgid "Less large"
+msgstr "縮小"
+
+msgid "No service looks after Bluetooth. It needs BlueZ."
+msgstr "Bluetoothを管理するサービスがありません。BlueZが必要です。"
+
+msgid "This computer has no Bluetooth."
+msgstr "このコンピューターにはBluetoothがありません。"
+
+msgid "Your devices"
+msgstr "自分のデバイス"
+
+msgid "Devices nearby"
+msgstr "近くのデバイス"
+
+msgid "Search for devices"
+msgstr "デバイスを検索"
+
+msgid "Stop searching"
+msgstr "検索を停止"
+
+msgid "Headphones"
+msgstr "ヘッドホン"
+
+msgid "Put the device into the mode in which it can be found."
+msgstr "デバイスをペアリングモードにしてください。"
+
+msgid "Forget this device"
+msgstr "このデバイスを削除"
+
+msgid "Does the device show the number {number}?"
+msgstr "デバイスに「{number}」と表示されていますか？"
+
+msgid "Type {number} on the device, and then Enter."
+msgstr "デバイスで「{number}」と入力し、Enterキーを押してください。"
+
+msgid "Type the code of the device"
+msgstr "デバイスのコードを入力してください"
+
+msgid "It is often 0000 or 1234."
+msgstr "多くの場合、0000または1234です。"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "No"
+msgstr "いいえ"
+
+msgid "The device did not agree."
+msgstr "デバイスに拒否されました。"
+
+msgid "The device does not answer. It may be off or too far away."
+msgstr "デバイスが応答しません。電源が入っていないか、遠すぎる可能性があります。"
+
+msgid "A switch or the airplane mode keeps Bluetooth off."
+msgstr "スイッチまたは機内モードでBluetoothがオフになっています。"
+
+msgid "Bluetooth did not do it."
+msgstr "Bluetoothの操作に失敗しました。"
+
+msgid "Connected, battery {level}"
+msgstr "接続済み、バッテリー{level}"
+
+msgid "Each window keeps its own language"
+msgstr "ウィンドウごとに言語を記憶する"
+
+msgid "The middle button writes what is marked"
+msgstr "中ボタンで選択した文字を貼り付け"
+
+msgid "Hide it while you type"
+msgstr "入力中は隠す"
+
+msgid "Open windows where they were the last time"
+msgstr "ウィンドウを前回の位置で開く"
+
+msgid "Games show each picture at once"
+msgstr "ゲームの映像をすぐに表示"
+
+msgid "Faster, but the picture can tear"
+msgstr "速くなりますが、映像が途中でずれて見えることがあります"
+
+msgid "Press Shift, Ctrl and Alt one after the other"
+msgstr "Shift、Ctrl、Altを順番に押せるようにする"
+
+msgid "Keys count only when they are held"
+msgstr "長く押したときだけキーを認識する"
+
+msgid "Do not count a key twice"
+msgstr "キーの二重入力を無視する"
+
+msgid "Move the pointer with the numbers"
+msgstr "数字キーでポインターを動かす"
+
+msgid "Read the screen aloud"
+msgstr "画面を読み上げる"
+
+msgid "Super + Ctrl + Enter does it anywhere. It needs the program Orca"
+msgstr "Super + Ctrl + Enterでいつでも切り替えられます。アプリ「Orca」が必要です"
+
+msgid "screen reader orca speech blind voice narrator"
+msgstr "スクリーンリーダー 読み上げ 音声 視覚障害 ナレーター orca"
+
+msgid "Magnifier"
+msgstr "拡大鏡"
+
+msgid "zoom larger screen lens"
+msgstr "ズーム 拡大 画面 ルーペ"
+
+msgid "How much larger with each press"
+msgstr "1回押すごとの拡大率"
+
+msgid "Super and = or -. Shortcuts has other keys"
+msgstr "Superと=または-。キーは「ショートカットキー」で変更できます"
+
+msgid "Only around the pointer"
+msgstr "ポインターの周りだけ"
+
+msgid "How wide that part is. 0 is the whole screen"
+msgstr "拡大する範囲の幅。0は画面全体"
+
+msgid "Soft edges in the larger picture"
+msgstr "拡大した画像を滑らかにする"
+
+msgid "Without it each point is a square"
+msgstr "オフにすると、1画素ずつ四角く表示されます"
+
+msgid "The screen is not read aloud"
+msgstr "画面を読み上げられません"
+
+msgid "The program Orca is missing, or it does not start."
+msgstr "アプリ「Orca」がないか、起動できません。"
+
+msgid "Menu"
+msgstr "メニュー"
+
+msgid "Click when the pointer rests"
+msgstr "ポインターを止めてクリック"
+
+msgid "Seeing"
+msgstr "視覚"
+
+msgid "Keyboard and mouse"
+msgstr "キーボードとマウス"
+
+msgid "A tap counts for the next key"
+msgstr "1回押すと次のキーにも有効です"
+
+msgid "Against keys that are touched by mistake"
+msgstr "キーの誤操作を防ぎます"
+
+msgid "For hands that tremble"
+msgstr "手が震える方向け"
+
+msgid "Those at the right side of the keyboard"
+msgstr "キーボード右側の数字キー"
+
+msgid "0 is never"
+msgstr "0にすると無効になります"
+
+msgid "Warmer light for the night"
+msgstr "夜は暖かい色合いにする"
+
+msgid "How warm"
+msgstr "色の暖かさ"
+
+msgid "At night"
+msgstr "夜間"
+
+msgid "From"
+msgstr "開始"
+
+msgid "Until"
+msgstr "終了"
+
+msgid "Less is warmer. Some screens cannot do this"
+msgstr "小さいほど暖かくなります。対応していない画面もあります"
+
+msgid "Search apps, files and settings"
+msgstr "アプリ、ファイル、設定を検索"
+
+msgid "Favorites"
+msgstr "お気に入り"
+
+msgid "All apps"
+msgstr "すべてのアプリ"
+
+msgid "Last used"
+msgstr "最近使ったもの"
+
+msgid "Games"
+msgstr "ゲーム"
+
+msgid "Programming"
+msgstr "プログラミング"
+
+msgid "Office"
+msgstr "オフィス"
+
+msgid "Design"
+msgstr "デザイン"
+
+msgid "Media"
+msgstr "メディア"
+
+msgid "Internet"
+msgstr "インターネット"
+
+msgid "Learning"
+msgstr "学習"
+
+msgid "Tools"
+msgstr "ツール"
+
+msgid "Others"
+msgstr "その他"
+
+msgid "Places"
+msgstr "場所"
+
+msgid "Recent files"
+msgstr "最近のファイル"
+
+msgid "Nothing here yet"
+msgstr "まだ何もありません"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Add to the favorites"
+msgstr "お気に入りに追加"
+
+msgid "Remove from the favorites"
+msgstr "お気に入りから外す"
+
+msgid "night light theme colors black"
+msgstr "夜間 ライト ダーク テーマ 色 黒"
+
+msgid "Blur behind panels"
+msgstr "パネルの背景をぼかす"
+
+msgid "transparent glass see through"
+msgstr "透明 半透明 ガラス すりガラス"
+
+msgid "background picture desktop image"
+msgstr "背景 画像 デスクトップ 壁紙"
+
+msgid "icon theme symbols"
+msgstr "アイコン テーマ シンボル"
+
+msgid "Place and size of the bar"
+msgstr "タスクバーの位置とサイズ"
+
+msgid "taskbar dock panel edge hide position"
+msgstr "タスクバー ドック パネル 端 隠す 位置"
+
+msgid "Programs on the bar"
+msgstr "タスクバーのアプリ"
+
+msgid "pinned taskbar dock apps"
+msgstr "ピン留め タスクバー ドック アプリ"
+
+msgid "Titles of windows on the bar"
+msgstr "タスクバーにウィンドウのタイトルを表示"
+
+msgid "names labels taskbar"
+msgstr "名前 ラベル タスクバー"
+
+msgid "Windows of all workspaces on the bar"
+msgstr "タスクバーに全ワークスペースのウィンドウを表示"
+
+msgid "virtual desktops taskbar"
+msgstr "仮想デスクトップ タスクバー"
+
+msgid "Windows of a program as one button"
+msgstr "同じアプリのウィンドウを1つのボタンにまとめる"
+
+msgid "group combine taskbar"
+msgstr "グループ まとめる 結合 タスクバー"
+
+msgid "Seconds of the clock"
+msgstr "時計に秒を表示"
+
+msgid "time bar"
+msgstr "時刻 時間 タスクバー"
+
+msgid "Date on the bar"
+msgstr "タスクバーの日付"
+
+msgid "day calendar clock"
+msgstr "日付 カレンダー 時計"
+
+msgid "charge number bar"
+msgstr "充電 残量 数字 タスクバー"
+
+msgid "Favorites of the start menu"
+msgstr "スタートメニューのお気に入り"
+
+msgid "pinned apps launcher"
+msgstr "ピン留め アプリ ランチャー"
+
+msgid "12 or 24 hours"
+msgstr "12時間制または24時間制"
+
+msgid "clock format am pm"
+msgstr "時計 形式 午前 午後"
+
+msgid "screen light darker brighter"
+msgstr "画面 明るさ 暗く 明るく 輝度"
+
+msgid "loud quiet mute audio"
+msgstr "大きい 小さい 消音 ミュート オーディオ"
+
+msgid "Speakers and headphones"
+msgstr "スピーカーとヘッドホン"
+
+msgid "output audio device"
+msgstr "出力 オーディオ デバイス 音声"
+
+msgid "input audio recording mute"
+msgstr "入力 オーディオ 録音 ミュート"
+
+msgid "wireless wlan internet connection password"
+msgstr "無線 wlan wifi インターネット 接続 パスワード"
+
+msgid "tunnel private network"
+msgstr "トンネル プライベート ネットワーク"
+
+msgid "battery saver performance fast power plan"
+msgstr "バッテリー 節電 パフォーマンス 高速 電源プラン"
+
+msgid "About this computer"
+msgstr "このコンピューターについて"
+
+msgid "version system memory processor information"
+msgstr "バージョン システム メモリ プロセッサ 情報"
+
+msgid "Your password is needed"
+msgstr "パスワードが必要です"
+
+msgid "The password of {name} is needed"
+msgstr "{name}のパスワードが必要です"
+
+msgid "Asked by {program}"
+msgstr "{program}からの要求"
+
+msgid "That was not right. Try again."
+msgstr "パスワードが違います。もう一度お試しください。"
+
+msgid "This computer cannot check a password: polkit is not complete."
+msgstr "このコンピューターではパスワードを確認できません。polkitが不完全です。"
+
+msgid "Allow"
+msgstr "許可"
+
+msgid "Try again"
+msgstr "再試行"
+
+msgid "Time from the internet"
+msgstr "インターネットから時刻を取得"
+
+msgid "Set the time"
+msgstr "時刻を設定"
+
+msgid "Set"
+msgstr "設定"
+
+msgid "Nothing was changed, as it was not allowed."
+msgstr "許可されなかったため、何も変更されませんでした。"
+
+msgid "This computer has no program that asks for it"
+msgstr "このコンピューターには許可を求めるためのプログラムがありません"
+
+msgid "The clock is right"
+msgstr "時計は正確です"
+
+msgid "Nobody has answered yet"
+msgstr "まだ応答がありません"
+
+msgid "Year, month, day, hours and minutes"
+msgstr "年、月、日、時、分"
+
+msgid "People"
+msgstr "ユーザー"
+
+msgid "Other people"
+msgstr "ほかのユーザー"
+
+msgid "Add a person"
+msgstr "ユーザーを追加"
+
+msgid "Administrator"
+msgstr "管理者"
+
+msgid "User account"
+msgstr "ユーザーアカウント"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Not an administrator"
+msgstr "管理者以外"
+
+msgid "May change the computer for everybody"
+msgstr "全ユーザーに影響する変更ができます"
+
+msgid "Remove {name}?"
+msgstr "{name}を削除しますか？"
+
+msgid "Files that are removed cannot be brought back"
+msgstr "削除したファイルは元に戻せません"
+
+msgid "Remove the files, too"
+msgstr "ファイルも削除"
+
+msgid "Keep the files"
+msgstr "ファイルを残す"
+
+msgid "Change"
+msgstr "変更"
+
+msgid "New password"
+msgstr "新しいパスワード"
+
+msgid "Once more"
+msgstr "もう一度入力"
+
+msgid "Both are not the same"
+msgstr "2つの入力が一致しません"
+
+msgid "Name for the login"
+msgstr "ログイン名"
+
+msgid "Small letters from a to z, and numbers"
+msgstr "半角の小文字a～zと数字"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "The accounts cannot be changed here. It needs the accounts service, accountsservice."
+msgstr "ここではアカウントを変更できません。アカウントサービス（accountsservice）が必要です。"
+
+msgid "Printers"
+msgstr "プリンター"
+
+msgid "Printer"
+msgstr "プリンター"
+
+msgid "Print on"
+msgstr "印刷先"
+
+msgid "Add a printer"
+msgstr "プリンターを追加"
+
+msgid "Waiting to be printed"
+msgstr "印刷待ち"
+
+msgid "There is nothing to print with. It needs CUPS, and its service has to run."
+msgstr "印刷機能がありません。CUPSをインストールし、サービスを実行する必要があります。"
+
+msgid "There is no printer. Those in the network come by themselves when they are on."
+msgstr "プリンターがありません。ネットワーク上のプリンターは、電源を入れると自動的に表示されます。"
+
+msgid "Do not print it"
+msgstr "印刷を中止"
+
+msgid "If a program does not ask"
+msgstr "アプリで指定しないときに使用"
+
+msgid "Ready"
+msgstr "準備完了"
+
+msgid "Prints now"
+msgstr "印刷中"
+
+msgid "Stopped"
+msgstr "停止中"
+
+msgid "Go on"
+msgstr "再開"
+
+msgid "Address"
+msgstr "アドレス"
+
+msgid "Its name or number in the network, such as 192.168.1.9"
+msgstr "ネットワーク上の名前またはアドレス（例：192.168.1.9）"
+
+msgid "Nothing answers at {address}. The printer may be off, or the address wrong."
+msgstr "{address}から応答がありません。プリンターの電源が入っていないか、アドレスが間違っている可能性があります。"
+
+msgid "Privacy and security"
+msgstr "プライバシーとセキュリティ"
+
+msgid "Security"
+msgstr "セキュリティ"
+
+msgid "Firewall"
+msgstr "ファイアウォール"
+
+msgid "Last files"
+msgstr "最近のファイル"
+
+msgid "Last programs"
+msgstr "最近のアプリ"
+
+msgid "What the computer remembers"
+msgstr "コンピューターに残る記録"
+
+msgid "Those that programs have opened"
+msgstr "アプリで開いたファイル"
+
+msgid "Those from the start menu"
+msgstr "スタートメニューから開いたアプリ"
+
+msgid "There is nothing"
+msgstr "何もありません"
+
+msgid "Forget them"
+msgstr "消去"
+
+msgid "There is no firewall. Install firewalld or ufw to have one."
+msgstr "ファイアウォールがありません。firewalldまたはufwをインストールしてください。"
+
+msgid "Its service has to be started and ended by hand here"
+msgstr "ここではサービスの開始と停止を手動で行う必要があります"
+
+msgid "Others in the network only reach what is allowed"
+msgstr "ネットワーク上のほかの人は、許可したものだけにアクセスできます"
+
+msgid "Others in the network can reach every open program"
+msgstr "ネットワーク上のほかの人は、公開中のすべてのプログラムにアクセスできます"
+
+msgid "Others go online through this computer"
+msgstr "ほかのデバイスがこのコンピューターを通じて接続中"
+
+msgid "Starting"
+msgstr "開始中"
+
+msgid "Lets others go online through this computer. Its own Wi-Fi may end meanwhile."
+msgstr "ほかのデバイスがこのコンピューターを通じてインターネットに接続できるようにします。その間、このコンピューターのWi-Fi接続が切れることがあります。"
+
+msgid "At least 8 signs. Others need it to join."
+msgstr "8文字以上。ほかの人が接続するときに必要です。"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Others cannot go online through this computer. It may need dnsmasq."
+msgstr "ほかのデバイスはこのコンピューターを通じて接続できません。dnsmasqが必要な可能性があります。"
+
+msgid "The hotspot did not start."
+msgstr "ホットスポットを開始できませんでした。"
+
+msgid "Show a code"
+msgstr "QRコードを表示"
+
+msgid "Hide the code"
+msgstr "QRコードを隠す"
+
+msgid "Wi-Fi code"
+msgstr "Wi-FiのQRコード"
+
+msgid "Point the camera of a phone at it to join. Whoever sees it knows the password."
+msgstr "スマートフォンのカメラを向けると接続できます。見た人にはパスワードが知られます。"
+
+msgid "You are not allowed to see the password."
+msgstr "パスワードを表示する権限がありません。"
+
+msgid "The system does not keep a password for it."
+msgstr "システムにパスワードが保存されていません。"
+
+msgid "Programs in the start menu"
+msgstr "スタートメニューのアプリ"
+
+msgid "hide rename edit command launcher"
+msgstr "隠す 非表示 名前変更 編集 コマンド ランチャー"
+
+msgid "Hide in the start menu"
+msgstr "スタートメニューに表示しない"
+
+msgid "Show it in the start menu"
+msgstr "スタートメニューに表示"
+
+msgid "Command"
+msgstr "コマンド"
+
+msgid "Hidden"
+msgstr "非表示"
+
+msgid "As it was"
+msgstr "元に戻す"
+
+msgid "Look for a program"
+msgstr "アプリを検索"
+
+msgid "No program is called like that."
+msgstr "その名前のアプリはありません。"
+
+msgid "Nothing can start with this command."
+msgstr "このコマンドでは何も起動できません。"
+
+msgid "Kinds of files"
+msgstr "ファイルの種類"
+
+msgid "Look for one, such as png"
+msgstr "種類を検索（例：png）"
+
+msgid "No program opens such files."
+msgstr "この種類のファイルを開けるアプリはありません。"
+
+msgid "animations motion effects"
+msgstr "アニメーション 動き 効果 エフェクト"
+
+msgid "sticky keys"
+msgstr "固定キー"
+
+msgid "virtual desktops"
+msgstr "仮想デスクトップ"
+
+msgid "resolution refresh rate scale zoom rotate"
+msgstr "解像度 リフレッシュレート 拡大縮小 回転"
+
+msgid "blue light filter"
+msgstr "ブルーライト フィルター カット"
+
+msgid "scroll direction"
+msgstr "スクロール 方向"
+
+msgid "layout input typing"
+msgstr "キーボード配列 レイアウト 入力 タイピング"
+
+msgid "hotkeys"
+msgstr "ホットキー ショートカット"
+
+msgid "autostart"
+msgstr "自動起動 スタートアップ"
+
+msgid "default apps"
+msgstr "既定のアプリ デフォルト"
+
+msgid "free space full"
+msgstr "空き容量 いっぱい ディスク"
+
+msgid "open with file types"
+msgstr "アプリで開く プログラムから開く ファイルの種類"
+
+msgid "share internet tethering"
+msgstr "共有 インターネット テザリング ホットスポット"
+
+msgid "print paper"
+msgstr "印刷 用紙"
+
+msgid "name password login"
+msgstr "名前 パスワード ログイン"
+
+msgid "new user account"
+msgstr "新しい ユーザー アカウント"
+
+msgid "security network protection"
+msgstr "セキュリティ ネットワーク 保護"
+
+msgid "history recent files clear"
+msgstr "履歴 最近 ファイル 消去"
+
+msgid "Send"
+msgstr "送信"
+
+msgid "Reply"
+msgstr "返信"
+
+msgid "Write an answer"
+msgstr "返信を入力"
+
+msgid "silent focus messages quiet hours"
+msgstr "消音 集中 メッセージ 通知オフ"
+
+msgid "Where they pop up"
+msgstr "表示する位置"
+
+msgid "messages popups banners"
+msgstr "メッセージ ポップアップ バナー"
+
+msgid "How long they stay"
+msgstr "表示する時間"
+
+msgid "Also over a window that fills the screen"
+msgstr "画面全体のウィンドウの上にも表示"
+
+msgid "Programs with notifications"
+msgstr "通知を送るアプリ"
+
+msgid "Every day between two hours"
+msgstr "毎日決まった時間帯"
+
+msgid "Below, where lines end"
+msgstr "下の行末側"
+
+msgid "As all others"
+msgstr "ほかのアプリと同じ"
+
+msgid "Without popping up"
+msgstr "ポップアップしない"
+
+msgid "Another program shows the notifications now. When it ends, Plumora does."
+msgstr "現在は別のアプリが通知を表示しています。そのアプリが終了すると、Plumoraが表示します。"
+
+msgid "Only urgent ones pop up. The others are kept"
+msgstr "緊急の通知だけをポップアップし、ほかは保存します"
+
+msgid "Urgent ones stay until you close them"
+msgstr "緊急の通知は閉じるまで表示されます"
+
+msgid "A program"
+msgstr "アプリ"
+
+msgid " s"
+msgstr " 秒"
+
+msgid "What you have copied"
+msgstr "クリップボード"
+
+msgid "How many copied things are kept"
+msgstr "クリップボードに残す件数"
+
+msgid "Never written to the disk, and without passwords"
+msgstr "ディスクには保存されず、パスワードも含まれません"
+
+msgid "clipboard history paste"
+msgstr "クリップボード 履歴 貼り付け"
+
+msgid "Run a command"
+msgstr "コマンドを実行"
+
+msgid "Type a command"
+msgstr "コマンドを入力"
+
+msgid "Enter runs it, and Tab runs it in a terminal"
+msgstr "Enterで実行、Tabならターミナルで実行"
+
+msgid "Search what you have copied"
+msgstr "クリップボードを検索"
+
+msgid "Enter takes it again, to paste it. Delete forgets it"
+msgstr "Enterで再びコピーして貼り付け可能に、Deleteで削除"
+
+msgid "Nothing is copied yet"
+msgstr "まだ何もコピーされていません"
+
+msgid "There is no such command"
+msgstr "このコマンドは見つかりません"
+
+msgid "{} letters"
+msgstr "{}文字"
+
+msgid "A password"
+msgstr "パスワード"
+
+msgid "It is not kept, so that nobody finds it here"
+msgstr "ほかの人に見られないよう、保存されません"
+
+msgid "Timer: {long}"
+msgstr "タイマー：{long}"
+
+msgid "Time is up"
+msgstr "時間になりました"
+
+msgid "Begins now"
+msgstr "今すぐ開始"
+
+msgid "Ends at {time}. Choose it to stop it"
+msgstr "{time}に終了。選択すると停止します"
+
+msgid "{hours} h"
+msgstr "{hours}時間"
+
+msgid "{seconds} s"
+msgstr "{seconds}秒"
+
+msgid "Emoji"
+msgstr "絵文字"
+
+msgid "Search emoji"
+msgstr "絵文字を検索"
+
+msgid "Enter copies it, to paste it"
+msgstr "Enterでコピーして貼り付けできます"
+
+msgid "The whole screen, without bars"
+msgstr "全画面（タスクバーなし）"
+
+msgid "Only the title"
+msgstr "タイトルバーのみ"
+
+msgid "Leave it where I put it"
+msgstr "置いた場所のままにする"
+
+msgid "Part of the screen"
+msgstr "画面の一部"
+
+msgid "To another workspace"
+msgstr "別のワークスペースへ移動"
+
+msgid "To another screen"
+msgstr "別の画面へ移動"
+
+msgid "Upper half"
+msgstr "上半分"
+
+msgid "Lower half"
+msgstr "下半分"
+
+msgid "Quarter at the top left"
+msgstr "左上の4分の1"
+
+msgid "Quarter at the top right"
+msgstr "右上の4分の1"
+
+msgid "Quarter at the bottom left"
+msgstr "左下の4分の1"
+
+msgid "Quarter at the bottom right"
+msgstr "右下の4分の1"
+
+msgid "Window without a name"
+msgstr "名前のないウィンドウ"
+
+msgid "No windows here"
+msgstr "ウィンドウはありません"
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tabの表示"
+
+msgid "Pictures of the windows"
+msgstr "ウィンドウの縮小表示"
+
+msgid "Names"
+msgstr "名前"
+
+msgid "Overview"
+msgstr "オーバービュー"
+
+msgid "Sets of programs"
+msgstr "アプリのセット"
+
+msgid "group of apps open together session"
+msgstr "アプリ グループ セット まとめて開く セッション"
+
+msgid "Forget this set"
+msgstr "このセットを削除"
+
+msgid "Keep these programs as a set"
+msgstr "これらのアプリをセットとして保存"
+
+msgid "Name of the set, then Enter"
+msgstr "セットの名前を入力してEnter"
+
+msgid "Open what belongs together, press Super+Tab and keep it as a set."
+msgstr "一緒に使うアプリを開き、Super+Tabを押してセットとして保存します。"
+
+msgid "This computer cannot check a password now."
+msgstr "現在、このコンピューターではパスワードを確認できません。"
+
+msgid "Press a key to go on."
+msgstr "何かキーを押してください。"
+
+msgid "Caps Lock is on."
+msgstr "Caps Lockがオンです。"
+
+msgid "1 new notification"
+msgstr "1件の新しい通知"
+
+msgid "{count} new notifications"
+msgstr "{count}件の新しい通知"
+
+msgid "Everything stays open, and nobody sees it without your password."
+msgstr "すべて開いたままで、パスワードがなければ誰にも見られません。"
+
+msgid "lock screen away"
+msgstr "ロック 画面 離席"
+
+msgid "The screens are not locked"
+msgstr "画面はロックされていません"
+
+msgid "Lock the screens after"
+msgstr "画面をロックするまでの時間"
+
+msgid "lock screen password away minutes"
+msgstr "ロック 画面 パスワード 離席 分"
+
+msgid "Without a password for"
+msgstr "パスワード不要の時間"
+
+msgid "lock screen seconds"
+msgstr "ロック 画面 秒"
+
+msgid "Lock the screens before the computer sleeps"
+msgstr "スリープ前に画面をロック"
+
+msgid "lock screen password"
+msgstr "ロック 画面 パスワード"
+
+msgid "New notifications on locked screens"
+msgstr "ロック画面の新しい通知"
+
+msgid "lock screen messages"
+msgstr "ロック 画面 メッセージ"
+
+msgid "Screens off after"
+msgstr "画面を消すまでの時間"
+
+msgid "display blank energy minutes"
+msgstr "ディスプレイ 消灯 画面オフ 節電 分"
+
+msgid "Lock the screens"
+msgstr "画面をロック"
+
+msgid "min"
+msgstr "分"
+
+msgid "When nobody uses the computer. 0 is never"
+msgstr "操作がなくなってからの時間。0にすると無効になります"
+
+msgid "Locked screens"
+msgstr "ロック画面"
+
+msgid "A key is enough so long"
+msgstr "この時間内なら、キーを押すだけで解除できます"
+
+msgid "With their text"
+msgstr "内容を表示"
+
+msgid "How many"
+msgstr "件数のみ"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Picture of the account"
+msgstr "アカウントの画像"
+
+msgid "photo face avatar"
+msgstr "写真 顔 アバター"
+
+msgid "This file is no picture."
+msgstr "このファイルは画像ではありません。"
+
+msgid "Fingerprints"
+msgstr "指紋"
+
+msgid "finger touch reader login"
+msgstr "指 タッチ 指紋センサー ログイン"
+
+msgid "usb fido passkey yubikey token unlock"
+msgstr "usb fido パスキー yubikey トークン ロック解除"
+
+msgid "Right index finger"
+msgstr "右手の人差し指"
+
+msgid "Left index finger"
+msgstr "左手の人差し指"
+
+msgid "Right thumb"
+msgstr "右手の親指"
+
+msgid "Left thumb"
+msgstr "左手の親指"
+
+msgid "Right middle finger"
+msgstr "右手の中指"
+
+msgid "Left middle finger"
+msgstr "左手の中指"
+
+msgid "Right ring finger"
+msgstr "右手の薬指"
+
+msgid "Left ring finger"
+msgstr "左手の薬指"
+
+msgid "Right little finger"
+msgstr "右手の小指"
+
+msgid "Left little finger"
+msgstr "左手の小指"
+
+msgid "That was too short. Once more."
+msgstr "短すぎました。もう一度お願いします。"
+
+msgid "Lay the finger in the middle, once more."
+msgstr "指を中央に置いて、もう一度お願いします。"
+
+msgid "Lift the finger, and once more."
+msgstr "指を離して、もう一度お願いします。"
+
+msgid "That was not clear. Once more."
+msgstr "読み取れませんでした。もう一度お願いします。"
+
+msgid "The reader knows this finger already."
+msgstr "この指はすでに登録されています。"
+
+msgid "The reader has no room for another finger."
+msgstr "センサーにこれ以上指を登録できません。"
+
+msgid "The reader is no longer there."
+msgstr "指紋センサーが見つからなくなりました。"
+
+msgid "The reader could not learn the finger."
+msgstr "指を登録できませんでした。"
+
+msgid "They also open the locked screens and the login, where the system is set up for that."
+msgstr "システムで設定されていれば、ロック画面の解除とログインにも使えます。"
+
+msgid "Add a finger"
+msgstr "指を追加"
+
+msgid "Draw the finger over the reader, again and again"
+msgstr "センサーの上で指を繰り返し滑らせてください"
+
+msgid "Lay the finger on the reader and lift it, again and again"
+msgstr "センサーに指を置いて離す動作を繰り返してください"
+
+msgid "{note} ({seen} of {times})"
+msgstr "{note}（{seen}/{times}）"
+
+msgid "Or use your fingerprint."
+msgstr "指紋も使えます。"
+
+msgid "That was not the right finger. Try again."
+msgstr "指紋が一致しません。もう一度お試しください。"
+
+msgid "Too many wrong fingers. Only the password is left."
+msgstr "指紋の失敗回数が多すぎます。パスワードを使ってください。"
+
+msgid "Sleep after"
+msgstr "スリープするまでの時間"
+
+msgid "Sleep on battery after"
+msgstr "バッテリー使用時にスリープするまでの時間"
+
+msgid "Hibernate when the battery is nearly empty"
+msgstr "バッテリー残量がわずかになったら休止状態にする"
+
+msgid "Sleep when the lid is closed"
+msgstr "ふたを閉じたらスリープ"
+
+msgid "Power button"
+msgstr "電源ボタン"
+
+msgid "While it is plugged in"
+msgstr "電源接続時"
+
+msgid "What is open goes to the disk while the computer sleeps"
+msgstr "スリープ中、開いている内容をディスクに保存"
+
+msgid "Ask what to do"
+msgstr "操作を確認する"
+
+msgid "suspend idle energy minutes"
+msgstr "スリープ サスペンド アイドル 節電 分"
+
+msgid "laptop suspend close"
+msgstr "ノートパソコン スリープ ふた 閉じる"
+
+msgid "shut down key off"
+msgstr "シャットダウン キー 電源オフ"
+
+msgid "suspend disk low charge"
+msgstr "休止状態 ディスク 残量低下 充電"
+
+msgid "The microphones are off"
+msgstr "マイクはオフです"
+
+msgid "Microphones off or on"
+msgstr "マイクのオン/オフ"
+
+msgid "Hold it to talk"
+msgstr "押している間だけ話す"
+
+# The files on the desktop
+
+msgid "Open the folder of the desktop"
+msgstr "デスクトップフォルダーを開く"
+
+msgid "New folder"
+msgstr "新しいフォルダー"
+
+msgid "Sort by"
+msgstr "並べ替え"
+
+msgid "Kind"
+msgstr "種類"
+
+msgid "Last change"
+msgstr "更新日時"
+
+msgid "Undo"
+msgstr "元に戻す"
+
+msgid "Redo"
+msgstr "やり直す"
+
+msgid "Move to the trash"
+msgstr "ゴミ箱に移動"
+
+msgid "Wallpaper and desktop"
+msgstr "壁紙とデスクトップ"
+
+msgid "{count} more"
+msgstr "ほか{count}件"
+
+msgid "Something else has this name already"
+msgstr "この名前はすでに使われています"
+
+msgid "No file can have this name"
+msgstr "この名前はファイルに使えません"
+
+msgid "There is something else called “{name}” now"
+msgstr "「{name}」という名前の別の項目があります"
+
+msgid "You may not change “{name}”"
+msgstr "「{name}」を変更する権限がありません"
+
+msgid "“{name}” stays as it is: this did not work"
+msgstr "操作に失敗しました。「{name}」は変更されていません"
+
+msgid "“{name}” could not be opened"
+msgstr "「{name}」を開けませんでした"
+
+msgid "Files on the desktop"
+msgstr "デスクトップのファイル"
+
+msgid "Shows what is in the desktop folder"
+msgstr "デスクトップフォルダーの内容を表示"
+
+msgid "Clock on the desktop"
+msgstr "デスクトップの時計"
+
+msgid "Large, with the date"
+msgstr "日付付きで大きく表示"
+
+msgid "desktop icons folder show hide"
+msgstr "デスクトップ アイコン フォルダー 表示 非表示"
+
+msgid "time date widget wallpaper"
+msgstr "時刻 日付 ウィジェット 壁紙"
+
+msgid "Clean up by itself"
+msgstr "自動クリーンアップ"
+
+msgid "Empty the trash of what is older than"
+msgstr "ゴミ箱の中身を削除するまでの期間"
+
+msgid "Put downloads into the trash after"
+msgstr "ダウンロードをゴミ箱に移すまでの期間"
+
+msgid "Forget what programs keep to be faster after"
+msgstr "アプリのキャッシュを削除するまでの期間"
+
+msgid "It is gone for good then. 0 is never"
+msgstr "完全に削除されます。0にすると無効になります"
+
+msgid "When nobody has opened them since"
+msgstr "最後に開いてからの期間"
+
+msgid "They make it again when they need it"
+msgstr "必要になるとアプリが作り直します"
+
+msgid "days"
+msgstr "日"
+
+msgid "Looking for what is old …"
+msgstr "古いファイルを探しています…"
+
+msgid "Nothing is old now"
+msgstr "古いファイルはありません"
+
+msgid "{count} of them are old now: {size}"
+msgstr "古いファイルが{count}件あります：{size}"
+
+msgid "{count} of them could not go"
+msgstr "{count}件を削除できませんでした"
+
+msgid "Clean up now"
+msgstr "今すぐクリーンアップ"
+
+msgid "In the trash"
+msgstr "ゴミ箱の中"
+
+msgid "Goes into the trash"
+msgstr "ゴミ箱に移動"
+
+msgid "clean up delete old bin days"
+msgstr "クリーンアップ 削除 古い ゴミ箱 日数"
+
+msgid "clean up cache temporary days"
+msgstr "クリーンアップ キャッシュ 一時ファイル 日数"
+
+msgid "Task manager"
+msgstr "タスクマネージャー"
+
+msgid "Disk"
+msgstr "ディスク"
+
+msgid "{used} of {all}"
+msgstr "{used}/{all}"
+
+msgid "{in}/s · {out}/s"
+msgstr "{in}/s · {out}/s"
+
+msgid "The desktop"
+msgstr "デスクトップ環境"
+
+msgid "The system"
+msgstr "システム"
+
+msgid "{count} processes"
+msgstr "{count}個のプロセス"
+
+msgid "Processes"
+msgstr "プロセス"
+
+msgid "Find a program"
+msgstr "アプリを検索"
+
+msgid "End"
+msgstr "終了"
+
+msgid "End at once"
+msgstr "強制終了"
+
+msgid "{name} cannot be ended: {why}"
+msgstr "{name}を終了できません：{why}"
+
+msgid "{name} does not answer. What is not saved in it is lost"
+msgstr "{name}が応答しません。保存していない内容は失われます"
+
+msgid "{name} is asked to end …"
+msgstr "{name}を終了しています…"
+
+msgid "{name} is needed here"
+msgstr "{name}はここで必要です"
+
+msgid "What needs the most now"
+msgstr "現在最も負荷の高いアプリ"
+
+msgid "slow busy memory processor programs"
+msgstr "遅い 重い 負荷 メモリ プロセッサ アプリ"
+
+msgid "{processor} of the processor"
+msgstr "プロセッサの{processor}"
+
+msgid "{size}/s"
+msgstr "{size}/s"
+
+msgid "Font"
+msgstr "フォント"
+
+msgid "letters typeface text"
+msgstr "文字 書体 テキスト"
+
+msgid "Programs look like the desktop"
+msgstr "アプリの外観をデスクトップに合わせる"
+
+msgid "gtk qt theme style apps"
+msgstr "gtk qt テーマ スタイル アプリ"
+
+msgid "Those of GTK, Qt and others get the same colors, font and icons"
+msgstr "GTKやQtなどのアプリに同じ色、フォント、アイコンを使います"
+
+msgid "Those of GTK need the program gsettings for it, which is not there"
+msgstr "GTKのアプリにはgsettingsが必要ですが、見つかりません"
+
+msgid "The look as a file"
+msgstr "外観をファイルにする"
+
+msgid "theme save open share export import"
+msgstr "テーマ 保存 開く 共有 エクスポート インポート"
+
+msgid "To keep it, or to give it to somebody"
+msgstr "保管したり、ほかの人に渡したりできます"
+
+msgid "Where the file is"
+msgstr "ファイルの場所"
+
+msgid "It is saved"
+msgstr "保存しました"
+
+msgid "The desktop looks like that now"
+msgstr "デスクトップに適用しました"
+
+msgid "That did not work: {reason}"
+msgstr "操作に失敗しました：{reason}"
+
+msgid "Draw less, for slow computers"
+msgstr "視覚効果を減らす（低速なコンピューター向け）"
+
+msgid "fast performance old light lag effects"
+msgstr "高速 パフォーマンス 古い 軽量 遅延 エフェクト"
+
+msgid "By itself"
+msgstr "自動"
+
+msgid "Panels are not see-through any more"
+msgstr "パネルを不透明にしました"
+
+msgid "This computer is faster like that. The settings can undo it on the page Personalize."
+msgstr "このほうがコンピューターが速く動作します。設定の「個人用設定」で元に戻せます。"
+
+msgid "Welcome"
+msgstr "ようこそ"
+
+msgid "Choose your language. You can change everything here later in the settings."
+msgstr "言語を選択してください。ここでの内容は、後から設定ですべて変更できます。"
+
+msgid "Your keyboard"
+msgstr "キーボード"
+
+msgid "Add the languages in which you write."
+msgstr "入力に使う言語を追加してください。"
+
+msgid "Your network"
+msgstr "ネットワーク"
+
+msgid "How this computer gets to the internet."
+msgstr "インターネットへの接続方法を選びます。"
+
+msgid "Your look"
+msgstr "外観"
+
+msgid "Everything follows at once."
+msgstr "変更はすぐに反映されます。"
+
+msgid "That is all"
+msgstr "完了しました"
+
+msgid "A few things that are good to know."
+msgstr "知っておくと便利な操作です。"
+
+msgid "Opens the start menu. Type to find anything"
+msgstr "スタートメニューを開きます。文字を入力すると検索できます"
+
+msgid "Shows all windows and workspaces"
+msgstr "すべてのウィンドウとワークスペースを表示します"
+
+msgid "Goes to the next language of the keyboard"
+msgstr "キーボードを次の言語に切り替えます"
+
+msgid "Locks the screens"
+msgstr "画面をロックします"
+
+msgid "Opens the control panel: sound, network, light"
+msgstr "コントロールセンターを開きます（サウンド、ネットワーク、明るさ）"
+
+msgid "Your language counts from the next login on."
+msgstr "言語は次回のログインから有効になります。"
+
+msgid "Log out now"
+msgstr "今すぐログアウト"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Begin"
+msgstr "始める"
+
+msgid "Skip all"
+msgstr "すべてスキップ"
+
+msgid "Look"
+msgstr "外観"
+
+msgid "Titles of windows"
+msgstr "ウィンドウのタイトルバー"
+
+msgid "A double click"
+msgstr "ダブルクリック"
+
+msgid "The middle button"
+msgstr "中ボタン"
+
+msgid "The right button"
+msgstr "右ボタン"
+
+msgid "The wheel rolls the window up and down"
+msgstr "ホイールでウィンドウを巻き上げ/展開"
+
+msgid "Where the buttons are"
+msgstr "ボタンの位置"
+
+msgid "A button to minimize"
+msgstr "最小化ボタン"
+
+msgid "A button to maximize"
+msgstr "最大化ボタン"
+
+msgid "As high as the screen"
+msgstr "画面の高さに合わせる"
+
+msgid "Show only the title"
+msgstr "タイトルバーのみ表示"
+
+msgid "Behind the others"
+msgstr "ほかのウィンドウの後ろへ"
+
+msgid "Where lines end"
+msgstr "行末側"
+
+msgid "Left"
+msgstr "左"
+
+msgid "Right"
+msgstr "右"
+
+msgid "title bar titlebar maximize shade"
+msgstr "タイトルバー 最大化 巻き上げ"
+
+msgid "title bar titlebar"
+msgstr "タイトルバー"
+
+msgid "shade title bar"
+msgstr "巻き上げ タイトルバー"
+
+msgid "title bar left right close"
+msgstr "タイトルバー 左 右 閉じる"
+
+msgid "title bar buttons minimize maximize"
+msgstr "タイトルバー ボタン 最小化 最大化"
+
+msgid "New windows open"
+msgstr "新しいウィンドウの位置"
+
+msgid "In the middle"
+msgstr "中央"
+
+msgid "Where there is room"
+msgstr "空いている場所"
+
+msgid "At the pointer"
+msgstr "ポインターの位置"
+
+msgid "placement position center"
+msgstr "配置 位置 中央"
+
+msgid "How many there are"
+msgstr "ワークスペースの数"
+
+msgid "Names of the workspaces"
+msgstr "ワークスペースの名前"
+
+msgid "Name of workspace {number}"
+msgstr "ワークスペース{number}の名前"
+
+msgid "virtual desktops rename"
+msgstr "仮想デスクトップ 名前変更"
+
+msgid "Workspaces come and go by themselves"
+msgstr "ワークスペースを自動で増減"
+
+msgid "There is always an empty one at the end"
+msgstr "最後に常に空のワークスペースを1つ用意します"
+
+msgid "virtual desktops dynamic automatic"
+msgstr "仮想デスクトップ 動的 自動"
+
+msgid "Hold a button and move to scroll"
+msgstr "ボタンを押しながら動かしてスクロール"
+
+msgid "Press it once in place of holding it"
+msgstr "押し続けずに1回押すだけで切り替え"
+
+msgid "Hide it when nobody moves it"
+msgstr "動かさないときは隠す"
+
+msgid "More for the touchpad"
+msgstr "タッチパッドの詳細設定"
+
+msgid "Scroll with"
+msgstr "スクロール方法"
+
+msgid "The right button when you press it down"
+msgstr "押し込んだときの右クリック"
+
+msgid "Two fingers are"
+msgstr "2本指クリックの役割"
+
+msgid "Lift the finger while you drag"
+msgstr "ドラッグ中に指を離せるようにする"
+
+msgid "Drag without a tap"
+msgstr "タップせずにドラッグ"
+
+msgid "Switch the touchpad off"
+msgstr "タッチパッドをオフにする"
+
+msgid "Swipes with three fingers"
+msgstr "3本指スワイプ"
+
+msgid "Swipes with four fingers"
+msgstr "4本指スワイプ"
+
+msgid "Pen"
+msgstr "ペン"
+
+msgid "Pen: {name}"
+msgstr "ペン：{name}"
+
+msgid "The back button"
+msgstr "戻るボタン"
+
+msgid "The forward button"
+msgstr "進むボタン"
+
+msgid "Two fingers are the middle button"
+msgstr "2本指で中クリック"
+
+msgid "While there is a mouse"
+msgstr "マウスの接続中"
+
+msgid "As usual"
+msgstr "標準"
+
+msgid "Two fingers"
+msgstr "2本指"
+
+msgid "Three fingers"
+msgstr "3本指"
+
+msgid "Four fingers"
+msgstr "4本指"
+
+msgid "The corner at the right"
+msgstr "右の角"
+
+msgid "One finger at the edge"
+msgstr "1本指で端をなぞる"
+
+msgid "For a moment"
+msgstr "少しの間"
+
+msgid "Until the next tap"
+msgstr "次のタップまで"
+
+msgid "Up"
+msgstr "上へ"
+
+msgid "Down"
+msgstr "下へ"
+
+msgid "These fingers drag, so they do nothing else."
+msgstr "この本数の指はドラッグに使うため、ほかの操作には使えません。"
+
+msgid "Close the overview"
+msgstr "オーバービューを閉じる"
+
+msgid "Windows side by side"
+msgstr "ウィンドウを並べて表示"
+
+msgid "All screens"
+msgstr "すべての画面"
+
+msgid "Writes on"
+msgstr "書き込み先"
+
+msgid "All of it"
+msgstr "全体"
+
+msgid "The middle"
+msgstr "中央"
+
+msgid "Used part of the tablet"
+msgstr "タブレットの使用範囲"
+
+msgid "Usual"
+msgstr "標準"
+
+msgid "A light hand"
+msgstr "軽い筆圧"
+
+msgid "A heavy hand"
+msgstr "強い筆圧"
+
+msgid "How hard you press"
+msgstr "筆圧"
+
+msgid "The tablet lies the other way around"
+msgstr "タブレットを逆向きに置く"
+
+msgid "{keys} puts the windows of a workspace side by side, and once more in another way."
+msgstr "{keys}でワークスペースのウィンドウを並べて表示し、もう一度押すと並べ方が変わります。"
+
+msgid "Tap it quickly"
+msgstr "軽くたたくように押す"
+
+msgid "Five taps of Shift switch that on and off"
+msgstr "Shiftを5回押すとオン/オフが切り替わります"
+
+msgid "How fast the numbers move it"
+msgstr "数字キーでのポインターの速度"
+
+msgid "Another width for a window side by side"
+msgstr "並べたウィンドウの幅を変更"
+
+msgid "Let a window go free from the others"
+msgstr "ウィンドウを並びから外す"
+
+msgid "Show the whole window again"
+msgstr "ウィンドウ全体を再び表示"
+
+msgid "mouse keys numpad"
+msgstr "マウスキー テンキー"
+
+msgid "cursor pointer idle"
+msgstr "カーソル ポインター アイドル"
+
+msgid "trackball trackpoint wheel"
+msgstr "トラックボール トラックポイント ホイール"
+
+msgid "acceleration touchpad"
+msgstr "加速 タッチパッド"
+
+msgid "edge scrolling touchpad"
+msgstr "端 スクロール タッチパッド"
+
+msgid "click areas clickfinger touchpad middle"
+msgstr "クリック領域 2本指 タッチパッド 中ボタン"
+
+msgid "drag lock touchpad"
+msgstr "ドラッグロック タッチパッド"
+
+msgid "three finger drag touchpad"
+msgstr "3本指 ドラッグ タッチパッド"
+
+msgid "disable touchpad external mouse"
+msgstr "無効 タッチパッド 外付けマウス"
+
+msgid "gestures touchpad"
+msgstr "ジェスチャー タッチパッド"
+
+msgid "stylus drawing tablet wacom"
+msgstr "スタイラス 描画 ペンタブレット 液タブ wacom"
+
+msgid "Bars and keys together"
+msgstr "タスクバーとキーの組み合わせ"
+
+msgid "Arrangement"
+msgstr "レイアウト"
+
+msgid "My own"
+msgstr "カスタム"
+
+msgid "For arranging windows"
+msgstr "ウィンドウの整列向け"
+
+msgid "One bar at the bottom, and the usual keys"
+msgstr "下にタスクバー1本と、一般的なキー"
+
+msgid "One bar with the programs in its middle"
+msgstr "アプリを中央に並べたタスクバー1本"
+
+msgid "A bar at the top, the programs at the bottom"
+msgstr "上にタスクバー、下にアプリ"
+
+msgid "A thin bar at the top, and Super shows all windows"
+msgstr "上に細いタスクバー、Superですべてのウィンドウを表示"
+
+msgid "A thin bar with the workspaces, and keys for arranging windows"
+msgstr "ワークスペース付きの細いタスクバーと、ウィンドウを並べるキー"
+
+msgid "Not what you wanted?"
+msgstr "思っていたものと違いますか？"
+
+msgid "Back to what it was before"
+msgstr "以前のレイアウトに戻す"
+
+msgid "This is what changes"
+msgstr "変更される内容"
+
+msgid "Use it"
+msgstr "使用する"
+
+msgid "Buttons of the windows"
+msgstr "ウィンドウのボタン"
+
+msgid "On the other side"
+msgstr "反対側"
+
+msgid "layout arrangement dock top bar preset"
+msgstr "レイアウト 配置 ドック 上 タスクバー プリセット"
+
+msgid "No button"
+msgstr "ボタンなし"
+
+msgid "When pressed"
+msgstr "押したとき"
+
+msgid "When let go"
+msgstr "離したとき"
+
+msgid "Phones and other computers"
+msgstr "スマートフォンとほかのコンピューター"
+
+msgid "They need KDE Connect, here and on the phone."
+msgstr "このコンピューターとスマートフォンの両方にKDE Connectが必要です。"
+
+msgid "None is near. Open KDE Connect on the phone, in the same network."
+msgstr "近くにデバイスがありません。同じネットワークに接続したスマートフォンでKDE Connectを開いてください。"
+
+msgid "Say yes there, if it shows {code}"
+msgstr "相手側に{code}と表示されたら、そちらで承認してください"
+
+msgid "It wants to join. It has to show {code}"
+msgstr "ペアリングの要求です。相手側に{code}と表示されていることを確認してください"
+
+msgid "Not near"
+msgstr "近くにありません"
+
+msgid "Let it ring"
+msgstr "音を鳴らす"
+
+msgid "Thunderbolt and USB4"
+msgstr "ThunderboltとUSB4"
+
+msgid "Nothing is connected."
+msgstr "何も接続されていません。"
+
+msgid "Waits until you allow it"
+msgstr "許可を待っています"
+
+msgid "Not connected now"
+msgstr "現在は未接続"
+
+msgid "Allow always"
+msgstr "常に許可"
+
+msgid "Such a device can reach the memory of the computer. Only allow those that you know."
+msgstr "この種のデバイスはコンピューターのメモリにアクセスできます。信頼できるデバイスだけを許可してください。"
+
+msgid "dock cable security devices"
+msgstr "ドック ケーブル セキュリティ デバイス"
+
+msgid "android iphone kde connect mobile ring"
+msgstr "android iphone スマホ 携帯 kde connect 着信音"
+
+# The login screen
+
+msgid "Somebody else"
+msgstr "ほかのユーザー"
+
+msgid "Old password"
+msgstr "現在のパスワード"
+
+msgid "New password again"
+msgstr "新しいパスワード（確認）"
+
+msgid "Your password has expired. Choose a new one."
+msgstr "パスワードの有効期限が切れています。新しいパスワードを設定してください。"
+
+msgid "The new passwords are not the same. Try again."
+msgstr "新しいパスワードが一致しません。もう一度お試しください。"
+
+msgid "No password is needed. Press Enter to log in."
+msgstr "パスワードは不要です。Enterキーを押すとログインします。"
+
+msgid "The desktop is starting…"
+msgstr "デスクトップを起動しています…"
+
+msgid "Your password has expired. Log in on a console with Ctrl+Alt+F3 to choose a new one, then come back."
+msgstr "パスワードの有効期限が切れています。Ctrl+Alt+F3でコンソールにログインして新しいパスワードを設定してから、ここに戻ってください。"
+
+msgid "This account has expired. Ask whoever looks after this computer."
+msgstr "このアカウントは有効期限が切れています。このコンピューターの管理者に問い合わせてください。"
+
+msgid "This account may not log in here now."
+msgstr "このアカウントは現在ここにログインできません。"
+
+msgid "The login service does not answer. Press Enter to try again, or log in on a console with Ctrl+Alt+F3."
+msgstr "ログインサービスが応答しません。Enterキーを押して再試行するか、Ctrl+Alt+F3でコンソールにログインしてください。"
+
+msgid "There is no desktop on this computer that could be started."
+msgstr "このコンピューターには起動できるデスクトップがありません。"
+
+msgid "The desktop could not be started. Choose another one, or try again."
+msgstr "デスクトップを起動できませんでした。別のデスクトップを選ぶか、もう一度お試しください。"
+
+msgid "This did not work. Press Enter to try again."
+msgstr "失敗しました。Enterキーを押して再試行してください。"
+
+msgid "Keyboard on the screen"
+msgstr "スクリーンキーボード"
+
+msgid "Tablet mode"
+msgstr "タブレットモード"
+
+msgid "Fingers"
+msgstr "タッチ"
+
+msgid "In tablet mode"
+msgstr "タブレットモードのとき"
+
+msgid "Whenever you write"
+msgstr "文字を入力するとき"
+
+msgid "Only when you ask"
+msgstr "手動で開いたときのみ"
+
+msgid "Super + Ctrl + O opens it anywhere"
+msgstr "Super + Ctrl + Oでいつでも開けます"
+
+msgid "Without a keyboard"
+msgstr "キーボードがないとき"
+
+msgid "The bar is larger, and keys come on the screen"
+msgstr "タスクバーが大きくなり、スクリーンキーボードが表示されます"
+
+msgid "virtual keyboard osk touch type fingers"
+msgstr "仮想キーボード ソフトウェアキーボード タッチ 入力 指"
+
+msgid "touch fingers 2-in-1 convertible"
+msgstr "タッチ 指 2in1 コンバーチブル"
+
+msgid "Delete backwards"
+msgstr "バックスペース"
+
+msgid "New line"
+msgstr "改行"
+
+msgid "Space"
+msgstr "スペース"
+
+msgid "Letters"
+msgstr "文字"
+
+msgid "Numbers and signs"
+msgstr "数字と記号"
+
+msgid "More signs and keys"
+msgstr "その他の記号とキー"
+
+msgid "Next language"
+msgstr "次の言語"
+
+msgid "Close the keyboard"
+msgstr "キーボードを閉じる"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Alt"
+msgstr "Alt"
+
+msgid "Open the folder"
+msgstr "フォルダーを開く"
+
+msgid "Picture of the whole screen, at once"
+msgstr "画面全体をすぐに撮影"
+
+msgid "Picture of the window, at once"
+msgstr "ウィンドウをすぐに撮影"
+
+msgid "Copy a color from the screen"
+msgstr "画面から色を取得"
+
+msgid "Change the part"
+msgstr "範囲を変更"
+
+msgid "Line"
+msgstr "直線"
+
+msgid "Arrow"
+msgstr "矢印"
+
+msgid "Box"
+msgstr "四角形"
+
+msgid "Marker"
+msgstr "蛍光ペン"
+
+msgid "Text"
+msgstr "テキスト"
+
+msgid "Make illegible"
+msgstr "ぼかし"
+
+msgid "Color of the desktop"
+msgstr "デスクトップの色"
+
+msgid "Red"
+msgstr "赤"
+
+msgid "Yellow"
+msgstr "黄"
+
+msgid "Black"
+msgstr "黒"
+
+msgid "White"
+msgstr "白"
+
+msgid "Middle"
+msgstr "中"
+
+msgid "Thick"
+msgstr "太い"
+
+msgid "Thin"
+msgstr "細い"
+
+msgid "Part"
+msgstr "範囲"
+
+msgid "Window"
+msgstr "ウィンドウ"
+
+msgid "Whole screen"
+msgstr "画面全体"
+
+msgid "{count} s"
+msgstr "{count}秒"
+
+msgid "In {count} seconds"
+msgstr "{count}秒後"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "{program} wants a color from the screen"
+msgstr "{program}が画面の色を取得しようとしています"
+
+msgid "Click the color that you want"
+msgstr "取得する色をクリックしてください"
+
+msgid "{program} wants a picture of the screen"
+msgstr "{program}が画面を撮影しようとしています"
+
+msgid "It sees everything that is on it now. It gets only this one picture."
+msgstr "現在画面に表示されているものがすべて写ります。渡されるのはこの1枚だけです。"
+
+msgid "Screenshots"
+msgstr "スクリーンショット"
+
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
+msgid "Write a text"
+msgstr "テキストを入力"
+
+msgid "Click a window"
+msgstr "ウィンドウをクリック"
+
+msgid "Drag over the part that you want"
+msgstr "撮影する範囲をドラッグ"
+
+msgid "The color can be pasted"
+msgstr "色をコピーしました。貼り付けできます"
+
+msgid "not saved: {why}"
+msgstr "保存できませんでした：{why}"
+
+msgid "The picture is saved, and can be pasted"
+msgstr "スクリーンショットを保存しました。貼り付けもできます"
+
+msgid "The picture is saved"
+msgstr "スクリーンショットを保存しました"
+
+msgid "The picture can be pasted"
+msgstr "スクリーンショットを貼り付けできます"
+
+msgid "Pictures of the screen"
+msgstr "スクリーンショット"
+
+msgid "Folder for pictures of the screen"
+msgstr "スクリーンショットの保存先"
+
+msgid "The pointer is in pictures of the screen"
+msgstr "スクリーンショットにポインターを含める"
+
+msgid "Saved ones can be pasted, too"
+msgstr "保存したものも貼り付けできるようにする"
+
+msgid "In your pictures, or a whole path such as ~/Shots"
+msgstr "画像フォルダー内の名前、または完全なパス（例：~/Shots）"
+
+msgid "screenshot save print"
+msgstr "スクリーンショット スクショ 画面キャプチャ 保存"
+
+msgid "screenshot cursor"
+msgstr "スクリーンショット スクショ カーソル"
+
+msgid "screenshot clipboard copy"
+msgstr "スクリーンショット スクショ クリップボード コピー"
+
+msgid "Alarm"
+msgstr "アラーム"
+
+msgid "Alarm at {time}"
+msgstr "{time}のアラーム"
+
+msgid "Alarms"
+msgstr "アラーム"
+
+msgid "Alarms ring again after"
+msgstr "アラームのスヌーズ間隔"
+
+msgid "All day"
+msgstr "終日"
+
+msgid "All days of this event"
+msgstr "この予定のすべての日"
+
+msgid "An alarm rings at its time, and stays until you stop it."
+msgstr "アラームは設定時刻に鳴り、止めるまで続きます。"
+
+msgid "And {number} more"
+msgstr "ほか{number}件"
+
+msgid "Beeps"
+msgstr "ビープ音"
+
+msgid "Bells"
+msgstr "ベル"
+
+msgid "Counts how long you use the screen today. It never leaves this computer"
+msgstr "今日の画面使用時間を記録します。この情報が外部に送られることはありません"
+
+msgid "Event"
+msgstr "予定"
+
+msgid "Every day"
+msgstr "毎日"
+
+msgid "Every month"
+msgstr "毎月"
+
+msgid "Every week"
+msgstr "毎週"
+
+msgid "Every year"
+msgstr "毎年"
+
+msgid "Five minutes away are a break. 0 is never"
+msgstr "5分間離れると休憩とみなします。0にすると無効になります"
+
+msgid "Forget this alarm"
+msgstr "このアラームを削除"
+
+msgid "From Monday to Friday"
+msgstr "月曜日から金曜日"
+
+msgid "Hours and minutes, such as 7:30"
+msgstr "時と分（例：7:30）"
+
+msgid "In its own way"
+msgstr "カスタム"
+
+msgid "It has no time"
+msgstr "時刻が設定されていません"
+
+msgid "It repeats. What is to be deleted?"
+msgstr "繰り返しの予定です。どれを削除しますか？"
+
+msgid "Later"
+msgstr "後で"
+
+msgid "Morning"
+msgstr "朝"
+
+msgid "New alarm"
+msgstr "新しいアラーム"
+
+msgid "New event"
+msgstr "新しい予定"
+
+msgid "Next day"
+msgstr "次の日"
+
+msgid "Next event instead of the date"
+msgstr "日付の代わりに次の予定を表示"
+
+msgid "Next event on the bar"
+msgstr "タスクバーに次の予定を表示"
+
+msgid "Nothing is counted. This window manager does not say whether somebody is there."
+msgstr "記録されていません。このウィンドウマネージャーは、操作中かどうかを通知しません。"
+
+msgid "Nothing is planned"
+msgstr "予定はありません"
+
+msgid "On these days"
+msgstr "繰り返す曜日"
+
+msgid "Once"
+msgstr "1回"
+
+msgid "One day before"
+msgstr "1日前"
+
+msgid "Only this day"
+msgstr "この日のみ"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "Previous day"
+msgstr "前の日"
+
+msgid "Remind of a break after"
+msgstr "休憩を促すまでの時間"
+
+msgid "Reminder"
+msgstr "リマインダー"
+
+msgid "Repeats"
+msgstr "繰り返し"
+
+msgid "Rings once, the next time that it is so late"
+msgstr "次にこの時刻になったとき、1回だけ鳴ります"
+
+msgid "Screen time"
+msgstr "画面使用時間"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "That day at {time}"
+msgstr "当日{time}"
+
+msgid "The calendar could not keep this."
+msgstr "カレンダーに保存できませんでした。"
+
+msgid "The day before at {time}"
+msgstr "前日{time}"
+
+msgid "The event is deleted."
+msgstr "予定を削除しました。"
+
+msgid "Those of today, from your calendar"
+msgstr "カレンダーにある今日の予定"
+
+msgid "Time"
+msgstr "時刻"
+
+msgid "Time for a break"
+msgstr "休憩の時間です"
+
+msgid "Today"
+msgstr "今日"
+
+msgid "Tomorrow"
+msgstr "明日"
+
+msgid "What for"
+msgstr "用途"
+
+msgid "What is planned?"
+msgstr "予定の内容"
+
+msgid "When it begins"
+msgstr "開始時"
+
+msgid "When you choose “Later”"
+msgstr "「後で」を選んだとき"
+
+msgid "While you were away"
+msgstr "離席中の通知"
+
+msgid "Without a title"
+msgstr "タイトルなし"
+
+msgid "Without one it rings once"
+msgstr "選ばない場合は1回だけ鳴ります"
+
+msgid "You have missed an alarm"
+msgstr "見逃したアラームがあります"
+
+msgid "You have used the computer for {minutes} min. Look at something far away, and walk a little."
+msgstr "コンピューターを{minutes}分間使っています。遠くを見て、少し歩きましょう。"
+
+msgid "alarm clock wake up ring morning"
+msgstr "アラーム 時計 目覚まし 起床 朝"
+
+msgid "alarm snooze later minutes"
+msgstr "アラーム スヌーズ 後で 分"
+
+msgid "calendar appointment clock"
+msgstr "カレンダー 予定 スケジュール 時計"
+
+msgid "screen time rest eyes health minutes"
+msgstr "画面使用時間 休憩 目 健康 分"
+
+msgid "usage how long today programs health"
+msgstr "使用状況 時間 今日 アプリ 健康"
+
+msgid "{days} days before"
+msgstr "{days}日前"
+
+msgid "{day}, {time}"
+msgstr "{day} {time}"
+
+msgid "{from} – {until}"
+msgstr "{from}～{until}"
+
+msgid "{hours} h before"
+msgstr "{hours}時間前"
+
+msgid "{minutes} min after"
+msgstr "{minutes}分後"
+
+msgid "{minutes} min before"
+msgstr "{minutes}分前"
+
+msgid "{number} planned"
+msgstr "予定{number}件"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "No reminder"
+msgstr "リマインダーなし"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "One moment …"
+msgstr "お待ちください…"
+
+msgid "For a film or a talk. It does not lock, darken or sleep by itself"
+msgstr "映画や発表に便利です。自動でのロック、減光、スリープをしません"
+
+msgid "caffeine presentation film idle sleep"
+msgstr "スリープ防止 プレゼンテーション 映画 アイドル"
+
+msgid "The computer stays awake"
+msgstr "スリープしない状態です"
+
+msgid "Write marked text in the other keyboard layout"
+msgstr "選択した文字を別のキーボード配列に変換"
+
+msgid "The text stays as it is"
+msgstr "文字は変更されません"
+
+msgid "Mark the text first that was typed with the wrong layout."
+msgstr "先に、間違った配列で入力した文字を選択してください。"
+
+msgid "There is only one keyboard layout. Add another one in the settings."
+msgstr "キーボード配列が1つしかありません。設定で追加してください。"
+
+msgid "The marked text cannot be typed with one of your keyboard layouts."
+msgstr "選択した文字は、どのキーボード配列でも入力できません。"
+
+msgid "Sounds of the desktop"
+msgstr "デスクトップの効果音"
+
+msgid "For messages, the charger and another volume"
+msgstr "メッセージ、充電器の接続、音量の変更時に鳴ります"
+
+msgid "message notification charger beep"
+msgstr "メッセージ 通知 充電器 効果音 ビープ"
+
+msgid "The battery is at {level} %"
+msgstr "バッテリー残量は{level}%です"
+
+msgid "Plug the computer in, or save what is open."
+msgstr "電源に接続するか、開いている内容を保存してください。"
+
+msgid "Details"
+msgstr "詳細"
+
+msgid "Several programs have ended by themselves"
+msgstr "複数のアプリが予期せず終了しました"
+
+msgid "{name} ends again and again"
+msgstr "{name}が何度も予期せず終了しています"
+
+msgid "It has ended by itself {count} times."
+msgstr "予期せず終了した回数：{count}"
+
+msgid "{name} did not start"
+msgstr "{name}を起動できませんでした"
+
+msgid "Something that it needs is missing or broken."
+msgstr "必要なものが見つからないか、壊れています。"
+
+msgid "{name} has ended by itself"
+msgstr "{name}が予期せず終了しました"
+
+msgid "What was not saved in it may be lost."
+msgstr "保存していない内容は失われた可能性があります。"
+
+msgid "Open again"
+msgstr "開き直す"
+
+msgid "Problems"
+msgstr "問題"
+
+msgid "Tell when a program ends by itself"
+msgstr "アプリが予期せず終了したら通知"
+
+msgid "crash crashes error broken closed report"
+msgstr "クラッシュ 落ちる エラー 破損 強制終了 レポート"
+
+msgid "Programs that have ended by themselves"
+msgstr "予期せず終了したアプリ"
+
+msgid "Crashes"
+msgstr "クラッシュ"
+
+msgid "What is known of it stays on this computer, and is never sent"
+msgstr "情報はこのコンピューターにのみ保存され、送信されることはありません"
+
+msgid "No program has ended by itself."
+msgstr "予期せず終了したアプリはありません。"
+
+msgid "Nothing is kept as long as this is off."
+msgstr "オフの間は何も記録されません。"
+
+msgid "Forget all of them"
+msgstr "すべて消去"
+
+msgid "{count} times"
+msgstr "{count}回"
+
+msgid "Forget it"
+msgstr "消去"
+
+msgid "Program file"
+msgstr "プログラムファイル"
+
+msgid "Ended with"
+msgstr "終了の理由"
+
+msgid "It ran for"
+msgstr "実行時間"
+
+msgid "Its memory is kept in"
+msgstr "メモリダンプの保存先"
+
+msgid "For a report to those who make it"
+msgstr "開発者への報告に使えます"
+
+msgid "Without names of files and without what you have typed"
+msgstr "ファイル名や入力した内容は含まれません"
+
+msgid "Copied"
+msgstr "コピーしました"
+
+msgid "It used memory that is not its own"
+msgstr "自分のものではないメモリを使用しました"
+
+msgid "It found a mistake in itself and stopped"
+msgstr "自身の誤りを検出して停止しました"
+
+msgid "It asked for something that the processor cannot do"
+msgstr "プロセッサで実行できない処理を要求しました"
+
+msgid "It did something that it may not do"
+msgstr "許可されていない操作を行いました"
+
+msgid "Something that it needs is missing or broken"
+msgstr "必要なものが見つからないか、壊れています"
+
+msgid "It has ended with a mistake"
+msgstr "エラーで終了しました"
+
+msgid "A part of the desktop"
+msgstr "デスクトップの一部"
+
+msgid "Window after {time}, {processor} of the processor"
+msgstr "{time}後にウィンドウ表示、プロセッサの{processor}"
+
+msgid "{processor} of the processor, no window"
+msgstr "プロセッサの{processor}、ウィンドウなし"
+
+msgid "Disk in all"
+msgstr "ディスク合計"
+
+msgid "Most memory"
+msgstr "最大メモリ"
+
+msgid "Processor time"
+msgstr "プロセッサ時間"
+
+msgid "Began with the login, and its window was there after {time}"
+msgstr "ログイン時に起動、{time}後にウィンドウ表示"
+
+msgid "Began with the login"
+msgstr "ログイン時に起動"
+
+msgid "This computer tells only administrators how much it needs, and nothing of temperatures and fans."
+msgstr "このコンピューターの消費電力は管理者にのみ表示されます。温度とファンの情報はありません。"
+
+msgid "This computer tells nothing of temperatures, fans and watts. A virtual machine mostly does not."
+msgstr "このコンピューターでは、温度、ファン、消費電力の情報を取得できません。仮想マシンではよくあることです。"
+
+msgid "How much the processor needs is told only to administrators."
+msgstr "プロセッサの消費電力は管理者にのみ表示されます。"
+
+msgid "This computer does not tell how much it needs."
+msgstr "このコンピューターでは消費電力の情報を取得できません。"
+
+msgid "This computer does not tell how warm it is."
+msgstr "このコンピューターでは温度の情報を取得できません。"
+
+msgid "This computer tells of no fan."
+msgstr "このコンピューターではファンの情報を取得できません。"
+
+msgid "Temperatures"
+msgstr "温度"
+
+msgid "Fans"
+msgstr "ファン"
+
+msgid "Watts"
+msgstr "消費電力"
+
+msgid "Mainboard"
+msgstr "マザーボード"
+
+msgid "Something else"
+msgstr "その他"
+
+msgid "too much from {degrees} on"
+msgstr "{degrees}以上は高すぎます"
+
+msgid "stands still"
+msgstr "停止中"
+
+msgid "{count} a minute"
+msgstr "{count}回転/分"
+
+msgid "The whole computer"
+msgstr "コンピューター全体"
+
+msgid "out of the battery"
+msgstr "バッテリーから放電中"
+
+msgid "is charged with it"
+msgstr "バッテリーに充電中"
+
+msgid "Sensors"
+msgstr "センサー"
+
+msgid "Since login"
+msgstr "ログイン以降"
+
+msgid "Added up since {time}. It is forgotten when you log out"
+msgstr "{time}からの累計です。ログアウトすると消去されます"
+
+msgid "Nothing is added up, because the daemon of the desktop is not there."
+msgstr "デスクトップのデーモンが動作していないため、累計はありません。"
+
+msgid "Sets of work"
+msgstr "作業セット"
+
+msgid "Switch to it"
+msgstr "これに切り替える"
+
+msgid "Only open its programs"
+msgstr "アプリだけを開く"
+
+msgid "Switch, or keep what is open now"
+msgstr "切り替え、または現在の状態の保存"
+
+msgid "switch activity save session workspace"
+msgstr "切り替え アクティビティ 保存 セッション ワークスペース"
+
+msgid "Arrange everything as you need it for your work, and keep it. Later one step brings it back."
+msgstr "作業に合わせて環境を整え、保存しておけば、後から1回の操作で再現できます。"
+
+msgid "Windows that do not belong to it are closed. You are asked before anything is lost."
+msgstr "このセットに含まれないウィンドウは閉じます。内容が失われる可能性があるときは、事前に確認します。"
+
+msgid "Only opens {programs}"
+msgstr "{programs}を開くだけ"
+
+msgid "Keep what is open now"
+msgstr "現在の状態を保存"
+
+msgid "Programs, workspaces, wallpaper and do not disturb"
+msgstr "アプリ、ワークスペース、壁紙、おやすみモード"
+
+msgid "The programs are kept with their workspaces, the wallpaper, and whether nothing pops up. It takes the place of a set with the same name."
+msgstr "アプリとそのワークスペース、壁紙、おやすみモードの状態を保存します。同じ名前のセットは置き換えられます。"
+
+msgid "Name, such as Work or Photos"
+msgstr "名前（例：仕事、写真）"
+
+msgid "Keep"
+msgstr "保存"
+
+msgid "Leave them open"
+msgstr "開いたままにする"
+
+msgid "Programs with their workspaces, the wallpaper and do not disturb, in one step."
+msgstr "アプリとワークスペース、壁紙、おやすみモードを1回の操作で切り替えます。"
+
+msgid "Choose or keep…"
+msgstr "選択または保存…"
+
+msgid "Keys for a set"
+msgstr "セットを開くキー"
+
+msgid "1 item"
+msgstr "1項目"
+
+msgid "A folder cannot go into itself."
+msgstr "フォルダーをそのフォルダー自身の中に入れることはできません。"
+
+msgid "Always for this kind: {name}"
+msgstr "この種類では常に使う：{name}"
+
+msgid "Another command"
+msgstr "別のコマンド"
+
+msgid "As a list"
+msgstr "リスト"
+
+msgid "As pictures"
+msgstr "アイコン"
+
+msgid "Begins …"
+msgstr "開始しています…"
+
+msgid "Belongs to"
+msgstr "所属"
+
+msgid "Both folders can come together. What has the same name in them is asked for again."
+msgstr "2つのフォルダーを統合できます。同じ名前の項目については、もう一度確認します。"
+
+msgid "Bring together"
+msgstr "統合"
+
+msgid "Change it"
+msgstr "変更"
+
+msgid "Change the commands"
+msgstr "コマンドを編集"
+
+msgid "Change what is in it"
+msgstr "内容を変更"
+
+msgid "Checks the copy of “{name}”"
+msgstr "「{name}」のコピーを確認中"
+
+msgid "Choose everything"
+msgstr "すべて選択"
+
+msgid "Close the tab"
+msgstr "タブを閉じる"
+
+msgid "Connect to another computer"
+msgstr "ほかのコンピューターに接続"
+
+msgid "Connect …"
+msgstr "接続…"
+
+msgid "Connects …"
+msgstr "接続しています…"
+
+msgid "Copy to the other side"
+msgstr "反対側へコピー"
+
+msgid "Cut"
+msgstr "切り取り"
+
+msgid "Delete for good"
+msgstr "完全に削除"
+
+msgid "Drive with {size}"
+msgstr "{size}のドライブ"
+
+msgid "Drives"
+msgstr "ドライブ"
+
+msgid "Empty the trash"
+msgstr "ゴミ箱を空にする"
+
+msgid "Everything in the trash is deleted for good."
+msgstr "ゴミ箱の中身がすべて完全に削除されます。"
+
+msgid "Files"
+msgstr "ファイル"
+
+msgid "Find in the name"
+msgstr "名前の中で検索する文字"
+
+msgid "Find in this folder"
+msgstr "このフォルダーを検索"
+
+msgid "Folder above"
+msgstr "上のフォルダー"
+
+msgid "For all others as well"
+msgstr "残りすべてに適用"
+
+msgid "Forward"
+msgstr "進む"
+
+msgid "Go into it"
+msgstr "中に入る"
+
+msgid "Group"
+msgstr "グループ"
+
+msgid "Hidden files"
+msgstr "隠しファイル"
+
+msgid "Home"
+msgstr "ホーム"
+
+msgid "In it"
+msgstr "内容"
+
+msgid "It can only be put back on its own disk."
+msgstr "元のディスクにのみ戻せます。"
+
+msgid "It did not work."
+msgstr "操作に失敗しました。"
+
+msgid "It is not there any more."
+msgstr "見つからなくなりました。"
+
+msgid "Keep both"
+msgstr "両方残す"
+
+msgid "Leads to"
+msgstr "リンク先"
+
+msgid "Leave all out"
+msgstr "すべてスキップ"
+
+msgid "Leave it"
+msgstr "そのままにする"
+
+msgid "Leave out"
+msgstr "スキップ"
+
+msgid "Looks for it …"
+msgstr "検索中…"
+
+msgid "More"
+msgstr "その他"
+
+msgid "Move to the other side"
+msgstr "反対側へ移動"
+
+msgid "New"
+msgstr "新規"
+
+msgid "New name"
+msgstr "新しい名前"
+
+msgid "New tab"
+msgstr "新しいタブ"
+
+msgid "New text file"
+msgstr "新しいテキストファイル"
+
+msgid "No original is lost. It can go on where it ended, or stay as it is."
+msgstr "元のファイルは失われていません。中断した所から続けるか、このままにできます。"
+
+msgid "No program could be started for this."
+msgstr "これを開けるアプリがありません。"
+
+msgid "Nobody can bring it back."
+msgstr "この操作は元に戻せません。"
+
+msgid "Nothing was found"
+msgstr "見つかりませんでした"
+
+msgid "Number of the first"
+msgstr "開始番号"
+
+msgid "Open a terminal here"
+msgstr "ここでターミナルを開く"
+
+msgid "Open beside this"
+msgstr "反対側で開く"
+
+msgid "Open in a new tab"
+msgstr "新しいタブで開く"
+
+msgid "Open with"
+msgstr "アプリで開く"
+
+msgid "Open with …"
+msgstr "アプリで開く…"
+
+msgid "Other computers"
+msgstr "ほかのコンピューター"
+
+msgid "Other drives are not seen: UDisks2 is missing or does not run."
+msgstr "ほかのドライブは表示できません。UDisks2がないか、動作していません。"
+
+msgid "Own commands"
+msgstr "カスタムコマンド"
+
+msgid "Owner"
+msgstr "所有者"
+
+msgid "Pack"
+msgstr "圧縮"
+
+msgid "Paste"
+msgstr "貼り付け"
+
+msgid "Paused"
+msgstr "一時停止中"
+
+msgid "Properties"
+msgstr "プロパティ"
+
+msgid "Put back"
+msgstr "元の場所に戻す"
+
+msgid "Put in its place"
+msgstr "置換後の文字"
+
+msgid "Read it"
+msgstr "読み取り"
+
+msgid "Rename all …"
+msgstr "すべての名前を変更…"
+
+msgid "Rename {count} files"
+msgstr "{count}個のファイル名を変更"
+
+msgid "Replace"
+msgstr "置き換える"
+
+msgid "Run it as a program"
+msgstr "プログラムとして実行"
+
+msgid "See what is in it"
+msgstr "内容を表示"
+
+msgid "Something else has this name already."
+msgstr "この名前はすでに使われています。"
+
+msgid "Something was interrupted"
+msgstr "中断された操作があります"
+
+msgid "Take away safely"
+msgstr "安全に取り外す"
+
+msgid "The commands could not be kept."
+msgstr "コマンドを保存できませんでした。"
+
+msgid "The drive can be taken away now"
+msgstr "ドライブを取り外せます"
+
+msgid "The other way round"
+msgstr "逆にする"
+
+msgid "The program for this is not installed."
+msgstr "必要なプログラムがインストールされていません。"
+
+msgid "The same with {count} more."
+msgstr "ほか{count}件も同様です。"
+
+msgid "The trash is empty"
+msgstr "ゴミ箱は空です"
+
+msgid "This computer"
+msgstr "このコンピューター"
+
+msgid "There already"
+msgstr "既存のもの"
+
+msgid "There are only hidden files here"
+msgstr "隠しファイルだけがあります"
+
+msgid "There is no more room on the disk."
+msgstr "ディスクに空き容量がありません。"
+
+msgid "There is nothing to show of this file"
+msgstr "このファイルに表示できる内容はありません"
+
+msgid "There seems to be too little room on the disk for all of it. Nothing has begun."
+msgstr "ディスクの空き容量が足りないようです。操作は開始されていません。"
+
+msgid "This disk can only be read."
+msgstr "このディスクは読み取り専用です。"
+
+msgid "This disk cannot have such a large file."
+msgstr "このディスクには、これほど大きなファイルを保存できません。"
+
+msgid "This disk cannot have such a name."
+msgstr "このディスクでは、この名前を使えません。"
+
+msgid "This does not work"
+msgstr "この操作はできません"
+
+msgid "This folder cannot be read."
+msgstr "このフォルダーを読み取れません。"
+
+msgid "This folder is empty"
+msgstr "このフォルダーは空です"
+
+msgid "Trash"
+msgstr "ゴミ箱"
+
+msgid "Try it all the same"
+msgstr "それでも試す"
+
+msgid "Two sides"
+msgstr "2画面表示"
+
+msgid "Two would have the same name"
+msgstr "同じ名前が重複します"
+
+msgid "Type a folder"
+msgstr "フォルダーを入力"
+
+msgid "Type an address such as smb://computer/folder, sftp://computer or davs://computer/folder."
+msgstr "アドレスを入力してください（例：smb://computer/folder、sftp://computer、davs://computer/folder）。"
+
+msgid "Unpack here"
+msgstr "ここに展開"
+
+msgid "What is replaced goes into the trash."
+msgstr "置き換えられたものはゴミ箱に移動します。"
+
+msgid "Where it is"
+msgstr "場所"
+
+msgid "You may not do this here."
+msgstr "ここでこの操作を行う権限がありません。"
+
+msgid "ZIP, for every computer"
+msgstr "ZIP（どのコンピューターでも使用可）"
+
+msgid "tar.xz, small but slow"
+msgstr "tar.xz（小さいが低速）"
+
+msgid "tar.zst, small and fast"
+msgstr "tar.zst（小さくて高速）"
+
+msgid "today, {time}"
+msgstr "今日 {time}"
+
+msgid "{count} chosen"
+msgstr "{count}個を選択"
+
+msgid "{count} chosen, {size}"
+msgstr "{count}個を選択、{size}"
+
+msgid "{count} files and folders"
+msgstr "{count}個のファイルとフォルダー"
+
+msgid "{count} files and folders are deleted for good."
+msgstr "{count}個のファイルとフォルダーが完全に削除されます。"
+
+msgid "{count} found so far …"
+msgstr "これまでに{count}件見つかりました…"
+
+msgid "{count} h left"
+msgstr "残り{count}時間"
+
+msgid "{count} items"
+msgstr "{count}項目"
+
+msgid "{count} min left"
+msgstr "残り{count}分"
+
+msgid "{count} s left"
+msgstr "残り{count}秒"
+
+msgid "{done} of {all}"
+msgstr "{done}/{all}"
+
+msgid "Files: {files}, folders: {folders}"
+msgstr "ファイル：{files}、フォルダー：{folders}"
+
+msgid "{name} stands for the old name, and {number} counts."
+msgstr "{name}は元の名前、{number}は連番になります。"
+
+msgid "{size} ({count} bytes)"
+msgstr "{size}（{count}バイト）"
+
+msgid "{size} free"
+msgstr "空き{size}"
+
+msgid "“{name}”"
+msgstr "「{name}」"
+
+msgid "“{name}” and {count} more were on their way to “{folder}”."
+msgstr "「{name}」ほか{count}件を「{folder}」へ転送中でした。"
+
+msgid "“{name}” can be taken away now"
+msgstr "「{name}」を取り外せます"
+
+msgid "“{name}” is deleted for good."
+msgstr "「{name}」が完全に削除されます。"
+
+msgid "“{name}” is there already"
+msgstr "「{name}」はすでに存在します"
+
+msgid "“{name}” was on its way to “{folder}”."
+msgstr "「{name}」を「{folder}」へ転送中でした。"
+
+msgid "“{name}”, {size}"
+msgstr "「{name}」、{size}"
+
+msgid "“{name}”: {why}"
+msgstr "「{name}」：{why}"
+
+msgid "“{name}”: {why} The original is where it was."
+msgstr "「{name}」：{why} 元のファイルは元の場所にあります。"
+
+msgid "“{text}”"
+msgstr "「{text}」"
+
+msgid "Documents"
+msgstr "ドキュメント"
+
+msgid "Downloads"
+msgstr "ダウンロード"
+
+msgid "How folders look"
+msgstr "フォルダーの表示方法"
+
+msgid "files folders hidden list sort order preview"
+msgstr "ファイル フォルダー 隠し リスト 並べ替え プレビュー"
+
+msgid "Folder"
+msgstr "フォルダー"
+
+msgid "Camera"
+msgstr "カメラ"
+
+msgid "In use now"
+msgstr "使用中"
+
+msgid "What programs may do"
+msgstr "アプリの権限"
+
+msgid "Nobody uses it"
+msgstr "使用中のアプリはありません"
+
+msgid "A program without a name"
+msgstr "名前のないアプリ"
+
+msgid "Where you are"
+msgstr "位置情報"
+
+msgid "Go on without a window"
+msgstr "ウィンドウを閉じても実行を続ける"
+
+msgid "Let it ask again"
+msgstr "次回もう一度確認する"
+
+msgid "No program has asked yet. Those of Flatpak ask before they use the camera or see the screen."
+msgstr "権限を求めたアプリはまだありません。Flatpakのアプリは、カメラや画面を使う前に確認します。"
+
+msgid "This is for programs that run in a box, such as those of Flatpak. Others can use all of it unasked."
+msgstr "これは、Flatpakなどサンドボックス内で動作するアプリのための設定です。ほかのアプリは、確認なしですべてを使えます。"
+
+msgid "camera microphone webcam spy"
+msgstr "カメラ マイク ウェブカメラ のぞき見 プライバシー"
+
+msgid "permission rights camera microphone location flatpak"
+msgstr "許可 権限 カメラ マイク 位置情報 flatpak"
+
+msgid "flatpak running without window"
+msgstr "flatpak 実行中 バックグラウンド ウィンドウなし"
+
+msgid "Wi-Fi, mobile networks and Bluetooth off at once"
+msgstr "Wi-Fi、モバイルネットワーク、Bluetoothをまとめてオフ"
+
+msgid "flight radio off wireless bluetooth"
+msgstr "飛行機 電波 オフ 無線 bluetooth"
+
+msgid "Turned in the hand"
+msgstr "持つ角度"
+
+msgid "For a mouse or a trackball that does not lie straight"
+msgstr "まっすぐ置いていないマウスやトラックボール向け"
+
+msgid "angle degrees trackball"
+msgstr "角度 度 トラックボール"
+
+msgid "Exactly as it is set there, with small and large letters"
+msgstr "ルーターの設定と正確に同じ名前（大文字と小文字を区別）"
+
+msgid "Leave it empty if the network has none"
+msgstr "パスワードがないネットワークでは空欄にします"
+
+msgid "wifi wireless ssid name join"
+msgstr "wifi 無線 ssid 名前 接続"
+
+msgid "Screen and sleep"
+msgstr "画面とスリープ"
+
+msgid "Buttons and lid"
+msgstr "ボタンとふた"
+
+msgid "Speakers"
+msgstr "スピーカー"
+
+msgid "Colors"
+msgstr "色"
+
+msgid "Wallpaper, icons and font"
+msgstr "壁紙、アイコン、フォント"
+
+msgid "Place and time on the screen"
+msgstr "画面上の位置と時間"
+
+msgid "Clock on the bar"
+msgstr "タスクバーの時計"
+
+msgid "Special keys"
+msgstr "特殊キー"
+
+msgid "While a key is held"
+msgstr "キーを押している間"
+
+msgid "Clock and battery"
+msgstr "時計とバッテリー"
+
+msgid "Is yours not here?"
+msgstr "見つかりませんか？"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "Color profile"
+msgstr "カラープロファイル"
+
+msgid "More colors and brighter light in films and games that have it"
+msgstr "対応する映画やゲームで、より豊かな色と明るい光を表示します"
+
+msgid "For a screen that was measured. ICC files in {folder} are here"
+msgstr "測定済みの画面向け。{folder}にあるICCファイルが表示されます"
+
+msgid "high dynamic range bright colors"
+msgstr "ハイダイナミックレンジ 明るい 色"
+
+msgid "icc calibration colors measured"
+msgstr "icc キャリブレーション 色 測定"
+
+msgid "No profile"
+msgstr "プロファイルなし"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Nothing here"
+msgstr "何もありません"
+
+msgid "Clear text"
+msgstr "テキストを消去"
+
+msgid "Decrease"
+msgstr "減らす"
+
+msgid "Increase"
+msgstr "増やす"
+
+msgid "Progress"
+msgstr "進行状況"
+
+msgid "Select all"
+msgstr "すべて選択"
+
+msgid "Calendars on the internet"
+msgstr "インターネットカレンダー"
+
+msgid "caldav nextcloud icloud fastmail account sync events"
+msgstr "caldav nextcloud icloud fastmail アカウント 同期 予定"
+
+msgid "New events come into"
+msgstr "新しい予定の保存先"
+
+msgid "Those of Nextcloud, iCloud, Fastmail and others with CalDAV can be here as well. You can read and change them without the internet too."
+msgstr "Nextcloud、iCloud、FastmailなどCalDAV対応のカレンダーもここに表示できます。オフラインでも閲覧と変更ができます。"
+
+msgid "Add an account"
+msgstr "アカウントを追加"
+
+msgid "Remove the account from this computer"
+msgstr "このコンピューターからアカウントを削除"
+
+msgid "Open the keyring"
+msgstr "キーリングのロックを解除"
+
+msgid "Look now"
+msgstr "今すぐ確認"
+
+msgid "Can only be read"
+msgstr "読み取り専用"
+
+msgid "The server is being asked"
+msgstr "サーバーに問い合わせ中"
+
+msgid "The user name or the password is not right"
+msgstr "ユーザー名またはパスワードが違います"
+
+msgid "The keyring with the password is locked"
+msgstr "パスワードを保存したキーリングがロックされています"
+
+msgid "No answer. Changes wait here"
+msgstr "応答がありません。変更はここに保留されます"
+
+msgid "There is no calendar at this address"
+msgstr "このアドレスにカレンダーはありません"
+
+msgid "You have changed one that can only be read"
+msgstr "読み取り専用の予定を変更しました"
+
+msgid "This did not work: {why}"
+msgstr "操作に失敗しました：{why}"
+
+msgid "No keyring: the password is asked for again after the next login"
+msgstr "キーリングがありません。次回のログイン後にもう一度パスワードを入力する必要があります"
+
+msgid "The same on both sides: {day}, {time}"
+msgstr "両方とも同じ：{day} {time}"
+
+msgid "Its events stay on the server"
+msgstr "予定はサーバーに残ります"
+
+msgid "Remove the account?"
+msgstr "アカウントを削除しますか？"
+
+msgid "Log in"
+msgstr "ログイン"
+
+msgid "Only this computer"
+msgstr "このコンピューターのみ"
+
+msgid "Such as cloud.example.org"
+msgstr "例：cloud.example.org"
+
+msgid "Make one for apps in your account there"
+msgstr "アカウントの設定でアプリ用パスワードを作成してください"
+
+msgid "Email or user name"
+msgstr "メールアドレスまたはユーザー名"
+
+msgid "The server is found by itself"
+msgstr "サーバーは自動的に検出されます"
+
+msgid "{name} lets no calendar program in with a password"
+msgstr "{name}は、カレンダーアプリからのパスワードによるログインを許可していません"
+
+msgid "Enter the address of the server"
+msgstr "サーバーのアドレスを入力してください"
+
+msgid "Muharram"
+msgstr "ムハッラム月"
+
+msgid "Safar"
+msgstr "サファル月"
+
+msgid "Rabi I"
+msgstr "ラビー・アル＝アウワル月"
+
+msgid "Rabi II"
+msgstr "ラビー・アッ＝サーニー月"
+
+msgid "Jumada I"
+msgstr "ジュマーダー・アル＝ウーラー月"
+
+msgid "Jumada II"
+msgstr "ジュマーダー・アル＝アーヒラ月"
+
+msgid "Rajab"
+msgstr "ラジャブ月"
+
+msgid "Shaban"
+msgstr "シャアバーン月"
+
+msgid "Ramadan"
+msgstr "ラマダーン月"
+
+msgid "Shawwal"
+msgstr "シャウワール月"
+
+msgid "Dhu al-Qadah"
+msgstr "ズー・アル＝カアダ月"
+
+msgid "Dhu al-Hijjah"
+msgstr "ズー・アル＝ヒッジャ月"
+
+msgid "{day} {month} {year} AH"
+msgstr "ヒジュラ暦{year}年{month}{day}日"
+
+msgid "Chinese New Year"
+msgstr "春節"
+
+msgid "Day {day} of Chinese month {month}"
+msgstr "中国の旧暦{month}月{day}日"
+
+msgid "Day {day} of the second Chinese month {month}"
+msgstr "中国の旧暦閏{month}月{day}日"
+
+msgid "wax {day}"
+msgstr "白分{day}"
+
+msgid "wane {day}"
+msgstr "黒分{day}"
+
+msgid "Waxing {day}, month {month}"
+msgstr "{month}月 白分{day}日"
+
+msgid "Waning {day}, month {month}"
+msgstr "{month}月 黒分{day}日"
+
+msgid "Makha Bucha"
+msgstr "マーカブーチャー（万仏節）"
+
+msgid "Visakha Bucha"
+msgstr "ウィサーカブーチャー（仏誕節）"
+
+msgid "Asalha Bucha"
+msgstr "アーサーンハブーチャー（三宝節）"
+
+msgid "Buddhist holy day"
+msgstr "仏教の聖日"
+
+msgid "Second calendar"
+msgstr "2つ目の暦"
+
+msgid "Calendar of the control panel"
+msgstr "コントロールセンターのカレンダー"
+
+msgid "Chinese lunar"
+msgstr "中国の旧暦"
+
+msgid "Thai lunar, with the holy days"
+msgstr "タイの太陰暦（仏教の聖日付き）"
+
+msgid "Islamic (Umm al-Qura)"
+msgstr "イスラム暦（ウンム・アルクラー）"
+
+msgid "Small, below each day"
+msgstr "各日付の下に小さく表示"
+
+msgid "Its days are known until November 2028"
+msgstr "2028年11月までの日付に対応しています"
+
+msgid "Where the moon has to be seen first, a month can begin later"
+msgstr "月の観測で始まりを決める地域では、月の始まりが遅れることがあります"
+
+msgid "lunar moon chinese thai buddhist holy days islamic hijri"
+msgstr "旧暦 太陰暦 月 中国 タイ 仏教 祝日 イスラム暦 ヒジュラ暦"
+
+msgid "Add a printer that Windows shares"
+msgstr "Windowsの共有プリンターを追加"
+
+msgid "print paper windows samba smb network shared"
+msgstr "印刷 用紙 windows samba smb ネットワーク 共有"
+
+msgid "This needs Samba. Install the package “smbclient” or “samba-client”, and come back."
+msgstr "Sambaが必要です。パッケージ「smbclient」または「samba-client」をインストールしてから、ここに戻ってください。"
+
+msgid "Computer"
+msgstr "コンピューター"
+
+msgid "The name under which Windows shares it"
+msgstr "Windowsでの共有名"
+
+msgid "Windows asks who prints"
+msgstr "Windowsが印刷するユーザーを確認します"
+
+msgid "The name and the password are asked for when you print"
+msgstr "名前とパスワードは印刷時に入力します"
+
+msgid "What it understands"
+msgstr "プリンターの言語"
+
+msgid "Most office printers know PCL"
+msgstr "オフィス用プリンターの多くはPCLに対応しています"
+
+msgid "Say when it will not last for an event"
+msgstr "予定の終わりまでもたないときに通知"
+
+msgid "The next one of today in your calendar"
+msgstr "カレンダーにある今日の次の予定"
+
+msgid "Say when the battery will not last for an event"
+msgstr "予定の終わりまでバッテリーがもたないときに通知"
+
+msgid "charge calendar meeting warning empty plug"
+msgstr "充電 カレンダー 会議 警告 電池切れ 電源"
+
+msgid "The battery will not last for “{event}” at {time}"
+msgstr "{time}の「{event}」が終わるまでバッテリーがもちません"
+
+msgid "The battery will be empty before “{event}” ends at {time}"
+msgstr "「{event}」が{time}に終わる前にバッテリーが切れます"
+
+msgid "Plug it in now."
+msgstr "今すぐ電源に接続してください。"
+
+msgid "New event: {title}"
+msgstr "新しい予定：{title}"
+
+msgid "Turn on: {name}"
+msgstr "オンにする：{name}"
+
+msgid "Turn off: {name}"
+msgstr "オフにする：{name}"
+
+msgid "It is so already"
+msgstr "すでにその状態です"
+
+msgid "This computer has no radio"
+msgstr "このコンピューターには無線機能がありません"
+
+msgid "Processors…"
+msgstr "プロセッサ…"
+
+msgid "{name} runs on {count} of {all} processors until it ends"
+msgstr "{name}は終了するまで{all}個中{count}個のプロセッサで動作します"
+
+msgid "{name} belongs to somebody else, who alone can choose its processors"
+msgstr "{name}はほかのユーザーのものです。プロセッサを選べるのはそのユーザーだけです"
+
+msgid "The processors stay as they are: {why}"
+msgstr "プロセッサの割り当ては変更されませんでした：{why}"
+
+msgid "Processor {number}"
+msgstr "プロセッサ{number}"
+
+msgid "Until the program ends"
+msgstr "アプリが終了するまで"
+
+msgid "All processors"
+msgstr "すべてのプロセッサ"
+
+msgid "In a window that is wide enough and has only one side."
+msgstr "ウィンドウの幅が十分にあり、1画面表示のときに表示します。"
+
+msgid "Preview beside the files"
+msgstr "ファイルの横にプレビューを表示"
+
+msgid "Choose a file to see here what is in it"
+msgstr "ファイルを選ぶと、ここに内容が表示されます"
+
+msgid "The window has no room for the preview now"
+msgstr "ウィンドウにプレビューを表示する余裕がありません"
+
+msgid "The preview comes back when there is only one side"
+msgstr "1画面表示に戻すと、プレビューが再び表示されます"
+
+msgid "It is on another computer. The space key shows it."
+msgstr "ほかのコンピューターにあります。スペースキーで表示できます。"
+
+msgid "Stop the video"
+msgstr "録画を停止"
+
+msgid "Show something else"
+msgstr "表示する内容を変更"
+
+msgid "End it"
+msgstr "終了"
+
+msgid "{program} can use this computer"
+msgstr "{program}はこのコンピューターを操作できます"
+
+msgid "{program} shows {what}"
+msgstr "{program}が{what}を表示中"
+
+msgid "Record a video"
+msgstr "録画する"
+
+msgid "Choose what is in it. A red sign on the bar ends it."
+msgstr "録画する内容を選んでください。タスクバーの赤いアイコンで終了できます。"
+
+msgid "What {program} sees from now on"
+msgstr "これから{program}に表示する内容"
+
+msgid "Until then it sees what it has seen so far."
+msgstr "選ぶまでは、これまでと同じ内容が表示されます。"
+
+msgid "{program} wants to use this computer"
+msgstr "{program}がこのコンピューターを操作しようとしています"
+
+msgid "It can move the pointer and write, as somebody who sits here. A sign on the bar ends it."
+msgstr "目の前に座っている人と同じように、ポインターの操作と文字の入力ができます。タスクバーのアイコンで終了できます。"
+
+msgid "{program} wants to see and use this computer"
+msgstr "{program}がこのコンピューターの画面表示と操作を求めています"
+
+msgid "Somebody far away sees the whole screen, and everything that comes onto it. A sign on the bar ends it."
+msgstr "離れた場所にいる人に、画面全体と、そこに表示されるすべてのものが見えます。タスクバーのアイコンで終了できます。"
+
+msgid "{program} wants to show your screen"
+msgstr "{program}が画面を共有しようとしています"
+
+msgid "Others see what you choose here, and everything that happens there. A sign on the bar ends it."
+msgstr "ここで選んだものと、そこで起こるすべてのことがほかの人に見えます。タスクバーのアイコンで終了できます。"
+
+msgid "Show this"
+msgstr "これを共有"
+
+msgid "Record"
+msgstr "録画"
+
+msgid "It can use what is copied"
+msgstr "クリップボードの使用を許可"
+
+msgid "It can use the mouse and the keyboard"
+msgstr "マウスとキーボードの使用を許可"
+
+msgid "Allow it the next time without asking"
+msgstr "次回から確認せずに許可"
+
+msgid "With what the computer plays"
+msgstr "コンピューターの音を含める"
+
+msgid "With the microphone"
+msgstr "マイクの音を含める"
+
+msgid "With the pointer"
+msgstr "ポインターを含める"
+
+msgid "Whole screens"
+msgstr "画面全体"
+
+msgid "This needs GStreamer with its good plugins. Install them, and try again."
+msgstr "GStreamerと、その「good」プラグインが必要です。インストールしてからもう一度お試しください。"
+
+msgid "Screen recordings"
+msgstr "画面の録画"
+
+msgid "Screen recording"
+msgstr "画面の録画"
+
+msgid "The video is saved"
+msgstr "録画を保存しました"
+
+msgid "There is no video"
+msgstr "録画がありません"
+
+msgid "Folder for videos of the screen"
+msgstr "録画の保存先"
+
+msgid "recording record film save"
+msgstr "録画 画面録画 キャプチャ 動画 保存"
+
+msgid "Videos have what the computer plays in them"
+msgstr "録画にコンピューターの音を含める"
+
+msgid "recording record audio"
+msgstr "録画 画面録画 音声 オーディオ"
+
+msgid "Videos have the microphone in them"
+msgstr "録画にマイクの音を含める"
+
+msgid "recording record voice"
+msgstr "録画 画面録画 声 マイク"
+
+msgid "The pointer is in videos of the screen"
+msgstr "録画にポインターを含める"
+
+msgid "recording record cursor"
+msgstr "録画 画面録画 カーソル"
+
+msgid "Video of the screen: begin and end"
+msgstr "画面の録画の開始と終了"
+
+msgid "Videos of the screen"
+msgstr "画面の録画"
+
+msgid "In your videos, or a whole path such as ~/Films"
+msgstr "ビデオフォルダー内の名前、または完全なパス（例：~/Films）"
+
+msgid "You can also choose it for each of them"
+msgstr "録画のたびに選ぶこともできます"
+
+msgid "It has ended."
+msgstr "終了しました。"
+
+msgid "Copy the command line"
+msgstr "コマンドラインをコピー"
+
+msgid "Number"
+msgstr "番号"
+
+msgid "Command line"
+msgstr "コマンドライン"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "Started by"
+msgstr "起動元"
+
+msgid "User"
+msgstr "ユーザー"
+
+msgid "Began"
+msgstr "開始時刻"
+
+msgid "State"
+msgstr "状態"
+
+msgid "Priority"
+msgstr "優先度"
+
+msgid "Threads"
+msgstr "スレッド"
+
+msgid "Time used"
+msgstr "使用時間"
+
+msgid "Open files"
+msgstr "開いているファイル"
+
+msgid "Memory of its own"
+msgstr "専用メモリ"
+
+msgid "Shared with others"
+msgstr "共有メモリ"
+
+msgid "Moved out of the memory"
+msgstr "スワップ済み"
+
+msgid "Read from the disks"
+msgstr "ディスク読み取り量"
+
+msgid "Written to the disks"
+msgstr "ディスク書き込み量"
+
+msgid "As a tree"
+msgstr "ツリー表示"
+
+msgid "Every {seconds} s"
+msgstr "{seconds}秒ごと"
+
+msgid "Part of the memory"
+msgstr "メモリの割合"
+
+msgid "Reads"
+msgstr "読み取り"
+
+msgid "Writes"
+msgstr "書き込み"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Load in 1, 5 and 15 minutes"
+msgstr "1分、5分、15分間の負荷"
+
+msgid "Switched on for"
+msgstr "稼働時間"
+
+msgid "Temperature"
+msgstr "温度"
+
+msgid "Used by programs"
+msgstr "アプリが使用中"
+
+msgid "Kept for files, free at once"
+msgstr "ファイルのキャッシュ（すぐに解放可能）"
+
+msgid "Free"
+msgstr "空き"
+
+msgid "{size} in {room}"
+msgstr "{size}を{room}に圧縮"
+
+msgid "Pressed together"
+msgstr "圧縮済み"
+
+msgid "Busy"
+msgstr "使用率"
+
+msgid "Disk {name}"
+msgstr "ディスク{name}"
+
+msgid "How full the disks are"
+msgstr "ディスクの使用量"
+
+msgid "Receives"
+msgstr "受信"
+
+msgid "Sends"
+msgstr "送信"
+
+msgid "Received in all"
+msgstr "受信合計"
+
+msgid "Sent in all"
+msgstr "送信合計"
+
+msgid "Can carry"
+msgstr "最大速度"
+
+msgid "Own memory"
+msgstr "専用メモリ"
+
+msgid "sleeps"
+msgstr "スリープ中"
+
+msgid "{name} stays as it is: {why}"
+msgstr "{name}は変更されませんでした：{why}"
+
+msgid "Works"
+msgstr "実行中"
+
+msgid "Waits"
+msgstr "待機中"
+
+msgid "Waits for a disk"
+msgstr "ディスクを待機中"
+
+msgid "Higher"
+msgstr "高"
+
+msgid "Normal"
+msgstr "標準"
+
+msgid "A bit lower"
+msgstr "やや低"
+
+msgid "Lower"
+msgstr "低"
+
+msgid "Copy the number"
+msgstr "番号をコピー"
+
+msgid "Let it go on"
+msgstr "再開"
+
+msgid "Let it pause"
+msgstr "一時停止"
+
+msgid "It belongs to somebody else"
+msgstr "ほかのユーザーのものです"
+
+msgid "Only administrators can raise it"
+msgstr "優先度を上げられるのは管理者だけです"
+
+msgid "The numbers change"
+msgstr "数値を更新中"
+
+msgid "Not now (Space)"
+msgstr "更新を停止（スペース）"
+
+msgid "As a tree (F5)"
+msgstr "ツリー表示（F5）"
+
+msgid "Columns"
+msgstr "列"
+
+msgid "As many as there is room for"
+msgstr "表示できるだけ"
+
+msgid "{days} d {hours} h"
+msgstr "{days}日{hours}時間"
+
+msgid "To another computer"
+msgstr "別のコンピューターへ移行"
+
+msgid "What you have chosen as a file"
+msgstr "自分の設定をファイルに保存"
+
+msgid "move new computer backup export import transfer migrate"
+msgstr "移行 新しいパソコン バックアップ エクスポート インポート 引っ越し"
+
+msgid "Look, keys, bars, sets and all else that you have chosen. Not in it: passwords, accounts, networks, files, and what you have copied or used. The screens and the devices of a computer stay as they are."
+msgstr "外観、キー、タスクバー、セットなど、選んだ設定がすべて含まれます。パスワード、アカウント、ネットワーク、ファイル、コピーや使用の履歴は含まれません。移行先の画面とデバイスの設定は変わりません。"
+
+msgid "To go on with them elsewhere"
+msgstr "別のコンピューターで引き続き使えます"
+
+msgid "It is all here now"
+msgstr "すべて読み込みました"
+
+msgid "It is saved without this: {names}"
+msgstr "次のものを除いて保存しました：{names}"
+
+msgid "It is as it was before"
+msgstr "元の状態に戻しました"
+
+msgid "Some keys in this file run a command. Take them only if the file is from you."
+msgstr "このファイルには、コマンドを実行するキーが含まれています。自分で作ったファイルの場合にのみ取り込んでください。"
+
+msgid "Everything is like that already"
+msgstr "すでにすべて同じ設定です"
+
+msgid "You can go back afterwards"
+msgstr "後から元に戻せます"
+
+msgid "Also the keys that run a command"
+msgstr "コマンドを実行するキーも含める"
+
+msgid "Each of them"
+msgstr "1つずつ表示"
+
+msgid "Left out, as it is unknown or not for this computer: {names}"
+msgstr "不明、またはこのコンピューター向けではないため除外：{names}"
+
+msgid "Join with a code"
+msgstr "QRコードで接続"
+
+msgid "wifi wireless qr scan camera picture zbar"
+msgstr "wifi 無線 qr スキャン カメラ 画像 zbar"
+
+msgid "It needs the programs zbarcam and zbarimg of ZBar, which are not there"
+msgstr "ZBarのzbarcamとzbarimgが必要ですが、見つかりません"
+
+msgid "The camera needs the program zbarcam of ZBar, which is not there"
+msgstr "カメラを使うにはZBarのzbarcamが必要ですが、見つかりません"
+
+msgid "There is no camera, but a picture of the code will do"
+msgstr "カメラはありませんが、QRコードの画像を使えます"
+
+msgid "From a phone that shares its Wi-Fi, a router or a card"
+msgstr "Wi-Fiを共有しているスマートフォン、ルーター、カードなどから"
+
+msgid "Scan a code"
+msgstr "QRコードをスキャン"
+
+msgid "From a picture"
+msgstr "画像から読み取る"
+
+msgid "Hold the code before the camera"
+msgstr "QRコードをカメラに向けてください"
+
+msgid "Near enough to fill half of the picture, and still"
+msgstr "画面の半分ほどの大きさに写るまで近づけ、動かさないでください"
+
+msgid "Looking at the picture"
+msgstr "画像を確認中"
+
+msgid "Picture of the code"
+msgstr "QRコードの画像"
+
+msgid "With a password, which is in the code. It hides its name"
+msgstr "パスワードあり（QRコードに含まれています）。ネットワーク名は非公開です"
+
+msgid "With a password, which is in the code"
+msgstr "パスワードあり（QRコードに含まれています）"
+
+msgid "This code is not for a Wi-Fi network"
+msgstr "Wi-FiネットワークのQRコードではありません"
+
+msgid "The code is broken: its name or its password cannot be right"
+msgstr "QRコードが正しくありません。名前またはパスワードが無効です"
+
+msgid "This network needs an account, which cannot be in a code"
+msgstr "このネットワークにはアカウントが必要ですが、QRコードには含められません"
+
+msgid "No code can be seen in it"
+msgstr "画像にQRコードが見つかりません"
+
+msgid "The camera does not open. Another program may use it"
+msgstr "カメラを開けません。別のアプリが使用している可能性があります"
+
+msgid "The picture cannot be read"
+msgstr "画像を読み取れません"
+
+msgid "No code came, so it has stopped"
+msgstr "QRコードが見つからなかったため、停止しました"
+
+msgid "Read the code"
+msgstr "QRコードを読み取る"
+
+msgid "Send to a phone"
+msgstr "スマートフォンに送る"
+
+msgid "Get files from a phone"
+msgstr "スマートフォンから受け取る"
+
+msgid "This computer is in no network. Connect it to the Wi-Fi of the phone first."
+msgstr "このコンピューターはネットワークに接続されていません。先にスマートフォンと同じWi-Fiに接続してください。"
+
+msgid "No address could be opened for the phone."
+msgstr "スマートフォン用のアドレスを用意できませんでした。"
+
+msgid "Send files to the computer"
+msgstr "コンピューターにファイルを送る"
+
+msgid "They come into its folder for downloads."
+msgstr "コンピューターのダウンロードフォルダーに保存されます。"
+
+msgid "Files from the computer"
+msgstr "コンピューターからのファイル"
+
+msgid "Tap a button to keep the file."
+msgstr "ボタンをタップするとファイルを保存できます。"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Choose files"
+msgstr "ファイルを選択"
+
+msgid "Sent"
+msgstr "送信済み"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "“{name}” did not come through. Try it again."
+msgstr "「{name}」を転送できませんでした。もう一度お試しください。"
+
+msgid "{done} of {count} files are on the phone."
+msgstr "{count}個中{done}個のファイルをスマートフォンに送りました。"
+
+msgid "“{name}” is in your downloads."
+msgstr "「{name}」をダウンロードフォルダーに保存しました。"
+
+msgid "{count} files"
+msgstr "{count}個のファイル"
+
+msgid "The time is over. Nobody has used the address."
+msgstr "時間切れです。アドレスは使われませんでした。"
+
+msgid "This is over. The address no longer works."
+msgstr "終了しました。このアドレスはもう使えません。"
+
+msgid "The last files are still on their way. Leave the window open."
+msgstr "最後のファイルを転送中です。ウィンドウを閉じないでください。"
+
+msgid "The code with the address for the phone"
+msgstr "スマートフォン用アドレスのQRコード"
+
+msgid "Point the camera of the phone at the code. The phone has to be in the same network."
+msgstr "スマートフォンのカメラをQRコードに向けてください。スマートフォンは同じネットワークに接続している必要があります。"
+
+msgid "It is not encrypted: others in this network could read along, so only use it in your own. The address ends with this window, or after ten minutes."
+msgstr "通信は暗号化されません。同じネットワークの人に読み取られる可能性があるため、自分のネットワークでのみ使ってください。アドレスは、このウィンドウを閉じるか10分たつと無効になります。"
+
+msgid "If the phone finds nothing, a firewall on this computer may block port {port}, or the Wi-Fi keeps its devices apart."
+msgstr "スマートフォンで開けない場合は、このコンピューターのファイアウォールがポート{port}をブロックしているか、Wi-Fiがデバイス間の通信を遮断している可能性があります。"
+
+msgid "Copy the address"
+msgstr "アドレスをコピー"
+
+msgid "Not all of the sound is in it: this computer gave none."
+msgstr "一部の音が含まれていません。コンピューターから音を取得できませんでした。"
+
+msgid "The whole screen"
+msgstr "画面全体"
+
+msgid "Screen of the laptop"
+msgstr "ノートパソコンの画面"
+
+msgid "Screen {number} ({name})"
+msgstr "画面{number}（{name}）"
+
+msgid "Quality of videos"
+msgstr "録画の画質"
+
+msgid "Size of videos"
+msgstr "録画のサイズ"
+
+msgid "Kind of the files with videos"
+msgstr "録画のファイル形式"
+
+msgid "Time to get ready for a video"
+msgstr "録画開始までの準備時間"
+
+msgid "Small files"
+msgstr "小さいファイル"
+
+msgid "MP4 plays nearly everywhere, and WebM is free of patents"
+msgstr "MP4はほとんどの環境で再生でき、WebMは特許の制約がありません"
+
+msgid "The best one"
+msgstr "最高画質"
+
+msgid "At once"
+msgstr "すぐに"
+
+msgid "Quality"
+msgstr "画質"
+
+msgid "Kind of the file"
+msgstr "ファイル形式"
+
+msgid "Back to the pictures"
+msgstr "スクリーンショットに戻る"
+
+msgid "This computer cannot make files of this kind. Choose another one."
+msgstr "このコンピューターではこの形式のファイルを作成できません。別の形式を選んでください。"
+
+msgid "recording record fps frames smooth"
+msgstr "録画 画面録画 fps フレームレート 滑らか"
+
+msgid "recording record bitrate sharp"
+msgstr "録画 画面録画 ビットレート 鮮明"
+
+msgid "recording record resolution 1080p 720p"
+msgstr "録画 画面録画 解像度 1080p 720p"
+
+msgid "recording record mp4 webm format"
+msgstr "録画 画面録画 mp4 webm 形式"
+
+msgid "recording record countdown timer"
+msgstr "録画 画面録画 カウントダウン タイマー"
+
+msgid "Frames in a second"
+msgstr "フレームレート"
+
+msgid "See it larger: Super and + or −"
+msgstr "拡大表示：Superと+または−"
+
+msgid "Circle"
+msgstr "円"
+
+msgid "Light around the pointer"
+msgstr "ポインターの周りを光らせる"
+
+msgid "Take all marks away"
+msgstr "描いたものをすべて消す"
+
+msgid "Make the tools small"
+msgstr "ツールを小さくする"
+
+msgid "End drawing"
+msgstr "描画を終了"
+
+msgid "Draw again"
+msgstr "もう一度描く"
+
+msgid "Marks go away by themselves"
+msgstr "描いたものを自動で消す"
+
+msgid "Use the computer, and keep the marks"
+msgstr "描いたものを残して操作"
+
+msgid "Show the tools"
+msgstr "ツールを表示"
+
+msgid "Draw on the screen: begin and end"
+msgstr "画面への描画の開始と終了"
+
+msgid "Very sharp"
+msgstr "非常に鮮明"
+
+msgid "{rate} fps · {quality} %"
+msgstr "{rate} fps · {quality}%"
+
+msgid "How videos look"
+msgstr "録画の見え方"
+
+msgid "More are smoother, and need a faster computer"
+msgstr "大きいほど滑らかですが、高速なコンピューターが必要です"
+
+msgid "More is sharper, and makes larger files"
+msgstr "大きいほど鮮明ですが、ファイルも大きくなります"
+
+msgid "Of what is on the screen"
+msgstr "画面の表示に対する割合"
+
+msgid "Counts down before it begins"
+msgstr "開始前にカウントダウンします"
+
+msgid "Countdown"
+msgstr "カウントダウン"
+
+msgid "Use these the next time, too"
+msgstr "次回もこの設定を使う"
+
+msgid "Adjust it yourself"
+msgstr "自分で調整"
+
+msgid "{number} s"
+msgstr "{number}秒"
+
+msgid "Draw on the screen"
+msgstr "画面に描く"
+
+msgid "Move the sliders"
+msgstr "スライダーを動かす"
+
+msgid "Open the closed window again"
+msgstr "閉じたウィンドウを開き直す"
+
+msgid "Open again: {name}"
+msgstr "開き直す：{name}"
+
+msgid "No window was closed yet"
+msgstr "閉じたウィンドウはまだありません"
+
+msgid "reopen closed window again undo restore"
+msgstr "再び開く 閉じた ウィンドウ 元に戻す 復元"
+
+msgid "The computer is slow"
+msgstr "コンピューターが遅い"
+
+msgid "There is no internet"
+msgstr "インターネットにつながらない"
+
+msgid "There is no sound"
+msgstr "音が出ない"
+
+msgid "The battery empties fast"
+msgstr "バッテリーの減りが早い"
+
+msgid "Mend it"
+msgstr "修復"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Everything else has to wait for it"
+msgstr "ほかの処理がすべて待たされています"
+
+msgid "Many programs together need the whole processor"
+msgstr "多くのアプリがプロセッサを使い切っています"
+
+msgid "{program} needs {part} of the processor"
+msgstr "{program}がプロセッサの{part}を使用しています"
+
+msgid "The memory is full: {program} has {size}"
+msgstr "メモリがいっぱいです：{program}が{size}を使用しています"
+
+msgid "The computer puts some of it on the disk now, which takes long"
+msgstr "メモリの一部をディスクに移しているため、時間がかかっています"
+
+msgid "The disk is nearly full: only {size} are free"
+msgstr "ディスクの空き容量がわずかです：残り{size}"
+
+msgid "Programs cannot keep what they need, and can lose what you do"
+msgstr "アプリがデータを保存できず、作業内容が失われる可能性があります"
+
+msgid "The computer is too hot: {degrees} °C"
+msgstr "コンピューターが熱くなりすぎています：{degrees} °C"
+
+msgid "It slows down to cool. Keep its openings free, and take the dust out"
+msgstr "冷やすために速度を落としています。通気口をふさがず、ほこりを取り除いてください"
+
+msgid "The computer saves energy, and works slower for it"
+msgstr "省電力のため、動作が遅くなっています"
+
+msgid "It is plugged in, so that it does not have to"
+msgstr "電源に接続されているので、省電力にする必要はありません"
+
+msgid "Plug them in, or connect them with Bluetooth"
+msgstr "接続するか、Bluetoothでつないでください"
+
+msgid "There are no speakers and no headphones"
+msgstr "スピーカーもヘッドホンもありません"
+
+msgid "PipeWire or PulseAudio has to run. Logging out and in again starts it"
+msgstr "PipeWireまたはPulseAudioが必要です。ログアウトしてログインし直すと起動します"
+
+msgid "The service for the sound does not run"
+msgstr "サウンドのサービスが動作していません"
+
+msgid "No speaker is chosen"
+msgstr "スピーカーが選択されていません"
+
+msgid "{device} could play it"
+msgstr "{device}で再生できます"
+
+msgid "The sound is off"
+msgstr "音がオフになっています"
+
+msgid "The volume is nearly zero"
+msgstr "音量がほぼゼロです"
+
+msgid "It would come out of {device}"
+msgstr "音は{device}から出ます"
+
+msgid "The sound of {name} is off"
+msgstr "{name}の音がオフになっています"
+
+msgid "{name} plays with nearly no volume"
+msgstr "{name}の音量がほぼゼロです"
+
+msgid "Only this program cannot be heard"
+msgstr "このアプリの音だけが聞こえません"
+
+msgid "What works all the time needs the most energy"
+msgstr "動作し続けているものが最も電力を使います"
+
+msgid "The screen is very bright"
+msgstr "画面がとても明るくなっています"
+
+msgid "Half of it is enough in most rooms, and saves a lot"
+msgstr "室内では半分の明るさで十分なことが多く、大きな節電になります"
+
+msgid "The computer is as fast as it can be"
+msgstr "コンピューターが最高速度で動作しています"
+
+msgid "That needs more energy, also when you do little"
+msgstr "負荷が軽いときも、より多くの電力を使います"
+
+msgid "Ask whoever looks after the network, or start the router anew"
+msgstr "ネットワークの管理者に問い合わせるか、ルーターを再起動してください"
+
+msgid "NetworkManager has to run for Wi-Fi and the settings of the network"
+msgstr "Wi-Fiとネットワークの設定にはNetworkManagerの実行が必要です"
+
+msgid "Nobody looks after the networks"
+msgstr "ネットワークを管理するサービスがありません"
+
+msgid "The computer is just connecting"
+msgstr "コンピューターは接続処理中です"
+
+msgid "That can take half a minute"
+msgstr "30秒ほどかかることがあります"
+
+msgid "The network wants you to log in on a web page"
+msgstr "このネットワークではWebページでのログインが必要です"
+
+msgid "That is usual in hotels, trains and cafes"
+msgstr "ホテル、電車、カフェなどでよくあります"
+
+msgid "The network gives the computer no address"
+msgstr "ネットワークからアドレスが割り当てられません"
+
+msgid "The network has no way to others"
+msgstr "このネットワークから外部に接続できません"
+
+msgid "The router does not answer ({address})"
+msgstr "ルーターが応答しません（{address}）"
+
+msgid "Start it anew, or go nearer to it"
+msgstr "ルーターを再起動するか、近づいてください"
+
+msgid "Without one no page is found by its name"
+msgstr "これがないと、名前でWebページを見つけられません"
+
+msgid "No server for names (DNS) is set"
+msgstr "DNSサーバーが設定されていません"
+
+msgid "No page is found by its name. Another server may help, such as that of the router"
+msgstr "名前でWebページを見つけられません。ルーターのものなど、別のサーバーを使うと改善する場合があります"
+
+msgid "The server for names (DNS) does not answer: {address}"
+msgstr "DNSサーバーが応答しません：{address}"
+
+msgid "Start the router anew, or ask the company that brings the internet to you"
+msgstr "ルーターを再起動するか、インターネット接続の契約会社に問い合わせてください"
+
+msgid "The network works, but it has no internet itself"
+msgstr "ネットワークは正常ですが、インターネットにつながっていません"
+
+msgid "It keeps Wi-Fi, mobile networks and Bluetooth off"
+msgstr "Wi-Fi、モバイルネットワーク、Bluetoothがオフになります"
+
+msgid "Airplane mode is on"
+msgstr "機内モードがオンになっています"
+
+msgid "No cable is plugged in, and the computer has no Wi-Fi"
+msgstr "ケーブルが接続されておらず、Wi-Fiもありません"
+
+msgid "If it should have Wi-Fi, its driver may be missing"
+msgstr "Wi-Fiがあるはずの場合は、ドライバーが不足している可能性があります"
+
+msgid "Look for a switch at the side, or a key with an antenna"
+msgstr "側面のスイッチか、アンテナの印があるキーを確認してください"
+
+msgid "A switch at the computer keeps Wi-Fi off"
+msgstr "コンピューターのスイッチでWi-Fiがオフになっています"
+
+msgid "No cable is plugged in either"
+msgstr "ケーブルも接続されていません"
+
+msgid "Wi-Fi is off"
+msgstr "Wi-Fiがオフになっています"
+
+msgid "Choose a network, and type its password if it wants one"
+msgstr "ネットワークを選び、必要に応じてパスワードを入力してください"
+
+msgid "The password for the network was wrong"
+msgstr "ネットワークのパスワードが違います"
+
+msgid "The network is too far away"
+msgstr "ネットワークが遠すぎます"
+
+msgid "Go nearer to it"
+msgstr "近づいてください"
+
+msgid "The network has not let the computer in"
+msgstr "ネットワークに接続を拒否されました"
+
+msgid "No Wi-Fi network can be heard here"
+msgstr "Wi-Fiネットワークが見つかりません"
+
+msgid "The computer is not connected to any network"
+msgstr "コンピューターはどのネットワークにも接続されていません"
+
+msgid "Looking for what is wrong …"
+msgstr "問題を調べています…"
+
+msgid "Nothing is wrong: it is fast enough, online, and can be heard."
+msgstr "問題は見つかりませんでした。速度、インターネット接続、音はいずれも正常です。"
+
+msgid "End {program}?"
+msgstr "{program}を終了しますか？"
+
+msgid "What is not saved there can be lost"
+msgstr "保存していない内容は失われる可能性があります"
+
+msgid "slow lag hangs hot fan disk full help wrong"
+msgstr "遅い 重い 固まる 熱い ファン ディスク いっぱい ヘルプ 故障"
+
+msgid "no internet offline wi-fi network help wrong"
+msgstr "インターネット つながらない オフライン wifi ネットワーク ヘルプ 故障"
+
+msgid "no sound silent mute speakers headphones help wrong"
+msgstr "音が出ない 無音 ミュート スピーカー ヘッドホン ヘルプ 故障"
+
+msgid "battery drains charge short help wrong"
+msgstr "バッテリー 減り 充電 もたない ヘルプ 故障"
+
+msgid "You are in the network “{name}”"
+msgstr "ネットワーク「{name}」に接続しています"
+
+msgid "Put it back"
+msgstr "元に戻す"
+
+msgid "The sound comes out of {name}"
+msgstr "音の出力先は{name}です"
+
+msgid "The volume is {name}"
+msgstr "音量は{name}です"
+
+msgid "The usual printer is {name}"
+msgstr "既定のプリンターは{name}です"
+
+msgid "The programs of “{name}” open"
+msgstr "「{name}」のアプリを開きます"
+
+msgid "Nothing disturbs you"
+msgstr "おやすみモードがオンです"
+
+msgid "Notifications pop up again"
+msgstr "通知のポップアップを再開しました"
+
+msgid "What changes in your networks"
+msgstr "ネットワークごとに切り替わる設定"
+
+msgid "How loud it is there"
+msgstr "このネットワークでの音量"
+
+msgid "Play sound on"
+msgstr "音の出力先"
+
+msgid "Print there on"
+msgstr "使用するプリンター"
+
+msgid "Open a set of programs"
+msgstr "アプリのセットを開く"
+
+msgid "Hide what changes here"
+msgstr "このネットワークでの変更を隠す"
+
+msgid "What changes here"
+msgstr "このネットワークでの変更"
+
+msgid "Leave it as it is"
+msgstr "そのままにする"
+
+msgid "The gear of a network that you know sets how loud it is there, and what opens."
+msgstr "使ったことのあるネットワークの歯車から、そこでの音量や開くアプリを設定できます。"
+
+msgid "Change nothing there"
+msgstr "何も変更しない"
+
+msgid "office home place wi-fi location profile mute printer automatic"
+msgstr "職場 自宅 場所 wifi 位置 プロファイル ミュート プリンター 自動"
+
+msgid "Shelf"
+msgstr "シェルフ"
+
+msgid "Pull things here, and out again"
+msgstr "ここにドラッグし、必要なときに取り出せます"
+
+msgid "Files, pictures and texts can wait here for their new place"
+msgstr "ファイル、画像、テキストを、移動先が決まるまで置いておけます"
+
+msgid "Take all"
+msgstr "すべて取り出す"
+
+msgid "Clear all"
+msgstr "すべて消去"
+
+msgid "Really clear?"
+msgstr "本当に消去しますか？"
+
+msgid "Take “{name}” off the shelf"
+msgstr "「{name}」をシェルフから外す"
+
+msgid "Not there any more"
+msgstr "見つからなくなりました"
+
+msgid "This could not be saved here"
+msgstr "ここに保存できませんでした"
+
+msgid "There is no room for more"
+msgstr "これ以上追加できません"
+
+msgid "This could not be opened"
+msgstr "開けませんでした"
+
+msgid "Shelf for files, pictures and texts"
+msgstr "ファイル、画像、テキスト用のシェルフ"
+
+msgid "It comes when you pull something to this edge, and with its key"
+msgstr "この端に何かをドラッグするか、キーを押すと表示されます"
+
+msgid "Only with the key"
+msgstr "キーでのみ表示"
+
+msgid "drag and drop tray hold temporary collect"
+msgstr "ドラッグ ドロップ トレイ 一時 置き場 収集"
+
+msgid "Quiet while others see the screen"
+msgstr "画面を見られている間は通知を控える"
+
+msgid "Nothing private pops up while you share the screen or record it"
+msgstr "画面の共有中や録画中は、個人的な通知を表示しません"
+
+msgid "Record this part"
+msgstr "この範囲を録画"
+
+msgid "Security keys"
+msgstr "セキュリティキー"
+
+msgid "Security key {number}"
+msgstr "セキュリティキー{number}"
+
+msgid "Add a security key"
+msgstr "セキュリティキーを追加"
+
+msgid "PIN of the key, if it has one"
+msgstr "キーのPIN（設定されている場合）"
+
+msgid "It needs pam_u2f and pamu2fcfg, which are not installed here"
+msgstr "pam_u2fとpamu2fcfgが必要ですが、インストールされていません"
+
+msgid "Touch the key as soon as it blinks"
+msgstr "キーが点滅したらタッチしてください"
+
+msgid "Plug it in first"
+msgstr "先にキーを差し込んでください"
+
+msgid "Whoever touches one of them while it is plugged in opens the locked screens without the password, so take it with you."
+msgstr "差し込まれたキーにタッチすれば、誰でもパスワードなしで画面のロックを解除できます。席を離れるときは持ち歩いてください。"
+
+msgid "Or touch your security key."
+msgstr "セキュリティキーにタッチしても解除できます。"
+
+msgid "Choose an icon"
+msgstr "アイコンを選択"
+
+msgid "Change the shortcut"
+msgstr "ショートカットを変更"
+
+msgid "New shortcut"
+msgstr "新しいショートカット"
+
+msgid "There is one like that already."
+msgstr "同じショートカットがすでにあります。"
+
+msgid "Nothing can be written into this folder."
+msgstr "このフォルダーには書き込めません。"
+
+msgid "It could not be saved."
+msgstr "保存できませんでした。"
+
+msgid "Program"
+msgstr "アプリ"
+
+msgid "File or folder"
+msgstr "ファイルまたはフォルダー"
+
+msgid "Web page"
+msgstr "Webページ"
+
+msgid "Look for an icon, or write where a picture is"
+msgstr "アイコンを検索するか、画像の場所を入力"
+
+msgid "Choose a program from the list."
+msgstr "一覧からアプリを選んでください。"
+
+msgid "Choose a file or a folder from the list."
+msgstr "一覧からファイルまたはフォルダーを選んでください。"
+
+msgid "Write the address of the page, such as example.com."
+msgstr "ページのアドレスを入力してください（例：example.com）。"
+
+msgid "It needs a name."
+msgstr "名前を入力してください。"
+
+msgid "There is no folder for the desktop."
+msgstr "デスクトップのフォルダーがありません。"
+
+msgid "It is on the desktop now."
+msgstr "デスクトップに追加しました。"
+
+msgid "Not everything came onto the desktop."
+msgstr "一部の項目をデスクトップに追加できませんでした。"
+
+msgid "Put on the desktop"
+msgstr "デスクトップに追加"
+
+msgid "Remove from the desktop"
+msgstr "デスクトップから削除"
+
+msgid "Write a name, or where it is"
+msgstr "名前または場所を入力"
+
+msgid "Bar at the bottom"
+msgstr "下のタスクバー"
+
+msgid "Programs in the middle"
+msgstr "アプリを中央に配置"
+
+msgid "Bar at the top"
+msgstr "上のタスクバー"
+
+msgid "Thin bar at the top"
+msgstr "上の細いタスクバー"
