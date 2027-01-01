@@ -12,6 +12,7 @@ mod events;
 mod failure;
 mod leave;
 mod looks;
+mod moving;
 mod notices;
 mod programs;
 mod screens;
@@ -95,6 +96,10 @@ plumora <command>
   page wait <title>        shows how far a script is, which writes a number up to 100 or what it does now
   look save <file>         writes how the desktop looks into one file, with the wallpaper
   look open <file>         makes the desktop look like that
+  move save <file>         writes all that you have chosen into one file, for another computer. No password is in it
+  move show <file>         shows what such a file would change here
+  move open <file>         changes it. `--commands` also takes the keys that run a command
+  move back                makes it as it was before
   sets                     shows the sets of programs that are opened together
   sets open <name>         opens all programs of this one
   sets keep <name> <program>...   makes one, or changes it
@@ -226,6 +231,11 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["back"] => daemon::act(Act::Music(MusicAct::Back))?,
         ["look", "save", file] => looks::save(file)?,
         ["look", "open", file] => looks::open(file)?,
+        ["move", "save", file] => moving::save(file)?,
+        ["move", "show", file] => moving::show(&mut out, file, json)?,
+        ["move", "open", file] => moving::open(&mut out, file, false)?,
+        ["move", "open", file, "--commands"] => moving::open(&mut out, file, true)?,
+        ["move", "back"] => moving::back()?,
         ["sets"] => sets::list(&mut out, json)?,
         ["sets", "open", name] => sets::open(name)?,
         ["sets", "choose"] => sets::choose()?,

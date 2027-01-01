@@ -12,6 +12,10 @@ plumora setting look.dark usual     # sets it back
 plumora welcome                     # asks again what it asked at the first login
 plumora look save my.look           # writes how the desktop looks into one file, with the wallpaper
 plumora look open my.look           # makes the desktop look like that
+plumora move save my.move           # writes all that you have chosen into one file, for another computer
+plumora move show my.move           # shows what it would change here
+plumora move open my.move           # changes it. With --commands also the keys that run a command
+plumora move back                   # makes it as it was before
 plumora check                       # looks for mistakes in the file
 ```
 
