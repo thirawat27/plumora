@@ -158,6 +158,9 @@ impl Stage {
                 }
             } else {
                 let id = client.open(&layer);
+                if program.takes_everything(&layer) {
+                    client.take_everything(id);
+                }
                 // The layers come before the popup.
                 let is_next = gone.iter().any(|gone| layer.follows(gone));
                 self.all.insert(0, Shown::new(Of::Layer(layer), id));
@@ -193,7 +196,7 @@ impl Stage {
             Event::Windows | Event::Spaces => {
                 (self.desktop.windows, self.desktop.spaces) = (client.windows(), client.spaces());
                 program.see_windows(&mut self.desktop);
-                self.make_stale();
+                self.make_stale_for(program);
             }
             Event::Times => self.desktop.tell_times(client.times()),
             Event::Blur => self.make_stale(),
@@ -202,22 +205,22 @@ impl Stage {
             Event::Menu => {
                 program.ask_for_menu(&mut self.desktop);
                 self.follow(client, program);
-                self.make_stale();
+                self.make_stale_for(program);
             }
             Event::Asked(what) => {
                 program.ask_for(&what, &mut self.desktop);
                 self.follow(client, program);
-                self.make_stale();
+                self.make_stale_for(program);
             }
             Event::Choosing => {
                 self.desktop.choosing = client.choosing().cloned();
                 self.follow(client, program);
-                self.make_stale();
+                self.make_stale_for(program);
             }
             Event::WindowMenu(wanted) => {
                 program.ask_for_window_menu(wanted, &mut self.desktop);
                 self.follow(client, program);
-                self.make_stale();
+                self.make_stale_for(program);
             }
             Event::Picture(window) => {
                 if let Some(picture) = client.picture(window) {
@@ -347,6 +350,13 @@ impl Stage {
             if shown.due.is_some_and(|due| due <= now) {
                 (shown.stale, shown.due) = (true, None);
             }
+        }
+    }
+
+    /// After something of the windows, or a key for any of the programs.
+    fn make_stale_for(&mut self, program: &impl Program) {
+        if program.shows_change(&self.desktop) {
+            self.make_stale();
         }
     }
 

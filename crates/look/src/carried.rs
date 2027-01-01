@@ -34,7 +34,7 @@ pub fn carried(files: Vec<PathBuf>, icons: &[Icon], held: Vec2, scale: f32) -> C
         pixels: all,
         held: (held.x.round() as i32, held.y.round() as i32),
     };
-    Carried { files, picture }
+    Carried { files, thing: None, stays: false, picture }
 }
 
 /// Lays a square over a larger one, so far away from its corner.

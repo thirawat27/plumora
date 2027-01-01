@@ -51,6 +51,7 @@ pub use carrying::{Brought, Carried, CarriedPicture, CarryEvent};
 pub use cast::{Cast, CastOf, CastPicture, CastSaid, CastTo, Keeps};
 pub use client::Client;
 pub use combination::Held;
+pub use contents::Thing;
 pub use copies::{Copied, Copies, Happened};
 pub use error::Error;
 pub use frames::{Frame, FrameButton, FrameEvent, FrameId, FrameStyle, FrameTab, Frames, TitlePicture};
