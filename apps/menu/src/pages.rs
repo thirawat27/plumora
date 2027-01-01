@@ -50,7 +50,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 132] = [
+pub const THINGS: [Thing; 134] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -111,6 +111,13 @@ pub const THINGS: [Thing; 132] = [
         to_say("Magnifier"),
         to_say("zoom larger screen lens"),
     ),
+    thing(
+        "access.screen_keys",
+        "access",
+        to_say("Keyboard on the screen"),
+        to_say("virtual keyboard osk touch type fingers"),
+    ),
+    thing("access.tablet", "access", to_say("Tablet mode"), to_say("touch fingers 2-in-1 convertible")),
     thing("windows.gap", "windows", to_say("Room around windows"), ""),
     thing("windows.corners", "windows", to_say("Round corners"), ""),
     thing("windows.shadows", "windows", to_say("Shadows"), ""),

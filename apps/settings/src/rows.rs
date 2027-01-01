@@ -152,10 +152,26 @@ where
     Choice<T>: Kind<Is = T>,
     T: PartialEq + 'static,
 {
+    noted_choice(ui, here, name, "", setting, names);
+}
+
+/// The same with a note below the name.
+pub fn noted_choice<T>(
+    ui: &mut Ui,
+    here: &mut Here,
+    name: &'static str,
+    note: &str,
+    setting: &Setting<Choice<T>>,
+    names: &[&str],
+) where
+    Choice<T>: Kind<Is = T>,
+    T: PartialEq + 'static,
+{
     let name = here.say(name);
+    let note = if note.is_empty() { String::new() } else { here.say(note) };
     let now = here.desktop.settings.get(setting);
     let mut place = setting.kind.0.iter().position(|(_, one)| *one == now).unwrap_or_default();
-    row(ui, here, &name, "", |ui, here| {
+    row(ui, here, &name, &note, |ui, here| {
         back(ui, here, setting);
         if one_of(ui, here, &name, &mut place, names) {
             here.set_choice(setting, place);

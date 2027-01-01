@@ -194,6 +194,19 @@ plumora reader off
 Super+Ctrl+Enter does the first one, behind the locked screens too. It needs Orca, see
 [the settings](settings.md#reading-aloud).
 
+## Fingers
+
+```sh
+plumora keyboard          # opens the keyboard on the screen, or closes it
+plumora keyboard on       # only does this one of both
+plumora keyboard off
+plumora tablet on         # larger buttons, and a keyboard that comes by itself
+plumora tablet off
+plumora tablet auto       # so as long as there is no real keyboard
+```
+
+See [the settings](settings.md#fingers) for how the keyboard is used.
+
 ## For scripts
 
 `--json` in front of a command shows the same for a program:

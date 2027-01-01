@@ -51,7 +51,8 @@ The keyboard and the language are those of the computer. Whoever looks after it 
 layouts = ["us", "th"]
 ```
 
-Super+Space goes to the next layout.
+Super+Space goes to the next layout. The button with a keyboard opens one on the screen, and a tablet without a real one has
+it from the beginning.
 
 The pictures of people are those in `/var/lib/AccountsService/icons`, or `.face` in the home of somebody if the login
 screen may read it. In most homes it may not.

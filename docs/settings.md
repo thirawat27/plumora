@@ -122,6 +122,8 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `mouse.scroll_button` | `"no"` | A button that scrolls while you hold it and move the mouse, for those without a wheel: `"middle"`, `"right"`, `"back"` or `"forward"` |
 | `mouse.scroll_lock` | `false` | You press that button once, and once more at the end, and do not hold it |
 | `access.reader` | `false` | Orca reads the screen aloud, see [below](#reading-aloud) |
+| `access.screen_keys` | `"tablet"` | When a keyboard comes on the screen by itself: `tablet`, `always` or `never`, see [below](#fingers) |
+| `access.tablet` | `"auto"` | Whether everything is made for fingers: `auto` is so without a real keyboard, `on` or `off` |
 | `access.zoom_step` | `125` | How much larger the screen gets with each press of Super+=, in percent, from 105 to 400. Super+- goes back |
 | `access.zoom_lens` | `0` | How wide the part around the pointer is that gets larger, up to 4000. 0 is the whole screen |
 | `access.zoom_smooth` | `true` | The larger picture has soft edges. Without it each point is a square |
@@ -247,6 +249,21 @@ keyboard and what changes. The bar, the menus, the settings, the locked screens 
 they show, and so do programs of GTK and Qt from then on. As long as nobody has it on, nothing of that runs. Orca has to be
 installed, with a voice such as espeak-ng. The keys that Orca itself has for reading on do not reach it here yet; Tab and the
 arrows move, and it speaks what they come to.
+
+## Fingers
+
+A computer with a screen for fingers and no keyboard is a tablet: the bar and the titles of windows get larger, and a keyboard
+comes on the screen when you begin to write, and goes when you end. `access.tablet` or
+[`plumora tablet`](command.md#fingers) says so without looking. A keyboard that is only folded away is still a keyboard for
+Plumora, because the window manager does not tell it of that yet.
+
+The keyboard has the layouts of `keyboard.layouts`, and the globe goes to the next one. A key that is held has more signs to
+choose from: slide to one of them and let go. Shift is for one letter, and pressed twice for all that follow. Ctrl, Alt, Esc,
+Tab and the arrows are on the third page. It also writes in programs for X11, on the locked screens and on the login screen.
+Super+Ctrl+O or its button on the bar opens and closes it at any time.
+
+It comes by itself only where a program says that somebody writes, as those of GTK, Qt and Plumora do. With an input method such
+as Fcitx it does not, because only one of both can know it: open it with the button then.
 
 ## Messages of programs
 

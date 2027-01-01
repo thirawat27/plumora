@@ -3290,3 +3290,66 @@ msgstr "เปิดเดสก์ท็อปไม่ได้ เลือ�
 
 msgid "This did not work. Press Enter to try again."
 msgstr "ไม่สำเร็จ กด Enter เพื่อลองอีกครั้ง"
+
+msgid "Keyboard on the screen"
+msgstr "แป้นพิมพ์บนจอ"
+
+msgid "Tablet mode"
+msgstr "โหมดแท็บเล็ต"
+
+msgid "Fingers"
+msgstr "นิ้ว"
+
+msgid "In tablet mode"
+msgstr "ในโหมดแท็บเล็ต"
+
+msgid "Whenever you write"
+msgstr "ทุกครั้งที่พิมพ์"
+
+msgid "Only when you ask"
+msgstr "เมื่อเรียกเท่านั้น"
+
+msgid "Super + Ctrl + O opens it anywhere"
+msgstr "Super + Ctrl + O เปิดได้จากทุกที่"
+
+msgid "Without a keyboard"
+msgstr "เมื่อไม่มีแป้นพิมพ์"
+
+msgid "The bar is larger, and keys come on the screen"
+msgstr "แถบงานใหญ่ขึ้น และแป้นพิมพ์ขึ้นมาบนจอ"
+
+msgid "virtual keyboard osk touch type fingers"
+msgstr "แป้นพิมพ์เสมือน คีย์บอร์ดบนจอ สัมผัส นิ้ว"
+
+msgid "touch fingers 2-in-1 convertible"
+msgstr "สัมผัส นิ้ว แท็บเล็ต พับจอ ถอดแป้นพิมพ์"
+
+msgid "Delete backwards"
+msgstr "ลบถอยหลัง"
+
+msgid "New line"
+msgstr "ขึ้นบรรทัดใหม่"
+
+msgid "Space"
+msgstr "เว้นวรรค"
+
+msgid "Letters"
+msgstr "ตัวอักษร"
+
+msgid "Numbers and signs"
+msgstr "ตัวเลขและเครื่องหมาย"
+
+msgid "More signs and keys"
+msgstr "เครื่องหมายและปุ่มอื่น"
+
+msgid "Next language"
+msgstr "ภาษาถัดไป"
+
+msgid "Close the keyboard"
+msgstr "ปิดแป้นพิมพ์"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Alt"
+msgstr "Alt"

@@ -3290,3 +3290,66 @@ msgstr "تعذّر تشغيل سطح المكتب. اختر غيره أو حاو
 
 msgid "This did not work. Press Enter to try again."
 msgstr "لم ينجح ذلك. اضغط Enter للمحاولة مرة أخرى."
+
+msgid "Keyboard on the screen"
+msgstr "لوحة مفاتيح على الشاشة"
+
+msgid "Tablet mode"
+msgstr "وضع الجهاز اللوحي"
+
+msgid "Fingers"
+msgstr "الأصابع"
+
+msgid "In tablet mode"
+msgstr "في وضع الجهاز اللوحي"
+
+msgid "Whenever you write"
+msgstr "كلما كتبت"
+
+msgid "Only when you ask"
+msgstr "عند الطلب فقط"
+
+msgid "Super + Ctrl + O opens it anywhere"
+msgstr "يفتحها Super + Ctrl + O من أي مكان"
+
+msgid "Without a keyboard"
+msgstr "عند عدم وجود لوحة مفاتيح"
+
+msgid "The bar is larger, and keys come on the screen"
+msgstr "يكبر الشريط، وتظهر المفاتيح على الشاشة"
+
+msgid "virtual keyboard osk touch type fingers"
+msgstr "لوحة مفاتيح افتراضية لمس أصابع"
+
+msgid "touch fingers 2-in-1 convertible"
+msgstr "لمس أصابع حاسوب قابل للتحويل"
+
+msgid "Delete backwards"
+msgstr "حذف للخلف"
+
+msgid "New line"
+msgstr "سطر جديد"
+
+msgid "Space"
+msgstr "مسافة"
+
+msgid "Letters"
+msgstr "الحروف"
+
+msgid "Numbers and signs"
+msgstr "الأرقام والعلامات"
+
+msgid "More signs and keys"
+msgstr "علامات ومفاتيح أخرى"
+
+msgid "Next language"
+msgstr "اللغة التالية"
+
+msgid "Close the keyboard"
+msgstr "إغلاق لوحة المفاتيح"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Alt"
+msgstr "Alt"
