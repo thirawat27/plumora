@@ -99,9 +99,9 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "alovira"
-version = "0.13.2"
+version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dccc8ededd07b28a3975a768d97997eb12f1f2ee700f4560e770e6a314b240d4"
+checksum = "1ba6f3f395f68b34fb6f4146009de2bb509c4dc85a5a12447517204ad6e89e5f"
 dependencies = [
  "alovira-core",
  "alovira-icons",
@@ -112,9 +112,9 @@ dependencies = [
 
 [[package]]
 name = "alovira-core"
-version = "0.13.2"
+version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d68c8d5c8d6de9d2b4b3d151edfdd63109a802a0ff6e2aad45e48a70ddb3f9f2"
+checksum = "c068cc82a294068fc41f49c69fe00e84d97dd1e02280b665444587627489a288"
 dependencies = [
  "cosmic-text",
  "icu_segmenter",
@@ -125,18 +125,18 @@ dependencies = [
 
 [[package]]
 name = "alovira-icons"
-version = "0.13.2"
+version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "888e49d15a0bd2975e2d9bc5d999011135bcd9ccf8b818575761b9e2e17a8318"
+checksum = "a4cea281606a7b5d41de0f7694200cd462074b62a2e28ca5effefa6664c95df0"
 dependencies = [
  "alovira-core",
 ]
 
 [[package]]
 name = "alovira-shell"
-version = "0.13.2"
+version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6c324be3e73367e9b23ccc096109223862453df2b01d05c35f5bf4efb7773252"
+checksum = "0a4025d9c5c8558d43c21afd7237e9fb9ab37195928c61c7a2f0c62b16dadb9c"
 dependencies = [
  "accesskit",
  "alovira-core",
@@ -145,6 +145,9 @@ dependencies = [
  "arboard",
  "muda",
  "nexaccess-winit",
+ "objc2 0.6.5",
+ "objc2-foundation 0.3.2",
+ "objc2-ui-kit 0.3.2",
  "pollster",
  "wasm-bindgen",
  "wasm-bindgen-futures",
@@ -156,9 +159,9 @@ dependencies = [
 
 [[package]]
 name = "alovira-wgpu"
-version = "0.13.2"
+version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e1c84553d54285be0c60a559f27c196e0548a74800099f2fd7afa9323e7b6848"
+checksum = "9f119f324b7716746d7459006c5b54e8b0e0a889e59b5dfb520706b6eab38c2d"
 dependencies = [
  "alovira-core",
  "bytemuck",
@@ -167,9 +170,9 @@ dependencies = [
 
 [[package]]
 name = "alovira-widgets"
-version = "0.13.2"
+version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "12413e0adeea559fa1fbdfed30a2f0852b38396ae1ab177ff0091d338cc6bc32"
+checksum = "68131ba91fd06f3e70b28dd06b869a9bbe4728554bc65b7f2b72715c9f4887bc"
 dependencies = [
  "alovira-core",
  "unicode-segmentation",
@@ -1676,9 +1679,9 @@ dependencies = [
 
 [[package]]
 name = "nexaccess-atspi"
-version = "0.5.5"
+version = "0.5.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "968e7bf87ba01318385a6a0be119a2ff25ea3e2d8ce498263c82ca759b672298"
+checksum = "def83ce32f726def6325ab460c6bec64ff461710d9d59b74cbd9e961e41ee2b1"
 dependencies = [
  "nexaccess-atspi-common",
  "nexaccess-atspi-proxies",
@@ -1686,9 +1689,9 @@ dependencies = [
 
 [[package]]
 name = "nexaccess-atspi-adapter"
-version = "0.6.5"
+version = "0.6.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "05c036b3cd0a2748f9b732e8274f9293a19a2c3c92866bd359b9b04a4dba8aea"
+checksum = "6e483ca52bff1cdeb6b78185bd262f903d70e382dfb7362e51b1ed0703a3d66f"
 dependencies = [
  "accesskit",
  "accesskit_consumer",
@@ -1700,9 +1703,9 @@ dependencies = [
 
 [[package]]
 name = "nexaccess-atspi-common"
-version = "0.4.4"
+version = "0.4.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cf0c6ca99f12e1268b7e51ddabe886462077dcf5187fdc9d89aae4edddb7b2a7"
+checksum = "5ca4606391bf0b3a0effd3f9a567dc59a82321e29130c7b23dd79b1ecd7fb051"
 dependencies = [
  "enumflags2",
  "serde",
@@ -1712,9 +1715,9 @@ dependencies = [
 
 [[package]]
 name = "nexaccess-atspi-proxies"
-version = "0.5.3"
+version = "0.5.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d12a86198ef3da7af16adbfaa7c2774c97043e8679b35547ab47905236c72774"
+checksum = "04ba5807a8fe0efc30ea88b61aeebd7731fae08bfaa8072e3cc16bbfd76eaf39"
 dependencies = [
  "nexaccess-atspi-common",
  "serde",
@@ -1737,9 +1740,9 @@ dependencies = [
 
 [[package]]
 name = "nexaccess-unix"
-version = "0.3.14"
+version = "0.3.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a0008c3f1682179122eea929af58658e8efed3e31f077639a9bbf8a83e2f09b7"
+checksum = "ed1dc32a66797c2c60e20e5802a26ce4122f5f09be9c0e79ee1f448020db1700"
 dependencies = [
  "accesskit",
  "async-channel",
@@ -1752,15 +1755,19 @@ dependencies = [
 
 [[package]]
 name = "nexaccess-winit"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cbe39f89cd33f6c08a7b6e90d718ec675ad237dd17774599f31336f18708a015"
+checksum = "364351b0095a73d4efd90a8f685d9fe8c53ae94e833300268fa73c822df471d7"
 dependencies = [
  "accesskit",
  "accesskit_ios",
  "accesskit_windows",
+ "block2 0.5.1",
  "nexaccess-macos",
  "nexaccess-unix",
+ "objc2 0.5.3",
+ "objc2-foundation 0.2.2",
+ "objc2-ui-kit 0.2.2",
  "raw-window-handle",
  "winit",
 ]
@@ -4555,9 +4562,9 @@ dependencies = [
 
 [[package]]
 name = "zbus"
-version = "6.11.1"
+version = "6.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f5d46d7b6e3404f3c333cd18f628991141ba5eb5af92f66fd4f358f2135ffca"
+checksum = "fd203c4e2f4b1ab4d0f23aa334d6efccbddb6d2b749602c57cf8a851a8fdc28f"
 dependencies = [
  "async-trait",
  "bitflags 2.13.4",
@@ -4584,9 +4591,9 @@ dependencies = [
 
 [[package]]
 name = "zbus_macros"
-version = "6.11.1"
+version = "6.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "681247bdd0bae41f81cf1de7e53b4560b9d561fc9e40864ddab890b4f2cf1ba4"
+checksum = "bb4adef236520c0d218d9fa3bb383b48298a1b7e4985adca4c1645abf30065c5"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4596,9 +4603,9 @@ dependencies = [
 
 [[package]]
 name = "zbus_utils"
-version = "6.2.2"
+version = "6.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c5b2310dfa134c532b09cb7449ff9ffa9eae99b4bbfb405dc65d8a9e1dce0e9b"
+checksum = "3cdf7a966acbc1cdf6692f6c11bab4d3a014a0048f5c7bdd35cfe31a2be7c7b4"
 dependencies = [
  "proc-macro2",
  "quote",
