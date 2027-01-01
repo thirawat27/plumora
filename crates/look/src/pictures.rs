@@ -135,47 +135,81 @@ pub fn show_icon(ui: &mut Ui, place: Rect, icon: &Icon) {
     }
 }
 
-/// The same with round corners, such as for the picture of a person. Whether it can be read.
+/// The same with round corners, such as for the picture of a person. A photo fills the place, and has an edge that is seen
+/// also where it is as white as what lies under it. Whether it can be read.
 pub fn show_face(ui: &mut Ui, place: Rect, corners: f32, icon: &Icon) -> bool {
-    // A photo is cut to it. The others are read as icons are, because that is as small as they are.
     let own = |size| match icon {
         Icon::File(path, _) => photo(path, (size, size)),
         _ => None,
     };
-    show_round(ui, place, corners, ("face", icon), |size| pixels_of(icon, size).or_else(|| own(size)))
+    let Some(is_full) =
+        show_round(ui, place, corners, ("face", icon), |size| filling(icon, size).or_else(|| own(size)))
+    else {
+        return false;
+    };
+    if is_full {
+        let edge = ui.surface.text().fade(0.14);
+        ui.painter().stroke(place, corners, 1.0, edge);
+    }
+    true
+}
+
+/// A picture without any hole is cut to the square. One with a shape of its own, such as an icon, keeps all of it.
+fn filling(icon: &Icon, size: u32) -> Option<Vec<u8>> {
+    let all = pixels_of(icon, size)?;
+    let is_seen = |x: u32, y: u32| all[((y * size + x) * 4 + 3) as usize] > 250;
+    let middle = size / 2;
+    let long = |is: &dyn Fn(u32) -> bool| (0..size).filter(|at| is(*at)).count() as u32;
+    let (wide, high) = (long(&|x| is_seen(x, middle)), long(&|y| is_seen(middle, y)));
+    let count = all.iter().skip(3).step_by(4).filter(|opacity| **opacity > 250).count() as u32;
+    let short = wide.min(high);
+    // Longer than this, and nobody knows from the part what it is.
+    if short * 5 < size || short == size || count < wide * high {
+        return Some(all);
+    }
+    // One more for the edge, where it is only half a pixel.
+    let large = (size * size).div_ceil(short - 1);
+    let from = (large - size) / 2;
+    let all = pixels_of(icon, large)?;
+    let line = |y: u32| {
+        let first = (((from + y) * large + from) * 4) as usize;
+        all[first..first + (size * 4) as usize].iter().copied()
+    };
+    Some((0..size).flat_map(line).collect())
 }
 
 fn show(ui: &mut Ui, place: Rect, name: impl std::hash::Hash, draw: impl Fn(u32) -> Option<Vec<u8>>) -> bool {
-    show_round(ui, place, 0.0, name, draw)
+    show_round(ui, place, 0.0, name, draw).is_some()
 }
 
-/// Whether there is something to see.
+/// Whether there is no hole in it, if there is something to see.
 fn show_round(
     ui: &mut Ui,
     place: Rect,
     corners: f32,
     name: impl std::hash::Hash,
     draw: impl Fn(u32) -> Option<Vec<u8>>,
-) -> bool {
+) -> Option<bool> {
     let pixels = (place.width().min(place.height()) * ui.ctx.pixels_per_point()).round();
     if pixels < 1.0 {
-        return true;
+        return Some(false);
     }
     // The pixels stay with the context, once for each size.
     let id = Id::new((name, pixels as u32));
-    let image: Option<ImageId> = match ui.ctx.get(id) {
+    let image: Option<(ImageId, bool)> = match ui.ctx.get(id) {
         Some(known) => known,
         None => {
-            let image = draw(pixels as u32);
-            let image = image.and_then(|rgba| ui.ctx.add_image(pixels as u32, pixels as u32, rgba));
+            let image = draw(pixels as u32).and_then(|rgba| {
+                let is_full = rgba.iter().skip(3).step_by(4).all(|opacity| *opacity > 250);
+                Some((ui.ctx.add_image(pixels as u32, pixels as u32, rgba)?, is_full))
+            });
             ui.ctx.set(id, Some(image));
             image
         }
     };
-    if let Some(image) = image {
-        ui.painter().image(place, corners, image);
-    }
-    image.is_some()
+    let (image, is_full) = image?;
+    ui.painter().image(place, corners, image);
+    Some(is_full)
 }
 
 const PNG: &[u8] = b"\x89PNG\r\n\x1a\n";
@@ -313,7 +347,21 @@ mod tests {
 
     use plumora_link::Pixels;
 
-    use super::{Icon, draw, paint, pixels_of, png, shrink};
+    use super::{Icon, draw, filling, paint, pixels_of, png, shrink};
+
+    #[test]
+    fn a_photo_fills_its_place_and_an_icon_keeps_its_shape() {
+        let icon = |size: (u32, u32), clear: usize| {
+            let mut bytes = [200, 100, 50, 255].repeat((size.0 * size.1) as usize);
+            bytes[clear * 4 + 3] = 0;
+            bytes[3] = if clear == 0 { 255 } else { bytes[3] };
+            Icon::Pixels(std::sync::Arc::new(Pixels { size, bytes }))
+        };
+        let holes = |icon: &Icon| filling(icon, 44).unwrap().iter().skip(3).step_by(4).filter(|it| **it < 250).count();
+        assert_eq!([holes(&icon((640, 400), 0)), holes(&icon((400, 640), 0)), holes(&icon((44, 44), 0))], [0, 0, 0]);
+        // A flag with a hole, and a line of letters.
+        assert!(holes(&icon((44, 22), 300)) > 900 && holes(&icon((600, 40), 0)) > 900);
+    }
 
     #[test]
     fn a_drawing_lies_in_the_middle() {
