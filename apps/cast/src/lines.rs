@@ -1,12 +1,15 @@
 //! What can be turned on and off below the pictures, and the details of a video.
 
-use alovira::{Icon, Rect, TextStyle, Toggle, Ui, icons, rect, vec2};
+use alovira::{Icon, Rect, Slider, TextStyle, Toggle, Ui, icons, rect, vec2};
 use plumora_look::link::Uses;
-use plumora_look::settings::{Choice, Kind, Setting, VIDEO_AFTER, VIDEO_FILES, VIDEO_QUALITY, VIDEO_RATE, VIDEO_SIZE};
+use plumora_look::settings::{
+    Choice, Kind, Number, Setting, VIDEO_AFTER, VIDEO_FILES, VIDEO_QUALITY, VIDEO_RATE, VIDEO_SIZE,
+};
 use plumora_look::words::{Words, to_say};
 use plumora_look::{arrow, button, layout_line, one_of, told};
 
 use crate::chosen::Chosen;
+use crate::details::Details;
 
 pub const LINE: f32 = 46.0;
 const TEXT: TextStyle = TextStyle::new(14.0).max_lines(1);
@@ -23,6 +26,8 @@ pub enum Line {
     Size,
     Files,
     After,
+    /// The next videos are like this one.
+    Keeps,
     /// Shows the details of a video, or the pictures again.
     More,
 }
@@ -38,19 +43,20 @@ fn about(line: Line, has_more: bool) -> (Icon, &'static str) {
         Line::Quality => (icons::SPARKLES, to_say("Quality")),
         Line::Size => (icons::EXPAND, to_say("Size")),
         Line::Files => (icons::FILM, to_say("Kind of the file")),
-        Line::After => (icons::TIMER, to_say("Begins")),
+        Line::After => (icons::TIMER, to_say("Countdown")),
+        Line::Keeps => (icons::CHECK, to_say("Use these the next time, too")),
         Line::More if has_more => (icons::SLIDERS, to_say("Back to the pictures")),
-        Line::More => (icons::SLIDERS, to_say("More choices")),
+        Line::More => (icons::SLIDERS, to_say("Adjust it yourself")),
     }
 }
 
-/// Says whether somebody wants to see the details, or the pictures again.
+/// Says whether somebody wants to see the details, or the pictures again. `screen` is how large that is what is chosen.
 pub fn show(
     ui: &mut Ui,
     place: Rect,
     line: Line,
     (chosen, uses): (&mut Chosen, Uses),
-    (words, has_more): (&Words, bool),
+    (words, has_more, screen): (&Words, bool, Option<(u32, u32)>),
 ) -> bool {
     let (icon, name) = about(line, has_more);
     let is_mirrored = words.is_from_right();
@@ -88,26 +94,53 @@ pub fn show(
         Line::Sound => drop(switch(ui, at, name, &mut chosen.sound)),
         Line::Microphone => drop(switch(ui, at, name, &mut chosen.microphone)),
         Line::Pointer => drop(switch(ui, at, name, &mut chosen.pointer)),
-        Line::Rate => choice(ui, at, name, (&VIDEO_RATE, &mut details.rate), &["30", "60", "24", "15"]),
-        Line::Quality => {
-            let names = [to_say("Usual"), to_say("Best"), to_say("Small files")];
-            choice(ui, at, name, (&VIDEO_QUALITY, &mut details.quality), &names);
-        }
-        Line::Size => {
-            let names = [to_say("As on the screen"), "1440p", "1080p", "720p"];
-            choice(ui, at, name, (&VIDEO_SIZE, &mut details.size), &names);
-        }
+        Line::Rate => number(ui, at, name, (&VIDEO_RATE, &mut details.rate), |rate| rate.to_string()),
+        Line::Quality => number(ui, at, name, (&VIDEO_QUALITY, &mut details.quality), percent),
+        Line::Size => number(ui, at, name, (&VIDEO_SIZE, &mut details.size), |now| match screen {
+            Some(size) => {
+                let (wide, high) = Details { size: now, ..Details::default() }.fitting(size);
+                format!("{wide} × {high}")
+            }
+            None => percent(now),
+        }),
         Line::Files => {
             let names = [to_say("The best one"), "MP4", "WebM"];
             choice(ui, at, name, (&VIDEO_FILES, &mut details.files), &names);
         }
-        Line::After => {
-            let names = [to_say("At once"), to_say("3 seconds"), to_say("5 seconds"), to_say("10 seconds")];
-            choice(ui, at, name, (&VIDEO_AFTER, &mut details.after), &names);
-        }
+        Line::After => number(ui, at, name, (&VIDEO_AFTER, &mut details.after), |after| match after {
+            0 => words.say("At once").to_string(),
+            after => words.fill(to_say("{number} s"), &[("number", &after.to_string())]),
+        }),
+        Line::Keeps => drop(switch(ui, at, name, &mut chosen.keeps)),
         Line::More => {}
     }
     false
+}
+
+fn percent(now: i64) -> String {
+    format!("{now} %")
+}
+
+fn number(
+    ui: &mut Ui,
+    (place, words): (Rect, &Words),
+    name: &str,
+    (setting, now): (&Setting<Number>, &mut i64),
+    said: impl FnOnce(i64) -> String,
+) {
+    const AMOUNT: f32 = 92.0;
+    const APART: f32 = 14.0;
+    let is_mirrored = words.is_from_right();
+    let wide = (0.5 * place.width()).min(300.0);
+    let left = if is_mirrored { place.min.x + AMOUNT + APART } else { place.max.x - AMOUNT - APART - wide };
+    let (id, range) = (ui.name(("number", name)), setting.kind.least..=setting.kind.most);
+    ui.at(id, rect(left, place.min.y + 9.0, wide, LINE - 18.0), |ui| {
+        ui.add(Slider::new(words.say(name), now, range).width(wide));
+    });
+    let text = layout_line(ui, &said(*now), &TEXT, AMOUNT);
+    let left = if is_mirrored { place.min.x } else { place.max.x - text.size.x };
+    let ink = ui.surface.text();
+    ui.painter().text(vec2(left.round(), (place.center().y - 0.5 * text.size.y).round()), &text, ink);
 }
 
 fn switch(ui: &mut Ui, (place, words): (Rect, &Words), name: &str, is: &mut bool) -> bool {

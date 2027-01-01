@@ -128,7 +128,7 @@ fn make(
             text
         })
     });
-    let fed = input.map_or(Ok(()), |input| feed(input, (frame, details.rate), stops));
+    let fed = input.map_or(Ok(()), |input| feed(input, (frame, details.rate.cast_unsigned() as u32), stops));
     // Then it writes the end of the file. Without this it would wait for more sound.
     let _ = kill_process(Pid::from_child(&child), Signal::INT);
     let ended = end(&mut child);

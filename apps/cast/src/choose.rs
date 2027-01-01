@@ -4,13 +4,13 @@ use std::time::{Duration, Instant};
 
 use alovira::input::Key;
 use alovira::{Button, Color, Icon, ImageId, Rect, TextStyle, Ui, Weight, icons, rect, vec2};
-use plumora_look::link::CastWanted;
+use plumora_look::link::{Act, CastWanted};
 use plumora_look::settings::{VIDEO_MICROPHONE, VIDEO_POINTER, VIDEO_SOUND};
 use plumora_look::surface::{CastOf, Depth, Edges, Keys, Layer, Look, ScreenId, WindowPicture};
 use plumora_look::words::to_say;
 use plumora_look::{
-    Desktop, Program, around, button, ground, layout, layout_line, panel, rolls, show_icon, show_window, told_choice,
-    told_heading,
+    Desktop, Program, VIDEO_STYLES_HIGH, around, button, ground, layout, layout_line, panel, rolls, show_icon,
+    show_window, told_choice, told_heading, video_styles,
 };
 
 use crate::asker::Asker;
@@ -81,6 +81,8 @@ impl<'a> Choose<'a> {
             sound: video.sound.unwrap_or_else(|| get.get(&VIDEO_SOUND)),
             microphone: video.microphone.unwrap_or_else(|| get.get(&VIDEO_MICROPHONE)),
             pointer: if asks == Asks::Video { get.get(&VIDEO_POINTER) } else { wanted.pointer },
+            // Others for only one video are not meant for the next ones.
+            keeps: video.more.is_empty(),
             details: Details::of(get),
         };
         let who = wanted.who.clone().unwrap_or_default();
@@ -115,7 +117,7 @@ impl<'a> Choose<'a> {
     fn lines(&self) -> Vec<Line> {
         match self.asks {
             Asks::Video if self.has_more => {
-                vec![Line::Rate, Line::Quality, Line::Size, Line::Files, Line::After, Line::More]
+                vec![Line::Rate, Line::Quality, Line::Size, Line::Files, Line::After, Line::Keeps, Line::More]
             }
             Asks::Video => vec![Line::Sound, Line::Microphone, Line::Pointer, Line::More],
             Asks::Change => Vec::new(),
@@ -256,8 +258,8 @@ impl Choose<'_> {
             Cards::of((self.wanted.screens, self.wanted.windows), desktop, inner)
         };
         let most = (all.height() - 48.0 - head - low - HIGH - 2.0 * PAD - 36.0).max(120.0);
-        let list = cards.high.min(most);
-        let between = if cards.high > 0.0 { 18.0 } else { 0.0 };
+        let list = if self.has_more { VIDEO_STYLES_HIGH } else { cards.high.min(most) };
+        let between = if list > 0.0 { 18.0 } else { 0.0 };
         let high = (2.0 * PAD + head + between + list + low + 20.0 + HIGH).ceil();
         let (left, top) = (all.center().x - 0.5 * wide, all.center().y - 0.5 * high);
         let place = rect(left.round(), top.round().max(8.0), wide, high);
@@ -277,20 +279,30 @@ impl Choose<'_> {
         ui.painter().text(vec2(lay(text.size.x), y + title.size.y + 4.0), &text, quiet);
         y += head + between;
 
-        if cards.high > 0.0 {
+        if self.has_more {
+            let details = &mut self.chosen.details;
+            let now = [details.rate, details.quality, details.size];
+            if let Some(style) = video_styles(ui, &desktop.words, rect(place.min.x + PAD, y, inner, list), now) {
+                [details.rate, details.quality, details.size] = style;
+            }
+        } else if cards.high > 0.0 {
             self.cards(ui, rect(place.min.x + PAD, y, inner, list), &cards, desktop);
         }
         y += list + if lines.is_empty() { 0.0 } else { 18.0 };
         if !lines.is_empty() {
             ground(ui, rect(place.min.x + PAD, y, inner, lines.len() as f32 * LINE));
         }
+        let size = self.chosen.all.first().and_then(|of| match of {
+            CastOf::Screen(id) => desktop.screens.iter().find(|screen| screen.id == *id)?.size,
+            CastOf::Window(_) => None,
+        });
         for (number, line) in lines.into_iter().enumerate() {
             if number > 0 {
                 let between = ui.surface.text().fade(0.08);
                 ui.painter().fill(rect(place.min.x + PAD + 14.0, y, inner - 28.0, 1.0), 0.0, between);
             }
             let at = rect(place.min.x + PAD + 14.0, y, inner - 28.0, LINE);
-            if show(ui, at, line, (&mut self.chosen, self.wanted.uses), (&desktop.words, self.has_more)) {
+            if show(ui, at, line, (&mut self.chosen, self.wanted.uses), (&desktop.words, self.has_more, size)) {
                 self.has_more = !self.has_more;
                 ui.ctx.request_repaint();
             }
@@ -316,6 +328,11 @@ impl Choose<'_> {
             let clicked = ui.at(id, place, |ui| ui.enabled(is_on, |ui| ui.add(answer))).inner.clicked;
             if clicked && (!is_yes || (is_read && self.can_go_on())) {
                 self.is_done = Some(is_yes);
+                if is_yes && self.asks == Asks::Video && self.chosen.keeps {
+                    for (name, word) in self.chosen.details.new_ones(&desktop.settings) {
+                        desktop.act(Act::Set { name: name.to_string(), word });
+                    }
+                }
             }
         }
     }

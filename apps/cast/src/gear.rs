@@ -6,7 +6,7 @@ use std::process::{Child, Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use plumora_look::settings::{Files, Quality};
+use plumora_look::settings::Files;
 use plumora_look::words::to_say;
 
 use crate::details::Details;
@@ -120,14 +120,12 @@ impl Gear {
         let (seen_wide, seen_high) = details.fitting(shape.size);
         let rate = details.rate;
         let format = if shape.blue_first { "bgrx" } else { "rgbx" };
-        // The smaller the first one, the better the pictures.
-        let (step, part) = match details.quality {
-            Quality::Best => (16, 4),
-            Quality::Usual => (21, 8),
-            Quality::Small => (28, 24),
-        };
-        // So many bits for each pixel let letters stay sharp.
-        let bits = (u64::from(seen_wide) * u64::from(seen_high) * u64::from(rate) / part).clamp(1_000_000, 60_000_000);
+        // The smaller it is, the better the pictures.
+        let step = 40 - 28 * details.quality / 100;
+        // Thousandths of a bit for each pixel. Many of them let letters stay sharp.
+        let most = (20 + 280 * details.quality * details.quality / 10_000).cast_unsigned();
+        let pixels = u64::from(seen_wide) * u64::from(seen_high) * rate.cast_unsigned();
+        let bits = (pixels * most / 1000).clamp(200_000, 100_000_000);
         let image = match self.image {
             "x264enc" => {
                 format!(
@@ -171,7 +169,7 @@ impl Gear {
 mod tests {
     use std::path::Path;
 
-    use plumora_look::settings::{Files, Quality};
+    use plumora_look::settings::Files;
 
     use super::{Shape, Sounds, of};
     use crate::details::Details;
@@ -198,7 +196,7 @@ mod tests {
     #[test]
     fn each_sound_can_be_in_it_or_not() {
         let gear = of(&|_| true, Files::Any).unwrap();
-        let details = Details { size: Some(16), quality: Quality::Best, ..Details::default() };
+        let details = Details { size: 50, quality: 90, ..Details::default() };
         let shape = Shape { size: (64, 32), blue_first: true };
         let words = |computer, microphone| {
             let words = gear.words(shape, details, Sounds { computer, microphone }, Path::new("/a b/c.mp4"));
@@ -207,7 +205,7 @@ mod tests {
         let count = |words: &[String], what: &str| words.iter().filter(|word| word.contains(what)).count();
         let (none, both, one) = (words(false, false), words(true, true), words(false, true));
         assert!(none.contains(&"video/x-raw,format=I420,width=32,height=16".to_string()));
-        assert!(none.contains(&"quantizer=16".to_string()));
+        assert!(none.contains(&"quantizer=15".to_string()));
         assert!(none.contains(&"location=/a b/c.mp4".to_string()));
         assert_eq!((count(&none, "pulsesrc"), count(&none, "audiomixer")), (0, 0));
         assert_eq!((count(&both, "MONITOR"), count(&both, "DEFAULT_SOURCE")), (1, 1));

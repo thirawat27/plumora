@@ -21,8 +21,8 @@ pub struct Count<'a> {
 }
 
 impl<'a> Count<'a> {
-    pub fn new(screen: ScreenId, seconds: u32, follower: Option<&'a mut Follower>) -> Self {
-        let until = Instant::now() + Duration::from_secs(seconds.into());
+    pub fn new(screen: ScreenId, seconds: i64, follower: Option<&'a mut Follower>) -> Self {
+        let until = Instant::now() + Duration::from_secs(seconds.max(0).cast_unsigned());
         Self { screen, until, follower, is_left: false }
     }
 

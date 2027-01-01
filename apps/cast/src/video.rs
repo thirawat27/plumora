@@ -103,7 +103,7 @@ fn go_on(
         std::thread::sleep(FADES);
         work.client.settle().map_err(|error| error.to_string())?;
     }
-    let to = CastTo::Keeper { rate: chosen.details.rate, keeps: Box::new(keeps) };
+    let to = CastTo::Keeper { rate: chosen.details.rate.cast_unsigned() as u32, keeps: Box::new(keeps) };
     let cast = work.client.cast(of, chosen.pointer, to, move |said| tells(News::Cast(said)));
     let _cast = cast.map_err(|error| error.to_string())?;
     let mut film = Some(Film::begin(frame, (gear, chosen.details), sounds, place.hidden.clone(), move |ended| {
@@ -141,12 +141,12 @@ fn go_on(
 }
 
 /// It begins so many seconds after now.
-fn told(work: &Work, of: CastOf, after: u32) -> Told {
+fn told(work: &Work, of: CastOf, after: i64) -> Told {
     Told {
         number: process::id(),
         kind: CastKind::Video,
         who: String::new(),
         what: vec![name_of(&work.desktop, of)],
-        since: words::now().timestamp().as_second() + i64::from(after),
+        since: words::now().timestamp().as_second() + after,
     }
 }

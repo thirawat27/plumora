@@ -15,6 +15,8 @@ pub struct Chosen {
     pub sound: bool,
     pub microphone: bool,
     pub pointer: bool,
+    /// The next videos are like this one.
+    pub keeps: bool,
     /// Of a video.
     pub details: Details,
 }
