@@ -19,7 +19,9 @@ const HIGH: f32 = 52.0;
 const HIGH_WITH_NOTE: f32 = 62.0;
 const NAME: TextStyle = TextStyle::new(14.5);
 const NOTE: TextStyle = TextStyle::new(12.5);
-const SLIDER: f32 = 230.0;
+pub const SLIDER: f32 = 230.0;
+/// Over and below what is higher than most, such as a slider with its numbers.
+const ROOM: f32 = 7.0;
 /// Between a card and what is in it.
 const PADDING: f32 = 16.0;
 /// Between two controls of a row.
@@ -56,7 +58,8 @@ pub fn row<R>(
     const GAP: f32 = 16.0;
     let id = ui.name(("row", name));
     let high = if note.is_empty() { HIGH } else { HIGH_WITH_NOTE };
-    let place = ui.allocate(vec2(ui.available_width(), high));
+    let used: Vec2 = ui.ctx.get(id);
+    let place = ui.allocate(vec2(ui.available_width(), high.max(used.y + 2.0 * ROOM)));
     if !std::mem::take(&mut here.is_first) {
         let line = rect(place.min.x, place.min.y, place.width(), 1.0);
         let color = ui.surface.separator();
@@ -69,7 +72,6 @@ pub fn row<R>(
         ui.painter().fill(place.expand2(vec2(8.0, -4.0)), Corners::Round(10.0), color);
     }
 
-    let used: Vec2 = ui.ctx.get(id);
     let room = (place.width() - used.x - GAP).max(0.3 * place.width());
     let ink = [ui.surface.text(), ui.surface.secondary()];
     let mut texts = vec![layout(ui, name, &NAME.max_lines(1), Some(room))];
