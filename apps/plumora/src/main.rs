@@ -59,6 +59,8 @@ plumora <command>
   record                   makes a video of a screen or a window that you choose. The same again ends it
   record <screen|window>   makes one of the whole screen or of the window that is used, at once
   record ... --microphone  with the microphone. `--silent` is without sound. `--save <file>` only makes this file
+  record ... --fps 60 --quality best --size 1080 --kind webm --after 3
+                           only for this one. Without them it is as the settings say
   record stop              ends it
   screens                  shows the screens: size, rate, scale, place, and which are on
   screens <name>           shows this one, with all sizes that it has

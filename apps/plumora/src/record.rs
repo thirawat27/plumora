@@ -6,6 +6,7 @@ use std::path::{Path, absolute};
 use plumora_link::{
     Act, CastAct, CastAsked, CastKind, CastTold, CastWanted, CastWish, State, Talk, Topic, VideoWanted, VideoWhat,
 };
+use plumora_settings::{Named, VIDEO_AFTER, VIDEO_FILES, VIDEO_QUALITY, VIDEO_RATE, VIDEO_SIZE};
 
 use crate::failure::Failure;
 
@@ -46,6 +47,20 @@ fn read(words: &[&str]) -> Result<VideoWanted, Failure> {
             "--silent" => wanted.sound = Some(false),
             "--sound" => wanted.sound = Some(true),
             "--microphone" => wanted.microphone = Some(true),
+            "--fps" | "--quality" | "--size" | "--kind" | "--after" => {
+                let value = words.next().ok_or_else(|| wrong(&format!("{word} needs a value")))?;
+                let name = match *word {
+                    "--fps" => &VIDEO_RATE as &dyn Named,
+                    "--quality" => &VIDEO_QUALITY,
+                    "--size" => &VIDEO_SIZE,
+                    "--kind" => &VIDEO_FILES,
+                    _ => &VIDEO_AFTER,
+                };
+                if name.typed(value).is_none() {
+                    return Err(Failure::Asked(format!("{word} has to be {}", name.allowed())));
+                }
+                wanted.more.push((name.name().to_string(), value.to_string()));
+            }
             "--save" => {
                 let file = words.next().filter(|file| !file.is_empty()).ok_or_else(|| wrong("--save needs a file"))?;
                 let file = absolute(Path::new(file))?;
