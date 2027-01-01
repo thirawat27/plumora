@@ -1,16 +1,21 @@
 //! One icon with its name below it.
 
+use std::path::Path;
+use std::time::SystemTime;
+
 use alovira::text::TextAlign;
 use alovira::{Color, Corners, Id, Motion, Rect, TextStyle, Ui, rect, vec2};
 use plumora_files::parts;
 use plumora_look::files::{FOLDER, of_file};
-use plumora_look::{Desktop, Icon, shortened, show_icon};
+use plumora_look::{Desktop, Icon, Photos, Seen, shortened};
 
 use super::files::{File, Kind};
 use crate::ink::write;
 use plumora_look::Light;
 
 pub const ICON: f32 = 48.0;
+/// As wide as a picture is at most.
+const PHOTO: f32 = 68.0;
 const TEXT: TextStyle = TextStyle::new(13.0).align(TextAlign::Center);
 /// A name has so many lines, and one that is chosen alone shows more of it.
 const LINES: [usize; 2] = [2, 6];
@@ -41,6 +46,20 @@ pub fn icon_of(file: &File, desktop: &Desktop, pixels: u32) -> Icon {
     }
 }
 
+/// A picture shows itself and not a drawing.
+pub fn is_photo(file: &File) -> bool {
+    file.kind == Kind::File && of_file(file.name.as_ref()).name == "file-picture"
+}
+
+/// In place of the icon at `at`. Nothing as long as somebody reads it, and for one that cannot be read.
+pub fn show_photo(ui: &mut Ui, photos: &mut Photos, at: Rect, photo: (&Path, Option<SystemTime>)) -> bool {
+    let room = Rect::from_center_size(at.center(), vec2(PHOTO, at.height()));
+    let Seen::At(place) = photos.show(ui, room, 6.0, photo) else { return false };
+    // One that looks like the wallpaper has an edge as well.
+    ui.painter().stroke(place, 6.0, 1.0, Color::WHITE.fade(0.7));
+    true
+}
+
 pub fn icon_place(cell: Rect) -> Rect {
     rect((cell.center().x - ICON / 2.0).round(), cell.min.y + AROUND + ABOVE, ICON, ICON)
 }
@@ -54,8 +73,9 @@ pub fn show(
     ui: &mut Ui,
     (cell, wallpaper): (Rect, &Light),
     name: impl std::hash::Hash,
-    (title, icon): (&str, &Icon),
+    title: &str,
     state: State,
+    draw: impl FnOnce(&mut Ui, Rect),
 ) {
     let ground = cell.shrink(AROUND);
     let id = Id::new(("icon", name));
@@ -75,7 +95,7 @@ pub fn show(
     }
     let seen = if state.is_away { 0.4 } else { 1.0 };
     ui.faded(seen, |ui| {
-        show_icon(ui, icon_place(cell), icon);
+        draw(ui, icon_place(cell));
         if let Some(text) = &text {
             let origin = vec2((cell.center().x - wide / 2.0).round(), name_top(cell));
             // The one that is chosen has a ground of its own.

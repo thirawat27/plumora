@@ -8,7 +8,7 @@ use std::path::PathBuf;
 use alovira::{Rect, Ui, Vec2};
 use plumora_base::complain;
 use plumora_look::programs::{Start, StartError, open};
-use plumora_look::{Ask, Desktop, Menu, open_folder, open_settings};
+use plumora_look::{Ask, Desktop, Menu, Photos, open_folder, open_settings};
 
 use super::acts::Does;
 use plumora_look::Chosen;
@@ -65,6 +65,8 @@ pub struct Icons {
     pub(super) seen: Seen,
     pub(super) places: Places,
     pub(super) history: History,
+    /// Nothing before the first picture.
+    pub(super) photos: Option<Photos>,
     pub(super) chosen: Chosen,
     pub(super) grid: Option<Grid>,
     /// In the order of their cells.
@@ -94,6 +96,7 @@ impl Icons {
             seen: Seen::default(),
             places,
             history: History::default(),
+            photos: None,
             chosen: Chosen::default(),
             grid: None,
             spots: Vec::new(),
@@ -114,7 +117,9 @@ impl Icons {
 
     /// Whether something in the folder is new.
     pub fn listen(&mut self) -> bool {
-        let Some(seen) = self.watch.as_ref().and_then(Watch::take) else { return false };
+        let Some((has_rung, seen)) = self.watch.as_ref().map(Watch::take) else { return false };
+        // Without anything new in the folder it was a picture that somebody has read.
+        let Some(seen) = seen else { return has_rung };
         self.seen = seen;
         self.chosen.keep(&self.names());
         // The spots count the files.

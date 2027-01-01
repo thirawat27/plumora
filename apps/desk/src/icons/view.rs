@@ -7,14 +7,14 @@ use alovira::input::Key;
 use alovira::{Color, Corners, Rect, Sense, Ui, Vec2};
 use plumora_look::files::FOLDER;
 use plumora_look::surface::{Layer, Look};
-use plumora_look::{Answer, Desktop, Icon, Menu, Popup};
+use plumora_look::{Answer, Desktop, Icon, Menu, Photos, Popup, show_icon};
 
 use super::acts::{Does, Ground, of_ground, of_icons, of_orders};
 use super::files::{File, Kind};
 use super::grid::Grid;
 use super::hands::REACH;
 use super::state::{Icons, Pull, Room, Spot};
-use super::tile::{self, State, icon_of, show_goal};
+use super::tile::{self, State, icon_of, is_photo, show_goal, show_photo};
 use plumora_look::Light;
 
 impl Icons {
@@ -52,6 +52,7 @@ impl Icons {
     }
 
     fn show(&mut self, ui: &mut Ui, light: &Light, desktop: &Desktop) {
+        let mut photos = self.photos.take();
         let pixels = (tile::ICON * ui.ctx.pixels_per_point()).round() as u32;
         let is_carried =
             |name: &OsStr| self.carry.as_ref().is_some_and(|carry| carry.names.iter().any(|it| it == name));
@@ -72,7 +73,16 @@ impl Icons {
                 let count = self.seen.files.len() + 1 - self.spots.len();
                 let title = desktop.words.fill("{count} more", &[("count", &count.to_string())]);
                 let icon = Icon::Drawing(FOLDER);
-                tile::show(ui, (spot.place, light), "more", (&title, &icon), State { is_hovered, ..State::default() });
+                tile::show(
+                    ui,
+                    (spot.place, light),
+                    "more",
+                    &title,
+                    State { is_hovered, ..State::default() },
+                    |ui, at| {
+                        show_icon(ui, at, &icon);
+                    },
+                );
                 continue;
             };
             let state = State {
@@ -82,11 +92,24 @@ impl Icons {
                 is_away: is_carried(&file.name),
                 is_named: self.naming.as_ref().is_some_and(|naming| naming.name == file.name),
             };
-            tile::show(ui, (spot.place, light), &file.name, (&file.title, &icon_of(file, desktop, pixels)), state);
+            tile::show(ui, (spot.place, light), &file.name, &file.title, state, |ui, at| {
+                let path = self.path(&file.name).filter(|_| is_photo(file));
+                if path.is_some() && photos.is_none() {
+                    photos = self.watch.as_ref().map(|watch| Photos::new(watch.ringer()));
+                }
+                let is_shown = photos
+                    .as_mut()
+                    .zip(path)
+                    .is_some_and(|(photos, path)| show_photo(ui, photos, at, (&path, file.time)));
+                if !is_shown {
+                    show_icon(ui, at, &icon_of(file, desktop, pixels));
+                }
+            });
             let id = ui.name(&file.name);
             let node = || AccessNode::new(id, Role::ListItem, spot.place, file.title.clone()).selected(state.is_chosen);
             ui.describe(node);
         }
+        self.photos = photos;
         let input = &ui.ctx.input;
         if let (Pull::Around(_), true, Some(now)) = (&self.pull, input.down, input.pointer) {
             let from = input.press_origin;

@@ -47,11 +47,21 @@ impl Watch {
         self.bell.as_fd()
     }
 
-    /// What has come since the last time. Never waits.
-    pub fn take(&self) -> Option<Seen> {
-        _ = rustix::io::read(&self.bell, &mut [0; 8]);
-        self.comes.try_iter().last()
+    /// Whether the bell has rung, and how the folder is if that is new. Never waits.
+    pub fn take(&self) -> (bool, Option<Seen>) {
+        let has_rung = rustix::io::read(&self.bell, &mut [0; 8]).is_ok();
+        (has_rung, self.comes.try_iter().last())
     }
+
+    /// Rings the bell for something else that has come.
+    pub fn ringer(&self) -> impl Fn() + Send + 'static {
+        let bell = Arc::clone(&self.bell);
+        move || ring(&bell)
+    }
+}
+
+fn ring(bell: &OwnedFd) {
+    _ = rustix::io::write(bell, &1u64.to_ne_bytes());
 }
 
 /// Until nobody wants to know it any more.
@@ -68,7 +78,7 @@ fn follow(languages: &[String], tell: &Sender<Seen>, bell: &OwnedFd) {
             if tell.send(seen.clone()).is_err() {
                 return;
             }
-            _ = rustix::io::write(bell, &1u64.to_ne_bytes());
+            ring(bell);
             last = Some(seen);
         }
         if let Err(error) = ears.and_then(|ears| ears.wait()) {
@@ -76,5 +86,29 @@ fn follow(languages: &[String], tell: &Sender<Seen>, bell: &OwnedFd) {
             return;
         }
         thread::sleep(PAUSE);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::sync::Arc;
+    use std::sync::mpsc::channel;
+
+    use rustix::event::{EventfdFlags, eventfd};
+
+    use super::{Seen, Watch};
+
+    #[test]
+    fn a_picture_that_was_read_rings_without_a_change_of_the_folder() {
+        let bell = Arc::new(eventfd(0, EventfdFlags::CLOEXEC | EventfdFlags::NONBLOCK).unwrap());
+        let (tell, comes) = channel();
+        let watch = Watch { comes, bell };
+        assert_eq!(watch.take(), (false, None));
+        watch.ringer()();
+        assert_eq!(watch.take(), (true, None));
+        tell.send(Seen::default()).unwrap();
+        watch.ringer()();
+        assert_eq!(watch.take(), (true, Some(Seen::default())));
+        assert_eq!(watch.take(), (false, None));
     }
 }
