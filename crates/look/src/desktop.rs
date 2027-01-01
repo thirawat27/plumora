@@ -8,11 +8,11 @@ use std::time::{Duration, Instant};
 use plumora_base::complain;
 use plumora_link::{Act, Follower, Frame, NoticeAct, ScreenTimes, State, Topic};
 use plumora_programs::Folders;
-use plumora_settings::{BARS, Bar, HOURS, ICONS, SIMPLE, Settings, Simple};
+use plumora_settings::{BARS, Bar, HOURS, ICONS, SECOND_CALENDAR, SIMPLE, SecondCalendar, Settings, Simple};
 use plumora_surface::{
     Board, Choosing, Client, Screen, ScreenId, Space, SpaceId, Stroke, Typing, Window, WindowId, WindowPicture, Wish,
 };
-use plumora_words::{Hours, Language, Words};
+use plumora_words::{Calendar, Hours, Language, Words};
 
 use crate::backdrop::{WINDOWS_SMALLER, blur};
 use crate::installed::{Programs, tell_crashes};
@@ -23,6 +23,16 @@ pub fn hours(settings: &Settings, words: &Words) -> Hours {
         plumora_settings::Hours::Usual => words.language().hours(),
         plumora_settings::Hours::Twelve => Hours::Twelve,
         plumora_settings::Hours::TwentyFour => Hours::TwentyFour,
+    }
+}
+
+/// The calendar that stands beside the usual one, if somebody wants that.
+pub fn second_calendar(settings: &Settings) -> Option<Calendar> {
+    match settings.get(&SECOND_CALENDAR) {
+        SecondCalendar::Nothing => None,
+        SecondCalendar::Chinese => Some(Calendar::Chinese),
+        SecondCalendar::Thai => Some(Calendar::Thai),
+        SecondCalendar::Islamic => Some(Calendar::Islamic),
     }
 }
 

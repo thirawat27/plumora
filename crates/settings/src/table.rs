@@ -188,6 +188,25 @@ pub static HOURS: Setting<Choice<Hours>> = Setting {
     kind: Choice(&[("usual", Hours::Usual), ("12", Hours::Twelve), ("24", Hours::TwentyFour)]),
 };
 
+/// Another calendar beside the usual one.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SecondCalendar {
+    Nothing,
+    Chinese,
+    Thai,
+    Islamic,
+}
+
+pub static SECOND_CALENDAR: Setting<Choice<SecondCalendar>> = Setting {
+    name: "time.second_calendar",
+    kind: Choice(&[
+        ("none", SecondCalendar::Nothing),
+        ("chinese", SecondCalendar::Chinese),
+        ("thai", SecondCalendar::Thai),
+        ("islamic", SecondCalendar::Islamic),
+    ]),
+};
+
 /// The language of all programs, such as `th_TH.UTF-8`, from the next login on. `system` leaves it to the computer.
 pub static LANGUAGE: Setting<Text> = Setting { name: "language.desktop", kind: Text("system") };
 
@@ -217,7 +236,7 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 147] = [
+pub static ALL: [&dyn Named; 148] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -249,6 +268,7 @@ pub static ALL: [&dyn Named; 147] = [
     &MENU_FAVORITES,
     &PROGRAM_SETS,
     &HOURS,
+    &SECOND_CALENDAR,
     &ALARMS,
     &ALARM_LATER,
     &LANGUAGE,
