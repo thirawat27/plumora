@@ -1144,16 +1144,16 @@ msgid "How far it scrolls"
 msgstr "Скорость прокрутки"
 
 msgid "Move the page and not the view"
-msgstr "Двигать страницу, а не область просмотра"
+msgstr "Естественная прокрутка"
 
 msgid "For the left hand"
-msgstr "Для левой руки"
+msgstr "Для левшей"
 
 msgid "Always as fast as the hand"
-msgstr "Всегда со скоростью руки"
+msgstr "Без ускорения указателя"
 
 msgid "Both buttons are the middle one"
-msgstr "Обе кнопки вместе как средняя"
+msgstr "Эмуляция средней кнопки"
 
 msgid "Tap to click"
 msgstr "Нажатие касанием"
@@ -1183,7 +1183,7 @@ msgid "When they are pressed at once"
 msgstr "Если нажать их одновременно"
 
 msgid "Two fingers are the right button"
-msgstr "Два пальца как правая кнопка"
+msgstr "Правый щелчок двумя пальцами"
 
 msgid "Open programs follow after a restart"
 msgstr "Открытые программы изменятся после перезапуска"
@@ -1243,7 +1243,7 @@ msgid "Corners of the screen"
 msgstr "Углы экрана"
 
 msgid "Where they share the screen"
-msgstr "Когда окна делят экран"
+msgstr "При разделении экрана"
 
 msgid "Without a click"
 msgstr "Без щелчка"
@@ -1279,7 +1279,7 @@ msgid "Turned"
 msgstr "Поворот"
 
 msgid "Wait for the pictures of games"
-msgstr "Подстраиваться под кадры игр"
+msgstr "Переменная частота (VRR)"
 
 msgid "Smoother, if the screen can do it"
 msgstr "Плавнее, если экран это умеет"
@@ -1375,7 +1375,7 @@ msgid "Show on all workspaces"
 msgstr "На всех рабочих местах"
 
 msgid "Arrange the windows by themselves"
-msgstr "Располагать окна автоматически"
+msgstr "Автоматическая мозаика окон"
 
 msgid "Put windows into tabs"
 msgstr "Собрать окна во вкладки"
@@ -1444,13 +1444,13 @@ msgid "Autostart"
 msgstr "Автозапуск"
 
 msgid "Easier to use"
-msgstr "Специальные возможности"
+msgstr "Спец. возможности"
 
 msgid "More contrast"
 msgstr "Больше контраста"
 
 msgid "Nothing moves by itself"
-msgstr "Ничего не движется само"
+msgstr "Уменьшить движение"
 
 msgid "Wait before a held key repeats"
 msgstr "Задержка перед повтором клавиши"
@@ -1543,7 +1543,7 @@ msgid "Headphones"
 msgstr "Наушники"
 
 msgid "Put the device into the mode in which it can be found."
-msgstr "Переведите устройство в режим обнаружения."
+msgstr "Переведите устройство в режим сопряжения."
 
 msgid "Forget this device"
 msgstr "Забыть это устройство"
@@ -1576,7 +1576,7 @@ msgid "A switch or the airplane mode keeps Bluetooth off."
 msgstr "Bluetooth выключен переключателем или режимом полёта."
 
 msgid "Bluetooth did not do it."
-msgstr "Не получилось сделать это через Bluetooth."
+msgstr "Ошибка Bluetooth."
 
 msgid "Connected, battery {level}"
 msgstr "Подключено, батарея {level}"
@@ -1597,7 +1597,7 @@ msgid "Games show each picture at once"
 msgstr "Игры без вертикальной синхронизации"
 
 msgid "Faster, but the picture can tear"
-msgstr "Быстрее, но картинка может рваться"
+msgstr "Быстрее, но возможны разрывы изображения"
 
 msgid "Press Shift, Ctrl and Alt one after the other"
 msgstr "Залипание клавиш"
@@ -1612,7 +1612,7 @@ msgid "Move the pointer with the numbers"
 msgstr "Управление мышью с клавиатуры"
 
 msgid "Read the screen aloud"
-msgstr "Читать экран вслух"
+msgstr "Экранный диктор"
 
 msgid "Super + Ctrl + Enter does it anywhere. It needs the program Orca"
 msgstr "Super + Ctrl + Enter работает везде. Нужна программа Orca"
@@ -1645,7 +1645,7 @@ msgid "Without it each point is a square"
 msgstr "Без этого каждая точка — квадрат"
 
 msgid "The screen is not read aloud"
-msgstr "Экран не читается вслух"
+msgstr "Экранный диктор не работает"
 
 msgid "The program Orca is missing, or it does not start."
 msgstr "Программа Orca отсутствует или не запускается."
@@ -1654,7 +1654,7 @@ msgid "Menu"
 msgstr "Меню"
 
 msgid "Click when the pointer rests"
-msgstr "Щелчок при остановке указателя"
+msgstr "Автоматический щелчок"
 
 msgid "Seeing"
 msgstr "Зрение"
@@ -1681,7 +1681,7 @@ msgid "Warmer light for the night"
 msgstr "Более тёплый свет для ночи"
 
 msgid "How warm"
-msgstr "Теплота цвета"
+msgstr "Цветовая температура"
 
 msgid "At night"
 msgstr "Ночью"
@@ -2236,10 +2236,10 @@ msgid " s"
 msgstr " с"
 
 msgid "What you have copied"
-msgstr "Скопированное"
+msgstr "История буфера обмена"
 
 msgid "How many copied things are kept"
-msgstr "Сколько скопированного хранить"
+msgstr "Размер истории"
 
 msgid "Never written to the disk, and without passwords"
 msgstr "Не пишется на диск и не содержит паролей"
@@ -2257,7 +2257,7 @@ msgid "Enter runs it, and Tab runs it in a terminal"
 msgstr "Enter выполняет, Tab — в терминале"
 
 msgid "Search what you have copied"
-msgstr "Поиск в скопированном"
+msgstr "Поиск в буфере обмена"
 
 msgid "Enter takes it again, to paste it. Delete forgets it"
 msgstr "Enter снова копирует для вставки. Delete удаляет"
@@ -2745,7 +2745,7 @@ msgid "End"
 msgstr "Завершить"
 
 msgid "End at once"
-msgstr "Завершить сразу"
+msgstr "Завершить принудительно"
 
 msgid "{name} cannot be ended: {why}"
 msgstr "Не удалось завершить {name}: {why}"
@@ -2913,13 +2913,13 @@ msgid "A button to maximize"
 msgstr "Кнопка «Развернуть»"
 
 msgid "As high as the screen"
-msgstr "Растянуть на всю высоту"
+msgstr "Развернуть по вертикали"
 
 msgid "Show only the title"
 msgstr "Показать только заголовок"
 
 msgid "Behind the others"
-msgstr "За другие окна"
+msgstr "На задний план"
 
 msgid "Where lines end"
 msgstr "По умолчанию (справа)"
@@ -2973,7 +2973,7 @@ msgid "virtual desktops rename"
 msgstr "виртуальные рабочие столы переименовать"
 
 msgid "Workspaces come and go by themselves"
-msgstr "Рабочие места появляются и исчезают сами"
+msgstr "Динамические рабочие места"
 
 msgid "There is always an empty one at the end"
 msgstr "В конце всегда есть пустое"
@@ -2988,25 +2988,25 @@ msgid "Press it once in place of holding it"
 msgstr "Нажать один раз вместо удержания"
 
 msgid "Hide it when nobody moves it"
-msgstr "Скрывать, когда он неподвижен"
+msgstr "Скрывать при бездействии"
 
 msgid "More for the touchpad"
 msgstr "Ещё для тачпада"
 
 msgid "Scroll with"
-msgstr "Чем прокручивать"
+msgstr "Способ прокрутки"
 
 msgid "The right button when you press it down"
-msgstr "Правая кнопка при нажатии на тачпад"
+msgstr "Правый щелчок при нажатии на тачпад"
 
 msgid "Two fingers are"
-msgstr "Два пальца — это"
+msgstr "Щелчок двумя пальцами"
 
 msgid "Lift the finger while you drag"
-msgstr "Можно поднять палец при перетаскивании"
+msgstr "Фиксация перетаскивания"
 
 msgid "Drag without a tap"
-msgstr "Перетаскивать без касания"
+msgstr "Перетаскивание несколькими пальцами"
 
 msgid "Switch the touchpad off"
 msgstr "Отключать тачпад"
@@ -3030,13 +3030,13 @@ msgid "The forward button"
 msgstr "Кнопка «Вперёд»"
 
 msgid "Two fingers are the middle button"
-msgstr "Два пальца — средняя кнопка"
+msgstr "Средний щелчок двумя пальцами"
 
 msgid "While there is a mouse"
 msgstr "Пока подключена мышь"
 
 msgid "As usual"
-msgstr "Как обычно"
+msgstr "По умолчанию"
 
 msgid "Two fingers"
 msgstr "Два пальца"
@@ -3087,7 +3087,7 @@ msgid "The middle"
 msgstr "Середина"
 
 msgid "Used part of the tablet"
-msgstr "Рабочая часть планшета"
+msgstr "Активная область планшета"
 
 msgid "Usual"
 msgstr "Обычная"
@@ -3099,10 +3099,10 @@ msgid "A heavy hand"
 msgstr "Тяжёлая рука"
 
 msgid "How hard you press"
-msgstr "Сила нажима"
+msgstr "Чувствительность к нажиму"
 
 msgid "The tablet lies the other way around"
-msgstr "Планшет лежит наоборот"
+msgstr "Планшет повёрнут на 180°"
 
 msgid "{keys} puts the windows of a workspace side by side, and once more in another way."
 msgstr "{keys} располагает окна рабочего места рядом, а при повторе — по-другому."
@@ -3120,7 +3120,7 @@ msgid "Another width for a window side by side"
 msgstr "Другая ширина окна в ряду"
 
 msgid "Let a window go free from the others"
-msgstr "Отделить окно от остальных"
+msgstr "Сделать окно плавающим"
 
 msgid "Show the whole window again"
 msgstr "Снова показать всё окно"
@@ -3338,7 +3338,7 @@ msgid "touch fingers 2-in-1 convertible"
 msgstr "сенсорный пальцы 2-в-1 трансформер"
 
 msgid "Delete backwards"
-msgstr "Удалить слева"
+msgstr "Backspace"
 
 msgid "New line"
 msgstr "Новая строка"
@@ -3518,7 +3518,7 @@ msgid "Alarms"
 msgstr "Будильники"
 
 msgid "Alarms ring again after"
-msgstr "Повторять будильник через"
+msgstr "Откладывать будильник на"
 
 msgid "All day"
 msgstr "Весь день"
@@ -3851,7 +3851,7 @@ msgid "It ran for"
 msgstr "Время работы"
 
 msgid "Its memory is kept in"
-msgstr "Её память сохранена в"
+msgstr "Дамп памяти в"
 
 msgid "For a report to those who make it"
 msgstr "Для отчёта разработчикам"
@@ -4076,7 +4076,7 @@ msgid "Connects …"
 msgstr "Подключение…"
 
 msgid "Copy to the other side"
-msgstr "Копировать на другую сторону"
+msgstr "Копировать на другую панель"
 
 msgid "Cut"
 msgstr "Вырезать"
@@ -4142,7 +4142,7 @@ msgid "Keep both"
 msgstr "Оставить оба"
 
 msgid "Leads to"
-msgstr "Ведёт к"
+msgstr "Цель ссылки"
 
 msgid "Leave all out"
 msgstr "Пропустить все"
@@ -4160,7 +4160,7 @@ msgid "More"
 msgstr "Ещё"
 
 msgid "Move to the other side"
-msgstr "Переместить на другую сторону"
+msgstr "Переместить на другую панель"
 
 msgid "New"
 msgstr "Новый"
@@ -4322,7 +4322,7 @@ msgid "Try it all the same"
 msgstr "Всё равно попробовать"
 
 msgid "Two sides"
-msgstr "Две стороны"
+msgstr "Две панели"
 
 msgid "Two would have the same name"
 msgstr "Два имени совпадут"
@@ -4451,7 +4451,7 @@ msgid "In use now"
 msgstr "Сейчас используется"
 
 msgid "What programs may do"
-msgstr "Что можно программам"
+msgstr "Разрешения программ"
 
 msgid "Nobody uses it"
 msgstr "Никто не использует"
@@ -4463,7 +4463,7 @@ msgid "Where you are"
 msgstr "Ваше местоположение"
 
 msgid "Go on without a window"
-msgstr "Работать без окна"
+msgstr "Работа в фоне"
 
 msgid "Let it ask again"
 msgstr "Пусть спросит снова"
@@ -4490,7 +4490,7 @@ msgid "flight radio off wireless bluetooth"
 msgstr "самолёт полёт радио выключить беспроводная bluetooth"
 
 msgid "Turned in the hand"
-msgstr "Поворот в руке"
+msgstr "Угол поворота"
 
 msgid "For a mouse or a trackball that does not lie straight"
 msgstr "Для мыши или трекбола, которые лежат не прямо"
@@ -4634,7 +4634,7 @@ msgid "No keyring: the password is asked for again after the next login"
 msgstr "Нет связки ключей: после следующего входа пароль спросят снова"
 
 msgid "The same on both sides: {day}, {time}"
-msgstr "Совпадает на обеих сторонах: {day}, {time}"
+msgstr "Синхронизировано: {day}, {time}"
 
 msgid "Its events stay on the server"
 msgstr "Его события останутся на сервере"
@@ -4652,7 +4652,7 @@ msgid "Such as cloud.example.org"
 msgstr "Например, cloud.example.org"
 
 msgid "Make one for apps in your account there"
-msgstr "Создайте пароль для приложений в своей учётной записи на сайте"
+msgstr "Создайте пароль приложения в своей учётной записи на сайте"
 
 msgid "Email or user name"
 msgstr "Эл. почта или имя пользователя"
@@ -4850,7 +4850,7 @@ msgid "All processors"
 msgstr "Все процессоры"
 
 msgid "In a window that is wide enough and has only one side."
-msgstr "В достаточно широком окне с одной стороной."
+msgstr "В достаточно широком окне с одной панелью."
 
 msgid "Preview beside the files"
 msgstr "Предпросмотр рядом с файлами"
@@ -4862,7 +4862,7 @@ msgid "The window has no room for the preview now"
 msgstr "Сейчас в окне нет места для предпросмотра"
 
 msgid "The preview comes back when there is only one side"
-msgstr "Предпросмотр вернётся, когда останется одна сторона"
+msgstr "Предпросмотр вернётся, когда останется одна панель"
 
 msgid "It is on another computer. The space key shows it."
 msgstr "Файл на другом компьютере. Его покажет пробел."
@@ -5033,7 +5033,7 @@ msgid "Memory of its own"
 msgstr "Собственная память"
 
 msgid "Shared with others"
-msgstr "Общая с другими"
+msgstr "Общая память"
 
 msgid "Moved out of the memory"
 msgstr "В подкачке"
@@ -5045,7 +5045,7 @@ msgid "Written to the disks"
 msgstr "Записано на диски"
 
 msgid "As a tree"
-msgstr "Деревом"
+msgstr "В виде дерева"
 
 msgid "Every {seconds} s"
 msgstr "Каждые {seconds} с"
@@ -5063,7 +5063,7 @@ msgid "Speed"
 msgstr "Скорость"
 
 msgid "Load in 1, 5 and 15 minutes"
-msgstr "Нагрузка за 1, 5 и 15 минут"
+msgstr "Средняя нагрузка (1, 5, 15 мин)"
 
 msgid "Switched on for"
 msgstr "Время работы"
@@ -5162,7 +5162,7 @@ msgid "Not now (Space)"
 msgstr "Остановлено (Пробел)"
 
 msgid "As a tree (F5)"
-msgstr "Деревом (F5)"
+msgstr "В виде дерева (F5)"
 
 msgid "Columns"
 msgstr "Столбцы"
@@ -5426,7 +5426,7 @@ msgid "Circle"
 msgstr "Круг"
 
 msgid "Light around the pointer"
-msgstr "Свет вокруг указателя"
+msgstr "Подсветка указателя"
 
 msgid "Take all marks away"
 msgstr "Стереть всё нарисованное"
@@ -5567,7 +5567,7 @@ msgid "The service for the sound does not run"
 msgstr "Служба звука не работает"
 
 msgid "No speaker is chosen"
-msgstr "Динамик не выбран"
+msgstr "Устройство вывода не выбрано"
 
 msgid "{device} could play it"
 msgstr "Звук может воспроизвести {device}"
@@ -5639,16 +5639,16 @@ msgid "Start it anew, or go nearer to it"
 msgstr "Перезапустите его или подойдите ближе"
 
 msgid "Without one no page is found by its name"
-msgstr "Без него страницы не найти по имени"
+msgstr "Без него страницы не открываются"
 
 msgid "No server for names (DNS) is set"
-msgstr "Сервер имён (DNS) не задан"
+msgstr "DNS-сервер не задан"
 
 msgid "No page is found by its name. Another server may help, such as that of the router"
-msgstr "Страницы не находятся по имени. Может помочь другой сервер, например сервер роутера"
+msgstr "Страницы не открываются. Может помочь другой DNS-сервер, например сервер роутера"
 
 msgid "The server for names (DNS) does not answer: {address}"
-msgstr "Сервер имён (DNS) не отвечает: {address}"
+msgstr "DNS-сервер не отвечает: {address}"
 
 msgid "Start the router anew, or ask the company that brings the internet to you"
 msgstr "Перезапустите роутер или обратитесь к своему интернет-провайдеру"
@@ -5756,7 +5756,7 @@ msgid "How loud it is there"
 msgstr "Громкость в этой сети"
 
 msgid "Play sound on"
-msgstr "Выводить звук на"
+msgstr "Устройство вывода"
 
 msgid "Print there on"
 msgstr "Печатать там на"
@@ -5828,7 +5828,7 @@ msgid "drag and drop tray hold temporary collect"
 msgstr "перетащить перетаскивание лоток временно собрать"
 
 msgid "Quiet while others see the screen"
-msgstr "Тишина, пока экран видят другие"
+msgstr "Не беспокоить при показе экрана"
 
 msgid "Nothing private pops up while you share the screen or record it"
 msgstr "Ничего личного не всплывёт, пока вы показываете или записываете экран"
