@@ -22,6 +22,7 @@ use wayland_protocols::ext::workspace::v1::client::ext_workspace_manager_v1::{
 
 use wayland_protocols::ext::image_capture_source::v1::client::ext_foreign_toplevel_image_capture_source_manager_v1::ExtForeignToplevelImageCaptureSourceManagerV1 as Sources;
 use wayland_protocols::ext::image_capture_source::v1::client::ext_image_capture_source_v1::ExtImageCaptureSourceV1 as Source;
+use wayland_protocols::ext::image_capture_source::v1::client::ext_output_image_capture_source_manager_v1::ExtOutputImageCaptureSourceManagerV1 as Screens;
 use wayland_protocols::ext::image_copy_capture::v1::client::ext_image_copy_capture_frame_v1::{
     self as frame, ExtImageCopyCaptureFrameV1 as Frame,
 };
@@ -156,6 +157,7 @@ impl Dispatch<Frame, WindowId> for State {
 }
 
 delegate_noop!(State: Sources);
+delegate_noop!(State: Screens);
 delegate_noop!(State: Source);
 delegate_noop!(State: Copies);
 delegate_noop!(State: ignore WlShm);

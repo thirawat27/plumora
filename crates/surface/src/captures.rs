@@ -207,14 +207,48 @@ impl Memory {
         if width.min(height) == 0 || width.max(height) > LONGEST {
             return None;
         }
-        let bytes = i32::try_from(u64::from(width) * u64::from(height) * 4).ok()?;
         let file = memfd_create("window", MemfdFlags::CLOEXEC).ok()?;
-        ftruncate(&file, u64::from(bytes.unsigned_abs())).ok()?;
+        ftruncate(&file, u64::from(width) * u64::from(height) * 4).ok()?;
+        Self::of(file.into(), shm, size, format, handle)
+    }
+
+    /// In a file that somebody else has made, which has to be long enough.
+    pub(crate) fn of<S>(
+        file: File,
+        shm: &WlShm,
+        size: (u32, u32),
+        format: Format,
+        handle: &QueueHandle<S>,
+    ) -> Option<Self>
+    where
+        S: Dispatch<WlShmPool, ()> + Dispatch<WlBuffer, ()> + 'static,
+    {
+        let (width, height) = size;
+        let bytes = i32::try_from(u64::from(width) * u64::from(height) * 4).ok()?;
         let pool = shm.create_pool(file.as_fd(), bytes, handle, ());
         let (across, down) = (width.cast_signed(), height.cast_signed());
         let buffer = pool.create_buffer(0, across, down, across * 4, format, handle, ());
         pool.destroy();
-        Some(Self { file: file.into(), buffer, size, format })
+        Some(Self { file, buffer, size, format })
+    }
+
+    pub(crate) fn size(&self) -> (u32, u32) {
+        self.size
+    }
+
+    pub(crate) fn buffer(&self) -> &WlBuffer {
+        &self.buffer
+    }
+
+    pub(crate) fn file(&self) -> &File {
+        &self.file
+    }
+
+    /// As the window manager has drawn them.
+    pub(crate) fn bytes(&self) -> std::io::Result<Vec<u8>> {
+        let mut all = vec![0; self.size.0 as usize * self.size.1 as usize * 4];
+        self.file.read_exact_at(&mut all, 0)?;
+        Ok(all)
     }
 
     /// Asks for a picture in it.

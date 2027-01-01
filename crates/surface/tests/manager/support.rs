@@ -1,6 +1,7 @@
 //! Luminus without a screen, and a program with windows that somebody could have.
 
 use std::io::{BufRead, BufReader, Write};
+use std::net::Shutdown;
 use std::os::fd::AsFd;
 use std::os::unix::net::UnixStream;
 use std::path::PathBuf;
@@ -109,6 +110,12 @@ impl Program {
         connection.flush().unwrap();
         thread::spawn(move || while queue.blocking_dispatch(&mut inside).is_ok() {});
         Self { connection, window }
+    }
+
+    /// Its window goes as if the program had ended.
+    pub fn end(self) {
+        let socket = self.connection.as_fd().try_clone_to_owned().map(UnixStream::from).unwrap();
+        socket.shutdown(Shutdown::Both).unwrap();
     }
 
     pub fn rename(&self, title: &str) {

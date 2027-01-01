@@ -110,13 +110,9 @@ pub(crate) fn shoot(
     Ok(pictures)
 }
 
-/// A screen that somebody has turned gives its picture as its own rows lie.
-fn upright(picture: WindowPicture, turn: Transform) -> WindowPicture {
-    let (wide, high) = (picture.size.0 as usize, picture.size.1 as usize);
-    let lies = matches!(turn, Transform::_90 | Transform::_270 | Transform::Flipped90 | Transform::Flipped270);
-    let size = if lies { (high, wide) } else { (wide, high) };
-    // Where the pixel is that is to be seen here.
-    let from = |x: usize, y: usize| match turn {
+/// Where the pixel is that is to be seen here, in a picture of this size.
+pub(crate) fn from((wide, high): (usize, usize), turn: Transform, (x, y): (usize, usize)) -> (usize, usize) {
+    match turn {
         Transform::_90 => (wide - 1 - y, x),
         Transform::_180 => (wide - 1 - x, high - 1 - y),
         Transform::_270 => (y, high - 1 - x),
@@ -125,15 +121,22 @@ fn upright(picture: WindowPicture, turn: Transform) -> WindowPicture {
         Transform::Flipped180 => (x, high - 1 - y),
         Transform::Flipped270 => (wide - 1 - y, high - 1 - x),
         _ => (x, y),
-    };
-    if from(0, 0) == (0, 0) && !lies {
+    }
+}
+
+/// A screen that somebody has turned gives its picture as its own rows lie.
+fn upright(picture: WindowPicture, turn: Transform) -> WindowPicture {
+    let (wide, high) = (picture.size.0 as usize, picture.size.1 as usize);
+    let lies = matches!(turn, Transform::_90 | Transform::_270 | Transform::Flipped90 | Transform::Flipped270);
+    let size = if lies { (high, wide) } else { (wide, high) };
+    if from((wide, high), turn, (0, 0)) == (0, 0) && !lies {
         return picture;
     }
     let (old, _) = picture.pixels.as_chunks::<4>();
     let mut pixels = Vec::with_capacity(picture.pixels.len());
     for y in 0..size.1 {
         for x in 0..size.0 {
-            let (x, y) = from(x, y);
+            let (x, y) = from((wide, high), turn, (x, y));
             pixels.extend(old[y * wide + x]);
         }
     }

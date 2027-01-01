@@ -4,6 +4,7 @@
 mod board;
 mod captures;
 mod carrying;
+mod cast;
 mod client;
 mod clipboard;
 mod combination;
@@ -45,6 +46,7 @@ mod writer;
 pub use board::{Board, Cap, Stroke};
 pub use captures::WindowPicture;
 pub use carrying::{Brought, Carried, CarriedPicture, CarryEvent};
+pub use cast::{Cast, CastOf, CastPicture, CastSaid, CastTo, Keeps};
 pub use client::Client;
 pub use combination::Held;
 pub use copies::{Copied, Copies, Happened};

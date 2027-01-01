@@ -2752,6 +2752,7 @@ name = "plumora-surface"
 version = "1.0.0-alpha.0"
 dependencies = [
  "bitflags 2.13.4",
+ "libc",
  "plumora-base",
  "raw-window-handle",
  "rustix 1.1.7",
