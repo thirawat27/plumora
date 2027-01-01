@@ -4481,3 +4481,12 @@ msgstr "ปิด Wi-Fi เครือข่ายมือถือ และ�
 
 msgid "flight radio off wireless bluetooth"
 msgstr "เครื่องบิน ปิดวิทยุ ไร้สาย บลูทูธ"
+
+msgid "Turned in the hand"
+msgstr "หมุนเอียงในมือ"
+
+msgid "For a mouse or a trackball that does not lie straight"
+msgstr "สำหรับเมาส์หรือแทร็กบอลที่ไม่ได้วางตรง"
+
+msgid "angle degrees trackball"
+msgstr "มุม องศา เอียง แทร็กบอล"

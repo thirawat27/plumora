@@ -133,6 +133,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `mouse.left_handed` | `false` | Changes the buttons with each other |
 | `mouse.scroll` | `100` | How far the wheel scrolls, from 25 to 400 percent |
 | `mouse.middle` | `false` | Both buttons at once are the middle one |
+| `mouse.angle` | `0` | How many degrees the mouse lies turned to the right in the hand, up to 359, so that up is up again |
 | `mouse.paste` | `true` | The middle button writes what you have marked last |
 | `mouse.scroll_button` | `"no"` | A button that scrolls while you hold it and move the mouse, for those without a wheel: `"middle"`, `"right"`, `"back"` or `"forward"` |
 | `mouse.scroll_lock` | `false` | You press that button once, and once more at the end, and do not hold it |

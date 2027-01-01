@@ -51,7 +51,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 151] = [
+pub const THINGS: [Thing; 152] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -197,6 +197,7 @@ pub const THINGS: [Thing; 151] = [
     ),
     thing("mouse.left_handed touchpad.left_handed", "mouse", to_say("For the left hand"), ""),
     thing("mouse.even", "mouse", to_say("Always as fast as the hand"), ""),
+    thing("mouse.angle", "mouse", to_say("Turned in the hand"), to_say("angle degrees trackball")),
     thing("mouse.middle", "mouse", to_say("Both buttons are the middle one"), ""),
     thing("mouse.paste", "mouse", to_say("The middle button writes what is marked"), ""),
     thing("pointer.size", "mouse", to_say("Size of the pointer"), ""),

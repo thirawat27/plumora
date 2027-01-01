@@ -4481,3 +4481,12 @@ msgstr "إيقاف Wi-Fi وشبكات الهاتف وبلوتوث دفعة وا�
 
 msgid "flight radio off wireless bluetooth"
 msgstr "طيران إيقاف اللاسلكي بلوتوث"
+
+msgid "Turned in the hand"
+msgstr "مائلة في اليد"
+
+msgid "For a mouse or a trackball that does not lie straight"
+msgstr "لفأرة أو كرة تتبع لا توضع مستقيمة"
+
+msgid "angle degrees trackball"
+msgstr "زاوية درجات ميل كرة تتبع"

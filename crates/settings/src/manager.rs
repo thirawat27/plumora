@@ -94,6 +94,9 @@ pub static MOUSE_NATURAL: Setting<Switch> = Setting { name: "mouse.natural", kin
 pub static MOUSE_LEFT_HANDED: Setting<Switch> = Setting { name: "mouse.left_handed", kind: Switch(false) };
 pub static MOUSE_SCROLL: Setting<Number> = Setting { name: "mouse.scroll", kind: SCROLL };
 pub static MOUSE_MIDDLE: Setting<Switch> = Setting { name: "mouse.middle", kind: Switch(false) };
+/// How many degrees it lies turned to the right in the hand.
+pub static MOUSE_ANGLE: Setting<Number> =
+    Setting { name: "mouse.angle", kind: Number { usual: 0, least: 0, most: 359 } };
 
 /// The button that scrolls while somebody holds it and moves the mouse, for those without a wheel.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

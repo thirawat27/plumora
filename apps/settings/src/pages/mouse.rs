@@ -2,10 +2,11 @@
 
 use alovira::Ui;
 use plumora_look::settings::{
-    Button, HIDE_AFTER, HIDE_POINTER, MIDDLE_PASTE, MOUSE_BUTTON, MOUSE_BUTTON_LOCK, MOUSE_EVEN, MOUSE_LEFT_HANDED,
-    MOUSE_MIDDLE, MOUSE_NATURAL, MOUSE_SCROLL, MOUSE_SPEED, Order, POINTER_SIZE, POINTER_THEME, TOUCHPAD_CLICK,
-    TOUCHPAD_DRAG, TOUCHPAD_EVEN, TOUCHPAD_FINGERS, TOUCHPAD_LEFT_HANDED, TOUCHPAD_LOCK, TOUCHPAD_NATURAL,
-    TOUCHPAD_ORDER, TOUCHPAD_REST, TOUCHPAD_SCROLL, TOUCHPAD_SCROLLS, TOUCHPAD_SPEED, TOUCHPAD_TAP, TOUCHPAD_TYPING,
+    Button, HIDE_AFTER, HIDE_POINTER, MIDDLE_PASTE, MOUSE_ANGLE, MOUSE_BUTTON, MOUSE_BUTTON_LOCK, MOUSE_EVEN,
+    MOUSE_LEFT_HANDED, MOUSE_MIDDLE, MOUSE_NATURAL, MOUSE_SCROLL, MOUSE_SPEED, Order, POINTER_SIZE, POINTER_THEME,
+    TOUCHPAD_CLICK, TOUCHPAD_DRAG, TOUCHPAD_EVEN, TOUCHPAD_FINGERS, TOUCHPAD_LEFT_HANDED, TOUCHPAD_LOCK,
+    TOUCHPAD_NATURAL, TOUCHPAD_ORDER, TOUCHPAD_REST, TOUCHPAD_SCROLL, TOUCHPAD_SCROLLS, TOUCHPAD_SPEED, TOUCHPAD_TAP,
+    TOUCHPAD_TYPING,
 };
 use plumora_look::words::to_say;
 
@@ -23,6 +24,7 @@ const NATURAL: &str = to_say("Move the page and not the view");
 const LEFT: &str = to_say("For the left hand");
 const EVEN: &str = to_say("Always as fast as the hand");
 const MIDDLE: &str = to_say("Both buttons are the middle one");
+const ANGLE: &str = to_say("Turned in the hand");
 const PASTE: &str = to_say("The middle button writes what is marked");
 const BUTTON: &str = to_say("Hold a button and move to scroll");
 const ONCE: &str = to_say("Press it once in place of holding it");
@@ -42,7 +44,7 @@ const FINGERS: &str = to_say("Drag without a tap");
 const REST: &str = to_say("Switch the touchpad off");
 
 pub const FINDS: &[&str] = &[
-    MOUSE, TOUCHPAD, POINTER, SPEED, SCROLL, NATURAL, LEFT, EVEN, MIDDLE, PASTE, BUTTON, HIDE, AFTER, TAP, DRAG,
+    MOUSE, TOUCHPAD, POINTER, SPEED, SCROLL, NATURAL, LEFT, EVEN, MIDDLE, ANGLE, PASTE, BUTTON, HIDE, AFTER, TAP, DRAG,
     TYPING, SIZE, LOOK, MORE, WAY, PRESS, ORDER, LIFT, FINGERS, REST, THREE, FOUR, PEN,
 ];
 
@@ -77,6 +79,7 @@ fn mouse(ui: &mut Ui, here: &mut Here) {
         switch(ui, here, LEFT, to_say("Changes the buttons with each other"), &MOUSE_LEFT_HANDED);
         switch(ui, here, MIDDLE, to_say("When they are pressed at once"), &MOUSE_MIDDLE);
         switch(ui, here, PASTE, "", &MIDDLE_PASTE);
+        number(ui, here, ANGLE, to_say("For a mouse or a trackball that does not lie straight"), &MOUSE_ANGLE, "°");
         let buttons =
             [to_say("No button"), MIDDLE_BUTTON, RIGHT_BUTTON, to_say("The back button"), to_say("The forward button")];
         choice(ui, here, BUTTON, &MOUSE_BUTTON, &buttons);

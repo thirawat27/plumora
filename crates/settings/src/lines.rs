@@ -15,7 +15,7 @@ use crate::table::{ACCENT, Accent, BLUR, SIMPLE, STILL, Simple};
 use crate::titles::*;
 
 /// Those that the window manager has too, with their name there.
-static SAME: [(&dyn Named, &str); 40] = [
+static SAME: [(&dyn Named, &str); 41] = [
     (&GAP, "gap"),
     (&CORNERS, "corners"),
     (&SHADOWS, "shadows"),
@@ -29,6 +29,7 @@ static SAME: [(&dyn Named, &str); 40] = [
     (&MOUSE_LEFT_HANDED, "mouse left-handed"),
     (&MOUSE_SCROLL, "mouse scroll"),
     (&MOUSE_MIDDLE, "mouse middle"),
+    (&MOUSE_ANGLE, "mouse angle"),
     (&TOUCHPAD_SPEED, "touchpad speed"),
     (&TOUCHPAD_NATURAL, "touchpad natural"),
     (&TOUCHPAD_LEFT_HANDED, "touchpad left-handed"),
