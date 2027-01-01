@@ -2462,6 +2462,9 @@ msgstr "بصمات الأصابع"
 msgid "finger touch reader login"
 msgstr "إصبع لمس قارئ دخول"
 
+msgid "usb fido passkey yubikey token unlock"
+msgstr "مفتاح أمان يو إس بي مرور فتح القفل fido"
+
 msgid "Right index finger"
 msgstr "السبابة اليمنى"
 

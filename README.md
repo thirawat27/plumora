@@ -50,8 +50,8 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
   other names, and take back what you did. A large clock is there for whoever wants it.
 - **The settings**, with one search for all pages: how the desktop looks, the bar, windows, what makes it easier to
   use, displays, sound, the mouse and the touchpad, the keyboard, shortcuts, the network, Bluetooth, printers, power, the
-  usual programs, programs at the login, notifications, the people of the computer and their fingerprints, which programs use
-  the camera and the microphone, privacy, the time, the language,
+  usual programs, programs at the login, notifications, the people of the computer, their fingerprints and
+  security keys, which programs use the camera and the microphone, privacy, the time, the language,
   storage, and about the computer. What you choose for the desktop is kept [in one file](docs/settings.md).
 - **Locked screens** (Super+L): your password, or whatever else PAM asks for, opens them. They also lock before the computer
   sleeps and when nobody is there, and stay locked whatever breaks.

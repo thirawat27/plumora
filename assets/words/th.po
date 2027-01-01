@@ -2462,6 +2462,9 @@ msgstr "ลายนิ้วมือ"
 msgid "finger touch reader login"
 msgstr "นิ้ว แตะ สแกน เครื่องอ่าน ล็อกอิน"
 
+msgid "usb fido passkey yubikey token unlock"
+msgstr "กุญแจ ความปลอดภัย พาสคีย์ ยูบิคีย์ ปลดล็อก usb fido"
+
 msgid "Right index finger"
 msgstr "นิ้วชี้ขวา"
 
