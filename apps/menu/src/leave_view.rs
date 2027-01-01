@@ -343,9 +343,13 @@ impl<'a, 'b> Sheet<'a, 'b> {
         told_choice(self.ui, &response, row, title, is_marked);
         let wide = row.width() - 58.0;
         let (ink, quiet) = (self.ui.surface.text(), self.ui.surface.secondary());
-        for (text, style, ink, top) in [(title, &NAME, ink, 3.0), (name, &ABOUT, quiet, 24.0)] {
-            let text = layout(self.ui, text, style, Some(wide));
-            self.ui.painter().text(vec2(at(50.0, text.size.x).round(), row.min.y + top), &text, ink);
+        // Both lines together are in the middle, however high the letters of a language are.
+        let lines = [(title, &NAME, ink), (name, &ABOUT, quiet)]
+            .map(|(text, style, ink)| (layout(self.ui, text, style, Some(wide)), ink));
+        let mut top = row.center().y - 0.5 * lines.iter().map(|(text, _)| text.size.y).sum::<f32>();
+        for (text, ink) in &lines {
+            self.ui.painter().text(vec2(at(50.0, text.size.x).round(), top.round()), text, *ink);
+            top += text.size.y;
         }
         response.clicked
     }
