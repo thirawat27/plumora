@@ -2,6 +2,7 @@
 //! is, starts what else belongs to the desktop, and ends with the window manager.
 
 mod asked;
+mod casts;
 mod companions;
 mod crashed;
 mod door;
@@ -18,6 +19,7 @@ use std::sync::Arc;
 
 use plumora_base::complain;
 
+use casts::Casts;
 use door::Door;
 use locker::Locker;
 use shots::Shots;
@@ -73,8 +75,9 @@ fn run() -> Result<(), String> {
     crashed::follow(&manager.places().wayland);
     let companions = companions::start(&surroundings, &door);
     let locker = Locker::new(&surroundings, Arc::clone(&door));
+    let casts = Casts::new(&surroundings, Arc::clone(&door), Arc::clone(&locker));
     let shots = Shots::new(&surroundings, door, Arc::clone(&locker));
-    let asked = asked::listen(&manager.places().wayland, companions, (locker, shots), manager.end());
+    let asked = asked::listen(&manager.places().wayland, companions, (locker, shots, casts), manager.end());
     let ended = manager.wait();
     drop(asked);
     surroundings::forget();

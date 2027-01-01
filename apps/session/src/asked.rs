@@ -10,6 +10,7 @@ use std::{io, thread};
 use plumora_base::clean;
 use plumora_link::{SessionAct, hear_session, session_socket};
 
+use crate::casts::Casts;
 use crate::companions::Companions;
 use crate::locker::Locker;
 use crate::shots::Shots;
@@ -21,7 +22,7 @@ pub struct Asked(PathBuf);
 pub fn listen(
     display: &str,
     companions: Companions,
-    (locker, shots): (Arc<Locker>, Arc<Shots>),
+    (locker, shots, casts): (Arc<Locker>, Arc<Shots>, Casts),
     end: impl Fn() + Send + 'static,
 ) -> Option<Asked> {
     let opened = session_socket(display.as_ref())
@@ -29,7 +30,7 @@ pub fn listen(
     let (listener, place) = opened
         .map_err(|error| {
             plumora_base::complain!(
-                "plumora-session: `plumora leave`, `lock`, `restart` and `shot` do not work: {error}"
+                "plumora-session: `plumora leave`, `lock`, `restart`, `shot` and `record` do not work: {error}"
             )
         })
         .ok()?;
@@ -47,6 +48,12 @@ pub fn listen(
                         wanted.who = stranger(&companions, asker.process());
                     }
                     shots.take(&wanted, asker)
+                }
+                SessionAct::Cast(mut wanted) => {
+                    if wanted.who.is_none() {
+                        wanted.who = stranger(&companions, asker.process());
+                    }
+                    casts.begin(&wanted, asker)
                 }
                 // Whoever asks may end with the session, and has to hear it before.
                 SessionAct::End => asker.answer::<()>(Ok(())).map(|()| end()),

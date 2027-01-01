@@ -7,7 +7,10 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::Duration;
 
-use plumora_link::{SessionAct, ShotDone, ShotWanted, ShotWhat, ask_session, ask_shot, line};
+use plumora_link::{
+    Began, CastAsked, CastDoes, CastTold, CastWanted, SessionAct, ShotDone, ShotWanted, ShotWhat, ask_session,
+    ask_shot, line,
+};
 
 struct Folder(PathBuf);
 
@@ -263,6 +266,34 @@ fn a_picture_is_taken_by_one_at_a_time_and_never_of_locked_screens() {
     ask_shot(&socket, wanted).unwrap();
     let heard = fs::read_to_string(folder.0.join("plumora-shot.wanted")).unwrap();
     assert!(heard.contains("\"who\":\""), "{heard}");
+    ask(&folder, SessionAct::End);
+    assert!(child.wait().unwrap().success());
+}
+
+#[test]
+fn what_is_shown_to_somebody_talks_with_whoever_asked() {
+    let manager = "trap 'exit 0' TERM; printf 'wayland-7\\n\\n'; exec >&-; while :; do sleep 0.05; done";
+    let folder = Folder::new("casts", manager);
+    write_program(&folder.0.join("plumora-lock"), "echo locked; exec sleep 5");
+    let cast = "[ -S /dev/stdin ] && [ \"$WAYLAND_SOCKET\" = 0 ] || exit 9; echo \"$1\" > \"$0.wanted\"; \
+                echo '{\"began\":{\"streams\":[],\"uses\":{},\"remembers\":null}}'; \
+                IFS= read -r does <&1; echo \"$does\" > \"$0.did\"; echo '\"left\"'";
+    write_program(&folder.0.join("plumora-cast"), cast);
+    let mut child = folder.session().spawn().unwrap();
+    ask(&folder, SessionAct::Restart);
+    let socket = folder.0.join("run/plumora/wayland-7.session");
+    let asked = CastAsked::new(&socket, CastWanted { screens: true, ..CastWanted::default() }).unwrap();
+    let mut hears = asked.hears().unwrap();
+    assert_eq!(hears.hear().unwrap(), CastTold::Began(Began::default()));
+    asked.does(&CastDoes::Move(1.5, -2.0)).unwrap();
+    assert_eq!(hears.hear().unwrap(), CastTold::Left);
+    assert!(hears.hear().is_err(), "it has ended");
+    let read = |what: &str| fs::read_to_string(folder.0.join(format!("plumora-cast.{what}"))).unwrap();
+    assert_eq!(read("did").trim(), line(&CastDoes::Move(1.5, -2.0)).trim());
+    assert!(read("wanted").contains("\"who\":\""), "somebody has to know who wants it: {}", read("wanted"));
+    ask(&folder, SessionAct::Lock { away: false });
+    let locked = CastAsked::new(&socket, CastWanted::default()).unwrap().hears().unwrap().hear().unwrap();
+    assert!(matches!(&locked, CastTold::Failed(why) if why.contains("locked")), "{locked:?}");
     ask(&folder, SessionAct::End);
     assert!(child.wait().unwrap().success());
 }
