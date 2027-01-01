@@ -288,22 +288,5 @@ fn foot(ui: &mut Ui, words: &Words, whole: Rect, has_address: bool, is_copied: b
 }
 
 #[cfg(test)]
-mod tests {
-    use plumora_look::words::{Language, Words};
-
-    use super::news;
-    use crate::server::Stand;
-
-    #[test]
-    fn it_says_what_has_happened() {
-        let words = Words::of(Language::from_locale("C"));
-        let say = |stand: &Stand, takes| news(stand, takes, 3, &words).unwrap_or_default();
-        let mut stand = Stand::default();
-        assert_eq!(say(&stand, false), "");
-        stand.done = vec!["a".into(), "b".into()];
-        assert_eq!(say(&stand, false), "2 of 3 files are on the phone.");
-        assert_eq!(say(&stand, true), "“\u{2068}b\u{2069}” is in your downloads.");
-        stand.failed = Some("c".into());
-        assert!(say(&stand, true).contains("did not come through"));
-    }
-}
+#[path = "window_tests.rs"]
+mod tests;
