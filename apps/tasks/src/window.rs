@@ -11,8 +11,8 @@ use crate::gauges;
 use crate::lay::Lay;
 use crate::list::{self, Did, Head};
 use crate::rows::Row;
-use crate::sensors;
-use crate::state::{PROCESSES, SENSORS, SUMS, Tasks};
+use crate::state::{COMPUTER, PROCESSES, SENSORS, SUMS, Tasks};
+use crate::{computer, sensors};
 
 /// The name of its .desktop file.
 pub const NAME: &str = "plumora-tasks";
@@ -94,13 +94,16 @@ impl Tasks {
         self.gauges.show(ui, whole.line(top, gauges::HIGH).area, desktop);
         top += gauges::HIGH + GAP;
         top += self.bar(ui, whole.line(top, 0.0), desktop) + 6.0;
-        if self.tab == SENSORS {
+        if matches!(self.tab, COMPUTER | SENSORS) {
             let name = ui.name(("page", self.tab));
             let page = whole.line(top + 6.0, (area.height() - top - 6.0).max(0.0));
             let look = self.look.as_ref().map(|(_, look)| look);
             turn(ui, "tab", self.tab, |ui| {
-                ui.at(name, page.area, |ui| {
-                    sensors::show(ui, look.and_then(|look| look.sensed.as_ref()), by, desktop);
+                ui.at(name, page.area, |ui| match look {
+                    Some(look) if self.tab == COMPUTER => {
+                        computer::draw(ui, look, (&self.gauges, &self.before), by, desktop);
+                    }
+                    _ => sensors::show(ui, look.and_then(|look| look.sensed.as_ref()), by, desktop),
                 })
             });
             return;

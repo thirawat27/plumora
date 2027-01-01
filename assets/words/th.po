@@ -4907,6 +4907,63 @@ msgstr "อ่าน"
 msgid "Writes"
 msgstr "เขียน"
 
+msgid "Speed"
+msgstr "ความเร็ว"
+
+msgid "Load in 1, 5 and 15 minutes"
+msgstr "ภาระงานใน 1, 5 และ 15 นาที"
+
+msgid "Switched on for"
+msgstr "เปิดเครื่องมาแล้ว"
+
+msgid "Temperature"
+msgstr "อุณหภูมิ"
+
+msgid "Used by programs"
+msgstr "โปรแกรมใช้อยู่"
+
+msgid "Kept for files, free at once"
+msgstr "เก็บไฟล์ไว้ชั่วคราว คืนได้ทันที"
+
+msgid "Free"
+msgstr "ว่าง"
+
+msgid "{size} in {room}"
+msgstr "{size} ในที่ {room}"
+
+msgid "Pressed together"
+msgstr "บีบอัดไว้"
+
+msgid "Busy"
+msgstr "ทำงานอยู่"
+
+msgid "Disk {name}"
+msgstr "ดิสก์ {name}"
+
+msgid "How full the disks are"
+msgstr "พื้นที่ดิสก์ที่ใช้ไป"
+
+msgid "Receives"
+msgstr "กำลังรับ"
+
+msgid "Sends"
+msgstr "กำลังส่ง"
+
+msgid "Received in all"
+msgstr "รับมาทั้งหมด"
+
+msgid "Sent in all"
+msgstr "ส่งไปทั้งหมด"
+
+msgid "Can carry"
+msgstr "ความเร็วสูงสุด"
+
+msgid "Own memory"
+msgstr "หน่วยความจำการ์ดจอ"
+
+msgid "sleeps"
+msgstr "พักอยู่"
+
 msgid "{name} stays as it is: {why}"
 msgstr "{name} ไม่เปลี่ยนแปลง: {why}"
 

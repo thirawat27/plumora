@@ -12,6 +12,7 @@ use plumora_look::words::to_say;
 use plumora_look::{Ask, Desktop};
 
 use crate::about::About;
+use crate::before::Before;
 use crate::columns::Column;
 use crate::ending::Ending;
 use crate::gauges::Gauges;
@@ -23,10 +24,12 @@ use crate::rows::{Key, Row, arrange, processes, programs, sums};
 use crate::tree::tree;
 
 /// What the window shows below its gauges.
-pub const TABS: [&str; 4] = [to_say("Programs"), to_say("Processes"), to_say("Since login"), to_say("Sensors")];
+pub const TABS: [&str; 5] =
+    [to_say("Programs"), to_say("Processes"), to_say("Since login"), to_say("Computer"), to_say("Sensors")];
 pub const PROCESSES: usize = 1;
 pub const SUMS: usize = 2;
-pub const SENSORS: usize = 3;
+pub const COMPUTER: usize = 3;
+pub const SENSORS: usize = 4;
 
 /// While somebody looks at it, the daemon adds up more often.
 const ADD_UP: Duration = Duration::from_secs(10);
@@ -40,6 +43,7 @@ pub struct Tasks {
     pub installed: usize,
     pub look: Option<(u64, Arc<Look>)>,
     pub gauges: Gauges,
+    pub before: Before,
     pub tab: usize,
     pub wanted: String,
     pub order: Column,
@@ -132,8 +136,8 @@ impl Tasks {
         });
         watch.want(Wants {
             disks: self.tab < SUMS,
-            sensors: self.tab == SENSORS,
-            machine: false,
+            sensors: matches!(self.tab, COMPUTER | SENSORS),
+            machine: self.tab == COMPUTER,
             about: self.about.as_ref().map(|about| about.process.clone()),
         });
         let (number, look) = watch.now();
@@ -143,6 +147,7 @@ impl Tasks {
         {
             if number > 1 {
                 self.gauges.add(look.at, &look.reading.whole);
+                self.before.add(&look);
             }
             if self.ending.as_ref().is_some_and(|ending| ending.is_over(&look)) {
                 self.ending = None;

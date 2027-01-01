@@ -4907,6 +4907,63 @@ msgstr "قراءة"
 msgid "Writes"
 msgstr "كتابة"
 
+msgid "Speed"
+msgstr "السرعة"
+
+msgid "Load in 1, 5 and 15 minutes"
+msgstr "الحمل في 1 و5 و15 دقيقة"
+
+msgid "Switched on for"
+msgstr "يعمل منذ"
+
+msgid "Temperature"
+msgstr "الحرارة"
+
+msgid "Used by programs"
+msgstr "تستخدمها البرامج"
+
+msgid "Kept for files, free at once"
+msgstr "محفوظة للملفات، وتُحرَّر فورًا"
+
+msgid "Free"
+msgstr "حرة"
+
+msgid "{size} in {room}"
+msgstr "{size} في {room}"
+
+msgid "Pressed together"
+msgstr "مضغوطة"
+
+msgid "Busy"
+msgstr "الانشغال"
+
+msgid "Disk {name}"
+msgstr "القرص {name}"
+
+msgid "How full the disks are"
+msgstr "امتلاء الأقراص"
+
+msgid "Receives"
+msgstr "يستقبل"
+
+msgid "Sends"
+msgstr "يرسل"
+
+msgid "Received in all"
+msgstr "إجمالي المستقبَل"
+
+msgid "Sent in all"
+msgstr "إجمالي المرسَل"
+
+msgid "Can carry"
+msgstr "أقصى سرعة"
+
+msgid "Own memory"
+msgstr "ذاكرتها الخاصة"
+
+msgid "sleeps"
+msgstr "نائمة"
+
 msgid "{name} stays as it is: {why}"
 msgstr "لم يتغير {name}: {why}"
 

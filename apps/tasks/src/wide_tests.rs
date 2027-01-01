@@ -14,7 +14,7 @@ use super::{Seen, Tasks, find};
 use crate::columns::{ALL, Column};
 use crate::kept::Kept;
 use crate::rows::Key;
-use crate::state::{PROCESSES, TABS};
+use crate::state::{COMPUTER, PROCESSES, TABS};
 
 struct Window {
     seen: Seen,
@@ -98,7 +98,9 @@ fn every_page_can_be_drawn_in_every_size() {
             for columns in [None, Some(ALL.to_vec())] {
                 let kept = Kept { is_tree: columns.is_some(), columns, every: 500 };
                 let mut window = Window::new(size, language, Tasks { tab, kept, ..Tasks::default() });
-                window.until("looked at", |tasks| tasks.look.is_some());
+                window.until("looked at", |tasks| {
+                    tasks.look.as_ref().is_some_and(|(_, look)| tab != COMPUTER || look.machine.is_some())
+                });
                 window.draw(vec![Event::PointerMoved(vec2(300.0, 300.0)), Event::Scroll(vec2(0.0, -200.0))]);
                 window.press(Press::Down);
             }

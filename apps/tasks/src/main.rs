@@ -2,7 +2,10 @@
 
 mod about;
 mod bar;
+mod before;
+mod card;
 mod columns;
+mod computer;
 mod does;
 mod ending;
 mod foot;
